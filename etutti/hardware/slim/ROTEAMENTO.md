@@ -118,3 +118,52 @@ Com os M2 passando para a ponta direita (régua 160 → 167,5 mm), `posiciona_re
 ## R11SL — refeito com 1 × M2 no eixo em cada ponta
 
 `posiciona_regua.py` (agora com o furo oblongo da direita) + `rota/etapas.py` do zero. O método híbrido não mudou; mudaram só as constantes ligadas a U9: o início dos barramentos e das pistas EN seguem U9 (`u9_dx` do `envelope_regua.json`) e as chaves seguem `cauda_g` (1,5 mm). Para o M2 esquerdo (porca no eixo, ao lado de U9) as vias de EN1/EN2 saíram para x = U9 + 2,8 / U9 + 2,3, fora da meia‑diagonal da porca (2,3) e da cabeça (2,0). Ensaio do comprimento da cauda: com 0,5 mm de crescimento (J1–U9 a 0,4 mm) e com 1,0 mm (0,9 mm) o roteador de grade não fecha os 5 sinais; **com 1,5 mm (1,4 mm) fecha em ~5 s**. Resultado (reconferido com `kicad-cli --schematic-parity --refill-zones --all-track-errors`): **DRC 0 erros / 0 avisos, 0 não ligados, paridade 0; 98 vias, 239 trilhas, 1102,1 mm de sinal, trilha mínima 0,15, OUT a ≥ 2,67 mm de DATA/CLK/LATCH fora da zona do FFC, sem pontas soltas nem ilhas**. Grade (154,8 × 16,0, 8 furos 14,00 com dog‑bone, 1 furo redondo Ø2,2 e 1 oblongo 3,2 × 2,2 sem escareado, sem cobre): DRC 0/0; Gerbers regenerados em `rota/kicad/grade/fab/` (o oblongo sai no arquivo de furação como rasgo `G85`; cobre vazio).
+
+---
+
+# Sessão B (R13SL §8.2) — escape do BGA do RT1062, placa principal
+
+Branch `slim-3b1-bga`, worktree `beatconfused-3b1` (a pasta principal tem 178 alterações não commitadas na `slim-r1sl`, não mexi nela). Base: `main` (e5b4fc7), posicionamento da R9SL, faixa de 22,2 mm. Estado: `pcb/principal/rota/estado.json`. Nada cotado ou comprado.
+
+## B1 — regras e camadas
+
+Script: `pcb/principal/rota/prepara_b1.py` (KiCad python; falha com código ≠ 0 se a geometria, o DRC ou a gravação falham; testado com sucesso e com `SLIM_FORCAR_FALHA=prepara_b1` → código 4). Lê `pcb/kicad_principal/` sem escrever e grava a base em `rota/kicad/base/` (placa, `.kicad_pro`, **`.kicad_dru`**, esquema copiado). Figura: `pcb/principal/img/b1_regras.png` (`rota/img_b1.py`).
+
+**Empilhamento (JLCPCB JLC04121H-7628, 4 camadas, 1,2 mm):** 35 µm / prepreg 0,2104 (εr 4,4) / 15,2 µm / núcleo 0,6 / 15,2 µm / prepreg 0,2104 / 35 µm, o mesmo do Viaggio (`viaggio/pcb/build/impedance.json`). A placa tinha 1,6 mm e nenhum empilhamento no arquivo; a base agora tem 1,2 mm e o bloco `stackup`. É simétrico, então o resultado de impedância do Viaggio vale com a face invertida: o RT1062 e todas as peças estão na **B.Cu**.
+
+**Papel de cada camada**
+
+| Camada | Papel |
+|---|---|
+| B.Cu | todas as peças; RT1062; escape rápido das bolas externas; **USB só aqui** |
+| In2.Cu | **GND inteiro, sem sinal** (referência de 0,21 mm da B.Cu: USB, I²S, QSPI) |
+| In1.Cu | +3V3 e VDD_SOC (planos locais) e saída das bolas internas |
+| F.Cu | sinal livre (nenhuma peça nesta face, salvo o LED D401 soldado em casa) e pour de GND |
+
+**Regras** (`.kicad_dru`, escritas pelo script; DRC mínimo da placa 0,1, que é o vão que as próprias pegadas já têm):
+
+| Item | Valor | Conta |
+|---|---|---|
+| Bola | pad 0,35, passo 0,8 | vão entre pads **0,45** |
+| Trilha no BGA | **0,127**, folga **0,127** | 0,127 + 2 × 0,127 = 0,381: **sobra 0,069**; duas trilhas não cabem; uma só entre duas bolas |
+| Via no BGA (dog-bone no centro de 4 bolas) | **0,45 / furo 0,20** | folga via–pad **0,166**, anel 0,125 |
+| Via alternativa | 0,50 / 0,30 | folga via–pad 0,141, anel 0,10: também cabe |
+| Trilha fora do BGA | 0,2 preferida, mínimo 0,127 | — |
+| Potência (+3V3, VDD_SOC, DCDC_IN/LP, VBUS, VDD_SNVS_IN, PSWITCH) | trilha 0,3, via 0,5/0,3 | — |
+| USB D+/D− | 0,24 / vão 0,15, só B.Cu, desvio ≤ 0,15 mm | Zdiff 91,2 Ω (calculado no Viaggio, mesmo empilhamento; ≤ 40 mm, no máximo um par de vias) |
+| Via no pad | proibida (só dog-bone) | conferida no B3 pelo script; o KiCad não tem regra direta |
+
+Área de regra "Sombra BGA" (12 × 12 mm sobre U101, sem keep-out) limita a trilha a 0,127 dentro dela.
+
+**JLCPCB (sem cotação):** a página de capacidades da JLCPCB dá para 4–6 camadas trilha/espaço 0,09 mm, via mínima furo 0,15 / diâmetro 0,25, via–trilha 0,254. A via 0,45 / 0,20 está dentro, mas **não confirmei se o furo de 0,20 tem custo extra**: isso só o editor do pedido mostra. Se cobrar, a via 0,50 / 0,30 também cabe (tabela acima). A folga via–trilha de 0,254 nunca é pedida pelo BGA: uma via fica no cruzamento de dois canais e a trilha de outra rede está a ≥ 0,8 mm do centro.
+
+**DRC da base** (`rota/build/drc_base_b1_raw.json`, gravado na execução): **0 erros, 0 avisos**, 379 não ligados (a ratsnest, ainda sem trilhas), **paridade 2 — não é zero.**
+
+### Achado: a paridade "0" da principal nunca foi verificada
+
+`pcb/kicad_principal/` não tem esquema, e o `drc_principal.py` (que relata "paridade 0") rodava sem nada para comparar. A base de B1 leva o esquema junto (`slim_principal.kicad_sch` = cópia do `slim.kicad_sch`) e o KiCad passa a comparar de verdade. Dois itens, **fora do meu escopo (posicionamento e pegadas são da eletrônica)**:
+
+1. **J301 (jack PJ-327A XUNPU): a pegada não tem o pad 6** (só 1–5); o esquema liga o pino 6 a `HP_R`. Na placa, o canal direito do fone **não tem ligação**. É um erro real a corrigir antes de rotear a placa toda; não afeta o BGA.
+2. **R259**: marcado "não montar" no esquema (só para a bateria de 2 fios), mas a pegada na placa está como montada.
+
+`prepara_b1.py` aceita só esses dois como conhecidos e falha com qualquer outro; o aceite da 3b‑1 (paridade 0) depende da eletrônica corrigi-los.

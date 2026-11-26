@@ -1,0 +1,29 @@
+{
+ "sessao": "B (3b-1)",
+ "branch": "slim-3b1-bga",
+ "base": "main e5b4fc7",
+ "B1": {
+  "feito": true,
+  "script": "pcb/principal/rota/prepara_b1.py",
+  "saida": "pcb/principal/rota/kicad/base/",
+  "drc": {
+   "erros": 0,
+   "avisos": 0,
+   "nao_ligados": 379,
+   "paridade": 2
+  },
+  "pendente_eletronica": [
+   "J301 sem pad 6 (HP_R)",
+   "R259 DNP"
+  ]
+ },
+ "B2": {
+  "feito": false
+ },
+ "B3": {
+  "feito": false
+ },
+ "B4": {
+  "feito": false
+ }
+}
