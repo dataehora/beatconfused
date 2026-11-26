@@ -9,13 +9,10 @@
   "drc": {
    "erros": 0,
    "avisos": 0,
-   "nao_ligados": 379,
-   "paridade": 2
+   "nao_ligados": 380,
+   "paridade": 0
   },
-  "pendente_eletronica": [
-   "J301 sem pad 6 (HP_R)",
-   "R259 DNP"
-  ]
+  "correcao_J301_R259": "commit 4ca4494"
  },
  "B2": {
   "feito": false

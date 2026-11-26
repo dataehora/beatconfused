@@ -157,13 +157,13 @@ Script: `pcb/principal/rota/prepara_b1.py` (KiCad python; falha com código ≠ 
 
 **JLCPCB (sem cotação):** a página de capacidades da JLCPCB dá para 4–6 camadas trilha/espaço 0,09 mm, via mínima furo 0,15 / diâmetro 0,25, via–trilha 0,254. A via 0,45 / 0,20 está dentro, mas **não confirmei se o furo de 0,20 tem custo extra**: isso só o editor do pedido mostra. Se cobrar, a via 0,50 / 0,30 também cabe (tabela acima). A folga via–trilha de 0,254 nunca é pedida pelo BGA: uma via fica no cruzamento de dois canais e a trilha de outra rede está a ≥ 0,8 mm do centro.
 
-**DRC da base** (`rota/build/drc_base_b1_raw.json`, gravado na execução): **0 erros, 0 avisos**, 379 não ligados (a ratsnest, ainda sem trilhas), **paridade 2 — não é zero.**
+**DRC da base** (`rota/build/drc_base_b1_raw.json`, gravado 2026-11-26 15:46, depois do commit 4ca4494): **0 erros, 0 avisos**, 380 não ligados (a ratsnest, ainda sem trilhas), **paridade 0 real** (com o esquema presente).
 
-### Achado: a paridade "0" da principal nunca foi verificada
+### Achado e correção: a paridade "0" da principal nunca foi verificada
 
-`pcb/kicad_principal/` não tem esquema, e o `drc_principal.py` (que relata "paridade 0") rodava sem nada para comparar. A base de B1 leva o esquema junto (`slim_principal.kicad_sch` = cópia do `slim.kicad_sch`) e o KiCad passa a comparar de verdade. Dois itens, **fora do meu escopo (posicionamento e pegadas são da eletrônica)**:
+`pcb/kicad_principal/` não tinha esquema, e o `drc_principal.py` relatava "paridade 0" comparando com nada. Com o esquema real apareceram 2 itens, corrigidos pela eletrônica na origem no commit 4ca4494 (nenhuma peça se moveu: `posicao_principal.json` idêntico nas 125 peças):
 
-1. **J301 (jack PJ-327A XUNPU): a pegada não tem o pad 6** (só 1–5); o esquema liga o pino 6 a `HP_R`. Na placa, o canal direito do fone **não tem ligação**. É um erro real a corrigir antes de rotear a placa toda; não afeta o BGA.
-2. **R259**: marcado "não montar" no esquema (só para a bateria de 2 fios), mas a pegada na placa está como montada.
+1. **J301 (jack XUNPU PJ-327A):** `footprints.py` ainda tinha a numeração do SHOU HAN (pads 1..5), então o pino 6 (HP_R) não tinha pad e o canal direito do fone ficava sem ligação. Os pads foram renumerados por função (2/5 luva, 6 anel, 4 ponta, 3 chave), nos mesmos lugares. **A conferir antes do pedido:** a posição dos pads contra o EasyEDA/STEP desta peça (estão nas posições da V3).
+2. **R259:** o posicionador agora passa o "não montar" do esquema para a pegada.
 
-`prepara_b1.py` aceita só esses dois como conhecidos e falha com qualquer outro; o aceite da 3b‑1 (paridade 0) depende da eletrônica corrigi-los.
+`drc_principal.py` agora falha se o esquema faltar ou diferir do `slim.kicad_sch`, e `prepara_b1.py` exige paridade 0.
