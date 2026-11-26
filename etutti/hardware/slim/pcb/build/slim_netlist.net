@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-11-25T15:43:32")
+		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused-3b1\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
+		(date "2026-11-26T15:40:15")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -8539,27 +8539,27 @@
 		)
 		(comp
 			(ref "D401")
-			(value "TJ-S1615SW6TGLCRG-A5")
-			(footprint "slim:LED_1615_RG_4pad")
-			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_1810191024_TOGIALED-TJ-S1615SW6TGLCRG-A5_C273605.pdf")
-			(description "1615 vermelho/verde (laranja = os dois); R5SL: face de CIMA, soldado em casa (a folha nao traz montagem reversa nem janela: 0,6 mm entre as fileiras de pads); acende o anel do knob de volume")
+			(value "XL-2012SURUGC")
+			(footprint "slim:LED_0805_RG_4pad")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
+			(description "R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C273605")
+					(name "LCSC") "C965845")
 				(field
 					(name "Montagem") "casa (face de cima)")
 				(field
-					(name "Footprint") "slim:LED_1615_RG_4pad")
+					(name "Footprint") "slim:LED_0805_RG_4pad")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1810191024_TOGIALED-TJ-S1615SW6TGLCRG-A5_C273605.pdf")
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
 				(field
-					(name "Description") "1615 vermelho/verde (laranja = os dois); R5SL: face de CIMA, soldado em casa (a folha nao traz montagem reversa nem janela: 0,6 mm entre as fileiras de pads); acende o anel do knob de volume")
+					(name "Description") "R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume")
 			)
 			(libsource
 				(lib "slim")
-				(part "LED_RG_1615")
+				(part "LED_RG_0805")
 				(description "Dual LED, cathodes on pins 3 and 4")
 			)
 			(property
@@ -8568,7 +8568,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C273605")
+				(value "C965845")
 			)
 			(property
 				(name "Montagem")
@@ -8600,16 +8600,16 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
 							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -8689,13 +8689,13 @@
 		)
 		(comp
 			(ref "R410")
-			(value "100")
+			(value "47")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C25076")
+					(name "LCSC") "C25118")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -8718,7 +8718,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25076")
+				(value "C25118")
 			)
 			(property
 				(name "Montagem")
@@ -10455,7 +10455,7 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "LED_RG_1615")
+			(part "LED_RG_0805")
 			(description "Dual LED, cathodes on pins 3 and 4")
 			(footprints
 				(fp "LED*")
@@ -10479,22 +10479,22 @@
 			(pins
 				(pin
 					(num "1")
-					(name "A1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
 					(name "K1")
 					(type "passive")
 				)
 				(pin
+					(num "2")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
 					(num "3")
-					(name "A2")
+					(name "K2")
 					(type "passive")
 				)
 				(pin
 					(num "4")
-					(name "K2")
+					(name "A2")
 					(type "passive")
 				)
 			)
@@ -12405,6 +12405,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D401")
+				(pin "2")
+				(pinfunction "A1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D401")
+				(pin "4")
+				(pinfunction "A2_4")
+				(pintype "passive")
+			)
+			(node
 				(ref "FB301")
 				(pin "1")
 				(pintype "passive")
@@ -13385,18 +13397,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D401")
-				(pin "2")
-				(pinfunction "K1_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D401")
-				(pin "4")
-				(pinfunction "K2_4")
-				(pintype "passive")
-			)
-			(node
 				(ref "J201")
 				(pin "A1")
 				(pinfunction "GND_A1")
@@ -14209,12 +14209,12 @@
 		)
 		(net
 			(code "45")
-			(name "LED_G_A")
+			(name "LED_G_K")
 			(class "Default")
 			(node
 				(ref "D401")
 				(pin "3")
-				(pinfunction "A2_3")
+				(pinfunction "K2_3")
 				(pintype "passive")
 			)
 			(node
@@ -14241,12 +14241,12 @@
 		)
 		(net
 			(code "47")
-			(name "LED_R_A")
+			(name "LED_R_K")
 			(class "Default")
 			(node
 				(ref "D401")
 				(pin "1")
-				(pinfunction "A1_1")
+				(pinfunction "K1_1")
 				(pintype "passive")
 			)
 			(node

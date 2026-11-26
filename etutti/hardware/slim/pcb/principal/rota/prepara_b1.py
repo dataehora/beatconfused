@@ -229,15 +229,14 @@ for v in rep.get("schematic_parity", [])[:10]:
     print("paridade:", v["type"], v["description"][:100])
 json.dump(res, open(os.path.join(BUILD, "regras_b1.json"), "w"), indent=1)
 print({k: res[k] for k in ("erros", "avisos", "nao_ligados", "paridade", "tipos")})
-# Parity with the REAL schematic (kicad_principal/ has none, so drc_principal.py's "parity 0" compared nothing). Two items found in B1, both outside this
-# session's scope (placement/footprints belong to `eletronica`); they are listed in ROTEAMENTO.md and must be gone before B4's acceptance (parity 0).
-CONHECIDOS = {("footprint_symbol_mismatch", "R259"), ("net_conflict", "J301")}
-achados = {(v["type"], v["items"][0]["description"].split()[-1]) for v in rep.get("schematic_parity", [])}
-res["paridade_itens"] = sorted("%s:%s" % a for a in achados)
+# Parity with the REAL schematic (copied next to the board above). Since the R13SL/B1 fix of J301's pad numbers and R259's DNP flag it must be 0:
+# any item is an error.
+achados = sorted({"%s:%s" % (v["type"], v["items"][0]["description"].split()[-1]) for v in rep.get("schematic_parity", [])})
+res["paridade_itens"] = achados
 json.dump(res, open(os.path.join(BUILD, "regras_b1.json"), "w"), indent=1)
 if res["erros"] + res["avisos"]:
     V.falha("DRC da base com erros ou avisos")
-if achados - CONHECIDOS:
-    V.falha("paridade com itens NOVOS: %s" % sorted(achados - CONHECIDOS))
-print("PARIDADE: %d item(ns), todos conhecidos: %s (NAO e zero)" % (len(achados), sorted(achados)))
+if achados:
+    V.falha("paridade com o esquema real NAO e zero: %s" % achados)
+print("PARIDADE com o esquema real: 0")
 sys.exit(0)

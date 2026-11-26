@@ -17,6 +17,14 @@ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
 import verificacao as V  # noqa: E402
 T0 = V.inicio()
 os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
+# Parity needs the REAL schematic next to the board (<board name>.kicad_sch, copied there by posiciona_principal.py): without it kicad-cli compared with nothing
+# and "parity 0" meant nothing. It must exist and be the same text as pcb/kicad/slim.kicad_sch (the schematic.py output).
+SCH = os.path.join(KD, "slim_principal.kicad_sch")
+if not os.path.exists(SCH):
+    V.falha("esquema ausente: %s (rode posiciona_principal.py): a paridade nao seria real" % SCH)
+if open(SCH, "rb").read() != open(os.path.join(HERE, "..", "kicad", "slim.kicad_sch"), "rb").read():
+    V.falha("o esquema em kicad_principal/ nao e o de pcb/kicad/slim.kicad_sch (rode posiciona_principal.py)")
+print("ESQUEMA USADO NA PARIDADE: %s | gravado %s" % (os.path.normpath(SCH), V.data(SCH)))
 out = os.path.join(HERE, "build", "drc_principal_raw.json")
 if os.path.exists(out):
     os.remove(out)                                   # never read an OLD report
