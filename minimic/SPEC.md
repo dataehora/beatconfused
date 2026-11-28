@@ -97,6 +97,15 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 17. **Sobrevivência na ponta: 3 N aceitos com 1,0 mm** (em vez de 5 N). Critério de resistência em dois níveis (carga repetida; carga ocasional de 2 N com σ nominal ≤ ~115 MPa). Enquanto o J não decide o contrário, valem como padrão de trabalho as recomendações da eletrônica e do design: **cobre sólido de GND nas duas faces** (regra do roteamento, sem capacitor cerâmico, cristal nem via na faixa y 2,5 a 8, x 28 a 44), **tolerância de espessura ± 0,05 mm pedida**, luva de espuma sem pino, furo oblongo de 0,5 mm do GCT a confirmar com o suporte.
 16. **Lista de fornecimento:** `minimic/FORNECIMENTO.md` separa o que **não vem montado pela JLCPCB** e o que vai por **Global Sourcing** (o J faz os orçamentos).
 
+#### Decisões do J depois do E4 (28 nov, noite)
+18. **NÃO ROTEAR até o J pedir explicitamente.** O portão P não está aprovado: o posicionamento será refeito (itens 19 a 22).
+19. **Novo layout da face de cima** (referência: a imagem de renderização do J, `minimic/design/img/referencia_layout_j.png`): plugue no centro do lado de cima; **barra de ganho (15 LEDs brancos + botões − e +) logo abaixo do plugue, mas não muito perto**, com os botões nas pontas da barra; marca no meio; **barra de feedback (medidor de nível, 11 LEDs + SAT) na parte de baixo**, com os números de dBFS e "LEVEL dBFS" embaixo dos LEDs. Isso inverte a ordem de cima para baixo que valia até agora.
+20. **Marca toda em ENIG:** "Liebling" (itálico serifado) e **"BATSCHAUER.AUDIO"** (a marca passa a se escrever assim, em caixa-alta e com ".AUDIO"), ambos em cobre exposto dourado.
+21. **Duas versões para estudo, sem rotear:** **V1** = a interface (plugue, microfones, LEDs, botões, marca) na frente e todos os demais componentes atrás; **V2** = todos os componentes na frente (se não couberem em 72 × 22 mm, dizer o tamanho mínimo e propor ajustes; o J decide).
+22. **Botão TS-1187A (5,1 × 5,1 mm) aprovado**, e deve aparecer no modelo 3D. Microfones com MK1 = L e MK2 = R, pads virados para o centro: confirmado.
+23. **Firmware:** gcc de host portátil (MinGW-w64) autorizado para rodar `host_test.c`; charlieplex a 25 % do tempo por LED como ponto de partida; descritor USB declara **150 mA**; `PDM_SLOT0_IS_LEFT = 0` confirmado; o mudo de 50 ms vale também para a barra de ganho.
+24. **Duas faces:** a decisão do J sobre a montagem em duas faces (+≈ US$ 34 por pedido) é "veja a orientação revisada": as duas versões V1 e V2 existem para comparar.
+
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
 
