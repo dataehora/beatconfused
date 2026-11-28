@@ -1,0 +1,313 @@
+{
+ "n_pecas": 108,
+ "poses_divergentes": [],
+ "GCT": {
+  "fila_A_y": [
+   2.1
+  ],
+  "fila_B_y": [
+   0.6
+  ],
+  "A_x_primeiro_ultimo": [
+   33.125,
+   38.625
+  ],
+  "B_x_primeiro_ultimo": [
+   38.875,
+   33.375
+  ],
+  "centro_A_x": 35.875,
+  "centro_B_x": 36.125,
+  "abas": [
+   {
+    "x": 32.3,
+    "y": 2.3,
+    "w": 1.0,
+    "h": 1.8
+   },
+   {
+    "x": 39.7,
+    "y": 2.3,
+    "w": 1.0,
+    "h": 1.8
+   }
+  ],
+  "pad_wh": [
+   0.3,
+   0.8
+  ],
+  "pad_B_y_extent": [
+   0.2,
+   1.0
+  ],
+  "pad_A_y_extent": [
+   1.7,
+   2.5
+  ]
+ },
+ "serigrafia_cima": {
+  "conflitos_com_pads_reais": [],
+  "menor_folga_mm": 0.17,
+  "entre": [
+   "T_G15",
+   "SW2.3"
+  ],
+  "marca_ao_pad_mais_perto_mm": 0.23,
+  "n_pads_cima": 98
+ },
+ "baixo": {
+  "n_pecas": 76,
+  "altura_maior_com_tolerancias_mm": 1.95,
+  "mais_altas": [
+   [
+    "U2",
+    "SOIC-8_3.9x4.9mm_P1.27mm",
+    1.75
+   ],
+   [
+    "U4",
+    "SOIC-16_3.9x9.9mm_P1.27mm",
+    1.75
+   ],
+   [
+    "U5",
+    "SOIC-16_3.9x9.9mm_P1.27mm",
+    1.75
+   ],
+   [
+    "U6",
+    "SOT-23-6",
+    1.45
+   ],
+   [
+    "U3",
+    "SOT-23",
+    1.3
+   ],
+   [
+    "L1",
+    "L_AOTA-B201610S3R3_Abracon",
+    1.0
+   ],
+   [
+    "C202",
+    "C_0603_1608Metric",
+    0.95
+   ],
+   [
+    "C301",
+    "C_0603_1608Metric",
+    0.95
+   ]
+  ],
+  "alturas_usadas": {
+   "SOIC-16": [
+    1.75,
+    "ficha TI ULN2003A: 1,75 máx. (memória)"
+   ],
+   "SOIC-8": [
+    1.75,
+    "ficha Winbond W25Q16JV: 1,75 máx. (memória)"
+   ],
+   "QFN-60": [
+    0.9,
+    "SUPOSTO 0,9 máx. (QFN-60 7 x 7); a ficha do RP2350 dá 0,85 a 0,9 (não conferi)"
+   ],
+   "L_AOTA": [
+    1.0,
+    "SUPOSTO: AOTA-B201610 tem 1,0 mm (E1c não dá a altura)"
+   ],
+   "Crystal": [
+    0.9,
+    "SUPOSTO: ABM8-272-T3 0,8 a 0,9"
+   ],
+   "SOT-23-6": [
+    1.45,
+    "USBLC6-2SC6 1,45 máx. (memória)"
+   ],
+   "SOT-23": [
+    1.3,
+    "XC6206 SOT-23: 1,3 máx. (memória)"
+   ],
+   "C_0603": [
+    0.95,
+    "10 uF 0603: até 0,95"
+   ],
+   "C_0402": [
+    0.6,
+    "0402: 0,5 a 0,6"
+   ],
+   "R_0402": [
+    0.45,
+    "0402: 0,35 a 0,45"
+   ],
+   "TestPoint": [
+    0.05,
+    "pad de teste: só cobre"
+   ]
+  }
+ },
+ "luva": {
+  "mais_proximas": [
+   [
+    0.24,
+    "C104",
+    "B",
+    "esq"
+   ],
+   [
+    0.24,
+    "C117",
+    "B",
+    "esq"
+   ],
+   [
+    0.3,
+    "SW1",
+    "F",
+    "esq"
+   ],
+   [
+    0.3,
+    "SW2",
+    "F",
+    "dir"
+   ],
+   [
+    0.37,
+    "C304",
+    "B",
+    "dir"
+   ],
+   [
+    0.37,
+    "C305",
+    "B",
+    "dir"
+   ],
+   [
+    0.45,
+    "U1",
+    "B",
+    "esq"
+   ],
+   [
+    0.47,
+    "C301",
+    "B",
+    "esq"
+   ]
+  ],
+  "invade": [],
+  "pecas_de_baixo_dentro_da_luva": [],
+  "altas_mais_perto_da_luva": [
+   [
+    1.2,
+    "L1",
+    1.0
+   ],
+   [
+    1.25,
+    "U5",
+    1.75
+   ],
+   [
+    8.53,
+    "U3",
+    1.3
+   ],
+   [
+    10.25,
+    "U2",
+    1.75
+   ],
+   [
+    13.0,
+    "U6",
+    1.45
+   ]
+  ]
+ },
+ "perto_da_borda_do_plugue": [
+  [
+   0.8,
+   "R430",
+   "B",
+   0.45
+  ],
+  [
+   0.86,
+   "U3",
+   "B",
+   1.3
+  ],
+  [
+   0.86,
+   "U6",
+   "B",
+   1.45
+  ],
+  [
+   1.27,
+   "C301",
+   "B",
+   0.95
+  ],
+  [
+   1.45,
+   "TP4",
+   "B",
+   0.05
+  ],
+  [
+   1.52,
+   "C201",
+   "B",
+   0.95
+  ],
+  [
+   1.7,
+   "TP5",
+   "B",
+   0.05
+  ],
+  [
+   1.75,
+   "TP6",
+   "B",
+   0.05
+  ]
+ ],
+ "celular": {
+  "placa_ao_corpo_mm": [
+   5.4,
+   6.0,
+   6.6
+  ],
+  "guinada_rad": 0.0164,
+  "canto_se_aproxima_mm": 0.59,
+  "peca_mais_proxima": [
+   0.8,
+   "R430",
+   "B",
+   0.45
+  ],
+  "capinha_max_antes_de_encostar_mm": 5.61,
+  "folga_naked_pior_caso_mm": 5.61
+ },
+ "luva_alturas": {
+  "parede_baixo_nominal": 3.0,
+  "parede_baixo_pior_caso": 2.1,
+  "peca_mais_alta_de_baixo_com_tolerancias": 1.95,
+  "folga_nominal_mm": 1.15,
+  "folga_pior_caso_mm": 0.15,
+  "mesa": "a placa deitada na mesa de costas apoia nas duas luvas (3,0 abaixo da face); as peças de baixo (<= 1.95) não tocam a mesa: folga 0.15",
+  "botao_cima": {
+   "altura_TS1187A": 1.5,
+   "com_tolerancias": 1.8,
+   "parede_cima_luva": 2.5,
+   "folga_mm": 0.7
+  },
+  "plugue_abas_atras": "aba da carcaça sai ~0,5 mm + solda 0,3 pela face de baixo (SUPOSTO): fora da luva (x 32,3 e 39,7); a peça de baixo mais perto (R203, 0,45 mm de altura) fica a 0.92 mm"
+ }
+}

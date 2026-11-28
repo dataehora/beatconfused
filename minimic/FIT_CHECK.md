@@ -540,3 +540,57 @@ O TSSOP reduz D2 em **1,5 mm** (de 30,5 para 29,0). Entrego as duas no JSON (`va
 3. **"BATSCHAUER.AUDIO":** a sans monolinear de traços grossos (0,34 mm) serve ou o J prefere outra fonte (testar a Michroma)?
 4. O contorno dourado a **0,55 mm** da borda (era 0,8) passa para o J?
 5. Na V2, a linha dourada fecha em y = 21,45 e a tira abaixo é "fora da frente": aceitável visualmente?
+
+---
+
+# D5, V1 escolhida: envelope v4, alturas e folgas da face de baixo, serigrafia com pads reais (SPEC §10 item 25)
+
+Revisão: **R3MIC**, versão A. **V1 = 72 x 22 x 1,0 mm, interface na frente, resto atrás, duas faces.** Não roteei nada nem falei de trilhas. Fontes lidas (não alteradas): `pcb/kicad/liebling_v1.kicad_pcb`, `pcb/build/posicionamento_v1.json`, `POSICIONAMENTO.md`.
+Arquivos novos: `design/gerar_d5.py`, `design/pcb_envelope.json` (**versão 4, só V1**), `design/pcb_envelope_v3.json` (cópia da v3), `design/pcb_envelope_v2_arquivo.json` (V2 e V2-TSSOP arquivadas), `design/arte_d5.json` (arte final: marca, serigrafia, contorno), `design/d5_resultados.json`, figuras `design/img/baixo_v1.png/.svg`, `corte_v1.png`, `serigrafia_cima_v1.svg`.
+
+## D5.1 Envelope v4 (V1 única)
+
+- **Plugue GCT, confirmado no KiCad e no desenho:** abas (pads oblongos 1,0 x 1,8, furo passante) em **x = 36 ± 3,7 e y = 2,3** (o contrato v3 dizia 2,1: corrigido); fileira **A** com centro em **x = 35,875 (−0,125)**, y 1,7 a 2,5; fileira **B** com centro em **x = 36,125 (+0,125)**, y 0,2 a 1,0; 12 pads de 0,3 x 0,8 em cada fileira, passo 0,5 (A1 à esquerda, B1 à direita). Estão em `plug.rows` e `plug.tabs`.
+- **Posições finais V1:** `placement_v1` traz as 32 peças da frente (J1, 2 microfones, 27 LEDs, 2 botões) e as **76 de trás** (U1 em (17,6; 13,0) a 180 graus; U4 (30; 16); U5 (54; 16); U2 (27; 7,75); Y1 (18,45; 19,2); L1 (16; 7,55); U6 (43,9; 2,11); U3 (48,5; 2,11); 62 passivos; 6 pontos de teste) e uma tabela com caixa de pads e altura de cada uma. **0 poses divergentes** entre o KiCad e o `posicionamento_v1.json`.
+- **Variante V1 única:** a chave `variants` saiu do envelope; V2 e V2-TSSOP ficam em `pcb_envelope_v2_arquivo.json`.
+- **Ajuste por causa dos pads reais do TS-1187A (lidos do KiCad):** o pad vai de x 13,6 a 20,6 e de 51,4 a 58,4, y 4,75 a 9,25 (7,0 x 4,5 mm), maior que o envelope de 6,3 x 6,3 suposto no D3/D4. **Folga às luvas no pior caso: 0,30 mm** (0,60 nominal), não os 0,65 estimados.
+
+## D5.2 Alturas e folgas da face de baixo (V1)
+
+**Alturas usadas** (máximo de ficha de memória; as marcadas SUPOSTO a E4 confere): SOIC-16 1,75 (ULN2003A), SOIC-8 1,75 (flash), **RP2350A QFN-60 0,9 (SUPOSTO)**, **indutor AOTA 1,0 (SUPOSTO)**, cristal 3225 0,9 (SUPOSTO), SOT-23-6 1,45, SOT-23 1,3, 0603 0,95, 0402 0,6, resistor 0402 0,45. Soma-se **0,10 de solda e 0,10 de empenamento/espessura**: **a peça mais alta de baixo chega a 1,95 mm abaixo da face de baixo** (U4, U5, U2).
+
+| contra o que | folga nominal | pior caso | como |
+|---|---|---|---|
+| **parede de baixo da luva** (3,0 mm, até 2,1 comprimida 30 %) | **1,15 mm** | **0,15 mm** | 3,0 − 1,85 nominal; 2,1 − 1,95 no pior caso. A placa deitada de costas na mesa apoia nas duas luvas: **nenhuma peça de baixo toca a mesa** |
+| **luva, no sentido do comprimento** (a luva abraça a placa só em x < 13,3 e x > 58,7) | **nenhuma peça de baixo (nem de cima) está dentro da luva** | 0,24 mm das duas mais próximas | a peça de baixo mais perto da borda da luva (13,3 no pior caso, 13,0 nominal): **C104 e C117** (0402 de 0,6) a **0,24 mm** (0,54 nominal); depois C304/C305 a 0,37 (lado direito), **U1** a 0,45 (0,9 de altura), C301 a 0,47; o indutor L1 (1,0) a 1,2 e o **U5 (1,75) a 1,25** |
+| **botão TS-1187A** (pad real) contra a luva | 0,60 mm | 0,30 mm | a espuma de 2,5 mm de altura fica ao lado do botão de 1,5: só encosta se a luva embarrigar; o êmbolo está a 5 mm da borda |
+| **pad do LED M1 e M12** contra a luva | 1,5 mm (M1, pad a 14,5) | 1,2 mm | LEDs 0805 reais |
+| **aba do plugue (sai ~0,5 mm + solda 0,3 pela face de baixo, SUPOSTO)** | a peça de baixo mais perto é o **R203 (0,45 de altura)**, a **0,92 mm** das abas | o mesmo | nenhuma peça fica sob o corpo do plugue (x 30,5 a 41,5, y 0 a 3,5) |
+| **celular / capinha** | peça mais próxima da borda do plugue: **R430 a 0,80 mm** (0,45 de altura), U3 e U6 (SOT-23 de 1,3 e 1,45) a 0,86 mm | com a placa a 5,4 mm do corpo e a guinada do plugue (0,59 mm no canto), a distância da peça mais próxima a uma face plana é **5,6 mm** | capinha de **até ~5,6 mm** de espessura na boca da porta antes de a peça de baixo encostar (a de 5,9 do E1c vale sem peças de baixo); capinha comum (≤ 3 mm): **folga ≥ 2,6 mm** |
+| **colar de silicone** (11,25 x 5,4 x 0,5, a ~6,2 mm da borda da placa) | nenhuma peça a menos de 5 mm | o mesmo | o colar fica sobre a casca do plugue, longe da placa |
+
+**A luva abraça a placa (fenda de 0,8, parede de baixo de 3,0):** peça alta atrás **iria contra a espuma** se estivesse em x < 13,3 ou x > 58,7: **não há nenhuma** (as regras de luva do posicionamento valeram). O limite é a folga lateral de 0,24 a 0,30 mm do pior caso.
+Toda a conta de altura é **de ficha de memória e de suposições marcadas**, não de medição; o pior caso empilha tolerâncias de forma pessimista.
+
+![baixo](design/img/baixo_v1.png)
+![corte](design/img/corte_v1.png)
+
+## D5.3 Serigrafia da face de cima, conferida com os pads reais (98 pads do KiCad)
+
+A conferência de D4 usava pads estimados; refeita com os **pads reais** achou **1 conflito**: o número `+42` (sob o LED G15) tocava o pad 3 do botão da direita (SW2). **Correção:** números do ganho em **y = 10,0** (antes 9,4) e "Liebling" 0,3 mm para baixo (linha de base **13,2**; caixa y 10,75 a 13,91; "BATSCHAUER.AUDIO" fica em 14,13 a 16,27). Resultado: **0 conflitos de texto sobre pad (real), sobre texto, sobre o contorno dourado, sobre a borda**; **menor folga: 0,17 mm** (`+42` ao pad 3 do SW2); a marca em ENIG fica a **0,23 mm** do pad mais perto. As posições novas estão em `pcb_envelope.json` (`silkscreen.texts`) e em `arte_d5.json`.
+A figura `design/img/serigrafia_cima_v1.svg` mostra a arte sobre os pads reais.
+
+## D5.4 Riscos
+
+1. **U2 (flash SOIC-8, 1,75) está dentro da faixa de flexão (x 22 a 50, y 0 a 12)** em (27; 7,75), e **U3 e U6 (SOT-23) ficam a 3 a 8 mm do canto de máxima tensão** da zona de pads do plugue: com 2 N na ponta a deformação nesses pontos pode passar de ~0,3 % (D1b); a regra do cobre sólido de GND ajuda, mas o ideal é afastá-los da faixa (pedido à E4).
+2. **C104 e C117 a 0,24 mm da borda da luva** no pior caso: pedir à E4 afastá-los 0,3 mm (x ≥ 13,85).
+3. **Alturas de ficha de memória:** RP2350A 0,9, indutor 1,0 e cristal 0,9 são suposições; se o indutor for 1,5 a folga à parede de baixo cai em 0,5.
+4. **Folga ao pior caso da parede de baixo é 0,15 mm** (espuma comprimida em 30 %, empenamento): aceitável, nenhuma peça toca a mesa nem a luva.
+5. **Capinha:** as peças de baixo limitam a espessura a ~5,6 mm na boca da porta (nenhuma capinha comum chega perto).
+6. Botão TS-1187A a 0,30 mm da luva no pior caso: se a luva embarrigar, a espuma encosta na lateral do botão (sem pressionar o êmbolo).
+
+## D5.5 Perguntas para o design/gestão
+
+1. A E4 pode afastar **C104 e C117** (e o **U2**, **U3**, **U6** da faixa de flexão) antes do portão P?
+2. A luva de **3,0 mm** de parede de baixo é suficiente (folga pior caso de 0,15) ou subimos para 3,5 mm? (muda a altura total para 7,0 mm)
+3. A E4 confirma as **alturas suposta** do RP2350A, do indutor e do cristal na ficha para fechar este estudo?

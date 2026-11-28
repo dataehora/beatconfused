@@ -38,7 +38,7 @@ FLEX = (22.0, 50.0, 0.0, 12.0)
 HERE_IMG = os.path.join(HERE, "img")
 
 # ------------------------------------------------------------------ posições da face de cima (y das fileiras)
-Y = {"gain_led": 7.0, "gain_label": 4.7, "gain_nums": 9.4, "glyph": 2.4, "liebling_base": 12.9, "batsch": 15.2, "meter_led": 17.2, "meter_nums": 18.7, "level": 20.2,
+Y = {"gain_led": 7.0, "gain_label": 4.7, "gain_nums": 10.0, "glyph": 2.4, "liebling_base": 13.2, "batsch": 15.2, "meter_led": 17.2, "meter_nums": 18.7, "level": 20.2,
      "mic": 11.0}
 BTN_X = (17.1, 54.9)
 BTN_Y = 7.0
