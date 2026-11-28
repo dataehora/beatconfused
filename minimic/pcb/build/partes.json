@@ -1,0 +1,1641 @@
+[
+ {
+  "ref": "U1",
+  "value": "RP2350A",
+  "nets": {
+   "1": "+3V3",
+   "6": "DVDD_1V1",
+   "11": "+3V3",
+   "20": "+3V3",
+   "23": "DVDD_1V1",
+   "30": "+3V3",
+   "38": "+3V3",
+   "39": "DVDD_1V1",
+   "44": "+3V3",
+   "45": "+3V3",
+   "46": "VREG_AVDD",
+   "47": "GND",
+   "48": "VREG_LX",
+   "49": "+3V3",
+   "50": "DVDD_1V1",
+   "53": "+3V3",
+   "54": "+3V3",
+   "61": "GND",
+   "21": "XIN",
+   "22": "XOUT",
+   "24": "SWCLK",
+   "25": "SWDIO",
+   "26": "RUN",
+   "51": "USB_DM",
+   "52": "USB_DP",
+   "60": "QSPI_SS",
+   "59": "QSPI_SD1",
+   "58": "QSPI_SD2",
+   "57": "QSPI_SD0",
+   "56": "QSPI_SCLK",
+   "55": "QSPI_SD3",
+   "2": "METER_PWM0",
+   "3": "METER_PWM1",
+   "4": "METER_PWM2",
+   "5": "METER_PWM3",
+   "7": "METER_PWM4",
+   "8": "METER_PWM5",
+   "9": "METER_PWM6",
+   "10": "METER_PWM7",
+   "12": "METER_PWM8",
+   "13": "METER_PWM9",
+   "14": "METER_PWM10",
+   "15": "METER_PWM11",
+   "16": "PDM_CLK",
+   "17": "PDM_DATA",
+   "27": "CP_IO1",
+   "28": "CP_IO2",
+   "29": "CP_IO3",
+   "31": "CP_IO4",
+   "32": "CP_IO5",
+   "33": "BTN_DN",
+   "34": "BTN_UP",
+   "18": "NC",
+   "19": "NC",
+   "35": "NC",
+   "36": "NC",
+   "37": "NC",
+   "40": "NC",
+   "41": "NC",
+   "42": "NC",
+   "43": "NC"
+  },
+  "code": "C42411118",
+  "fp": "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "153,6 MHz (VCO 1536 MHz /5/2); GPIO0-11 PWM do medidor, 12/13 PDM, 16-20 charlieplex, 21/22 botoes; PINOS.md",
+  "sheet": "P"
+ },
+ {
+  "ref": "U2",
+  "value": "W25Q16JVSNIQ",
+  "nets": {
+   "1": "QSPI_SS",
+   "2": "QSPI_SD1",
+   "3": "QSPI_SD2",
+   "4": "GND",
+   "5": "QSPI_SD0",
+   "6": "QSPI_SCLK",
+   "7": "QSPI_SD3",
+   "8": "+3V3"
+  },
+  "code": "C2456211",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "flash QSPI 16 Mbit, SOIC-8 150 mil (SNIQ)",
+  "sheet": "P"
+ },
+ {
+  "ref": "Y1",
+  "value": "12MHz ABM8-272-T3",
+  "nets": {
+   "1": "XIN",
+   "2": "GND",
+   "3": "XTAL_B",
+   "4": "GND"
+  },
+  "code": "C20625731",
+  "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "ESR <= 50 ohm, CL 10 pF (guia Raspberry Pi); 15 pF x 2 e 1 k em serie no XOUT",
+  "sheet": "P"
+ },
+ {
+  "ref": "L1",
+  "value": "3.3uH AOTA-B201610S3R3-101-T",
+  "nets": {
+   "1": "VREG_LX",
+   "2": "DVDD_1V1"
+  },
+  "code": "C42411119",
+  "fp": "liebling:L_AOTA-B201610S3R3_Abracon",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "POLARIDADE: copiar a orientacao do ponto do layout de referencia da Raspberry Pi (guia, secao 2.1)",
+  "sheet": "P"
+ },
+ {
+  "ref": "R102",
+  "value": "1k",
+  "nets": {
+   "1": "XOUT",
+   "2": "XTAL_B"
+  },
+  "code": "C11702",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie do cristal (guia Raspberry Pi)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C113",
+  "value": "15pF",
+  "nets": {
+   "1": "XIN",
+   "2": "GND"
+  },
+  "code": "C1548",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "cristal",
+  "sheet": "P"
+ },
+ {
+  "ref": "C114",
+  "value": "15pF",
+  "nets": {
+   "1": "XTAL_B",
+   "2": "GND"
+  },
+  "code": "C1548",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "cristal",
+  "sheet": "P"
+ },
+ {
+  "ref": "R101",
+  "value": "33",
+  "nets": {
+   "1": "+3V3",
+   "2": "VREG_AVDD"
+  },
+  "code": "C25105",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "filtro RC do VREG_AVDD (guia)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C117",
+  "value": "4.7uF",
+  "nets": {
+   "1": "VREG_AVDD",
+   "2": "GND"
+  },
+  "code": "C23733",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "filtro RC do VREG_AVDD (guia: C9)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C115",
+  "value": "4.7uF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C23733",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "VREG_VIN (guia: C6)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C116",
+  "value": "4.7uF",
+  "nets": {
+   "1": "DVDD_1V1",
+   "2": "GND"
+  },
+  "code": "C23733",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "saida do regulador (guia: C7)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C101",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 1",
+  "sheet": "P"
+ },
+ {
+  "ref": "C102",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 11",
+  "sheet": "P"
+ },
+ {
+  "ref": "C103",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 20",
+  "sheet": "P"
+ },
+ {
+  "ref": "C104",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 30",
+  "sheet": "P"
+ },
+ {
+  "ref": "C105",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 38",
+  "sheet": "P"
+ },
+ {
+  "ref": "C106",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "IOVDD pino 45",
+  "sheet": "P"
+ },
+ {
+  "ref": "C107",
+  "value": "100nF",
+  "nets": {
+   "1": "DVDD_1V1",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "DVDD pino 6",
+  "sheet": "P"
+ },
+ {
+  "ref": "C108",
+  "value": "100nF",
+  "nets": {
+   "1": "DVDD_1V1",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "DVDD pino 23",
+  "sheet": "P"
+ },
+ {
+  "ref": "C109",
+  "value": "100nF",
+  "nets": {
+   "1": "DVDD_1V1",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "DVDD pino 39",
+  "sheet": "P"
+ },
+ {
+  "ref": "C110",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "ADC_AVDD pino 44",
+  "sheet": "P"
+ },
+ {
+  "ref": "C111",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "USB_OTP_VDD 53 + QSPI_IOVDD 54 (um so, como o guia)",
+  "sheet": "P"
+ },
+ {
+  "ref": "C112",
+  "value": "100nF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "flash U2",
+  "sheet": "P"
+ },
+ {
+  "ref": "R103",
+  "value": "1k",
+  "nets": {
+   "1": "QSPI_SS",
+   "2": "BOOT"
+  },
+  "code": "C11702",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "guia: 1 k entre QSPI_SS e o botao de boot (aqui um pad de teste); tocar em GND = BOOTSEL",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP1",
+  "value": "TP",
+  "nets": {
+   "1": "+3V3"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "3,3 V",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP2",
+  "value": "TP",
+  "nets": {
+   "1": "GND"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "GND",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP3",
+  "value": "TP",
+  "nets": {
+   "1": "SWCLK"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "SWD",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP4",
+  "value": "TP",
+  "nets": {
+   "1": "SWDIO"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "SWD",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP5",
+  "value": "TP",
+  "nets": {
+   "1": "RUN"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "reset (RUN a GND)",
+  "sheet": "P"
+ },
+ {
+  "ref": "TP6",
+  "value": "TP",
+  "nets": {
+   "1": "BOOT"
+  },
+  "code": "",
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "cls": "-",
+  "mount": "sem peca (pad de teste)",
+  "note": "BOOTSEL: ligar a GND ao ligar o USB",
+  "sheet": "P"
+ },
+ {
+  "ref": "J1",
+  "value": "USB4155-03-C",
+  "nets": {
+   "A1": "GND",
+   "B1": "GND",
+   "A2": "NC",
+   "B2": "NC",
+   "A3": "NC",
+   "B3": "NC",
+   "A4": "VBUS",
+   "B4": "VBUS",
+   "A5": "USB_CC",
+   "B5": "NC",
+   "A6": "USB_DP_C",
+   "B6": "NC",
+   "A7": "USB_DM_C",
+   "B7": "NC",
+   "A8": "NC",
+   "B8": "NC",
+   "A9": "VBUS",
+   "B9": "VBUS",
+   "A10": "NC",
+   "B10": "NC",
+   "A11": "NC",
+   "B11": "NC",
+   "A12": "GND",
+   "B12": "GND",
+   "SH": "GND"
+  },
+  "code": "C5183853",
+  "fp": "liebling:USB4155-03-C_Plug_GCT",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "plugue macho (dispositivo UFP): CC = A5 com Rd 5,1 k; D+/D- nas linhas A6/A7; B5 (VCONN), SBU e SuperSpeed sem ligacao",
+  "sheet": "U"
+ },
+ {
+  "ref": "R201",
+  "value": "5.1k",
+  "nets": {
+   "1": "USB_CC",
+   "2": "GND"
+  },
+  "code": "C25905",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "Rd do dispositivo (so no CC A5)",
+  "sheet": "U"
+ },
+ {
+  "ref": "U6",
+  "value": "USBLC6-2SC6",
+  "nets": {
+   "1": "USB_DP_C",
+   "6": "USB_DP_C",
+   "3": "USB_DM_C",
+   "4": "USB_DM_C",
+   "5": "VBUS",
+   "2": "GND"
+  },
+  "code": "C2687116",
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "ESD do D+/D-/VBUS (opcional)",
+  "sheet": "U"
+ },
+ {
+  "ref": "R202",
+  "value": "27",
+  "nets": {
+   "1": "USB_DP_C",
+   "2": "USB_DP"
+  },
+  "code": "C25100",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "serie USB (guia: 27 ohm)",
+  "sheet": "U"
+ },
+ {
+  "ref": "R203",
+  "value": "27",
+  "nets": {
+   "1": "USB_DM_C",
+   "2": "USB_DM"
+  },
+  "code": "C25100",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "serie USB (guia: 27 ohm)",
+  "sheet": "U"
+ },
+ {
+  "ref": "C201",
+  "value": "10uF",
+  "nets": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "code": "C19702",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "entrada do LDO (limite de partida a quente <= 10 uF)",
+  "sheet": "U"
+ },
+ {
+  "ref": "U3",
+  "value": "XC6206P332MR-G",
+  "nets": {
+   "3": "VBUS",
+   "1": "GND",
+   "2": "+3V3"
+  },
+  "code": "C5446",
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "pinagem SOT-23: 1 VSS, 2 VOUT, 3 VIN",
+  "sheet": "U"
+ },
+ {
+  "ref": "C202",
+  "value": "10uF",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "code": "C19702",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "saida do LDO",
+  "sheet": "U"
+ },
+ {
+  "ref": "R301",
+  "value": "22",
+  "nets": {
+   "1": "+3V3",
+   "2": "MIC_VDD"
+  },
+  "code": "C25092",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "filtro RC dos microfones: 22 ohm + 10 uF (polo ~ 720 Hz)",
+  "sheet": "M"
+ },
+ {
+  "ref": "C301",
+  "value": "10uF",
+  "nets": {
+   "1": "MIC_VDD",
+   "2": "GND"
+  },
+  "code": "C19702",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "M"
+ },
+ {
+  "ref": "MK1",
+  "value": "IM72D128VV01 (L)",
+  "nets": {
+   "1": "PDM_DATA",
+   "2": "MIC_VDD",
+   "3": "PDM_CLK",
+   "4": "GND",
+   "5": "GND"
+  },
+  "code": "C36405960",
+  "fp": "liebling:IM72D128_LLGA-5_4x3_Infineon",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "CANAL L: SELECT a GND (dado na borda de DESCIDA do clock; DC de saida -80 dBFS). Posicao: MK_L (esquerda, x 6,5)",
+  "sheet": "M"
+ },
+ {
+  "ref": "MK2",
+  "value": "IM72D128VV01 (R)",
+  "nets": {
+   "1": "PDM_DATA",
+   "2": "MIC_VDD",
+   "3": "PDM_CLK",
+   "4": "MIC_VDD",
+   "5": "GND"
+  },
+  "code": "C36405960",
+  "fp": "liebling:IM72D128_LLGA-5_4x3_Infineon",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "CANAL R: SELECT a VDD (dado na borda de SUBIDA do clock; DC de saida -40 dBFS). Posicao: MK_R (direita, x 65,5)",
+  "sheet": "M"
+ },
+ {
+  "ref": "C302",
+  "value": "1uF",
+  "nets": {
+   "1": "MIC_VDD",
+   "2": "GND"
+  },
+  "code": "C52923",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "MK1 (ficha: 1 uF perto do VDD)",
+  "sheet": "M"
+ },
+ {
+  "ref": "C303",
+  "value": "100nF",
+  "nets": {
+   "1": "MIC_VDD",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "MK1",
+  "sheet": "M"
+ },
+ {
+  "ref": "C304",
+  "value": "1uF",
+  "nets": {
+   "1": "MIC_VDD",
+   "2": "GND"
+  },
+  "code": "C52923",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "MK2",
+  "sheet": "M"
+ },
+ {
+  "ref": "C305",
+  "value": "100nF",
+  "nets": {
+   "1": "MIC_VDD",
+   "2": "GND"
+  },
+  "code": "C1525",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "MK2",
+  "sheet": "M"
+ },
+ {
+  "ref": "R401",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA1"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M1 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D1",
+  "value": "green",
+  "nets": {
+   "1": "MC1",
+   "2": "MA1"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R413",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM0",
+   "2": "ULN_IN0"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R402",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA2"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M2 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D2",
+  "value": "green",
+  "nets": {
+   "1": "MC2",
+   "2": "MA2"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R414",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM1",
+   "2": "ULN_IN1"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R403",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA3"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M3 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D3",
+  "value": "green",
+  "nets": {
+   "1": "MC3",
+   "2": "MA3"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R415",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM2",
+   "2": "ULN_IN2"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R404",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA4"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M4 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D4",
+  "value": "green",
+  "nets": {
+   "1": "MC4",
+   "2": "MA4"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R416",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM3",
+   "2": "ULN_IN3"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R405",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA5"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M5 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D5",
+  "value": "green",
+  "nets": {
+   "1": "MC5",
+   "2": "MA5"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R417",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM4",
+   "2": "ULN_IN4"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R406",
+  "value": "2.2k",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA6"
+  },
+  "code": "C25879",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M6 (green) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D6",
+  "value": "green",
+  "nets": {
+   "1": "MC6",
+   "2": "MA6"
+  },
+  "code": "C2297",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R418",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM5",
+   "2": "ULN_IN5"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R407",
+  "value": "330",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA7"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M7 (yellow) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D7",
+  "value": "yellow",
+  "nets": {
+   "1": "MC7",
+   "2": "MA7"
+  },
+  "code": "C2296",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R419",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM6",
+   "2": "ULN_IN6"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R408",
+  "value": "330",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA8"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M8 (yellow) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D8",
+  "value": "yellow",
+  "nets": {
+   "1": "MC8",
+   "2": "MA8"
+  },
+  "code": "C2296",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R420",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM7",
+   "2": "ULN_IN7"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R409",
+  "value": "330",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA9"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M9 (yellow) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D9",
+  "value": "yellow",
+  "nets": {
+   "1": "MC9",
+   "2": "MA9"
+  },
+  "code": "C2296",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R421",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM8",
+   "2": "ULN_IN8"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R410",
+  "value": "470",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA10"
+  },
+  "code": "C25117",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M10 (red) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D10",
+  "value": "red",
+  "nets": {
+   "1": "MC10",
+   "2": "MA10"
+  },
+  "code": "C84256",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R422",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM9",
+   "2": "ULN_IN9"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R411",
+  "value": "470",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA11"
+  },
+  "code": "C25117",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M11 (red) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D11",
+  "value": "red",
+  "nets": {
+   "1": "MC11",
+   "2": "MA11"
+  },
+  "code": "C84256",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R423",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM10",
+   "2": "ULN_IN10"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R412",
+  "value": "470",
+  "nets": {
+   "1": "VBUS",
+   "2": "MA12"
+  },
+  "code": "C25117",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "M12 (blue) a 5 V",
+  "sheet": "L"
+ },
+ {
+  "ref": "D12",
+  "value": "blue",
+  "nets": {
+   "1": "MC12",
+   "2": "MA12"
+  },
+  "code": "C2293",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "cls": "Extended",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "R424",
+  "value": "4.7k",
+  "nets": {
+   "1": "METER_PWM11",
+   "2": "ULN_IN11"
+  },
+  "code": "C25900",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "serie da entrada do ULN2003A (0,26 mA)",
+  "sheet": "L"
+ },
+ {
+  "ref": "U4",
+  "value": "ULN2003ADR",
+  "nets": {
+   "8": "GND",
+   "9": "NC",
+   "1": "ULN_IN0",
+   "16": "MC1",
+   "2": "ULN_IN1",
+   "15": "MC2",
+   "3": "ULN_IN2",
+   "14": "MC3",
+   "4": "ULN_IN3",
+   "13": "MC4",
+   "5": "ULN_IN4",
+   "12": "MC5",
+   "6": "ULN_IN5",
+   "11": "MC6",
+   "7": "ULN_IN6",
+   "10": "MC7"
+  },
+  "code": "C7512",
+  "fp": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "canais 1-7: M1-M7",
+  "sheet": "L"
+ },
+ {
+  "ref": "U5",
+  "value": "ULN2003ADR",
+  "nets": {
+   "8": "GND",
+   "9": "NC",
+   "6": "GND",
+   "7": "GND",
+   "11": "NC",
+   "10": "NC",
+   "1": "ULN_IN7",
+   "16": "MC8",
+   "2": "ULN_IN8",
+   "15": "MC9",
+   "3": "ULN_IN9",
+   "14": "MC10",
+   "4": "ULN_IN10",
+   "13": "MC11",
+   "5": "ULN_IN11",
+   "12": "MC12"
+  },
+  "code": "C7512",
+  "fp": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "canais 1-5: M8-M12; entradas 6 e 7 a GND, saidas 6 e 7 sem ligacao",
+  "sheet": "L"
+ },
+ {
+  "ref": "R425",
+  "value": "330",
+  "nets": {
+   "1": "CP_IO1",
+   "2": "CP_N1"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "charlieplex: UM resistor por pino (o LED passa por dois em serie: 660 ohm)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R426",
+  "value": "330",
+  "nets": {
+   "1": "CP_IO2",
+   "2": "CP_N2"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "charlieplex: UM resistor por pino (o LED passa por dois em serie: 660 ohm)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R427",
+  "value": "330",
+  "nets": {
+   "1": "CP_IO3",
+   "2": "CP_N3"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "charlieplex: UM resistor por pino (o LED passa por dois em serie: 660 ohm)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R428",
+  "value": "330",
+  "nets": {
+   "1": "CP_IO4",
+   "2": "CP_N4"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "charlieplex: UM resistor por pino (o LED passa por dois em serie: 660 ohm)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R429",
+  "value": "330",
+  "nets": {
+   "1": "CP_IO5",
+   "2": "CP_N5"
+  },
+  "code": "C25104",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "charlieplex: UM resistor por pino (o LED passa por dois em serie: 660 ohm)",
+  "sheet": "L"
+ },
+ {
+  "ref": "D13",
+  "value": "white",
+  "nets": {
+   "1": "CP_N2",
+   "2": "CP_N1"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D14",
+  "value": "white",
+  "nets": {
+   "1": "CP_N3",
+   "2": "CP_N1"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D15",
+  "value": "white",
+  "nets": {
+   "1": "CP_N4",
+   "2": "CP_N1"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D16",
+  "value": "white",
+  "nets": {
+   "1": "CP_N5",
+   "2": "CP_N1"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D17",
+  "value": "white",
+  "nets": {
+   "1": "CP_N1",
+   "2": "CP_N2"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D18",
+  "value": "white",
+  "nets": {
+   "1": "CP_N3",
+   "2": "CP_N2"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D19",
+  "value": "white",
+  "nets": {
+   "1": "CP_N4",
+   "2": "CP_N2"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D20",
+  "value": "white",
+  "nets": {
+   "1": "CP_N5",
+   "2": "CP_N2"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D21",
+  "value": "white",
+  "nets": {
+   "1": "CP_N1",
+   "2": "CP_N3"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D22",
+  "value": "white",
+  "nets": {
+   "1": "CP_N2",
+   "2": "CP_N3"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D23",
+  "value": "white",
+  "nets": {
+   "1": "CP_N4",
+   "2": "CP_N3"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D24",
+  "value": "white",
+  "nets": {
+   "1": "CP_N5",
+   "2": "CP_N3"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D25",
+  "value": "white",
+  "nets": {
+   "1": "CP_N1",
+   "2": "CP_N4"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D26",
+  "value": "white",
+  "nets": {
+   "1": "CP_N2",
+   "2": "CP_N4"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "D27",
+  "value": "white",
+  "nets": {
+   "1": "CP_N3",
+   "2": "CP_N4"
+  },
+  "code": "C2290",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "",
+  "sheet": "L"
+ },
+ {
+  "ref": "SW1",
+  "value": "TS-1187A-B-A-B",
+  "nets": {
+   "1": "BTN_DN",
+   "2": "BTN_DN",
+   "3": "GND",
+   "4": "GND"
+  },
+  "code": "C318884",
+  "fp": "liebling:SW_TS-1187A_5.1x5.1_XKB",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "tatil SMD 5,1 x 5,1 x 1,6",
+  "sheet": "L"
+ },
+ {
+  "ref": "SW2",
+  "value": "TS-1187A-B-A-B",
+  "nets": {
+   "1": "BTN_UP",
+   "2": "BTN_UP",
+   "3": "GND",
+   "4": "GND"
+  },
+  "code": "C318884",
+  "fp": "liebling:SW_TS-1187A_5.1x5.1_XKB",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "tatil SMD 5,1 x 5,1 x 1,6",
+  "sheet": "L"
+ },
+ {
+  "ref": "R430",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "BTN_DN"
+  },
+  "code": "C25744",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "pull-up externo (erratum E9: o pino nunca fica em nivel intermediario)",
+  "sheet": "L"
+ },
+ {
+  "ref": "R431",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "BTN_UP"
+  },
+  "code": "C25744",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "cls": "Basic",
+  "mount": "JLC",
+  "note": "pull-up externo (erratum E9)",
+  "sheet": "L"
+ }
+]

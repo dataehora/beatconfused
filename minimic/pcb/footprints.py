@@ -8,8 +8,11 @@ Frame of every footprint: x right, y DOWN (KiCad), mm.
   USB4155-03-C_Plug_GCT      J1, GCT USB4155-03-C (LCSC C5183853), drawing rev. A1 (12 Apr 2021), sheet 2
       "Recommended PCB layout, thickness 0.8 to 1.0 mm": origin = centre of the plug on the PCB EDGE line, +y INTO the
       board, the plug body out towards -y (12.50 mm from the edge). Row B (B1..B12) y 0.20..1.00, row A (A12..A1)
-      y 1.70..2.50, pads 0.30 x 0.80, pitch 0.50, span 5.50, row B shifted 0.25 left of row A (A1 right-most: x = 2.75
-      - 0.5 (n - 1); B1 left-most: x = -3.00 + 0.5 (n - 1)). Two shell pads "SH" 1.0 x 1.8 at x = +-3.70, y 1.30..3.10,
+      y 1.70..2.50, pads 0.30 x 0.80, pitch 0.50, span 5.50, row B shifted 0.25 left of row A (A1 LEFT-most: x = -2.875
+      + 0.5 (n - 1); B1 right-most: x = 2.875 - 0.5 (n - 1): the rows are +-0.125 off the plug centre, as the EasyEDA
+      footprint of C5183853 has them, turned 180 deg (the drawing's board is up, ours is down); E4 corrected the E3's
+      mirrored +-2.75/-3.00 version, found by the CPL fit). Two shell pads "SH" 1.0 x 1.8 at x = +-3.70,
+      y 1.40..3.20 (centre 2.30, the drawing's "2.30"),
       oblong plated hole 0.5 x 1.2 (the 0.5 is the drawing's "2x 0.50"; JLCPCB's slot minimum must be checked).
   IM72D128_LLGA-5_4x3_Infineon   MK1, MK2, Infineon IM72D128V01/VV01 (LCSC C36405960), datasheet figure 13
       (footprint, copper pads): origin = centre of the acoustic port; pads 0.75 x 0.45 at x = +-0.85, y = 1.48 and 2.18
@@ -82,8 +85,8 @@ def gct_pads():
     """{pad: (x, y)}: the 24 contacts."""
     out = {}
     for n in range(1, 13):
-        out["A%d" % n] = (2.75 - 0.5 * (n - 1), 2.1)
-        out["B%d" % n] = (-3.0 + 0.5 * (n - 1), 0.6)
+        out["A%d" % n] = (-2.875 + 0.5 * (n - 1), 2.1)
+        out["B%d" % n] = (2.875 - 0.5 * (n - 1), 0.6)
     return out
 
 
@@ -99,7 +102,7 @@ def gct():
     for num, (x, y) in sorted(gct_pads().items()):
         L.append(smd(num, x, y, 0.3, 0.8))
     for x in (-3.7, 3.7):
-        L.append('\t(pad "SH" thru_hole oval (at %s 2.2) (size 1 1.8) (drill oval 0.5 1.2) (layers "*.Cu" "*.Mask"))' % f(x))
+        L.append('\t(pad "SH" thru_hole oval (at %s 2.3) (size 1 1.8) (drill oval 0.5 1.2) (layers "*.Cu" "*.Mask"))' % f(x))
     write(GCT, L)
     return GCT
 
@@ -130,7 +133,7 @@ SW_PADS = {"1": (-3.0, -1.875), "2": (3.0, -1.875), "3": (-3.0, 1.875), "4": (3.
 def sw():
     L = head(SW, "Tactile switch SMD 5.1 x 5.1 mm, XKB TS-1187A-B-A-B (LCSC C318884), height 1.6 mm; 1-2 joined, 3-4 joined; "
                  "pads per the drawing's PCB layout", "tact switch SMD TS-1187A", ref_y=-3.8, val_y=3.8)
-    L += [rect(-2.55, -2.55, 2.55, 2.55, "F.Fab", 0.1), rect(-3.9, -3.0, 3.9, 3.0, "F.CrtYd", 0.05),
+    L += [rect(-2.55, -2.55, 2.55, 2.55, "F.Fab", 0.1), rect(-3.6, -2.7, 3.6, 2.7, "F.CrtYd", 0.05),
           line(-2.6, -2.6, 2.6, -2.6, "F.SilkS", 0.12), line(-2.6, 2.6, 2.6, 2.6, "F.SilkS", 0.12)]
     for num, (x, y) in SW_PADS.items():
         L.append(smd(num, x, y, 1.0, 0.75))

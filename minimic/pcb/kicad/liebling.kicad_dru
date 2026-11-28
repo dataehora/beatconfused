@@ -1,0 +1,14 @@
+(version 1)
+# Liebling (R3MIC, E4) -- keep-out rules of the design's envelope (written by build_board.py)
+(rule "Luvas de espuma: sem peca (so os microfones)"
+    (condition "A.Type == 'Footprint' && A.Reference != 'MK1' && A.Reference != 'MK2' && (A.intersectsArea('luva_L') || A.intersectsArea('luva_R'))")
+    (constraint disallow footprint))
+(rule "Zona do plugue: so o J1"
+    (condition "A.Type == 'Footprint' && A.Reference != 'J1' && A.intersectsArea('zona_plugue')")
+    (constraint disallow footprint))
+(rule "Zona de flexao: sem capacitor nem cristal"
+    (condition "A.Type == 'Footprint' && (A.Reference == 'C*' || A.Reference == 'Y*') && A.intersectsArea('FLEX_COPPER')")
+    (constraint disallow footprint))
+(rule "Zona de flexao: sem via em y 2,5 a 8, x 28 a 44"
+    (condition "A.Type == 'via' && A.intersectsArea('sem_via_flexao')")
+    (constraint disallow via))

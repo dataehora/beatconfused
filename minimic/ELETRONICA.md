@@ -758,3 +758,143 @@ Fontes E1c (28 nov 2026): datasheet RP2350 (build 2025-07-29; pinagem, tabela 7 
 5. **Área:** 2 × ULN2003ADR (SOIC-16, ≈ 10,3 × 6,4 mm cada, ou TSSOP-16 Extended de 6,4 × 5,0), mais 12 resistores de entrada (4,7 kΩ), 12 resistores de LED e o indutor 0806 do RP2350A, na face dos LEDs.
 6. **Brilho:** como o orçamento de 150 mA aguentaria ≈ 130 mcd, o J quer **médio (50 mcd)** mesmo assim? Não há ganho de corrente a poupar (92 mA contra 100 mA ainda cabe).
 7. **Fornecimento (FORNECIMENTO.md):** o J aceita luva de espuma e colar de silicone como peças soltas, e Global Sourcing do VV01 e do GCT (a partir de 165 placas)?
+
+
+---
+
+# E3 — Esquema KiCad (versão A, R3MIC)
+
+**Atende:** SPEC **R3MIC** §10 itens 13 a 17 (RP2350A a 153,6 MHz; placa de 1,0 mm e plugue GCT USB4155-03-C; LEDs de brilho médio; **3 N de sobrevivência na ponta aceitos; cobre sólido de GND como padrão**) e a BOM da E1c. **Data:** 28 nov 2026. **Nada foi comprado nem encomendado.** Só escrevi em `minimic/pcb/`, `ELETRONICA.md` e `pcb/PINOS.md`.
+**Convenção:** **ficha** = datasheet/desenho (lido nesta sessão); **loja** = JLCPCB/LCSC; **conta** = cálculo meu.
+
+## E3.1 O que foi gerado (nada à mão)
+
+`python minimic/pcb/schematic.py` (CPython puro + `kicad-cli`) escreve, em `minimic/pcb/kicad/`: `liebling.kicad_sch` (raiz) + 4 folhas (**P** Processador, **U** USB e energia, **M** Microfones, **L** LEDs e botões), `liebling.kicad_sym`, `sym-lib-table`, `fp-lib-table`, `liebling.pretty/` (4 footprints nossos, de `footprints.py`), e em `minimic/pcb/`: `bom_esquema.csv`, **`PINOS.md`** (o contrato com o firmware, gerado da mesma tabela de GPIO e **conferido contra a netlist**), `build/liebling_netlist.net`, `build/liebling_erc.json`, `build/partes.json`.
+
+| Verificação | Resultado |
+|---|---|
+| **ERC** (`kicad-cli sch erc`, todas as severidades) | **0 erros, 0 avisos, 0 exclusões** |
+| Netlist do KiCad × minha lista (cada rede e cada pino) | **igual** (87 redes, 108 símbolos: 102 na BOM + 6 pontos de teste) |
+| Tabela de GPIO do `PINOS.md` × pinos do U1 na netlist | **igual** (30 GPIO: 21 usados + 9 livres) |
+| Footprint de cada peça × pinos do símbolo (nomes dos pads lidos do `.kicad_mod`) | **todos presentes** |
+| Campo **"Codigo" = código LCSC** em todas as peças (e "LCSC", "Montagem") | sim (pontos de teste sem código) |
+
+## E3.2 Circuito (resumo)
+
+- **RP2350A (U1, C42411118, QFN-60-1EP 7 × 7):** pinagem da ficha (figura 2). IOVDD ×6, ADC_AVDD, USB_OTP_VDD, QSPI_IOVDD em +3V3; DVDD ×3 e VREG_FB em **DVDD_1V1** (saída do regulador interno: **L1 AOTA-B201610S3R3 de 3,3 µH** entre VREG_LX e DVDD_1V1, **3 × 4,7 µF** (VREG_VIN, saída, VREG_AVDD), **33 Ω + 4,7 µF** no VREG_AVDD); **11 × 100 nF** (um por pino de alimentação; 53 e 54 dividem um, como o guia).
+- **Flash W25Q16JVSNIQ (U2)** nos pinos QSPI (SD0/DI, SD1/DO, SD2/WP, SD3/HOLD, SCLK, SS); **R103 1 kΩ do QSPI_SS ao pad BOOT** (guia: botão de boot).
+- **Cristal ABM8-272-T3 (Y1):** 2 × 15 pF, **1 kΩ em série no XOUT**.
+- **USB (folha U):** plugue **GCT USB4155-03-C (J1)**: **Rd 5,1 kΩ só no CC A5**; **D+/D− nas linhas A6/A7** (B6/B7, B5 (VCONN), SBU e os 8 pares SuperSpeed ficam **sem ligação**, como num cabo USB 2.0); ESD **USBLC6-2SC6 (U6)** no D+/D−/VBUS; **27 Ω** em série (R202/R203); carcaça (2 abas) a GND. **LDO XC6206 (U3)** de VBUS (10 µF na entrada e na saída).
+- **Microfones (folha M):** **MK1 = L** (SELECT, pino 4, a **GND**: dado na **borda de descida** do clock, DC de saída −80 dBFS), **MK2 = R** (SELECT a **VDD**: borda de **subida**, DC −40 dBFS). **Decisão:** MK1 fica na ponta esquerda do contorno (`MK_L`, x = 6,5) e MK2 na direita (`MK_R`, x = 65,5); o canal R é o de DC alto (−40 dBFS), como o `FIRMWARE.md` espera. **Filtro RC:** 22 Ω + 10 µF (polo ≈ 720 Hz) + 1 µF e 100 nF por microfone; CLK em GPIO12 e DATA (linha única) em GPIO13.
+- **Medidor (folha L):** **12 LEDs a 5 V** (VBUS) por **2 × ULN2003A** (U4 canais 1-7: M1-M7; U5 canais 1-5: M8-M12; entradas 6 e 7 do U5 a GND). Resistores (E1c, todos Basic): **verde 2,2 kΩ ×6, amarelo 330 Ω ×3, vermelho 470 Ω ×2, SAT azul 0805 470 Ω ×1**; **4,7 kΩ em série com cada entrada** (0,26 mA do GPIO); PWM em GPIO0-11.
+- **Barra de ganho:** **15 LEDs brancos 0603 em charlieplex a 3,3 V, 5 pinos (GPIO16-20), 1 × 330 Ω por pino** (o LED passa por dois: 660 Ω, correção da E1b); anodos comuns G1-G4 (GPIO16), G5-G8 (17), G9-G12 (18), G13-G15 (19), de modo que vizinhos do mesmo grupo possam acender juntos (meio passo).
+- **Botões:** 2 × TS-1187A (GPIO21 −, GPIO22 +), **pull-up externo de 10 kΩ** (E9).
+- **Pontos de teste (pads D 1 mm):** +3V3, GND, SWCLK, SWDIO, RUN, BOOT.
+- **Furos e símbolos mecânicos: nenhum** (a placa não tem furos de montagem; o envelope do design não pede).
+
+## E3.3 Peças e footprints (conferidos)
+
+BOM do esquema (`bom_esquema.csv`): **102 peças, 30 tipos: 9 Extended + 21 Basic** (a E1c dava 8 Extended: o **USBLC6-2SC6 (C2687116) entra**, "ESD se couber": **+US$ 1,53 por pedido (Standard) e ≈ +0,07 a 0,36 por placa**). Footprints: KiCad (QFN-60-1EP 7 × 7 EP 3,4 × 3,4, SOIC-8 e SOIC-16 de 3,9 mm, SOT-23, SOT-23-6, cristal 3225-4P, R/C 0402/0603, LED 0603/0805, pad de teste) e **4 nossos** (`footprints.py`, desenhados das fichas lidas agora):
+
+| Footprint | Fonte (ficha) | Números |
+|---|---|---|
+| `USB4155-03-C_Plug_GCT` (J1) | desenho GCT rev. A1, folha 2 | origem = centro do plugue sobre a **borda da placa** (+y para dentro); **24 pads 0,30 × 0,80**, passo 0,50: **fileira B y 0,20-1,00, fileira A y 1,70-2,50**, B deslocada 0,25; **2 abas "SH" 1,0 × 1,8 em x = ±3,70, y 1,30-3,10** com furo oblongo 0,5 × 1,2; corpo 12,5 mm para fora (−y) |
+| `IM72D128_LLGA-5_4x3_Infineon` (MK1, MK2) | datasheet IM72D128V01 fig. 12-13 | origem = centro da porta; pads **0,75 × 0,45** em x = ±0,85, **y = 1,48 e 2,18**; **pino 1 em (−0,85; 2,18)** (marca "Pin1" da figura 13), 2 acima dele, 3 em (+0,85; 2,18), 4 em (+0,85; 1,48); pino 5 (GND) = **anel R0,58-R1,04 em volta da porta**: aqui **pad PTH Ø 2,08 com furo Ø 0,8** (a porta); corpo **3 (x) × 4 (y)**, centro a 0,68 da porta |
+| `SW_TS-1187A_5.1x5.1_XKB` (SW1, SW2) | desenho XKB "P.C.B layout" | **4 pads 1,0 × 0,75 em x = ±3,0, y = ±1,875** (7,0 × 4,5 por fora); A-B e C-D ligados por dentro |
+| `L_AOTA-B201610S3R3_Abracon` (L1) | ficha Abracon rev. A | 2 pads **1,0 × 1,6**, centros a ±1,0 |
+
+## E3.4 Contrato com o firmware (`pcb/PINOS.md`)
+
+A tabela completa (pino QFN-60, canal de PWM, nível e pull) está no arquivo. Resumo: **GPIO0-11** medidor M1-M12 (PWM0A…PWM5B, **nenhum par n / n + 16 em uso no mesmo canal**), **GPIO12** PDM CLK, **GPIO13** PDM DATA, **GPIO16-20** charlieplex, **GPIO21/22** botões −/+; livres: 14, 15, 23-29. Inclui o plano **E9** (buffer de entrada desligado nas linhas Hi-Z do charlieplex; pull-up externo nos botões; GPIO livres como saída baixa), as erratas **E12, E5/E8, E4** para o firmware e a ordem das cores e resistores do medidor.
+
+## E3.5 Pontos a verificar (riscos) e divergências com o design (`pcb_envelope_v2.json`)
+
+1. **Pinos do microfone × pads (risco real):** o datasheet mostra a vista de baixo (figura 12) com a porta embaixo e o footprint (figura 13) com a porta em cima; numerei os pads pela **figura 13 literal** (pino 1 no canto marcado "Pin1"; 2 ao lado dele, mais perto da porta; 3 e 4 na coluna da direita). Os pinos DATA, VDD, CLOCK e SELECT estão numa grade 2 × 2: **um erro de lado inverteria CLOCK e DATA**. **Confirmar na E4, com `cpl_jlc.py` contra o footprint EasyEDA do C36405960 (números dos pads), antes de rotear.**
+2. **Orientação do corpo do microfone:** o envelope tem `body: [4,3]` (4 em x); o footprint é **3 em x × 4 em y** com a porta no topo: **girar 90°** no posicionamento ou o design inverter o corpo.
+3. **O TS-1187A é 5,1 × 5,1 mm, não 3,4 × 2,6** (o envelope usa 3,4 × 2,6 e pads 4,2 × 3,4): pads a **±3,0 × ±1,875** (7,0 × 4,5 por fora), **1,6 mm de altura**. A 16 e 56 mm os botões cabem, mas ocupam **7,6 × 5,8 mm** com a área de segurança.
+4. **Altura do microfone:** ficha **1,2 ± 0,1 mm**; o envelope usa 1,0.
+5. **Plugue GCT:** `exposed_length` 12,5 ✓, abas em x = ±3,7 ✓ (o envelope tem y = 2,1; o desenho dá **2,2 de centro**, y 1,30-3,10). **Altura do eixo:** li o corte A-A como **0,15 mm acima da face de cima** (o envelope dá `plug_shell_z` −0,7 a 1,7 numa placa de 1,0; pelas cotas fica ≈ −0,05 a +2,35): **pegar o STEP** do GCT para fechar. O furo oblongo de **0,5 mm** pode ficar abaixo do mínimo da JLCPCB (≥ 0,65 mm, de memória).
+6. **Indutor L1 polarizado:** o ponto branco fica no canto superior direito da vista de cima da ficha; **qual extremo vai ao VREG_LX tem que ser copiado do layout de referência da Raspberry Pi** (o guia diz que importa; não consegui ler o desenho). Marquei o lado do ponto na serigrafia do footprint (pad 2).
+7. **Capacitor de 4,7 µF (C23733, 0402):** tensão e dielétrico (CL05A475MP5NRNC, 10 V X5R) não lidos; com 3,3 V e a queda por polarização o valor efetivo é ≈ 2 a 3 µF; o guia usa 4,7 µF nominais. Aceitável, a conferir na E4.
+8. **Cobre sólido de GND** (SPEC §10-17): o esquema não depende; fica para o roteamento (plano em F.Cu e B.Cu, 2 camadas).
+9. **Alturas (ficha) para o design:** SOIC-16 e SOIC-8 **1,75 mm máx.**, botão **1,6**, microfone **1,2**, indutor **1,0**, QFN-60 e LEDs 0,5 a 1,0 (conferir), carcaça do plugue **2,4**.
+
+## E3.6 Áreas (para o posicionamento, E4)
+
+| Peça | Corpo (mm) | Mancha com terminais (mm) | Observação |
+|---|---|---|---|
+| U4, U5 ULN2003A (SOIC-16) | 9,9 × 3,9 | **10,3 × 6,0** | 2 peças |
+| U1 RP2350A (QFN-60) | 7 × 7 | 7,5 × 7,5 | 1 peça |
+| U2 flash (SOIC-8) | 4,9 × 3,9 | 5,3 × 6,0 | |
+| Y1 cristal 3225 | 3,2 × 2,5 | 3,2 × 2,5 | perto do U1 (XIN/XOUT) |
+| L1 indutor | 2,0 × 1,6 | 3,0 × 1,6 | encostado no VREG_LX (U1 pinos 48-50) |
+| U3 LDO (SOT-23), U6 ESD (SOT-23-6) | 2,9 × 1,3 / 2,9 × 1,6 | 3,0 × 2,5 / 3,0 × 2,8 | perto do J1 |
+| SW1, SW2 | 5,1 × 5,1 | 7,6 × 5,8 | ver E3.5-3 |
+| 62 passivos 0402 (38 R + 24 C) | 1,0 × 0,5 | 1,6 × 0,9 | |
+| 27 LEDs (12 de 0805, 15 de 0603) | | | posições do envelope |
+
+**Área de peças que o envelope não prevê** (2 ULN2003A, U1, U2, cristal, indutor, LDO, ESD, 62 passivos): ≈ **330 mm²** de manchas com terminais (conta), sem folgas, numa placa de 72 × 22 mm (1 584 mm²) que já leva LEDs, botões e as pontas dos microfones: **o design precisa liberar ≈ 20 × 22 mm** (face dos componentes única) ou espalhar as peças atrás do medidor.
+
+## E3 — Perguntas para o design
+
+1. **Onde ficam o RP2350A, o flash, o cristal, o indutor, o LDO, o ESD e os 2 ULN2003A?** O envelope só tem LEDs, botões e microfones. Preciso de ≈ 330 mm² de manchas com terminais (E3.6), e nenhuma peça nos 12,5 mm do plugue (zona sem peças x 31,6-40,4 × y 0-3,5).
+2. **Botões TS-1187A:** o corpo é 5,1 × 5,1 (não 3,4 × 2,6); a 16 e 56 mm continua a posição? A altura é 1,6 mm.
+3. **Microfones:** corpo 3 × 4 mm (girar o envelope em 90°), altura 1,2 mm, porta em baixo, MK1 = L à esquerda e MK2 = R à direita: confirma?
+4. **GCT:** o STEP do plugue (altura do eixo sobre a placa de 1,0 mm) e o furo oblongo de 0,5 mm: o design aceita pedir 0,65 mm ao fabricante (muda o pad) ou testar com amostras?
+5. **Orientação do ponto do indutor L1 (E3.5-6):** o design tem a imagem do layout de referência da Raspberry Pi? Senão a orientação é decidida no posicionamento com o guia.
+6. **Altura total:** a mais alta é o plugue (carcaça de 2,4 mm) e o botão de 1,6 mm acima da placa; as luvas de espuma (6,5 mm no envelope) tocam o SOIC-16 (1,75 mm) se invadirem a faixa dos microfones: o design mantém o volume livre da luva só nas pontas (x 0-12 e 60-72)?
+
+---
+
+# E4 — Posicionamento (portão P), versão A, R3MIC
+
+**Atende:** SPEC **R3MIC** §10 itens 13 a 17, `design/pcb_envelope.json` v2.1 e `design/arte_d3.json`. **Data:** 28 nov 2026. **Nada foi roteado, comprado nem cotado em portal.** O relatório completo, com as tabelas, está em **`minimic/POSICIONAMENTO.md`**; aqui o resumo.
+
+## E4.1 Resultado
+
+- **`minimic/pcb/build_board.py`** (KiCad 10 python) lê o esquema/netlist da E3 e o envelope e escreve `kicad/liebling.kicad_pcb` (72 × 22 × **1,0 mm**, 2 camadas, contorno do design), `liebling.kicad_pro` (classes de rede, regras mínimas da JLCPCB), `liebling.kicad_dru` (regras de exclusão), `build/posicionamento.json` e `posicionamento.svg`, e roda o DRC com paridade.
+- **Posicionou as 108 peças** (102 na BOM + 6 pontos de teste): as fixas do envelope (plugue GCT, microfones girados ±90°, 12 LEDs do medidor, 15 da barra, 2 botões TS-1187A em 17,1 e 54,9 × 14,3) e as livres por busca em grade de 0,05 mm, com as zonas (luvas x < 13,3 e x > 58,7; plugue; furo acústico; flexão x 22-50, y 0-12 sem cerâmico nem cristal) como regras.
+- **DRC: 0 erros, 0 avisos de posicionamento; paridade com o esquema: 0.** Só aparecem as **231 ligações ainda sem trilha** (esperado: não se roteou). Zonas de **GND sólido declaradas em F.Cu e B.Cu**, sem pour.
+
+## E4.2 Cabe?
+
+**Numa face só, NÃO**; em duas faces, sim.
+
+| | |
+|---|---|
+| Área livre em cima depois do que o design fixa | **504 mm²** (conta) |
+| Área que as peças livres pedem (pátios com folga de 0,2) | **540 mm²**: **faltam ≥ 36 mm²** |
+| Maior retângulo livre em cima | **25,4 × 4,05 mm** |
+| Pátio do RP2350A / de cada ULN2003A (SOIC-16) | **8,29 × 8,29** / **7,49 × 10,49 mm**: não cabem |
+| Busca "tudo em cima" | cabem todas **menos U1, U4 e U5** |
+
+**Botão menor ajudaria?** Devolve ≈ 38 mm² (a área que falta), **mas não abre um retângulo de 8,3 × 8,3 mm para o RP2350A: não resolve.** Opções: **(A, adotada) duas faces**: U1, U4, U5, U2, Y1, L1 e 22 passivos (31 peças) embaixo, **+US$ 25,56 + 8,21 por pedido na JLCPCB (loja)** ≈ +34; (B) o design libera um bloco de ≈ 9 × 9 mm; (C) ULN2003A em TSSOP-16 + botão menor (economiza ≈ 60 mm², o U1 continua sem lugar); (D) aumentar o contorno.
+
+## E4.3 Regras de projeto (JLCPCB, 2 camadas, 1,0 mm)
+
+Largura mínima 0,15 / padrão 0,2; folga 0,15; **potência 0,4**; LED 0,25; USB 0,25; PDM 0,2; **via 0,6 / furo 0,3**; furo a furo 0,5; **cobre à borda 0,2 na regra** (os pads B do plugue GCT estão a 0,20 mm da borda pelo desenho do fabricante; o resto fica a ≥ 0,3 mm pelo posicionamento).
+
+## E4.4 Numeração dos pads do IM72D128VV01 e correção no plugue
+
+- **Microfone: confirmado.** Comparei com o footprint EasyEDA do **C36405960** (método do `cpl_jlc.py` da Student V01): os pads 1 a 4 casam por número com **erro 0,00 mm**. O footprint da E3 é o da EasyEDA girado 180° (as figuras 12 e 13 do datasheet são a mesma peça vista de lados opostos); CLOCK no pino 3, DATA no 1 e SELECT no 4 estão certos. **Rotação no CPL: MK1 = 270°, MK2 = 90°** (KiCad: +90° e −90°).
+- **Plugue GCT: a comparação achou um erro na E3** (fileira A espelhada e deslocada): corrigido, **A1 à esquerda** (x = −2,875 + 0,5(n−1)), **B1 à direita**, fileiras a ±0,125 do centro, **abas em x = ±3,70, y = 2,30**; agora o encaixe com o footprint EasyEDA do **C5183853** dá erro **0,00 mm** (giro 180°).
+- **CPL e BOM provisórios:** `build/liebling_cpl_provisorio.csv` (102 peças: 71 em cima, 31 em baixo) e `liebling_bom_provisoria.csv` (31 tipos), pelo encaixe dos pads da EasyEDA (`baixa_easyeda.py`, `cpl_jlc.py`); erro máximo 0,40 mm (LDO).
+
+## E4.5 Figuras
+
+`build/render_top.png`, `render_bottom.png` (kicad-cli, a de baixo com o x espelhado) e **`build/posicionamento.svg`** (as duas faces, pátios, pads, zonas e caixas da arte D3).
+
+## E4.6 Riscos
+
+Montagem de **duas faces** (+≈ US$ 34 por pedido); **USB 27 Ω a 9-11 mm** do U1; desacopladores do U1 na face oposta (atrás dos pinos); **orientação do ponto do indutor L1** a copiar do layout de referência da Raspberry Pi; sem modelos 3D; D3 (silkscreen e marca) fica para a E5.
+
+## E4 — Perguntas para o design
+
+1. **Duas faces** (+≈ US$ 34 por pedido) ou **abrir geometria** (um bloco de ≈ 9 × 9 mm para o U1 e colunas de 7,5 × 10,5 para os ULN2003A, ou aumentar o contorno)?
+2. **Botão:** TS-1187A 5,1 × 5,1 (padrão) ou menor? O menor devolve área, mas não resolve o U1.
+3. **Plugue:** atualizar `plug` com as abas em **y = 2,3** e as fileiras de pads a ±0,125 mm do centro (o envelope tem y = 2,1).
+4. **Microfones:** giro de 90° (corpo de 4 mm em x, pads para o centro), MK1 = L e MK2 = R: confirma?
+5. **Altura:** ULN2003A e flash têm 1,75 mm na face de baixo; ela encosta no celular ou na espuma? A marca "Liebling" (cobre exposto, em cima) fica a ≈ 1 mm do U1 (em baixo): tudo bem?
+6. **Portão P:** o **"aprovado" do J** libera o roteamento (E5), o silkscreen D3 e o pour de GND.
+
+**O portão P espera o "aprovado" do J.**
