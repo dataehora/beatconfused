@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Liebling · V1</title><style>
+:root{--bg:#121216;--card:#1b1b22;--ink:#e8e8ee;--mut:#9a9aa8;--acc:#59a8ff;--ok:#3ddc6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font:italic 600 2.4rem Georgia,serif;margin:0}h1 small{font:500 .9rem system-ui;color:var(--mut);letter-spacing:.2em;margin-left:10px}
+h2{font-size:1.15rem;margin:38px 0 4px;border-top:1px solid #2a2a34;padding-top:22px}
+p.sub{color:var(--mut);margin:.2rem 0 1rem}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:12px 0}
+.card svg{width:100%;height:auto;display:block}
+.grid{display:grid;gap:12px;align-items:start}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.opt h3{margin:.2rem 0;font-size:1rem}.opt p{margin:.15rem 0;font-size:.9rem;color:#c8c8d2}
+.rec{display:inline-block;background:var(--ok);color:#06210f;border-radius:6px;padding:0 7px;font-size:.75rem;font-weight:700;margin-left:6px}
+ol.leg{columns:2;font-size:.92rem;color:#c8c8d2;margin:6px 0 0;padding-left:20px}
+.note{font-size:.88rem;color:var(--mut)}
+
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:5px 8px;border-bottom:1px solid #2a2a34;text-align:left}
+th{color:var(--mut);font-weight:600}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.warn{border-left:3px solid #4aa8ff;padding-left:12px}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:#1b1b22;border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:1.25rem;color:#e8e8ee}
+.kpi span{font-size:.8rem;color:var(--mut)}
+img{max-width:100%;height:auto;display:block;border-radius:8px}
+.bad{color:#ff9b8a}.ok{color:#8fe3a0}.mid{color:#ffd77a}
+h3{margin:.2rem 0 .4rem;font-size:1rem}
+</style></head><body><main>
+<h1>Liebling<small>BATSCHAUER.AUDIO · V1</small></h1>
+<p class="sub">Variante V1 escolhida em 28 nov 2026: interface na frente, todo o resto atrás. Posicionada, sem rotear; nada foi comprado nem cotado. Números de relatórios de eletrônica, firmware e design (ficha, loja ou conta).</p>
+<div class="kpi">
+<div><b>72 × 22 × 1,0 mm</b><span>placa, sem case</span></div>
+<div><b>2 faces</b><span>interface na frente, resto atrás</span></div>
+<div><b>102 peças</b><span>32 em cima, 70 embaixo (+6 pontos de teste)</span></div>
+<div><b>RP2350A</b><span>153,6 MHz, UAC2, 150 mA declarados</span></div>
+<div><b>92 mA</b><span>pior caso (uso realista ≈ 43 mA)</span></div>
+<div><b>≈ 6,3 g</b><span>massa estimada</span></div></div>
+<h2>Imagens</h2><div class="grid g2">
+<div class="card"><h3>Face de cima (arte do design)</h3><img src="img/layout_v1.png" alt="Layout V1, face de cima"></div>
+<div class="card"><h3>Face de cima, 3D</h3><img src="../pcb/build/v1_perspectiva.png" alt="V1 em 3D, frente"></div>
+</div>
+<div class="grid g2">
+<div class="card"><h3>Face de baixo, 3D</h3><img src="../pcb/build/v1_perspectiva_baixo.png" alt="V1 em 3D, atrás"></div>
+<div class="card"><h3>Face de baixo, vista plana</h3><img src="../pcb/build/v1_baixo.png" alt="V1, face de baixo"></div>
+</div>
+<h2>Layout da face de cima</h2><div class="card"><table><tr><th>Fileira (face de cima)</th><th>y (mm)</th></tr><tr><td>Plugue GCT e corpo</td><td>0 a 3,5</td></tr><tr><td>Glifos + e −, GAIN dB</td><td>2,4 e 4,7</td></tr><tr><td><b>Barra de ganho</b> (15 LEDs brancos 0603) e botões TS-1187A (x = 17,1 e 54,9)</td><td><b>7,0</b></td></tr><tr><td>Números 0 / +12 / +24 / +36 / +42</td><td>9,4</td></tr><tr><td>Marca em ENIG: Liebling e BATSCHAUER.AUDIO</td><td>12,9 e 15,2</td></tr><tr><td><b>Medidor</b> (11 LEDs + SAT azul 0805, nível crescente da esquerda para a direita)</td><td><b>17,2</b></td></tr><tr><td>Números de dBFS e SAT / LEVEL dBFS</td><td>18,7 / 20,2</td></tr></table></div>
+<h2>O que está decidido</h2><div class="card"><ul>
+<li><b>Chip:</b> RP2350A a 153,6 MHz (2,4 % acima da especificação), 2 núcleos; PDM de 3,072 MHz exato.</li>
+<li><b>Sensor:</b> 2 × IM72D128VV01, MK1 = L (SELECT em GND, esquerda) e MK2 = R (SELECT em VDD, direita), pads virados para o centro; luva de espuma sem cola em cada ponta.</li>
+<li><b>Plugue:</b> GCT USB4155-03-C, sai 12,5 mm da borda; placa a ≈ 6 mm do celular; colar de silicone solto no plugue.</li>
+<li><b>Ganho:</b> 0 a +42 dB em passos de 1,5 dB; 15 LEDs brancos (meio brilho do medidor), botões − e +; último valor guardado em flash; mudo de 50 ms no arranque, também na barra de ganho.</li>
+<li><b>Medidor:</b> brilho médio e igual em todas as cores (≈ 45 mcd); 5 V com 2 × ULN2003A; SAT azul 0805, sem frase de aviso.</li>
+<li><b>Acabamento:</b> máscara preta fosca, ENIG, marca toda em cobre dourado. Sem case.</li>
+<li><b>Resistência:</b> 1,0 mm, cobre sólido de GND nas duas faces, sobrevivência de 3 N na ponta.</li>
+<li><b>Firmware:</b> pico por amostra, UAC2, pico-sdk; compila sem avisos e o DSP em C é igual bit a bit ao modelo no PC.</li>
+</ul></div>
+<h2>Custo por placa</h2><div class="card"><table><tr><th>Lote</th><th>Custo por placa montada (conta)</th><th>Observação</th></tr><tr><td>10 placas</td><td>≈ US$ 24 a 29 (35 a 43 por consignação) + ≈ 3,4 das duas faces</td><td>taxas fixas pesam</td></tr><tr><td>100 placas</td><td>≈ US$ 12 a 13 + ≈ 0,3</td><td><span class=bad>o alvo de ≤ US$ 10 não fecha</span></td></tr><tr><td>500 placas</td><td>≈ US$ 9 a 10 + ≈ 0,1</td><td>GCT: estoque 165 na JLCPCB, faltam 335</td></tr></table><p class="note">Estimativa; taxas e preço da placa não foram cotados. As duas faces somam ≈ US$ 34 por pedido (preparação 25,56 + estêncil 8,21, loja).</p></div>
+<h2>Fornecimento</h2><div class="card"><table><tr><th>Item</th><th>Situação</th></tr><tr><td>Luva de espuma (2 por placa) e colar de silicone do plugue (1)</td><td><b>não vêm montados pela JLCPCB</b>; fornecedor a definir; US$ 0,05 a 0,20 cada (estimativa)</td></tr><tr><td>IM72D128VV01 (C36405960), 2 por placa</td><td><span class=bad>estoque 0</span>: Global Sourcing ou consignação</td></tr><tr><td>GCT USB4155-03-C (C5183853)</td><td>estoque 165: para 500 placas, Global Sourcing ou pedidos de até 165</td></tr><tr><td>RP2350A (C42411118)</td><td>stepping desconhecido (A2, A3 ou A4): pedir foto da marcação; <b>não substituir</b></td></tr><tr><td>Montagem</td><td>Standard, <b>duas faces</b>, gabarito para o GCT, raio-X em QFN/LGA; ≈ +US$ 34 por pedido pelas duas faces</td></tr></table><p class="note">Lista completa em <code>minimic/FORNECIMENTO.md</code>.</p></div>
+<h2>Em aberto</h2><div class="card"><ol>
+<li>Portão P: o posicionamento V1 <b>ainda não foi aprovado</b> e <b>nada é roteado até você pedir</b>.</li>
+<li>Calço e luva: a retenção da luva (≈ 1,4 N) é baixa e fica para medir na Fase 2; a JLCPCB não monta peça macia.</li>
+<li>Tolerância de espessura da placa (± 0,1 mm padrão contra 0,8 a 1,0 mm do plugue): pedir ± 0,05 mm.</li>
+<li>Furos oblongos de 0,5 mm do GCT: a JLCPCB pode recusar.</li>
+<li>Fase 2 (depois do portão de compra): gravar o UF2 (BOOTSEL ou SWD), alto-falante de teste de 128 dB SPL para calibrar o SAT, testes em celulares, medir o brilho dos 15 brancos.</li>
+</ol></div>
+</main></body></html>

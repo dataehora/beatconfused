@@ -106,6 +106,8 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 23. **Firmware:** gcc de host portátil (MinGW-w64) autorizado para rodar `host_test.c`; charlieplex a 25 % do tempo por LED como ponto de partida; descritor USB declara **150 mA**; `PDM_SLOT0_IS_LEFT = 0` confirmado; o mudo de 50 ms vale também para a barra de ganho.
 24. **Duas faces:** a decisão do J sobre a montagem em duas faces (+≈ US$ 34 por pedido) é "veja a orientação revisada": as duas versões V1 e V2 existem para comparar.
 
+25. **Variante escolhida: V1** (72 × 22 × 1,0 mm; interface na frente, todos os demais componentes atrás; **montagem de duas faces** na JLCPCB, ≈ +US$ 34 por pedido). V2 e V2-TSSOP ficam registradas e congeladas. O posicionamento V1 (`pcb/kicad/liebling_v1.kicad_pcb`) ainda **não foi aprovado no portão P** e **nada é roteado até o J pedir**.
+
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
 
