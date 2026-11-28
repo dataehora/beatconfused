@@ -29,6 +29,7 @@ static void hb2_run(int32_t *buf, int32_t out[DSP_FRONT_OUT])
     for (int m = 0; m < DSP_FRONT_OUT; m++) {
         const int32_t *p = buf + DSP_HB2_HIST + 2 * m - HB2_C;
         int64_t acc = (int64_t)dsp_hb2_center * p[0];
+#pragma GCC unroll 6
         for (int j = 0; j < DSP_HB2_PAIRS; j++) {
             const int k = 2 * j + 1;
             const int32_t sum = p[-k] + p[k];       /* |sum| < 2^25: cabe em int32 -> um SMLAL por par */
@@ -59,6 +60,7 @@ void dsp_front_block(dsp_front_t *f, const uint32_t words[DSP_BLOCK_WORDS],
         for (int n = 0; n < DSP_BLOCK_WORDS; n++) {
             const uint8_t *p = &bytes[ch][DSP_HIST_BYTES + 2 * n + 1];
             int32_t y = 0;
+#pragma GCC unroll 10
             for (int m = 0; m < DSP_SINC_LOOKUPS; m++)
                 y += dsp_sinc_T[m][p[-m]];
             x[n] = y;
@@ -85,6 +87,7 @@ void dsp_hb3_block(dsp_chan_t *c, const int32_t in[DSP_FRONT_OUT], int32_t out[D
     for (int m = 0; m < DSP_BACK_OUT; m++) {
         const int32_t *p = buf + DSP_HB3_HIST + 2 * m - HB3_C;
         int64_t acc = (int64_t)dsp_hb3_center * p[0];
+#pragma GCC unroll 18
         for (int j = 0; j < DSP_HB3_PAIRS; j++) {
             const int k = 2 * j + 1;
             const int32_t sum = p[-k] + p[k];       /* |sum| < 2^25: cabe em int32 -> um SMLAL por par */

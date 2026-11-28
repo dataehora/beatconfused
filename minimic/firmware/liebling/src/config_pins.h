@@ -29,7 +29,7 @@ enum { C_GREEN, C_YELLOW, C_RED, C_BLUE, C_COUNT };
 #define METER_PWM_CLKDIV     75.0f                    /* 153,6 MHz / (75 * 1024) = 2 kHz */
 
 /* ------------------------------------------------------------ PDM / clock */
-#define SYS_CLK_HZ           153600000u               /* 12 MHz * 128 / 5 / 2 (VCO 1536 MHz) */
+#define LIEBLING_SYS_HZ           153600000u               /* 12 MHz * 128 / 5 / 2 (VCO 1536 MHz) */
 #define PDM_CLK_HZ           3072000u
 #define PDM_PIO_DIV          5.0f                     /* 153,6 MHz / 5 = 30,72 MHz = 10 ciclos por periodo de PDM */
 #define PDM_BUF_WORDS        16384                    /* 64 KB = 85 ms de bits */
@@ -39,8 +39,8 @@ enum { C_GREEN, C_YELLOW, C_RED, C_BLUE, C_COUNT };
 #define PDM_SLOT0_IS_LEFT    0
 
 /* E12: clk_sys precisa ser >= 1,1 * clk_usb (48 MHz) com o USB ativo. */
-_Static_assert(SYS_CLK_HZ >= 52800000u, "E12: clk_sys >= 1,1 x clk_usb");
-_Static_assert(SYS_CLK_HZ == PDM_CLK_HZ * 50u, "PDM exato: clk_sys = 50 x 3,072 MHz");
+_Static_assert(LIEBLING_SYS_HZ >= 52800000u, "E12: clk_sys >= 1,1 x clk_usb");
+_Static_assert(LIEBLING_SYS_HZ == PDM_CLK_HZ * 50u, "PDM exato: clk_sys = 50 x 3,072 MHz");
 
 /* ------------------------------------------------------------ interface */
 #define GAIN_STEPS           29                       /* 0..42 dB em passos de 1,5 dB */

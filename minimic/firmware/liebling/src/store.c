@@ -37,7 +37,7 @@ static const rec_t *page_ptr(int page)
 bool store_load(uint8_t *gain_idx)
 {
     bool found = false;
-    for (int p = 0; p < STORE_SECTORS * PAGES_PER_SECT; p++) {
+    for (int p = 0; p < (int)(STORE_SECTORS * PAGES_PER_SECT); p++) {
         rec_t r;
         memcpy(&r, page_ptr(p), sizeof r);
         if (r.magic == MAGIC && r.crc == crc(&r) && r.gain < GAIN_STEPS && (!found || r.seq > cur_seq)) {
@@ -50,7 +50,7 @@ bool store_load(uint8_t *gain_idx)
 /* Roda no nucleo 1 com tudo em RAM: sem acesso a XIP enquanto a flash esta ocupada. */
 bool __not_in_flash_func(store_save)(uint8_t gain_idx)
 {
-    const int total = STORE_SECTORS * PAGES_PER_SECT;
+    const int total = (int)(STORE_SECTORS * PAGES_PER_SECT);
     const int next = (cur_page + 1 + total) % total;
     uint8_t page[FLASH_PAGE_SIZE];
     rec_t r = { MAGIC, cur_seq + 1, gain_idx, { 0, 0, 0 }, 0 };

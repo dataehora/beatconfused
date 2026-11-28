@@ -281,7 +281,7 @@ Barras em `out/f1b_opcoes.png`. **O que dá a folga é dividir os núcleos, não
 
 # F2 — firmware do Liebling (R3MIC, SPEC §10 itens 13 a 17)
 
-**Escopo:** RP2350A a 153,6 MHz, 2 núcleos, UAC2 (2 canais, 24 bits, 48 kHz), pico por amostra, mudo de 50 ms, pico-sdk. Código em `minimic/firmware/liebling/` (projeto CMake). **Estado: o DSP compila e foi provado bit a bit contra o modelo do F1; o resto (pico-sdk, TinyUSB, PIO, DMA) NÃO foi compilado, porque o pico-sdk não está instalado e o J ainda não deu o OK.** Nada foi gravado, nada foi instalado, nenhum hardware foi usado.
+**Escopo:** RP2350A a 153,6 MHz, 2 núcleos, UAC2 (2 canais, 24 bits, 48 kHz), pico por amostra, mudo de 50 ms, pico-sdk. Código em `minimic/firmware/liebling/` (projeto CMake). **Estado: compila e liga para RP2350 (pico-sdk 2.3.1) e gera o `liebling.uf2` sem avisos; o DSP está provado bit a bit contra o modelo do F1 (por porte em Python). Nada rodou: nenhum hardware foi usado e nada foi gravado.**
 
 ## F2.1 O que existe
 
@@ -298,7 +298,7 @@ Barras em `out/f1b_opcoes.png`. **O que dá a folga é dividir os núcleos, não
 | `src/usb_audio.c`, `usb_descriptors.c`, `tusb_config.h` | TinyUSB UAC2 | núcleo 0 |
 | `src/main.c` | clock, anel entre núcleos, laços dos dois núcleos | ambos |
 | `tools/check_pins.py` | compara `config_pins.h` com `pcb/PINOS.md` | |
-| `tools/gen_tables.py`, `tools/syntax_check.sh`, `tools/stubs/` | tabelas; verificação de sintaxe sem SDK | |
+| `tools/gen_tables.py`, `tools/env.ps1`, `tools/build.ps1` | tabelas; ambiente só da sessão; compilação | |
 | `test/host_test.c` | teste em C do MESMO `dsp.c` contra vetores do F1 (**não rodado**) | |
 | `sim/dsp_port.py`, `sim/test_equiv.py` | porte linha a linha do `dsp.c` em Python, com checagem de estouro de int32/int64, e a prova de equivalência | |
 
@@ -313,55 +313,71 @@ Barras em `out/f1b_opcoes.png`. **O que dá a folga é dividir os núcleos, não
 - **Ganho:** 29 degraus de 1,5 dB (0 a +42 dB), tabela Q24, rampa de um polo (τ = 10,7 ms), clamp de 24 bits; padrão +12 dB; botões − e + com debounce de 10 ms, repetição depois de 500 ms a 8 passos/s.
 - **LEDs:** o medidor usa PWM de hardware (2 kHz, 12 canais distintos: GPIO0 a 11); o duty por cor vem da E1c, seção 3.1 (verde 72 %, amarelo 80 %, vermelho 100 %, azul 88 %, ~45 mcd por LED, "brilho médio", SPEC §10-15). A barra de ganho é um charlieplex varrido por timer a 4 kHz, 4 fatias, 1 fatia por LED aceso (25 % do tempo; **valor a calibrar na Fase 2**, a E1c dá de 33 a 100 %). Meio passo de 1,5 dB = dois LEDs vizinhos.
 - **Flash:** registro de 16 bytes numa página de 256 B, CRC FNV-1a, 4 setores de 4 KB no fim da flash de 2 MB (64 gravações por volta). O **apagamento só acontece ao entrar num setor novo** (a cada 16 gravações) e **só no núcleo 1**, com o programa inteiro em RAM; o ganho é gravado 3 s depois da última mudança. O núcleo 1 recupera os ~45 ms parados em ≈ 26 ms (F1b).
-- **USB UAC2:** microfone com 2 canais, 24 bits, 48 kHz fixos; relógio interno fixo (GET CUR e GET RANGE de 48 000 Hz, CLOCK VALID), **sem unidade de função**, endpoint isócrono IN **assíncrono** (0x05), 294 B no máximo (49 quadros), FIFO de ~4 ms; o nível do FIFO escolhe 47, 48 ou 49 quadros por pacote através de `CFG_TUD_AUDIO_ENABLE_EP_IN_FLOW_CONTROL` (**a conferir no TinyUSB instalado**; se não existir, a regulação é escrita à mão no `tx_done`). Corrente declarada: 100 mA no descritor (150 mA se o J subir o limite, SPEC §10-15).
+- **USB UAC2:** microfone com 2 canais, 24 bits, 48 kHz fixos; relógio interno fixo (GET CUR e GET RANGE de 48 000 Hz, CLOCK VALID), **sem unidade de função**, endpoint isócrono IN **assíncrono** (0x05), 294 B no máximo (49 quadros), FIFO de ~4 ms; o nível do FIFO escolhe 47, 48 ou 49 quadros por pacote através de `CFG_TUD_AUDIO_EP_IN_FLOW_CONTROL` (confirmado no TinyUSB do SDK 2.3.1). Corrente declarada: 100 mA no descritor (150 mA se o J subir o limite, SPEC §10-15).
 - **Ordem L/R:** `PINOS.md` fixa L = MK1 (LR = GND, borda de descida) e R = MK2 (LR = VDD, borda de subida, DC −40 dBFS). A primeira leitura de cada par (depois da borda de subida) é o R; `PDM_SLOT0_IS_LEFT = 0` troca no `main.c`.
 
-## F2.2 Verificação
+## F2.2 Verificação (atualizada depois da instalação autorizada pelo J)
 
 | Verificação | Resultado |
 |---|---|
-| `dsp.c` compilado com o `arm-none-eabi-gcc` 15.2.1 do Teensyduino (já instalado, nada novo), `-Wall -Wextra -Wconversion`, para **Cortex-M33 e M0+** | **sem erros nem avisos**; 1,7 KB de código, tabelas de 10 KB em `dsp_tables.c` |
-| Porte do `dsp.c` em Python (`sim/dsp_port.py`) × modelo do F1 (`chain.py`), 3 cenários de 500 ms (normal com mudança de ganho, corte a +42 dB, sensor a 127,5 dB SPL) | **igual bit a bit**: frente (desentrelaçar, sinc⁵, HB 192→96) 47 904 amostras por canal; trás (HB 71 taps, compensação, DC, ganho, clamp) 24 000 quadros; medidor 500 máscaras de 12 bits por cenário (SAT aceso, corte, sensor); desentrelaçar em 2000 palavras aleatórias; mudo de 50 blocos; **sem estouro** de int32 nem de int64 (asserts) |
-| `tools/check_pins.py` × `pcb/PINOS.md` (E3) | **IGUAL**: 30 GPIO (função), 12 cores do medidor e os 15 pares anodo/catodo do charlieplex |
-| `test/host_test.c` (o MESMO `dsp.c` em C contra os vetores do F1) | só **sintaxe verificada**; **não foi rodado**: não há gcc/clang de host nesta máquina |
-| `ui.c`, `store.c`, `pdm_dma.c`, `main.c`, `usb_audio.c` | só **tipos e sintaxe contra stubs meus** (`tools/syntax_check.sh`); **não é compilação** |
-| `pdm.pio` (pioasm), `usb_descriptors.c`, CMake, ligação, tamanho final, execução | **não feitos** |
+| **Compilação completa para RP2350** (`PICO_PLATFORM=rp2350-arm-s`, placa `liebling`, pico-sdk 2.3.1, GCC 14.2.Rel1, CMake 4.5.0, Ninja 1.13.2, `-O3` Release) | **compila e liga, sem nenhum aviso**: `liebling.elf`, `.bin`, `.hex` e **`liebling.uf2`** (68 608 B). `picotool info` lê o UF2: família `rp2350-arm-s`, imagem ARM Secure, SDK 2.3.1, placa `liebling` |
+| **pioasm** (programa `pdm.pio`) | montou (`pdm.pio.h` gerado) |
+| **TinyUSB 2.3.1** (UAC2) | compila; os descritores foram **decodificados byte a byte do ELF**: configuração de 127 B (igual ao `wTotalLength`), IAD de áudio 2.0, relógio interno fixo (ID 4), terminal de entrada de microfone com 2 canais, terminal de saída USB, `alt 0` sem endpoint e `alt 1` com formato Tipo I PCM de 3 bytes / 24 bits, **endpoint 0x81 isócrono assíncrono (atributo 0x05), 294 B, intervalo 1** |
+| `dsp.c` em M33 e em M0+ (checagem anterior, `-Wall -Wextra -Wconversion`) | sem erros nem avisos |
+| Porte do `dsp.c` em Python (`sim/dsp_port.py`) × modelo do F1, 3 cenários de 500 ms | **igual bit a bit** (frente 47 904 amostras/canal, trás 24 000 quadros, medidor 500 máscaras por cenário, sem estouro de int32/int64) |
+| `tools/check_pins.py` × `pcb/PINOS.md` (E3) | **IGUAL**: 30 GPIO (função), 12 cores do medidor, 15 pares anodo/catodo do charlieplex |
+| `test/host_test.c` (o MESMO `dsp.c` em C contra os vetores do F1) | só sintaxe; **não rodado** (sem compilador de host: o gcc de host/MSYS2 não está autorizado) |
+| **Execução** (chip, USB, PDM, PWM, flash, consumo) | **nada rodou**: sem hardware |
 
-**A prova de equivalência do C é por inspeção do porte**: `dsp_port.py` repete `dsp.c` linha a linha (mesmos índices, históricos, deslocamentos e aritméticas) e nenhum compilador de host rodou o `.c`. Para fechar: `gcc -O2 -Isrc test/host_test.c src/dsp.c src/dsp_tables.c` e rodar com `test/vectors/` (regerados por `sim/test_equiv.py`). Depois de compilado com o SDK, o mesmo teste deve rodar no PC antes de ir ao chip.
+### O que quebrou na primeira compilação e como foi corrigido
+1. **Compilador:** o `arm-none-eabi-gcc` 15.2.1 do Teensyduino não traz `libgcc`/newlib de M33 (`cannot find -lgcc`, `-lc`). Foi baixado o **Arm GNU Toolchain 14.2.Rel1** oficial (hash conferido).
+2. `TUD_AUDIO_EP_SIZE` tem 3 argumentos nesta versão do TinyUSB (já soma 1 quadro): `TUD_AUDIO_EP_SIZE(48000, 3, 2)` = 294 B.
+3. A macro de controle de fluxo chama-se **`CFG_TUD_AUDIO_EP_IN_FLOW_CONTROL`** (eu tinha escrito outro nome): é o que o `audiod_tx_done_cb` usa (`audiod_tx_packet_size`) para mandar 47, 48 ou 49 quadros conforme o FIFO, a partir da taxa lida no GET CUR do relógio e do `bCSourceID` do terminal de saída (ambos já presentes nos nossos descritores).
+4. `CFG_TUSB_OS` (já definida pelo SDK) e `SYS_CLK_HZ` (já definida em `platform_defs.h`; renomeada `LIEBLING_SYS_HZ`) estavam redefinidas; um aviso de comparação com sinal em `store.c`.
+O `set_sys_clock_pll` compilou sem ajuste; se o `runtime_init` do SDK (150 MHz) conflita na prática só se vê no chip.
 
-### Ciclos no código compilado (M33, `-O2`, sem ajuste à mão)
-O laço de um par de taps da meia-banda compilou em **12 instruções** (3 cargas, 1 soma, 1 SMLAL, contador, desvio); o de uma consulta da sinc em ≈ 6. Recontando o orçamento do F1b com isso (pessimista: consulta 6, par 12, USB 9 000 ciclos/ms no M0+ → 6 500 no M33, +10 % de contenção; o F1b supunha par de 5 ciclos, que só vale com assembler escrito à mão): **núcleo 1 ≈ 48 Mc/s (34 % de 153,6 MHz, folga 66 %); núcleo 0 ≈ 35 Mc/s (folga 75 %)**. Com par em 6 (laço desenrolado com `LDRD`): 74 % e 83 %. Meta de 40 %: cumprida com folga **se** as contagens se confirmarem no chip (medir com o contador de ciclos do DWT, Fase 2). O F1b já tinha escolhido a divisão em núcleos pelo mesmo motivo.
+### Tamanhos (Release, `copy_to_ram`)
+| | Bytes |
+|---|---|
+| Imagem na flash (`.bin`) | **34 252** (de 2 MB); UF2 68 608 |
+| Código (`.text`, em RAM) | 18 820 |
+| Dados inicializados (`.data`: tabelas do sinc 10 240 B, coeficientes, descritores) | 14 884 |
+| `.bss` | **97 244** (anel do PDM 65 536 + anel entre núcleos 24 576 + `front` 1 728 + `back` 1 408 + buffers do TinyUSB 1 176 + pilhas) |
+| **RAM total usada** | **≈ 133 KB de 520 KB (26 %)** |
+Flash livre para o rodízio do ganho: o fim dos 2 MB (4 setores), não tocado pela imagem.
 
-## F2.3 O que seria instalado (o J ainda não autorizou; NADA foi instalado)
+### Ciclos: o que dá para medir sem hardware
+Não há simulador de M33 nesta máquina; o que foi feito é **contagem estática de instruções do código compilado** (`objdump` do ELF) e conta de ciclos com uma hipótese de CPI.
+- O compilador não desenrolava os laços em `-O3`: o par de taps da meia-banda custava 9 instruções e cada consulta da sinc 9. Foi acrescentado `#pragma GCC unroll` (consultas da sinc, pares das duas meias-bandas): o par passou a ≈ 5 instruções (3 cargas, soma, **SMLAL**) e a consulta a ≈ 3 (`ldrb`, `ldr` indexado, `add`). A equivalência com o F1 não muda (só o laço foi aberto).
+- **Instruções executadas por ms (dois canais), estimadas da estrutura do código compilado:** frente (núcleo 1) ≈ 24 500 (desentrelaçar 2 700, sinc 13 400, HB 192→96 8 400); trás (núcleo 0) ≈ 20 000 (HB 71 taps 12 100, compensação 1 200, DC 2 600, ganho ≈ 4 000, medidor e laços do bloco). Isto dá **≈ 24,5 e ≈ 20 Minstr/s**; com CPI de 1,0 a 1,5 (cargas de 2 ciclos, desvios), **≈ 25 a 37 Mc/s no núcleo 1 (16 a 24 % de 153,6 MHz) e ≈ 20 a 30 Mc/s no núcleo 0 (13 a 20 %)** antes do USB (6,5 Mc/s estimados, hipótese do F1b) e da interface.
+- Folga no pior caso (CPI 1,5, +10 % de contenção, USB e interface somados no núcleo 0): **núcleo 1 ≈ 73 %, núcleo 0 ≈ 66 %**; a meta era 40 %. **São contagens estáticas, não medições:** o número real só sai com o contador de ciclos (DWT) no chip, na Fase 2.
 
-Tudo fora do repositório, em `C:\Users\julia\pico\` (sugestão), mais duas variáveis de ambiente (`PICO_SDK_PATH`, e `PICO_TOOLCHAIN_PATH` apontando para o compilador abaixo).
+## F2.3 O que foi instalado (autorizado pelo J), tudo portátil em `C:\Users\julia\pico\`
+Nenhum instalador, nenhuma alteração de PATH ou de variável permanente do Windows: `minimic/firmware/liebling/tools/env.ps1` define `PICO_SDK_PATH`, `PICO_TOOLCHAIN_PATH`, `picotool_DIR`, `pioasm_DIR` e o PATH **só na sessão**; `tools/build.ps1` configura e compila. Cada download ficou em `C:\Users\julia\pico\dl\<nome>\` (diretório novo), com o hash conferido.
 
-| Item | Versão | Tamanho aprox. | Observação |
-|---|---|---|---|
-| **pico-sdk** (git, com submódulos: TinyUSB, tinyusb, cyw43 não é necessário) | **2.2.0** (ou a 2.x mais recente; precisa de RP2350) | ≈ 250 MB com TinyUSB | `git clone --recurse-submodules` (a pasta `lib/tinyusb` é a pilha UAC2) |
-| **Arm GNU Toolchain** `arm-none-eabi` | **já há 15.2.Rel1** em `...\Arduino15\packages\teensy\tools\teensy-compile\15.2.1\arm` (Teensyduino); o SDK 2.x documenta 14.x: a 15.2 pode servir (verificar na primeira compilação) ou baixar a 14.2.Rel1 (≈ 450 MB, ≈ 1,2 GB instalado) | 0 a 1,2 GB | multilib de M33 (`v8-m`) conferido no `-print-multi-lib` do 15.2 |
-| **CMake** | ≥ 3.13 (usar 3.31.x) | ≈ 45 MB (zip portátil) | hoje **não instalado** |
-| **Ninja** | 1.12.x | < 1 MB | hoje **não instalado** |
-| **picotool** | 2.2.x (o SDK baixa e compila sozinho, ou binário pronto) | ≈ 10 MB | gera o `.uf2` do RP2350 |
-| Python 3, git | já há | | |
+| Item | Versão | Origem | Conferência | Tamanho |
+|---|---|---|---|---|
+| pico-sdk (+ submódulo `lib/tinyusb`) | **2.3.1** (git, `--depth 1`) | github.com/raspberrypi/pico-sdk | tag oficial | 60 MB |
+| Arm GNU Toolchain `arm-none-eabi` | **14.2.Rel1** (mingw-w64 x86_64) | developer.arm.com | SHA-256 do `.sha256asc` do fabricante: OK | 312 MB zip, 1,2 GB extraído |
+| CMake | **4.5.0** (zip) | cmake.org | `cmake-4.5.0-SHA-256.txt`: OK | ≈ 45 MB |
+| Ninja | **1.13.2** (zip) | github.com/ninja-build/ninja | SHA-256 da API do GitHub: OK | 0,3 MB |
+| picotool | **2.3.1** (binário Windows pronto) | github.com/raspberrypi/pico-sdk-tools (v2.3.1-0) | SHA-256: OK | 1,7 MB |
+| pioasm | **2.3.1** (binário Windows pronto) | idem, `pico-sdk-tools-2.3.1-x64-win.zip` | SHA-256: OK | 0,8 MB |
+Os binários prontos de picotool e pioasm evitam um compilador de host (que não existe nesta máquina). Só foram executados compilador, CMake, Ninja, picotool e pioasm, depois de extraídos. O compilador do Teensyduino (15.2.1) continua intacto e não é usado pelo projeto. Total em disco ≈ 1,6 GB (o compilador pesa 1,2 GB). Compilar: `powershell -File minimic\firmware\liebling\tools\build.ps1`. A pasta `build\` está no `.gitignore`.
 
-Total: **≈ 0,3 GB se o compilador do Teensyduino servir; ≈ 1,5 GB se baixar o Arm GNU 14.2**. Compilar: `cmake -S minimic/firmware/liebling -B build -G Ninja && cmake --build build`. Nada disso exige hardware.
-
-## F2.4 Riscos e o que ficou sem resolver
-
-1. **TinyUSB:** as macros de descritor e de callback (`TUD_AUDIO_DESC_*`, `tud_audio_set_itf_cb`, `tud_audio_buffer_and_schedule_control_xfer`, `CFG_TUD_AUDIO_ENABLE_EP_IN_FLOW_CONTROL`) foram escritas **de memória** a partir do exemplo `uac2_headset`; a primeira compilação com o SDK vai achar diferenças de nome ou de assinatura. É o ponto mais provável de retrabalho. O controle de tamanho do pacote (47, 48, 49 quadros) depende do que a versão do TinyUSB permite.
-2. **`set_sys_clock_pll`** depois do `vreg_set_voltage`: o `runtime_init` do SDK já programa 150 MHz antes do `main`; confirmar se vale mais definir as macros de PLL na placa. O consumo a 153,6 MHz com 1,15 V (eletrônica, `POWER.md`) e a margem de tensão do regulador interno entram na Fase 2.
-3. **PIO:** o programa não foi montado pelo `pioasm`; a temporização (130 ns depois da borda, tDV máximo 100 ns) só se confirma no osciloscópio.
-4. **Flash:** `flash_range_erase/program` no núcleo 1 com tudo em RAM supõe que o `copy_to_ram` leve também as constantes e que nenhum código do núcleo 0 leia a flash durante a operação; testar com o USB transmitindo.
-5. **Charlieplex:** só dois LEDs ao mesmo tempo, cada um em uma fatia de 4 (25 % do tempo, 1 kHz de ciclo); o brilho final depende da Vf dos brancos (E1c: de 0,3 a 1,1 mA, 3,5 para 1 de placa para placa).
-6. **Erratas do RP2350 no estoque:** o passo (A2, A3, A4) só se sabe pela marcação do chip; o código trata o pior caso (A2).
-7. **Pico por amostra** subestima 8 a 16 kHz em até 1,25 dB (F1 §3.7).
+## F2.4 Riscos e o que ainda depende de hardware
+1. **Tudo o que rodar:** PDM no PIO (temporização de 130 ns depois da borda contra tDV ≤ 100 ns, só no osciloscópio), DMA ping-pong e o tratamento das erratas, UAC2 com enumeração e pacotes de 47/48/49 quadros em celulares reais, PWM do medidor e o brilho por cor, charlieplex (brilho depende da Vf dos brancos), botões, gravação em flash com o apagamento no núcleo 1 e o USB transmitindo, consumo a 153,6 MHz com 1,15 V.
+2. **Ciclos medidos** só com o DWT no chip; os números acima são estáticos.
+3. **`set_sys_clock_pll`** depois de o `runtime_init` do SDK já ter ligado 150 MHz: compilou, mas a ordem de programação do clock e do regulador (1,15 V) só se confirma no chip.
+4. **Prova do `dsp.c` em C:** continua sendo a do porte em Python (por inspeção) até haver um compilador de host para `test/host_test.c`; não está autorizado.
+5. **Erratas do RP2350:** o passo (A2, A3, A4) só se sabe pela marcação do chip; o código trata o pior caso (A2).
+6. **Pico por amostra** subestima 8 a 16 kHz em até 1,25 dB (F1 §3.7).
 
 ## Perguntas para o design
 
-1. **Instalação:** o J autoriza instalar o pico-sdk 2.2.0, CMake, Ninja e picotool em `C:\Users\julia\pico\`? E aceita primeiro tentar o compilador do Teensyduino (15.2) em vez de baixar o 14.2? Sem o OK, o código segue **sem compilar** (exceto o `dsp.c`).
-2. **Compilador de host:** posso instalar um gcc de host (por exemplo o MinGW-w64 via MSYS2, ≈ 300 MB) só para rodar `test/host_test.c` e fechar a prova do `dsp.c` em C, sem depender do chip?
-3. **Brilho do charlieplex:** 25 % do tempo por LED (1 de 4 fatias) é um bom ponto de partida para "metade do brilho do medidor"? A eletrônica prefere outra relação, dado o intervalo de 33 a 100 % da E1c?
-4. **Corrente declarada:** o descritor sai com 100 mA. Se o J subir para 150 mA (SPEC §10-15), troco para 150 mA no `bMaxPower`; me diga qual vale.
-5. **L/R:** confirmam `PDM_SLOT0_IS_LEFT = 0` (primeira leitura = MK2 = R, LR no VDD), como em `PINOS.md`?
-6. **Mudo de 50 ms:** vale também para a barra de ganho (ela já mostra o ganho guardado desde o primeiro instante), ou os 15 LEDs brancos também ficam apagados nesse tempo?
+1. **Compilador de host:** o J autoriza um gcc de host (MinGW-w64 portátil, sem instalador, ≈ 300 MB) só para rodar `test/host_test.c` e provar o `dsp.c` em C bit a bit, sem depender do chip? (Hoje não está autorizado e não foi instalado.)
+2. **Brilho do charlieplex:** 25 % do tempo por LED (1 de 4 fatias) serve de ponto de partida para "metade do brilho do medidor"? A E1c dá de 33 a 100 %.
+3. **Corrente declarada:** o descritor sai com 100 mA; se o J subir para 150 mA (SPEC §10-15), troco o `bMaxPower`.
+4. **L/R:** confirmam `PDM_SLOT0_IS_LEFT = 0` (primeira leitura = MK2 = R, LR no VDD), como em `PINOS.md`?
+5. **Mudo de 50 ms:** vale também para a barra de ganho ou os 15 LEDs brancos já mostram o ganho guardado desde o primeiro instante?
+6. **Primeira gravação no chip** (Fase 2): quem grava o UF2 e em qual placa? Nada foi gravado em hardware do J.
