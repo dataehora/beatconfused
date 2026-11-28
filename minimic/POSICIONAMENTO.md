@@ -4,9 +4,32 @@
 **Autor:** agente `mic-eletronica`. **NADA foi roteado, comprado, cotado em portal ou commitado.** Convenção: **ficha** (datasheet/desenho), **loja** (JLCPCB/LCSC), **conta** (cálculo meu).
 Este arquivo **substitui** o da E4 (a placa única de duas faces com o layout D3). O que a E4 achou continua valendo (RP2350A, ULN2003A e flash não cabem numa face só com a interface na frente; a numeração dos pads do IM72D128 está certa).
 
-> **O roteamento só começa quando o J pedir. O portão P espera o "aprovado" do J** sobre uma das três opções abaixo.
+> **O roteamento só começa quando o J pedir. O portão P espera o "aprovado" do J** sobre o posicionamento da V1 (seção 0).
 
-## 1. As três variantes, lado a lado
+## 0. E4c: V1 escolhida, ajustes pedidos pelo D5 (28 nov)
+
+**Decisão do J: V1** (72 × 22 mm, interface na frente, todo o resto atrás, duas faces). V2 e V2-TSSOP ficam **arquivadas** (os arquivos `liebling_v2*`, `build/*v2*` não foram regenerados). **Nada foi roteado.** Regerado só o V1: `kicad/liebling_v1.kicad_pcb`, `build/liebling_v1_cpl_provisorio.csv`, `liebling_v1_bom_provisoria.csv`, `v1_cima.png`, `v1_baixo.png`, `v1_perspectiva.png`, `v1_perspectiva_baixo.png`, `liebling_v1.step`, `liebling_v1.glb`, `posicionamento_v1.svg` e `posicionamento_v1.json`. Obstáculos de serigrafia e marca agora de **`design/arte_d5.json`** (números do ganho em y = 10,0, "Liebling" 0,3 mm abaixo) e pads reais do TS-1187A (**x 13,6 a 20,6 e 51,4 a 58,4, y 4,75 a 9,25**, que são os do footprint desde a E3).
+
+| Pedido do D5 | Antes (E4b) | Agora (E4c) | Fica |
+|---|---|---|---|
+| **(1) Flash U2 fora da faixa de flexão** (x 22-50, y 0-12) | U2 em (27; 7,75), **dentro** da faixa | **U2 em (28,0; 16,0)**, pátio x 24,3 a 31,7, y 13,3 a 18,9: **fora** (a regra de peça da zona de flexão agora vale também para ele) | o flash fica a ≈ 10 mm do RP2350A (a E4b tinha ≈ 9): QSPI de ≈ 8 a 12 mm; C112 a 1,8 mm |
+| **(1) U3 (LDO) e U6 (ESD) longe do canto de máxima tensão do plugue** (cantos de baixo da zona de pads, (31,3; 3,5) e (40,7; 3,5)) | U6 (43,9; 2,11) e U3 (48,5; 2,11): **3,5 e 8,0 mm** do canto | **U6 em (52,3; 3,0) e U3 em (52,3; 7,6)**: **11,6 e 12,3 mm** do canto (≥ 10 mm), x > 50 (fora da faixa de flexão) | o ESD fica a **15,6 mm** dos pads A6/A7 do plugue e o LDO a 19,4 mm (só VBUS): o ESD perde proximidade ao conector para ganhar distância do ponto de maior tensão |
+| **(2) C104 e C117 fora da borda da luva** (x ≥ 13,85) | a 0,24 mm no pior caso | **margem de 0,55 mm adicionada à luva na face de baixo** (x < 13,85 e x > 58,15 sem peça): C117 e C104 passam de x 13,54 para ≥ 14,0; **todas as peças de baixo a ≥ 0,57 mm da linha de 13,3/58,7** (a mais perto: U1, 0,57 mm; C301 0,69; C305 0,70; C117 0,71) | **U1 foi de x = 17,6 para 18,0** (pátio a 13,855) |
+| **(3) Folga de 0,25 mm entre pátios** | 0,257 mm | **0,260 mm** (fora os pares fixos do envelope) | |
+| **(3) 27 Ω do USB perto do GCT** | 2,1 e 2,8 mm | **2,1 (R202) e 2,8 mm (R203)**; Rd do CC (R201) a 1,9 mm | |
+| **(3) RP2350A e cristal juntos** | 6,3 mm | **6,3 mm** (Y1 em (18,85; 19,2), girado 180°) | |
+| **(3) Desacopladores junto aos pinos** | máx. 6,4, média 4,2 mm | **máx. 6,4, média 4,2 mm** (C105 e C109 a 6,3 e 6,4 mm; C101-C104 a 1,5 a 3,1 mm) | |
+| **(4) TS-1187A com o pad real** | — | pads 13,6-20,6 e 51,4-58,4 × 4,75-9,25; **0,30 mm** do pad à linha da luva (13,3 e 58,7); **0,17 mm** do pad 3 do botão da direita ao texto `+42`; **0,23 mm** do pad do LED M10 à marca "BATSCHAUER.AUDIO" em ENIG; textos de dBFS a 0,22 mm dos pads M1, M10, M12 | iguais aos do D5 |
+| **(5) DRC / paridade** | 0 / 0 | **DRC: 0 erros, 0 avisos de posicionamento** (só as 231 ligações sem trilha); **paridade 0** | |
+
+**Posições finais das peças grandes (face de baixo):** U1 (18,0; 13,0) rot 180°; U2 (28,0; 16,0); U4 (35,75; 16,25); U5 (54,0; 16,0); Y1 (18,85; 19,2) rot 180°; L1 (16,4; 7,55); U6 (52,3; 3,0); U3 (52,3; 7,6). Os 62 passivos e os 6 pontos de teste em `build/posicionamento_v1.json`.
+
+**O que não coube / o que sobra:**
+- **O ESD (U6) fica longe do plugue (15,6 mm).** Não há lugar a menos de ≈ 10 mm do canto de tensão que ao mesmo tempo seja a ≤ 10 mm dos pads A6/A7 sem entrar na zona do plugue (y 0-3,5), na faixa de flexão ou sob a luva; o que se ganha em tensão se perde em proteção contra descarga: pergunta E4c-1 abaixo.
+- **O flash passa a ≈ 10 mm do RP2350A**, 1 mm a mais; QSPI a 133 MHz com 2 camadas e GND sólido aceita, mas o roteamento deve ser curto e sem vias.
+- **U3 e U6 ficam embaixo do botão da direita** (x 51 a 56, face de baixo): só a face de baixo, sem conflito de pads, mas **a 2,3 mm da luva** (≥ 0,57 mm de folga com a margem nova).
+
+## 1. As três variantes, lado a lado (E4b, arquivadas; a V1 vale com os números da seção 0)
 
 `minimic/pcb/build_board.py --variante V1|V2|V2-TSSOP` (KiCad 10 python) gera cada placa a partir do esquema da E3 e do envelope v3. As posições da interface vêm do envelope; as peças livres foram posicionadas por busca (grade de 0,05 mm, folga entre pátios **≥ 0,25 mm**, bordas a ≥ 0,3 mm).
 
@@ -41,7 +64,7 @@ Este arquivo **substitui** o da E4 (a placa única de duas faces com o layout D3
 
 **Interface (do envelope v3, igual nas três):** J1 GCT em (36; 0), 12,5 mm para fora; MK1 (L) em (6,5; 11) e MK2 (R) em (65,5; 11), girados ±90° (corpo de 4 mm em x, pads para o centro); **barra de ganho G1-G15** em y = 7,0 (x = 22 a 50, passo 2,0, 0603 a 90°); **TS-1187A** em (17,1; 7,0) e (54,9; 7,0); **medidor M1-M12** em y = 17,2 (x = 15,925 a 56,075); textos e marcas de `arte_d4.json` e a linha dourada a 0,55 mm da borda como obstáculos (peças ≥ 0,3 mm de qualquer um).
 
-**V1 (face de baixo):** U1 RP2350A em **(17,6; 13,0), girado 180°** (fora da zona de flexão em x, para os capacitores do lado dos pinos VREG/QSPI caberem em y < 12; a busca de 24 posições pelo melhor resultado de desacoplamento escolheu esta), 2 × ULN2003A, flash, cristal, indutor, ESD e LDO, e **todos os passivos**. Os 27 Ω e o CC de 5,1 kΩ ficam **a 2 a 3 mm dos pads do plugue** (logo abaixo da zona de 3,5 mm do plugue), resolvido. **ESD a 7,2 mm; LDO a 14,8 mm do plugue** (só VBUS).
+**V1 (face de baixo; posições da E4b, ajustadas na E4c, seção 0):** U1 RP2350A em **(18,0; 13,0), girado 180°** (fora da zona de flexão em x, para os capacitores do lado dos pinos VREG/QSPI caberem em y < 12; a busca de 24 posições pelo melhor resultado de desacoplamento escolheu esta), 2 × ULN2003A, flash, cristal, indutor, ESD e LDO, e **todos os passivos**. Os 27 Ω e o CC de 5,1 kΩ ficam **a 2 a 3 mm dos pads do plugue** (logo abaixo da zona de 3,5 mm do plugue), resolvido. **ESD a 7,2 mm; LDO a 14,8 mm do plugue** (só VBUS).
 
 **V2 / V2-TSSOP (face de cima):** a **tira abaixo de y = 22** leva o U1 (centro), o flash, o cristal, o indutor, os 2 ULN2003A e os passivos de apoio ao redor; o resto dos passivos ocupa as bolsas livres entre a arte. **Os 27 Ω ficam a 8,8 e 9,8 mm do plugue**, **não** a 2 mm: a zona do plugue, a legenda **"GAIN dB" (y 4,1 a 5,3)**, a barra de ganho (y 5,8 a 8,2) e a linha dourada não deixam nenhum lugar a menos de ≈ 8 mm dos pads (pergunta 3).
 
@@ -86,5 +109,9 @@ Este arquivo **substitui** o da E4 (a placa única de duas faces com o layout D3
 4. **Abas do plugue em y = 2,3** e fileiras de pads a ±0,125 mm: atualizar o envelope.
 5. **V1:** a face de baixo, com SOIC de 1,75 mm, pode tocar o celular, a espuma ou a capinha? Ou preciso limitar a altura (ULN2003A em TSSOP-16 na V1 também: 1,2 mm)?
 6. **Marca em ENIG:** nenhuma peça fica a menos de 0,3 mm das caixas da marca; a faixa dourada de 0,55 mm junto da borda na V2 passa a conviver com as peças da tira?
+
+**Perguntas da E4c (V1):**
+- **E4c-1.** O ESD a 15,6 mm dos pads do plugue (para ficar a ≥ 10 mm do canto de máxima tensão) é aceitável, ou o ESD volta para perto do conector e a tensão fica por conta do cobre sólido?
+- **E4c-2.** O flash a ≈ 10 mm do RP2350A (antes ≈ 9) e fora da faixa de flexão preocupa só o roteamento (E5)?
 
 **O roteamento só começa quando o J pedir.**

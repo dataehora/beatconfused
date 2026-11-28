@@ -940,3 +940,23 @@ Ver `POSICIONAMENTO.md` §5-6: desacopladores a 4 a 8 mm dos pinos; ponto do ind
 5. **V1:** a face de baixo (SOIC de 1,75 mm) pode tocar o celular, a espuma ou a capinha?
 
 **O roteamento só começa quando o J pedir.**
+
+---
+
+# E4c — V1 escolhida: ajustes de posicionamento pedidos pelo D5, sem rotear
+
+**Atende:** SPEC §10 item 25 (V1), `FIT_CHECK.md` D5, `pcb_envelope.json` v4, `arte_d5.json`, `d5_resultados.json`. **Data:** 28 nov 2026. **Nada foi roteado, comprado nem cotado.** Só a V1 foi regenerada; V2 e V2-TSSOP ficam arquivadas. Os números e o que não coube estão em **`POSICIONAMENTO.md`, seção 0**.
+
+- **(1) Flash U2** fora da faixa de flexão: agora em (28,0; 16,0). **U3 e U6** (SOT-23) a **11,6 e 12,3 mm** do canto de máxima tensão do plugue (eram 3,5 e 8,0), em (52,3; 3,0) e (52,3; 7,6) na face de baixo. **Custo:** o ESD fica a 15,6 mm dos pads D+/D− do plugue.
+- **(2) Luva:** margem de 0,55 mm adicionada na face de baixo (x < 13,85 e x > 58,15 sem peça): **C104 e C117 em x ≥ 14,0**; todas as peças de baixo a ≥ 0,57 mm da linha da luva (a mais próxima, U1, que passou de x = 17,6 para 18,0).
+- **(3)** folga entre pátios **0,260 mm** (≥ 0,25), **27 Ω do USB a 2,1 e 2,8 mm do plugue**, RP2350A ↔ cristal 6,3 mm, desacopladores a 4,2 mm em média (máx. 6,4): iguais ao E4b.
+- **(4)** pads reais do TS-1187A (x 13,6-20,6 e 51,4-58,4, y 4,75-9,25): 0,30 mm da luva, **0,17 mm do pad ao `+42`**, 0,23 mm do LED M10 à marca ENIG.
+- **(5) DRC: 0 erros e 0 avisos de posicionamento (231 ligações sem trilha), paridade 0.** Regerados: CPL e BOM provisórios, renders 3D (topo, fundo, 2 perspectivas), `liebling_v1.step`/`.glb`, `posicionamento_v1.svg`. Novo `pcb/check_folgas_v1.py` confere luva, flexão, canto do plugue, pads reais e serigrafia.
+
+## E4c — Perguntas para o design
+
+1. O **ESD (U6) a 15,6 mm** dos pads do plugue é aceitável para ficar ≥ 10 mm do canto de máxima tensão, ou prefere o ESD perto do conector e a tensão cuidada com o cobre sólido?
+2. O **flash a ≈ 10 mm do RP2350A** (antes ≈ 9) tem algum problema para a faixa de flexão ou só para o roteamento (E5)?
+3. Posso seguir para o roteamento quando o J pedir, com a V1 como está?
+
+**O roteamento só começa quando o J pedir.**

@@ -39,7 +39,7 @@ KDIR = os.path.join(HERE, "kicad")
 BUILD = os.path.join(HERE, "build")
 MODELOS = os.path.join(HERE, "modelos", "kicad")
 ENV = json.load(open(os.path.join(HERE, "..", "design", "pcb_envelope.json"), encoding="utf-8"))
-ART = json.load(open(os.path.join(HERE, "..", "design", "arte_d4.json"), encoding="utf-8"))
+ART = json.load(open(os.path.join(HERE, "..", "design", "arte_d5.json"), encoding="utf-8"))
 MM = pcbnew.ToMM
 
 # ------------------------------------------------------------------ design rules (JLCPCB 2 layers, 1.0 mm, ENIG)
@@ -230,13 +230,16 @@ def is_ceramic_or_xtal(ref):
 def fixed_obstacles(top, bot):
     top.mark(PLUG_KO)
     bot.mark(PLUG_KO)                                  # the plated holes and shell tabs come through
+    if CFG["name"] == "V1":                             # E4c: bottom parts >= 0.3 mm from the sleeve even in the worst case (+-0.55)
+        bot.mark((0, 0, SLEEVE_L + 0.55, H))
+        bot.mark((SLEEVE_R - 0.55, 0, W, H))
     for face in (top, bot):
         face.mark((0, 0, SLEEVE_L, sleeve_y()))        # foam sleeves (24 mm: y -1 to 23)
         face.mark((SLEEVE_R, 0, W, sleeve_y()))
     for k, v in ART["inked_bboxes"].items():            # silk texts and the two brands (exposed copper), top face
         top.mark((v[0], v[1], v[2], v[3]), 0.2)
     # the gold contour line of the art (0.22 wide, exposed copper) with a 0.3 clearance
-    gold = ART["variants"]["V1" if CFG["name"] == "V1" else "V2"]["gold_contour"]
+    gold = ART["gold_contour"] if "gold_contour" in ART else ART["variants"]["V1" if CFG["name"] == "V1" else "V2"]["gold_contour"]
     for (xa, ya), (xb, yb) in zip(gold[:-1], gold[1:]):
         top.mark((min(xa, xb) - 0.45, min(ya, yb) - 0.45, max(xa, xb) + 0.45, max(ya, yb) + 0.45)) if (xa == xb or ya == yb) else None
     if CFG["name"] != "V1":
@@ -333,13 +336,13 @@ def anchors():
     """Big parts: ref -> ('anchor', x, y, rot) or ('search', hint)."""
     ff = CFG["free_face"]
     if ff == "B":
-        a = {"U6": ("anchor", 43.9, 2.11, 0), "U3": ("anchor", 48.5, 2.11, 0)}
+        a = {"U6": ("anchor", 52.3, 3.0, 0), "U3": ("anchor", 52.3, 7.6, 0)}      # E4c: >= 10 mm from the plug's corner of maximum stress
     else:       # V2: the gold contour (0.55 mm from the edge) leaves no strip beside the plug: ESD and LDO are searched near it
         a = {"U6": ("goals", {"1": ("J1", "A6")}), "U3": ("goals", {"3": ("J1", "A4")})}
     if ff == "B":
-        u1 = U1_OVERRIDE or (17.6, 13.0, 180)
-        a.update({"U1": ("anchor", u1[0], u1[1], u1[2]), "U4": ("search", (30.0, 16.0)), "U5": ("search", (54.0, 16.0)),
-                  "U2": ("search", (27.0, 8.0))})
+        u1 = U1_OVERRIDE or (18.0, 13.0, 180)
+        a.update({"U1": ("anchor", u1[0], u1[1], u1[2]), "U4": ("search", (31.0, 16.5)), "U5": ("search", (54.0, 16.0)),
+                  "U2": ("search", (28.0, 16.0))})
     else:
         yb = H - 5.0
         a.update({"U1": ("search", (36.0, yb)), "U4": ("search", (20.0, yb)), "U5": ("search", (52.0, yb)),
@@ -384,7 +387,7 @@ def place_all():
 
     def place_big(ref):
         kind = an[ref]
-        nf = is_ceramic_or_xtal(ref)
+        nf = is_ceramic_or_xtal(ref) or (ref == "U2" and CFG["name"] == "V1")     # E4c: the flash leaves the flexion strip
         if kind[0] == "anchor":
             _, x, y, rot = kind
             face = ff
@@ -429,7 +432,7 @@ def place_all():
 
     u1_support = [r for r, e in EXPLICIT.items() if any(v[0] in ("U1", "Y1") for v in e.values())]
     if ff == "B":
-        for ref in ("U6", "U3", "U1", "U4", "U5", "U2", "Y1", "L1"):
+        for ref in ("U6", "U3", "U1", "U2", "U4", "U5", "Y1", "L1"):
             place_big(ref)
     else:      # V2: the RP2350A first, then everything that serves it, then the rest
         for ref in ("U1", "Y1", "L1"):
