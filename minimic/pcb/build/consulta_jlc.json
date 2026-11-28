@@ -9858,5 +9858,6410 @@
    ]
   }
  ],
- "tactile switch 5.1x5.1": []
+ "tactile switch 5.1x5.1": [],
+ "USB-C plug 1.6mm": [],
+ "TYPE-C-MBB008": [
+  {
+   "codigo": "C53432944",
+   "modelo": "TYPE-C-MBB008",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 245,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.5299
+    ],
+    [
+     10,
+     0.4183
+    ],
+    [
+     60,
+     0.3724
+    ],
+    [
+     120,
+     0.3134
+    ],
+    [
+     480,
+     0.2871
+    ],
+    [
+     1200,
+     0.2707
+    ]
+   ]
+  }
+ ],
+ "Type-C male sandwich": [],
+ "USB Type-C plug PCB board edge": [],
+ "Type-C 24P male 1.6": [
+  {
+   "codigo": "C283539",
+   "modelo": "TYPE-C-31-G-06",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 654,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7481
+    ],
+    [
+     10,
+     0.6053
+    ],
+    [
+     30,
+     0.5348
+    ],
+    [
+     100,
+     0.4643
+    ],
+    [
+     750,
+     0.4036
+    ],
+    [
+     1500,
+     0.3823
+    ]
+   ]
+  },
+  {
+   "codigo": "C530605",
+   "modelo": "TYPE-C-31-G-01",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 59,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4511
+    ],
+    [
+     10,
+     0.356
+    ],
+    [
+     30,
+     0.315
+    ],
+    [
+     100,
+     0.2543
+    ],
+    [
+     500,
+     0.2313
+    ],
+    [
+     1000,
+     0.2182
+    ]
+   ]
+  },
+  {
+   "codigo": "C530606",
+   "modelo": "TYPE-C-31-G-02",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 63,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4938
+    ],
+    [
+     10,
+     0.3872
+    ],
+    [
+     30,
+     0.3429
+    ],
+    [
+     100,
+     0.2855
+    ],
+    [
+     500,
+     0.2609
+    ],
+    [
+     1000,
+     0.2461
+    ]
+   ]
+  },
+  {
+   "codigo": "C530607",
+   "modelo": "TYPE-C-31-G-07",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 901,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0564
+    ],
+    [
+     10,
+     0.8793
+    ],
+    [
+     30,
+     0.7809
+    ],
+    [
+     100,
+     0.671
+    ],
+    [
+     500,
+     0.6217
+    ],
+    [
+     1000,
+     0.6004
+    ]
+   ]
+  },
+  {
+   "codigo": "C840338",
+   "modelo": "TYPE-C-31-G-03",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 1335,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.9318
+    ],
+    [
+     10,
+     0.7415
+    ],
+    [
+     30,
+     0.6464
+    ],
+    [
+     100,
+     0.5528
+    ],
+    [
+     500,
+     0.4954
+    ],
+    [
+     1000,
+     0.4676
+    ]
+   ]
+  },
+  {
+   "codigo": "C2909200",
+   "modelo": "TYPE-C-31-G-08",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 460,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0236
+    ],
+    [
+     10,
+     0.9236
+    ],
+    [
+     30,
+     0.8694
+    ],
+    [
+     100,
+     0.8071
+    ],
+    [
+     500,
+     0.7809
+    ],
+    [
+     1000,
+     0.7677
+    ]
+   ]
+  },
+  {
+   "codigo": "C5370429",
+   "modelo": "TYPE-C-31-G-09",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 290,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6004
+    ],
+    [
+     10,
+     0.484
+    ],
+    [
+     30,
+     0.4249
+    ],
+    [
+     300,
+     0.3675
+    ],
+    [
+     600,
+     0.333
+    ],
+    [
+     900,
+     0.315
+    ]
+   ]
+  },
+  {
+   "codigo": "C5370430",
+   "modelo": "TYPE-C-31-G-10",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 2663,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0384
+    ],
+    [
+     10,
+     0.8416
+    ],
+    [
+     30,
+     0.7448
+    ],
+    [
+     100,
+     0.6464
+    ],
+    [
+     500,
+     0.5889
+    ],
+    [
+     1000,
+     0.5578
+    ]
+   ]
+  },
+  {
+   "codigo": "C53207151",
+   "modelo": "TYPE-C-24P-GON",
+   "marca": "BXCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1347
+    ],
+    [
+     50,
+     0.1072
+    ],
+    [
+     120,
+     0.0934
+    ],
+    [
+     480,
+     0.0831
+    ],
+    [
+     2520,
+     0.0749
+    ],
+    [
+     4980,
+     0.0707
+    ]
+   ]
+  },
+  {
+   "codigo": "C42418805",
+   "modelo": "TYPE-C-GTJB-24P",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 179,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1925
+    ],
+    [
+     50,
+     0.1511
+    ],
+    [
+     120,
+     0.1334
+    ],
+    [
+     480,
+     0.1114
+    ],
+    [
+     2520,
+     0.1016
+    ],
+    [
+     4980,
+     0.0957
+    ]
+   ]
+  }
+ ],
+ "Type-C plug": [
+  {
+   "codigo": "C9900002422",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900008394",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TYPE-C-16P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900009530",
+   "modelo": "Type-c",
+   "marca": "JLCPCB Assembly",
+   "pacote": "Type-c-16P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900012652",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TYPE-C-SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900014403",
+   "modelo": "type-c",
+   "marca": "JLCPCB Assembly",
+   "pacote": "6P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0058
+    ],
+    [
+     200,
+     0.0021
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900016303",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TYPE-C16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900019089",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TYPE-C-16P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900023386",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "16PSMD Type",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900026090",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TH-TC-1674001A",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900049997",
+   "modelo": "TYPE-C",
+   "marca": "JLCPCB Assembly",
+   "pacote": "TYPE-C-SMD_16P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "USB Type-C male": [
+  {
+   "codigo": "C283539",
+   "modelo": "TYPE-C-31-G-06",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 654,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7481
+    ],
+    [
+     10,
+     0.6053
+    ],
+    [
+     30,
+     0.5348
+    ],
+    [
+     100,
+     0.4643
+    ],
+    [
+     750,
+     0.4036
+    ],
+    [
+     1500,
+     0.3823
+    ]
+   ]
+  },
+  {
+   "codigo": "C530605",
+   "modelo": "TYPE-C-31-G-01",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 59,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4511
+    ],
+    [
+     10,
+     0.356
+    ],
+    [
+     30,
+     0.315
+    ],
+    [
+     100,
+     0.2543
+    ],
+    [
+     500,
+     0.2313
+    ],
+    [
+     1000,
+     0.2182
+    ]
+   ]
+  },
+  {
+   "codigo": "C530606",
+   "modelo": "TYPE-C-31-G-02",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 63,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4938
+    ],
+    [
+     10,
+     0.3872
+    ],
+    [
+     30,
+     0.3429
+    ],
+    [
+     100,
+     0.2855
+    ],
+    [
+     500,
+     0.2609
+    ],
+    [
+     1000,
+     0.2461
+    ]
+   ]
+  },
+  {
+   "codigo": "C530607",
+   "modelo": "TYPE-C-31-G-07",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 901,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0564
+    ],
+    [
+     10,
+     0.8793
+    ],
+    [
+     30,
+     0.7809
+    ],
+    [
+     100,
+     0.671
+    ],
+    [
+     500,
+     0.6217
+    ],
+    [
+     1000,
+     0.6004
+    ]
+   ]
+  },
+  {
+   "codigo": "C840338",
+   "modelo": "TYPE-C-31-G-03",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 1335,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.9318
+    ],
+    [
+     10,
+     0.7415
+    ],
+    [
+     30,
+     0.6464
+    ],
+    [
+     100,
+     0.5528
+    ],
+    [
+     500,
+     0.4954
+    ],
+    [
+     1000,
+     0.4676
+    ]
+   ]
+  },
+  {
+   "codigo": "C2909200",
+   "modelo": "TYPE-C-31-G-08",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 460,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0236
+    ],
+    [
+     10,
+     0.9236
+    ],
+    [
+     30,
+     0.8694
+    ],
+    [
+     100,
+     0.8071
+    ],
+    [
+     500,
+     0.7809
+    ],
+    [
+     1000,
+     0.7677
+    ]
+   ]
+  },
+  {
+   "codigo": "C5370429",
+   "modelo": "TYPE-C-31-G-09",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 290,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6004
+    ],
+    [
+     10,
+     0.484
+    ],
+    [
+     30,
+     0.4249
+    ],
+    [
+     300,
+     0.3675
+    ],
+    [
+     600,
+     0.333
+    ],
+    [
+     900,
+     0.315
+    ]
+   ]
+  },
+  {
+   "codigo": "C5370430",
+   "modelo": "TYPE-C-31-G-10",
+   "marca": "Korean Hroparts Elec",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 2663,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0384
+    ],
+    [
+     10,
+     0.8416
+    ],
+    [
+     30,
+     0.7448
+    ],
+    [
+     100,
+     0.6464
+    ],
+    [
+     500,
+     0.5889
+    ],
+    [
+     1000,
+     0.5578
+    ]
+   ]
+  },
+  {
+   "codigo": "C53207151",
+   "modelo": "TYPE-C-24P-GON",
+   "marca": "BXCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1347
+    ],
+    [
+     50,
+     0.1072
+    ],
+    [
+     120,
+     0.0934
+    ],
+    [
+     480,
+     0.0831
+    ],
+    [
+     2520,
+     0.0749
+    ],
+    [
+     4980,
+     0.0707
+    ]
+   ]
+  },
+  {
+   "codigo": "C42418805",
+   "modelo": "TYPE-C-GTJB-24P",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 179,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1925
+    ],
+    [
+     50,
+     0.1511
+    ],
+    [
+     120,
+     0.1334
+    ],
+    [
+     480,
+     0.1114
+    ],
+    [
+     2520,
+     0.1016
+    ],
+    [
+     4980,
+     0.0957
+    ]
+   ]
+  }
+ ],
+ "TYPE-C-MAB169": [
+  {
+   "codigo": "C53432943",
+   "modelo": "TYPE-C-MAB169",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 155,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3631
+    ],
+    [
+     50,
+     0.2868
+    ],
+    [
+     120,
+     0.254
+    ],
+    [
+     480,
+     0.2133
+    ],
+    [
+     2400,
+     0.1951
+    ],
+    [
+     4800,
+     0.1841
+    ]
+   ]
+  }
+ ],
+ "USB-C male 16P": [
+  {
+   "codigo": "C5309714",
+   "modelo": "16PS-JED",
+   "marca": "JST",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6447
+    ],
+    [
+     10,
+     0.5217
+    ],
+    [
+     30,
+     0.4593
+    ],
+    [
+     100,
+     0.3987
+    ],
+    [
+     500,
+     0.3626
+    ],
+    [
+     1000,
+     0.3429
+    ]
+   ]
+  },
+  {
+   "codigo": "C5885030",
+   "modelo": "2ESDV-16P",
+   "marca": "Dinkle",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     5.6773
+    ],
+    [
+     10,
+     5.6773
+    ],
+    [
+     12,
+     5.6773
+    ],
+    [
+     200,
+     2.2654
+    ],
+    [
+     500,
+     2.1899
+    ],
+    [
+     1000,
+     2.1522
+    ]
+   ]
+  },
+  {
+   "codigo": "C6053433",
+   "modelo": "2ESDP-16P",
+   "marca": "Dinkle",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     7.4374
+    ],
+    [
+     10,
+     7.4374
+    ],
+    [
+     12,
+     7.4374
+    ],
+    [
+     200,
+     2.9675
+    ],
+    [
+     400,
+     2.869
+    ],
+    [
+     1000,
+     2.8198
+    ]
+   ]
+  },
+  {
+   "codigo": "C5366969",
+   "modelo": "JH2810P-16P",
+   "marca": "Cixi Kefa Elec",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 8,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.9773
+    ],
+    [
+     10,
+     2.9773
+    ],
+    [
+     30,
+     2.9773
+    ],
+    [
+     100,
+     2.9773
+    ],
+    [
+     500,
+     2.9773
+    ],
+    [
+     1000,
+     2.9773
+    ]
+   ]
+  },
+  {
+   "codigo": "C5367011",
+   "modelo": "JH2812P-16P",
+   "marca": "Cixi Kefa Elec",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 8,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.9773
+    ],
+    [
+     10,
+     2.9773
+    ],
+    [
+     30,
+     2.9773
+    ],
+    [
+     100,
+     2.9773
+    ],
+    [
+     500,
+     2.9773
+    ],
+    [
+     1000,
+     2.9773
+    ]
+   ]
+  },
+  {
+   "codigo": "C5367033",
+   "modelo": "JH2813P-16P",
+   "marca": "Cixi Kefa Elec",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.0577
+    ],
+    [
+     10,
+     3.0577
+    ],
+    [
+     30,
+     3.0577
+    ],
+    [
+     100,
+     3.0577
+    ],
+    [
+     500,
+     3.0577
+    ],
+    [
+     1000,
+     3.0577
+    ]
+   ]
+  },
+  {
+   "codigo": "C5367047",
+   "modelo": "JH2811P-16P",
+   "marca": "Cixi Kefa Elec",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 6,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.4546
+    ],
+    [
+     10,
+     3.4546
+    ],
+    [
+     30,
+     3.4546
+    ],
+    [
+     100,
+     3.4546
+    ],
+    [
+     500,
+     3.4546
+    ],
+    [
+     1000,
+     3.4546
+    ]
+   ]
+  },
+  {
+   "codigo": "C5496213",
+   "modelo": "2ESDVM-16P",
+   "marca": "Dinkle",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     7.777
+    ],
+    [
+     10,
+     7.777
+    ],
+    [
+     12,
+     7.777
+    ],
+    [
+     200,
+     3.1036
+    ],
+    [
+     500,
+     3.0003
+    ],
+    [
+     1000,
+     2.9478
+    ]
+   ]
+  },
+  {
+   "codigo": "C55129972",
+   "modelo": "WF-1D200H16P",
+   "marca": "BXCONN",
+   "pacote": "P=2mm",
+   "classe": "Extended",
+   "estoque": 180,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0681
+    ],
+    [
+     100,
+     0.0542
+    ],
+    [
+     300,
+     0.0473
+    ],
+    [
+     1000,
+     0.042
+    ],
+    [
+     5000,
+     0.0379
+    ],
+    [
+     10000,
+     0.0358
+    ]
+   ]
+  },
+  {
+   "codigo": "C55130354",
+   "modelo": "WF-1H200A16P",
+   "marca": "BXCONN",
+   "pacote": "P=2mm",
+   "classe": "Extended",
+   "estoque": 100,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0606
+    ],
+    [
+     100,
+     0.0481
+    ],
+    [
+     300,
+     0.0419
+    ],
+    [
+     1000,
+     0.0373
+    ],
+    [
+     5000,
+     0.0337
+    ],
+    [
+     10000,
+     0.0317
+    ]
+   ]
+  }
+ ],
+ "Type-C connector plug 4 legs THT": [],
+ "USB-C male solder PCB": [],
+ "USB4155": [
+  {
+   "codigo": "C5183853",
+   "modelo": "USB4155-03-C",
+   "marca": "Global Connector Technology",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 165,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.0554
+    ],
+    [
+     10,
+     1.7077
+    ],
+    [
+     30,
+     1.4911
+    ],
+    [
+     100,
+     1.268
+    ],
+    [
+     500,
+     1.268
+    ],
+    [
+     1000,
+     1.268
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900091502",
+   "modelo": "USB4155-03-C_REVA",
+   "marca": "JLCPCB Assembly",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "UP32-C-H-G": [
+  {
+   "codigo": "C9900336629",
+   "modelo": "UP32-C-H-G-SMT-3-P24-TR",
+   "marca": "JLCPCB Assembly",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "A-USBC-32M1": [
+  {
+   "codigo": "C20642710",
+   "modelo": "A-USBC-32M1-EG-KST01",
+   "marca": "Assmann WSW Components",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.4961
+    ],
+    [
+     10,
+     1.4961
+    ],
+    [
+     12,
+     1.4961
+    ],
+    [
+     200,
+     0.5971
+    ],
+    [
+     500,
+     0.5775
+    ],
+    [
+     1000,
+     0.5676
+    ]
+   ]
+  },
+  {
+   "codigo": "C21375544",
+   "modelo": "A-USBC-32M1-EA-GRR01",
+   "marca": "Assmann WSW Components",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.2533
+    ],
+    [
+     10,
+     1.2533
+    ],
+    [
+     12,
+     1.2533
+    ],
+    [
+     200,
+     0.5004
+    ],
+    [
+     500,
+     0.484
+    ],
+    [
+     1500,
+     0.4758
+    ]
+   ]
+  }
+ ],
+ "TYPE-C-MBB": [
+  {
+   "codigo": "C53432944",
+   "modelo": "TYPE-C-MBB008",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 245,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.5299
+    ],
+    [
+     10,
+     0.4183
+    ],
+    [
+     60,
+     0.3724
+    ],
+    [
+     120,
+     0.3134
+    ],
+    [
+     480,
+     0.2871
+    ],
+    [
+     1200,
+     0.2707
+    ]
+   ]
+  }
+ ],
+ "TYPE-C-MAB": [
+  {
+   "codigo": "C53432943",
+   "modelo": "TYPE-C-MAB169",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 155,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3631
+    ],
+    [
+     50,
+     0.2868
+    ],
+    [
+     120,
+     0.254
+    ],
+    [
+     480,
+     0.2133
+    ],
+    [
+     2400,
+     0.1951
+    ],
+    [
+     4800,
+     0.1841
+    ]
+   ]
+  }
+ ],
+ "Type-C-M": [
+  {
+   "codigo": "C9900312635",
+   "modelo": "TYPE-C-M",
+   "marca": "JLCPCB Assembly",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C53432943",
+   "modelo": "TYPE-C-MAB169",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 155,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3631
+    ],
+    [
+     50,
+     0.2868
+    ],
+    [
+     120,
+     0.254
+    ],
+    [
+     480,
+     0.2133
+    ],
+    [
+     2400,
+     0.1951
+    ],
+    [
+     4800,
+     0.1841
+    ]
+   ]
+  },
+  {
+   "codigo": "C53432944",
+   "modelo": "TYPE-C-MBB008",
+   "marca": "JXTCONN",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 245,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.5299
+    ],
+    [
+     10,
+     0.4183
+    ],
+    [
+     60,
+     0.3724
+    ],
+    [
+     120,
+     0.3134
+    ],
+    [
+     480,
+     0.2871
+    ],
+    [
+     1200,
+     0.2707
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077666",
+   "modelo": "BX-TYPE-C-MWT6P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 1699,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1329
+    ],
+    [
+     50,
+     0.1114
+    ],
+    [
+     150,
+     0.1022
+    ],
+    [
+     1000,
+     0.0908
+    ],
+    [
+     2000,
+     0.0857
+    ],
+    [
+     5000,
+     0.0826
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077639",
+   "modelo": "BX-TYPE-C-MCB16P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 1678,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2733
+    ],
+    [
+     50,
+     0.2292
+    ],
+    [
+     150,
+     0.2103
+    ],
+    [
+     1500,
+     0.1867
+    ],
+    [
+     3000,
+     0.1762
+    ],
+    [
+     4500,
+     0.1699
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077640",
+   "modelo": "BX-TYPE-C-MWT24P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 2714,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4807
+    ],
+    [
+     10,
+     0.4101
+    ],
+    [
+     30,
+     0.3757
+    ],
+    [
+     100,
+     0.3412
+    ],
+    [
+     500,
+     0.3216
+    ],
+    [
+     1000,
+     0.3101
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077641",
+   "modelo": "BX-TYPE-C-MLT26P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 395,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.8826
+    ],
+    [
+     10,
+     0.7677
+    ],
+    [
+     30,
+     0.7038
+    ],
+    [
+     100,
+     0.6332
+    ],
+    [
+     400,
+     0.6004
+    ],
+    [
+     800,
+     0.5873
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077642",
+   "modelo": "BX-TYPE-C-MWT16P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 755,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3347
+    ],
+    [
+     10,
+     0.2806
+    ],
+    [
+     30,
+     0.2576
+    ],
+    [
+     100,
+     0.2281
+    ],
+    [
+     500,
+     0.2166
+    ],
+    [
+     800,
+     0.2084
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077643",
+   "modelo": "BX-TYPE-C-MWC16P",
+   "marca": "Bossie",
+   "pacote": "Push-Pull",
+   "classe": "Extended",
+   "estoque": 955,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7989
+    ],
+    [
+     10,
+     0.6841
+    ],
+    [
+     30,
+     0.6267
+    ],
+    [
+     100,
+     0.5693
+    ],
+    [
+     500,
+     0.5348
+    ],
+    [
+     1000,
+     0.5168
+    ]
+   ]
+  },
+  {
+   "codigo": "C18077644",
+   "modelo": "BX-TYPE-C-MLT24P",
+   "marca": "Bossie",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 474,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.5086
+    ],
+    [
+     10,
+     0.4692
+    ],
+    [
+     30,
+     0.4495
+    ],
+    [
+     100,
+     0.4315
+    ],
+    [
+     450,
+     0.42
+    ],
+    [
+     900,
+     0.4134
+    ]
+   ]
+  }
+ ],
+ "C6332284": [
+  {
+   "codigo": "C6332284",
+   "modelo": "TC-004",
+   "marca": "Hanbo Electronic",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.8005
+    ],
+    [
+     10,
+     0.6447
+    ],
+    [
+     30,
+     0.5676
+    ],
+    [
+     100,
+     0.4889
+    ],
+    [
+     500,
+     0.4429
+    ],
+    [
+     1000,
+     0.42
+    ]
+   ]
+  }
+ ],
+ "C2840398": [
+  {
+   "codigo": "C2840398",
+   "modelo": "TYPEC-952-ACP24",
+   "marca": "XUNPU",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 951,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7973
+    ],
+    [
+     10,
+     0.6562
+    ],
+    [
+     30,
+     0.5857
+    ],
+    [
+     100,
+     0.5151
+    ],
+    [
+     400,
+     0.4364
+    ],
+    [
+     800,
+     0.4151
+    ]
+   ]
+  }
+ ],
+ "C2689739": [
+  {
+   "codigo": "C2689739",
+   "modelo": "U263-241N-4BVC04",
+   "marca": "XKB Connection",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 89,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7185
+    ],
+    [
+     10,
+     0.5906
+    ],
+    [
+     30,
+     0.5266
+    ],
+    [
+     100,
+     0.4643
+    ],
+    [
+     500,
+     0.3806
+    ],
+    [
+     1200,
+     0.3609
+    ]
+   ]
+  }
+ ],
+ "C5307768": [],
+ "C2895018": [
+  {
+   "codigo": "C2895018",
+   "modelo": "TYPEC-955-ARP24",
+   "marca": "XUNPU",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 1765,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7513
+    ],
+    [
+     10,
+     0.6217
+    ],
+    [
+     30,
+     0.5578
+    ],
+    [
+     100,
+     0.438
+    ],
+    [
+     500,
+     0.4003
+    ],
+    [
+     1000,
+     0.3806
+    ]
+   ]
+  }
+ ],
+ "rubber bumper": [],
+ "foam gasket": [],
+ "silicone pad": [
+  {
+   "codigo": "C54831155",
+   "modelo": "RL-004DQ",
+   "marca": "RELIFE",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 10,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     15.093
+    ]
+   ]
+  },
+  {
+   "codigo": "C51889738",
+   "modelo": "GJD-1600*500*3mm",
+   "marca": "Production Auxiliary Materials",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     16.402
+    ]
+   ]
+  },
+  {
+   "codigo": "C51892176",
+   "modelo": "GJD-1m*1m*0.3mm",
+   "marca": "Production Auxiliary Materials",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     9.6388
+    ]
+   ]
+  },
+  {
+   "codigo": "C52160866",
+   "modelo": "120*160cm",
+   "marca": "Domestic LC MRO",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     12.9638
+    ]
+   ]
+  },
+  {
+   "codigo": "C56463450",
+   "modelo": "GJB-150*70*0.05cm",
+   "marca": "VRK",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     11.3628
+    ]
+   ]
+  }
+ ],
+ "ULN2003A": [
+  {
+   "codigo": "C7512",
+   "modelo": "ULN2003ADR",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Basic",
+   "estoque": 382252,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1447
+    ],
+    [
+     50,
+     0.1103
+    ],
+    [
+     150,
+     0.0934
+    ],
+    [
+     500,
+     0.0783
+    ],
+    [
+     2500,
+     0.0742
+    ],
+    [
+     5000,
+     0.0717
+    ]
+   ]
+  },
+  {
+   "codigo": "C73285",
+   "modelo": "ULN2003L-D16-T",
+   "marca": "UTC(Unisonic Tech)",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 1012,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2781
+    ],
+    [
+     50,
+     0.2263
+    ],
+    [
+     150,
+     0.2058
+    ],
+    [
+     500,
+     0.1801
+    ],
+    [
+     2000,
+     0.1686
+    ],
+    [
+     5000,
+     0.1618
+    ]
+   ]
+  },
+  {
+   "codigo": "C90448",
+   "modelo": "ULN2003AN",
+   "marca": "Texas Instruments",
+   "pacote": "PDIP-16",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6759
+    ],
+    [
+     10,
+     0.5561
+    ],
+    [
+     25,
+     0.4643
+    ],
+    [
+     100,
+     0.4052
+    ],
+    [
+     500,
+     0.3708
+    ],
+    [
+     1000,
+     0.3511
+    ]
+   ]
+  },
+  {
+   "codigo": "C90838",
+   "modelo": "ULN2003AIN",
+   "marca": "Texas Instruments",
+   "pacote": "PDIP-16",
+   "classe": "Extended",
+   "estoque": 2,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0958
+    ],
+    [
+     10,
+     0.9186
+    ],
+    [
+     25,
+     0.8005
+    ],
+    [
+     100,
+     0.712
+    ],
+    [
+     500,
+     0.6595
+    ],
+    [
+     1000,
+     0.6332
+    ]
+   ]
+  },
+  {
+   "codigo": "C93000",
+   "modelo": "ULN2003A",
+   "marca": "STMicroelectronics",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 866,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.461
+    ],
+    [
+     10,
+     0.3773
+    ],
+    [
+     30,
+     0.3134
+    ],
+    [
+     100,
+     0.2691
+    ],
+    [
+     500,
+     0.2494
+    ],
+    [
+     1000,
+     0.2363
+    ]
+   ]
+  },
+  {
+   "codigo": "C94832",
+   "modelo": "ULN2003AIDR",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 51643,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2727
+    ],
+    [
+     50,
+     0.2128
+    ],
+    [
+     150,
+     0.1871
+    ],
+    [
+     500,
+     0.1551
+    ],
+    [
+     2500,
+     0.1408
+    ],
+    [
+     5000,
+     0.1323
+    ]
+   ]
+  },
+  {
+   "codigo": "C96639",
+   "modelo": "ULN2003ADR2G",
+   "marca": "onsemi",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 9878,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2661
+    ],
+    [
+     50,
+     0.2102
+    ],
+    [
+     150,
+     0.1861
+    ],
+    [
+     500,
+     0.1393
+    ],
+    [
+     2500,
+     0.1259
+    ],
+    [
+     5000,
+     0.118
+    ]
+   ]
+  },
+  {
+   "codigo": "C112203",
+   "modelo": "ULN2003A-DIP16",
+   "marca": "Mixic",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 89,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1834
+    ],
+    [
+     50,
+     0.1308
+    ],
+    [
+     150,
+     0.1167
+    ],
+    [
+     500,
+     0.099
+    ],
+    [
+     2500,
+     0.0911
+    ],
+    [
+     5000,
+     0.0863
+    ]
+   ]
+  },
+  {
+   "codigo": "C126289",
+   "modelo": "ULN2003APWR",
+   "marca": "Texas Instruments",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 3382,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3101
+    ],
+    [
+     50,
+     0.2413
+    ],
+    [
+     150,
+     0.212
+    ],
+    [
+     500,
+     0.1753
+    ],
+    [
+     2000,
+     0.159
+    ],
+    [
+     4000,
+     0.1492
+    ]
+   ]
+  },
+  {
+   "codigo": "C141782",
+   "modelo": "ULN2003AIPWR",
+   "marca": "Texas Instruments",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 4181,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4256
+    ],
+    [
+     50,
+     0.3421
+    ],
+    [
+     150,
+     0.3065
+    ],
+    [
+     500,
+     0.2428
+    ],
+    [
+     2000,
+     0.223
+    ],
+    [
+     4000,
+     0.211
+    ]
+   ]
+  }
+ ],
+ "RP2350A": [
+  {
+   "codigo": "C42411118",
+   "modelo": "RP2350A",
+   "marca": "Raspberry Pi",
+   "pacote": "QFN-60-EP(7x7)",
+   "classe": "Extended",
+   "estoque": 5652,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.3123
+    ],
+    [
+     10,
+     1.2369
+    ],
+    [
+     30,
+     1.1893
+    ],
+    [
+     100,
+     1.1663
+    ],
+    [
+     500,
+     1.1434
+    ],
+    [
+     1000,
+     1.1335
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900206085",
+   "modelo": "RP2350A-A4",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60-EP(7x7)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900290252",
+   "modelo": "RP2350A-CT",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60(7x7)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900136558",
+   "modelo": "RP2350A vA2",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60_7x7mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.1817
+    ],
+    [
+     100,
+     1.8044
+    ]
+   ]
+  }
+ ],
+ "RP2350": [
+  {
+   "codigo": "C42411118",
+   "modelo": "RP2350A",
+   "marca": "Raspberry Pi",
+   "pacote": "QFN-60-EP(7x7)",
+   "classe": "Extended",
+   "estoque": 5652,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.3123
+    ],
+    [
+     10,
+     1.2369
+    ],
+    [
+     30,
+     1.1893
+    ],
+    [
+     100,
+     1.1663
+    ],
+    [
+     500,
+     1.1434
+    ],
+    [
+     1000,
+     1.1335
+    ]
+   ]
+  },
+  {
+   "codigo": "C42415655",
+   "modelo": "RP2350B",
+   "marca": "Raspberry Pi",
+   "pacote": "QFN-80-EP(10x10)",
+   "classe": "Extended",
+   "estoque": 7710,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.2828
+    ],
+    [
+     10,
+     1.1942
+    ],
+    [
+     30,
+     1.1368
+    ],
+    [
+     100,
+     1.1303
+    ],
+    [
+     500,
+     1.104
+    ],
+    [
+     1000,
+     1.0925
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900206085",
+   "modelo": "RP2350A-A4",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60-EP(7x7)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900208890",
+   "modelo": "RP2350B A4",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-80-EP(10x10)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900290252",
+   "modelo": "RP2350A-CT",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60(7x7)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900136556",
+   "modelo": "RP2350B vA2",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-80_10x10mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.2145
+    ],
+    [
+     100,
+     1.8044
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900136558",
+   "modelo": "RP2350A vA2",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QFN-60_7x7mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.1817
+    ],
+    [
+     100,
+     1.8044
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900174306",
+   "modelo": "RP2350-Tiny",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LCC-23_18x23.5mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900174315",
+   "modelo": "RP2350-Zero",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LCC-23_18x23.5mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900214320",
+   "modelo": "SRP2350F4R40SH",
+   "marca": "JLCPCB Assembly",
+   "pacote": "SMD",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "W25Q16JV": [
+  {
+   "codigo": "C377853",
+   "modelo": "W25Q16JVZPIQ",
+   "marca": "Winbond Elec",
+   "pacote": "WSON-8(5x6)",
+   "classe": "Extended",
+   "estoque": 1,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1909
+    ],
+    [
+     10,
+     1.0286
+    ],
+    [
+     30,
+     0.9465
+    ],
+    [
+     100,
+     0.8662
+    ],
+    [
+     500,
+     0.8186
+    ],
+    [
+     1000,
+     0.7923
+    ]
+   ]
+  },
+  {
+   "codigo": "C2456208",
+   "modelo": "W25Q16JVZPIQ",
+   "marca": "Winbond Elec",
+   "pacote": "WSON-8-EP(5x6)",
+   "classe": "Extended",
+   "estoque": 7235,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.9275
+    ],
+    [
+     10,
+     1.6732
+    ],
+    [
+     30,
+     1.5321
+    ],
+    [
+     100,
+     1.3747
+    ],
+    [
+     500,
+     1.3041
+    ],
+    [
+     1000,
+     1.2713
+    ]
+   ]
+  },
+  {
+   "codigo": "C2456211",
+   "modelo": "W25Q16JVSNIQ",
+   "marca": "Winbond Elec",
+   "pacote": "SOIC-8",
+   "classe": "Extended",
+   "estoque": 20354,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1188
+    ],
+    [
+     10,
+     0.9695
+    ],
+    [
+     30,
+     0.8284
+    ],
+    [
+     100,
+     0.7234
+    ],
+    [
+     500,
+     0.6792
+    ],
+    [
+     1000,
+     0.6578
+    ]
+   ]
+  },
+  {
+   "codigo": "C6326900",
+   "modelo": "W25Q16JVSNIM",
+   "marca": "Winbond Elec",
+   "pacote": "SOIC-8",
+   "classe": "Extended",
+   "estoque": 5609,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.4009
+    ],
+    [
+     10,
+     1.1467
+    ],
+    [
+     30,
+     1.0072
+    ],
+    [
+     100,
+     0.8498
+    ],
+    [
+     500,
+     0.7809
+    ],
+    [
+     1000,
+     0.7481
+    ]
+   ]
+  },
+  {
+   "codigo": "C82317",
+   "modelo": "W25Q16JVSSIQ",
+   "marca": "Winbond Elec",
+   "pacote": "SOIC-8-208mil",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.232
+    ],
+    [
+     10,
+     1.04
+    ],
+    [
+     30,
+     0.9351
+    ],
+    [
+     90,
+     0.8153
+    ],
+    [
+     540,
+     0.7628
+    ],
+    [
+     990,
+     0.7382
+    ]
+   ]
+  },
+  {
+   "codigo": "C115407",
+   "modelo": "W25Q16JVSNIQ",
+   "marca": "Winbond Elec",
+   "pacote": "SOIC-8",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1975
+    ],
+    [
+     10,
+     1.0023
+    ],
+    [
+     30,
+     0.8957
+    ],
+    [
+     100,
+     0.7349
+    ],
+    [
+     500,
+     0.6808
+    ],
+    [
+     1000,
+     0.6562
+    ]
+   ]
+  },
+  {
+   "codigo": "C131025",
+   "modelo": "W25Q16JVSSIQ",
+   "marca": "Winbond Elec",
+   "pacote": "SOIC-8-208mil",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.209
+    ],
+    [
+     50,
+     1.063
+    ],
+    [
+     150,
+     0.9252
+    ],
+    [
+     500,
+     0.8219
+    ],
+    [
+     2000,
+     0.7038
+    ],
+    [
+     4000,
+     0.6824
+    ]
+   ]
+  },
+  {
+   "codigo": "C2456219",
+   "modelo": "W25Q16JVXGIQ TR",
+   "marca": "Winbond Elec",
+   "pacote": "SON-8-EP(4x4)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.543
+    ],
+    [
+     10,
+     0.543
+    ],
+    [
+     12,
+     0.543
+    ],
+    [
+     200,
+     0.2117
+    ],
+    [
+     500,
+     0.2035
+    ],
+    [
+     1000,
+     0.2002
+    ]
+   ]
+  },
+  {
+   "codigo": "C2843335",
+   "modelo": "W25Q16JVUXIQ",
+   "marca": "Winbond Elec",
+   "pacote": "USON-8-EP(2x3)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.5764
+    ],
+    [
+     10,
+     1.3173
+    ],
+    [
+     30,
+     1.1745
+    ],
+    [
+     100,
+     1.0138
+    ],
+    [
+     500,
+     0.8694
+    ],
+    [
+     1000,
+     0.8366
+    ]
+   ]
+  },
+  {
+   "codigo": "C5830878",
+   "modelo": "W25Q16JVUUIM TR",
+   "marca": "Winbond Elec",
+   "pacote": "USON-8(3x4)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1893
+    ],
+    [
+     10,
+     1.1893
+    ],
+    [
+     12,
+     1.1893
+    ],
+    [
+     200,
+     0.4758
+    ],
+    [
+     500,
+     0.4593
+    ],
+    [
+     1000,
+     0.4511
+    ]
+   ]
+  }
+ ],
+ "0805 yellow green LED": [
+  {
+   "codigo": "C28105",
+   "modelo": "Light emitting diode (LED)（Green-yellow）",
+   "marca": "Hubei KENTO Elec",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0098
+    ],
+    [
+     500,
+     0.0076
+    ],
+    [
+     1500,
+     0.0072
+    ],
+    [
+     5000,
+     0.0068
+    ],
+    [
+     25000,
+     0.0067
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900270145",
+   "modelo": "LED GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900337225",
+   "modelo": "LED0805-YELLOW",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900217609",
+   "modelo": "BACK_YELLOW_LED",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900337224",
+   "modelo": "LED0805-GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900149613",
+   "modelo": "0805GREEN_ATA",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900031477",
+   "modelo": "Yellow",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-1206",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900035250",
+   "modelo": "Yellow",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900037482",
+   "modelo": "Green",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900041073",
+   "modelo": "yellow",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "0805 blue LED": [
+  {
+   "codigo": "C9900256824",
+   "modelo": "BLUE_LED",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900037484",
+   "modelo": "Blue",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900045252",
+   "modelo": "Blue",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900196262",
+   "modelo": "BLUE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-SMD_3P-L3.5-W3.5-R-RD_XHP35-H0",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900337229",
+   "modelo": "LED0805-BLUE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900319156",
+   "modelo": "LED0805-RD BLUE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900029560",
+   "modelo": "0805QFBC/8Ice Blue",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900199261",
+   "modelo": "ET-0805Q1BC-3A-L ICE BLUE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900236441",
+   "modelo": "AS-0805SUBC-8H200805BLUEGL",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C2874874",
+   "modelo": "F8BLUE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "LED-TH-2_D9.2-P2.54",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0002
+    ]
+   ]
+  }
+ ],
+ "0603 green LED": [
+  {
+   "codigo": "C9900138598",
+   "modelo": "GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900150075",
+   "modelo": "led Green",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900176339",
+   "modelo": "led green",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900197274",
+   "modelo": "LED-green",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900223476",
+   "modelo": "LED GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900244424",
+   "modelo": "LED_GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900300025",
+   "modelo": "LED-GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900305055",
+   "modelo": "LED_GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900309595",
+   "modelo": "LED/GREEN",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900188995",
+   "modelo": "C965806_Green",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "0603 white LED": [
+  {
+   "codigo": "C9900115266",
+   "modelo": "WHITE",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C113679",
+   "modelo": "0603White light",
+   "marca": "Made in China",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0092
+    ],
+    [
+     500,
+     0.0072
+    ],
+    [
+     1500,
+     0.0068
+    ],
+    [
+     5000,
+     0.0064
+    ],
+    [
+     25000,
+     0.0063
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900194376",
+   "modelo": "LED White",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900209425",
+   "modelo": "LED0603whiteET",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900249033",
+   "modelo": "LED_0603_white",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900249034",
+   "modelo": "LED_0603_white",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900301330",
+   "modelo": "White_0603UWWD",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900005808",
+   "modelo": "White SMDLED-0603",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900313320",
+   "modelo": "SMY-LED-White-CGL",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900040242",
+   "modelo": "765-1600MDC-White",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "MBI5024": [
+  {
+   "codigo": "C50307",
+   "modelo": "MBI5024GF-D",
+   "marca": "MBI",
+   "pacote": "SOP-24-6mm",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.4714
+    ],
+    [
+     10,
+     1.273
+    ],
+    [
+     30,
+     1.1745
+    ],
+    [
+     100,
+     1.0778
+    ],
+    [
+     500,
+     1.0187
+    ],
+    [
+     1000,
+     0.9875
+    ],
+    [
+     2000,
+     0.981
+    ],
+    [
+     4000,
+     0.9761
+    ]
+   ]
+  },
+  {
+   "codigo": "C131373",
+   "modelo": "MBI5024GP-D",
+   "marca": "MBI",
+   "pacote": "SSOP-24",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6956
+    ],
+    [
+     10,
+     0.5742
+    ],
+    [
+     30,
+     0.5233
+    ],
+    [
+     100,
+     0.4577
+    ],
+    [
+     500,
+     0.4577
+    ],
+    [
+     1000,
+     0.4577
+    ]
+   ]
+  },
+  {
+   "codigo": "C42422039",
+   "modelo": "MBI5024GP-TD",
+   "marca": "TDSEMIC",
+   "pacote": "SSOP-24",
+   "classe": "Extended",
+   "estoque": 2127,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.771
+    ],
+    [
+     10,
+     0.6185
+    ],
+    [
+     30,
+     0.543
+    ],
+    [
+     100,
+     0.4676
+    ],
+    [
+     500,
+     0.4233
+    ],
+    [
+     1000,
+     0.4003
+    ]
+   ]
+  }
+ ],
+ "TLC5926": [
+  {
+   "codigo": "C2653374",
+   "modelo": "TLC5926IDWR",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-24-300mil",
+   "classe": "Extended",
+   "estoque": 1,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.3671
+    ],
+    [
+     10,
+     2.3179
+    ],
+    [
+     30,
+     2.2851
+    ],
+    [
+     100,
+     2.2539
+    ],
+    [
+     102,
+     2.2539
+    ],
+    [
+     104,
+     2.2539
+    ]
+   ]
+  },
+  {
+   "codigo": "C181595",
+   "modelo": "TLC5926IDBQR",
+   "marca": "Texas Instruments",
+   "pacote": "SSOP-24-150mil",
+   "classe": "Extended",
+   "estoque": 2391,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.4075
+    ],
+    [
+     10,
+     1.2516
+    ],
+    [
+     30,
+     1.1417
+    ],
+    [
+     100,
+     1.0417
+    ],
+    [
+     500,
+     0.9957
+    ],
+    [
+     1000,
+     0.9777
+    ]
+   ]
+  },
+  {
+   "codigo": "C527434",
+   "modelo": "TLC5926IPWPR",
+   "marca": "Texas Instruments",
+   "pacote": "HTSSOP-24-EP",
+   "classe": "Extended",
+   "estoque": 400,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.6623
+    ],
+    [
+     10,
+     2.3556
+    ],
+    [
+     30,
+     2.1637
+    ],
+    [
+     100,
+     1.9668
+    ],
+    [
+     500,
+     1.8783
+    ],
+    [
+     1000,
+     1.8405
+    ]
+   ]
+  },
+  {
+   "codigo": "C2864236",
+   "modelo": "TLC5926QPWPRQ1",
+   "marca": "Texas Instruments",
+   "pacote": "HTSSOP-24-EP",
+   "classe": "Extended",
+   "estoque": 13,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     6.2761
+    ],
+    [
+     10,
+     5.4083
+    ],
+    [
+     30,
+     4.8916
+    ],
+    [
+     100,
+     4.37
+    ],
+    [
+     500,
+     4.1288
+    ],
+    [
+     1000,
+     4.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C2678972",
+   "modelo": "TLC5926IPWPRG4",
+   "marca": "Texas Instruments",
+   "pacote": "HTSSOP-24-EP",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1106
+    ],
+    [
+     10,
+     1.1106
+    ],
+    [
+     12,
+     1.1106
+    ],
+    [
+     200,
+     0.4298
+    ],
+    [
+     500,
+     0.4151
+    ],
+    [
+     1000,
+     0.4085
+    ]
+   ]
+  }
+ ],
+ "TLC5916": [
+  {
+   "codigo": "C133955",
+   "modelo": "TLC5916IN",
+   "marca": "Texas Instruments",
+   "pacote": "PDIP-16",
+   "classe": "Extended",
+   "estoque": 1,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.4448
+    ],
+    [
+     10,
+     2.8362
+    ],
+    [
+     25,
+     1.7831
+    ],
+    [
+     100,
+     0.8645
+    ],
+    [
+     102,
+     0.8645
+    ],
+    [
+     104,
+     0.8645
+    ]
+   ]
+  },
+  {
+   "codigo": "C1554191",
+   "modelo": "TLC5916ID",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 3,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.6595
+    ],
+    [
+     10,
+     0.6431
+    ],
+    [
+     30,
+     0.6316
+    ],
+    [
+     100,
+     0.6217
+    ],
+    [
+     500,
+     0.6217
+    ],
+    [
+     1000,
+     0.6217
+    ]
+   ]
+  },
+  {
+   "codigo": "C90107",
+   "modelo": "TLC5916IDR",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 147,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1975
+    ],
+    [
+     10,
+     0.9826
+    ],
+    [
+     30,
+     0.8662
+    ],
+    [
+     100,
+     0.7333
+    ],
+    [
+     500,
+     0.6742
+    ],
+    [
+     1000,
+     0.648
+    ]
+   ]
+  },
+  {
+   "codigo": "C1554294",
+   "modelo": "TLC5916IPW",
+   "marca": "Texas Instruments",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.1161
+    ],
+    [
+     10,
+     2.1161
+    ],
+    [
+     30,
+     2.1161
+    ],
+    [
+     200,
+     0.8186
+    ],
+    [
+     500,
+     0.7907
+    ],
+    [
+     1000,
+     0.7759
+    ]
+   ]
+  },
+  {
+   "codigo": "C193571",
+   "modelo": "TLC5916IPWR",
+   "marca": "Texas Instruments",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 1589,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.2484
+    ],
+    [
+     10,
+     1.1237
+    ],
+    [
+     30,
+     1.0072
+    ],
+    [
+     100,
+     0.9203
+    ],
+    [
+     500,
+     0.8842
+    ],
+    [
+     1000,
+     0.8678
+    ]
+   ]
+  },
+  {
+   "codigo": "C90106",
+   "modelo": "TLC5916INE4",
+   "marca": "Texas Instruments",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.9324
+    ],
+    [
+     10,
+     1.8865
+    ],
+    [
+     30,
+     1.8569
+    ],
+    [
+     100,
+     1.8258
+    ],
+    [
+     500,
+     1.8258
+    ],
+    [
+     1000,
+     1.8258
+    ]
+   ]
+  },
+  {
+   "codigo": "C1554322",
+   "modelo": "TLC5916IDG4",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.1073
+    ],
+    [
+     10,
+     1.1073
+    ],
+    [
+     30,
+     1.1073
+    ],
+    [
+     200,
+     0.4298
+    ],
+    [
+     500,
+     0.4134
+    ],
+    [
+     1000,
+     0.4069
+    ]
+   ]
+  },
+  {
+   "codigo": "C702067",
+   "modelo": "TLC5916QDRQ1",
+   "marca": "Texas Instruments",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.395
+    ],
+    [
+     10,
+     2.3343
+    ],
+    [
+     30,
+     2.2933
+    ],
+    [
+     100,
+     2.2523
+    ],
+    [
+     102,
+     2.2523
+    ],
+    [
+     104,
+     2.2523
+    ]
+   ]
+  },
+  {
+   "codigo": "C3171552",
+   "modelo": "TLC5916IPW-P",
+   "marca": "Texas Instruments",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.81
+    ],
+    [
+     10,
+     2.81
+    ],
+    [
+     30,
+     2.81
+    ],
+    [
+     200,
+     1.0876
+    ],
+    [
+     500,
+     1.0499
+    ],
+    [
+     1000,
+     1.0302
+    ]
+   ]
+  },
+  {
+   "codigo": "C21259999",
+   "modelo": "TLC5916IDRG4",
+   "marca": "Texas Instruments",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.7333
+    ],
+    [
+     10,
+     0.7333
+    ],
+    [
+     12,
+     0.7333
+    ],
+    [
+     200,
+     0.2937
+    ],
+    [
+     500,
+     0.2838
+    ],
+    [
+     1000,
+     0.2789
+    ]
+   ]
+  }
+ ],
+ "SM16106": [
+  {
+   "codigo": "C500321",
+   "modelo": "SM16106SC",
+   "marca": "Shenzhen Sunmoon Micro",
+   "pacote": "QSOP-24",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900008421",
+   "modelo": "SM16106SC",
+   "marca": "JLCPCB Assembly",
+   "pacote": "QSOP-24L",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0003
+    ]
+   ]
+  }
+ ],
+ "CAT4016": [
+  {
+   "codigo": "C900839",
+   "modelo": "CAT4016Y-T2",
+   "marca": "onsemi",
+   "pacote": "TSSOP-24",
+   "classe": "Extended",
+   "estoque": 110,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.3972
+    ],
+    [
+     10,
+     2.8789
+    ],
+    [
+     30,
+     2.5705
+    ],
+    [
+     100,
+     2.2588
+    ],
+    [
+     500,
+     2.1161
+    ],
+    [
+     1000,
+     2.0505
+    ]
+   ]
+  },
+  {
+   "codigo": "C3188791",
+   "modelo": "CAT4016HV6G",
+   "marca": "onsemi",
+   "pacote": "TQFN-24(4x4)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.209
+    ],
+    [
+     10,
+     1.209
+    ],
+    [
+     30,
+     1.209
+    ],
+    [
+     200,
+     0.4676
+    ],
+    [
+     500,
+     0.4511
+    ],
+    [
+     1000,
+     0.4429
+    ]
+   ]
+  },
+  {
+   "codigo": "C145539",
+   "modelo": "CAT4016HV6-GT2",
+   "marca": "onsemi",
+   "pacote": "TQFN-24-EP(4x4)",
+   "classe": "Extended",
+   "estoque": 61,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.7011
+    ],
+    [
+     10,
+     1.4288
+    ],
+    [
+     30,
+     1.2582
+    ],
+    [
+     100,
+     1.0827
+    ],
+    [
+     500,
+     1.0039
+    ],
+    [
+     1000,
+     0.9695
+    ]
+   ]
+  },
+  {
+   "codigo": "C900838",
+   "modelo": "CAT4016HV6-T2",
+   "marca": "onsemi",
+   "pacote": "QFN-24-EP(4x4)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.0532
+    ],
+    [
+     10,
+     1.0532
+    ],
+    [
+     12,
+     1.0532
+    ],
+    [
+     200,
+     0.4085
+    ],
+    [
+     500,
+     0.3937
+    ],
+    [
+     1000,
+     0.3872
+    ]
+   ]
+  },
+  {
+   "codigo": "C3194484",
+   "modelo": "CAT4016VSR-T2",
+   "marca": "onsemi",
+   "pacote": "TSSOP-24",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.81
+    ],
+    [
+     10,
+     2.81
+    ],
+    [
+     12,
+     2.81
+    ],
+    [
+     200,
+     1.0876
+    ],
+    [
+     500,
+     1.0499
+    ],
+    [
+     1000,
+     1.0302
+    ]
+   ]
+  }
+ ],
+ "74HCT595": [
+  {
+   "codigo": "C52140404",
+   "modelo": "74HCT595D",
+   "marca": "MDD(Microdiode Semiconductor)",
+   "pacote": "SOP-16L",
+   "classe": "Extended",
+   "estoque": 507,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1989
+    ],
+    [
+     10,
+     0.1559
+    ],
+    [
+     30,
+     0.1375
+    ],
+    [
+     100,
+     0.1145
+    ],
+    [
+     500,
+     0.1044
+    ],
+    [
+     1000,
+     0.0981
+    ]
+   ]
+  },
+  {
+   "codigo": "C54411086",
+   "modelo": "74HCT595PW",
+   "marca": "MDD(Microdiode Semiconductor)",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 2504,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2103
+    ],
+    [
+     50,
+     0.1649
+    ],
+    [
+     150,
+     0.1454
+    ],
+    [
+     500,
+     0.1211
+    ],
+    [
+     2500,
+     0.1103
+    ],
+    [
+     5000,
+     0.1039
+    ]
+   ]
+  },
+  {
+   "codigo": "C3303720",
+   "modelo": "74HCT595BQ",
+   "marca": "Nexperia",
+   "pacote": "DHVQFN-16(2.5x3.5)",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4477
+    ],
+    [
+     50,
+     0.3816
+    ],
+    [
+     150,
+     0.3532
+    ],
+    [
+     500,
+     0.3101
+    ],
+    [
+     3000,
+     0.2943
+    ],
+    [
+     6000,
+     0.2848
+    ]
+   ]
+  },
+  {
+   "codigo": "C282339",
+   "modelo": "74HCT595D,118",
+   "marca": "Nexperia",
+   "pacote": "SO-16",
+   "classe": "Extended",
+   "estoque": 2668,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.2599
+    ],
+    [
+     50,
+     0.208
+    ],
+    [
+     150,
+     0.1859
+    ],
+    [
+     500,
+     0.1583
+    ],
+    [
+     2500,
+     0.146
+    ],
+    [
+     5000,
+     0.1387
+    ]
+   ]
+  },
+  {
+   "codigo": "C906873",
+   "modelo": "MC74HCT595ADG",
+   "marca": "onsemi",
+   "pacote": "SOIC-16",
+   "classe": "Extended",
+   "estoque": 13,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4544
+    ],
+    [
+     10,
+     0.3609
+    ],
+    [
+     30,
+     0.3216
+    ],
+    [
+     100,
+     0.2707
+    ],
+    [
+     500,
+     0.2477
+    ],
+    [
+     1000,
+     0.2346
+    ]
+   ]
+  },
+  {
+   "codigo": "C3304571",
+   "modelo": "SN74HCT595PWR",
+   "marca": "Texas Instruments",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 1259,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.8875
+    ],
+    [
+     10,
+     0.7694
+    ],
+    [
+     30,
+     0.6857
+    ],
+    [
+     100,
+     0.6168
+    ],
+    [
+     500,
+     0.5955
+    ],
+    [
+     1000,
+     0.5824
+    ]
+   ]
+  },
+  {
+   "codigo": "C70468",
+   "modelo": "74HCT595D,112",
+   "marca": "Nexperia",
+   "pacote": "SO-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1713
+    ],
+    [
+     50,
+     0.1362
+    ],
+    [
+     150,
+     0.1211
+    ],
+    [
+     500,
+     0.1022
+    ],
+    [
+     2500,
+     0.0939
+    ],
+    [
+     5000,
+     0.089
+    ]
+   ]
+  },
+  {
+   "codigo": "C52145569",
+   "modelo": "CJ74HCT595AEN",
+   "marca": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+   "pacote": "SOP-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.1129
+    ],
+    [
+     50,
+     0.1104
+    ],
+    [
+     150,
+     0.1086
+    ],
+    [
+     500,
+     0.107
+    ],
+    [
+     510,
+     0.107
+    ],
+    [
+     520,
+     0.107
+    ]
+   ]
+  },
+  {
+   "codigo": "C52145570",
+   "modelo": "CJ74HCT595BEN",
+   "marca": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+   "pacote": "TSSOP-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3012
+    ],
+    [
+     10,
+     0.3012
+    ],
+    [
+     12,
+     0.3012
+    ],
+    [
+     200,
+     0.1203
+    ],
+    [
+     500,
+     0.1162
+    ],
+    [
+     1000,
+     0.1142
+    ]
+   ]
+  },
+  {
+   "codigo": "C99709",
+   "modelo": "74HCT595BQ,115",
+   "marca": "Nexperia",
+   "pacote": "DHVQFN-16(2.5x3.5)",
+   "classe": "Extended",
+   "estoque": 1,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.5594
+    ],
+    [
+     10,
+     0.4528
+    ],
+    [
+     30,
+     0.4069
+    ],
+    [
+     100,
+     0.3494
+    ],
+    [
+     500,
+     0.3248
+    ],
+    [
+     1000,
+     0.3084
+    ]
+   ]
+  }
+ ],
+ "KT-0805YG": [
+  {
+   "codigo": "C2292",
+   "modelo": "KT-0805YG",
+   "marca": "Hubei KENTO Elec",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 32353,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0157
+    ],
+    [
+     500,
+     0.0123
+    ],
+    [
+     3000,
+     0.0104
+    ],
+    [
+     6000,
+     0.0092
+    ],
+    [
+     24000,
+     0.0082
+    ],
+    [
+     51000,
+     0.0076
+    ]
+   ]
+  }
+ ],
+ "AO3400A": [
+  {
+   "codigo": "C20917",
+   "modelo": "AO3400A",
+   "marca": "Alpha & Omega Semicon",
+   "pacote": "SOT-23",
+   "classe": "Basic",
+   "estoque": 1287935,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.078
+    ],
+    [
+     50,
+     0.0614
+    ],
+    [
+     150,
+     0.0529
+    ],
+    [
+     500,
+     0.046
+    ],
+    [
+     3000,
+     0.0435
+    ],
+    [
+     6000,
+     0.0419
+    ]
+   ]
+  },
+  {
+   "codigo": "C86883",
+   "modelo": "WST3400",
+   "marca": "Winsok Semicon",
+   "pacote": "SOT-23-3L",
+   "classe": "Extended",
+   "estoque": 9543,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0614
+    ],
+    [
+     50,
+     0.0509
+    ],
+    [
+     150,
+     0.0455
+    ],
+    [
+     500,
+     0.0416
+    ],
+    [
+     3000,
+     0.0356
+    ],
+    [
+     6000,
+     0.034
+    ]
+   ]
+  },
+  {
+   "codigo": "C105164",
+   "modelo": "WST3400S",
+   "marca": "Winsok Semicon",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 3476,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0824
+    ],
+    [
+     100,
+     0.0683
+    ],
+    [
+     300,
+     0.0612
+    ],
+    [
+     3000,
+     0.0414
+    ],
+    [
+     6000,
+     0.0371
+    ],
+    [
+     9000,
+     0.035
+    ]
+   ]
+  },
+  {
+   "codigo": "C344010",
+   "modelo": "AO3400A",
+   "marca": "BORN",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 203894,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0627
+    ],
+    [
+     100,
+     0.052
+    ],
+    [
+     300,
+     0.0468
+    ],
+    [
+     3000,
+     0.0325
+    ],
+    [
+     6000,
+     0.0294
+    ],
+    [
+     9000,
+     0.0278
+    ]
+   ]
+  },
+  {
+   "codigo": "C347475",
+   "modelo": "AO3400A",
+   "marca": "UMW(Youtai Semiconductor Co., Ltd.)",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 919650,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.033
+    ],
+    [
+     200,
+     0.0243
+    ],
+    [
+     600,
+     0.0206
+    ],
+    [
+     3000,
+     0.0173
+    ],
+    [
+     9000,
+     0.0161
+    ],
+    [
+     21000,
+     0.0153
+    ]
+   ]
+  },
+  {
+   "codigo": "C700953",
+   "modelo": "AO3400A",
+   "marca": "HUASHUO",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 78109,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0442
+    ],
+    [
+     200,
+     0.0358
+    ],
+    [
+     600,
+     0.0315
+    ],
+    [
+     3000,
+     0.025
+    ],
+    [
+     9000,
+     0.0225
+    ],
+    [
+     21000,
+     0.0212
+    ]
+   ]
+  },
+  {
+   "codigo": "C727155",
+   "modelo": "AO3400",
+   "marca": "TWGMC",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 65159,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0389
+    ],
+    [
+     200,
+     0.0311
+    ],
+    [
+     600,
+     0.0266
+    ],
+    [
+     3000,
+     0.0237
+    ],
+    [
+     9000,
+     0.0212
+    ],
+    [
+     21000,
+     0.0201
+    ]
+   ]
+  },
+  {
+   "codigo": "C916411",
+   "modelo": "JSM3400",
+   "marca": "JSMSEMI",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 5557,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0288
+    ],
+    [
+     200,
+     0.022
+    ],
+    [
+     600,
+     0.0184
+    ],
+    [
+     3000,
+     0.0171
+    ],
+    [
+     9000,
+     0.0152
+    ],
+    [
+     21000,
+     0.0142
+    ]
+   ]
+  },
+  {
+   "codigo": "C2926126",
+   "modelo": "FS3400",
+   "marca": "FOSAN",
+   "pacote": "SOT-23-3L",
+   "classe": "Extended",
+   "estoque": 5966,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0329
+    ],
+    [
+     200,
+     0.0258
+    ],
+    [
+     600,
+     0.022
+    ],
+    [
+     3000,
+     0.0196
+    ],
+    [
+     9000,
+     0.0176
+    ],
+    [
+     21000,
+     0.0166
+    ]
+   ]
+  },
+  {
+   "codigo": "C5122000",
+   "modelo": "AO3400A",
+   "marca": "TECH PUBLIC",
+   "pacote": "SOT-23",
+   "classe": "Extended",
+   "estoque": 8970,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.043
+    ],
+    [
+     100,
+     0.0343
+    ],
+    [
+     300,
+     0.0301
+    ],
+    [
+     3000,
+     0.026
+    ],
+    [
+     6000,
+     0.0233
+    ],
+    [
+     9000,
+     0.022
+    ]
+   ]
+  }
+ ],
+ "ABM8-272": [
+  {
+   "codigo": "C20625731",
+   "modelo": "ABM8-272-T3",
+   "marca": "Abracon LLC",
+   "pacote": "SMD3225-4P",
+   "classe": "Extended",
+   "estoque": 6134,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3973
+    ],
+    [
+     50,
+     0.327
+    ],
+    [
+     150,
+     0.297
+    ],
+    [
+     500,
+     0.2592
+    ],
+    [
+     3000,
+     0.2425
+    ],
+    [
+     6000,
+     0.2325
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900092541",
+   "modelo": "ABM8-272-T3",
+   "marca": "JLCPCB Assembly",
+   "pacote": "wu",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "AOTA-B201610S3R3": [
+  {
+   "codigo": "C42411119",
+   "modelo": "AOTA-B201610S3R3-101-T",
+   "marca": "Abracon LLC",
+   "pacote": "0806",
+   "classe": "Extended",
+   "estoque": 4727,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.3135
+    ],
+    [
+     50,
+     0.2481
+    ],
+    [
+     150,
+     0.22
+    ],
+    [
+     500,
+     0.1849
+    ],
+    [
+     3000,
+     0.1694
+    ],
+    [
+     6000,
+     0.16
+    ]
+   ]
+  }
+ ],
+ "12MHz crystal 3225 ESR 50": [],
+ "4.7uF 0402": [
+  {
+   "codigo": "C23687",
+   "modelo": "C1005X5R0J475MTJ00E",
+   "marca": "TDK",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 4655,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0581
+    ],
+    [
+     100,
+     0.0496
+    ],
+    [
+     300,
+     0.0453
+    ],
+    [
+     1000,
+     0.0422
+    ],
+    [
+     5000,
+     0.034
+    ],
+    [
+     10000,
+     0.0327
+    ]
+   ]
+  },
+  {
+   "codigo": "C23733",
+   "modelo": "CL05A475MP5NRNC",
+   "marca": "Samsung Electro-Mechanics",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 4989949,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0096
+    ],
+    [
+     500,
+     0.0075
+    ],
+    [
+     1500,
+     0.0066
+    ],
+    [
+     10000,
+     0.0059
+    ],
+    [
+     20000,
+     0.0056
+    ],
+    [
+     50000,
+     0.0054
+    ]
+   ]
+  },
+  {
+   "codigo": "C76995",
+   "modelo": "GRM155R60J475KE96D",
+   "marca": "Murata Electronics",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 19549,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0274
+    ],
+    [
+     200,
+     0.0222
+    ],
+    [
+     600,
+     0.0192
+    ],
+    [
+     2000,
+     0.0174
+    ],
+    [
+     10000,
+     0.0142
+    ],
+    [
+     20000,
+     0.0133
+    ]
+   ]
+  },
+  {
+   "codigo": "C76996",
+   "modelo": "GRM155R60J475ME87D",
+   "marca": "Murata Electronics",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 183295,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0137
+    ],
+    [
+     500,
+     0.0111
+    ],
+    [
+     1500,
+     0.0097
+    ],
+    [
+     10000,
+     0.0076
+    ],
+    [
+     20000,
+     0.0069
+    ],
+    [
+     50000,
+     0.0065
+    ]
+   ]
+  },
+  {
+   "codigo": "C77004",
+   "modelo": "GRM155R61A475KEAAD",
+   "marca": "Murata Electronics",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 128847,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0402
+    ],
+    [
+     200,
+     0.033
+    ],
+    [
+     600,
+     0.0299
+    ],
+    [
+     2000,
+     0.0276
+    ],
+    [
+     10000,
+     0.0192
+    ],
+    [
+     20000,
+     0.0186
+    ]
+   ]
+  },
+  {
+   "codigo": "C82453",
+   "modelo": "GRM155R60J475ME47D",
+   "marca": "Murata Electronics",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 324366,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0131
+    ],
+    [
+     500,
+     0.0098
+    ],
+    [
+     1500,
+     0.0083
+    ],
+    [
+     10000,
+     0.0072
+    ],
+    [
+     20000,
+     0.0067
+    ],
+    [
+     50000,
+     0.0064
+    ]
+   ]
+  },
+  {
+   "codigo": "C87147",
+   "modelo": "JMK105BBJ475MV-F",
+   "marca": "Taiyo Yuden",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 83292,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0227
+    ],
+    [
+     200,
+     0.0176
+    ],
+    [
+     600,
+     0.0147
+    ],
+    [
+     2000,
+     0.013
+    ],
+    [
+     10000,
+     0.0116
+    ],
+    [
+     20000,
+     0.0108
+    ]
+   ]
+  },
+  {
+   "codigo": "C106859",
+   "modelo": "CC0402MRX5R5BB475",
+   "marca": "YAGEO",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 144420,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.026
+    ],
+    [
+     200,
+     0.0196
+    ],
+    [
+     600,
+     0.0166
+    ],
+    [
+     2000,
+     0.0145
+    ],
+    [
+     10000,
+     0.0126
+    ],
+    [
+     20000,
+     0.0121
+    ]
+   ]
+  },
+  {
+   "codigo": "C126624",
+   "modelo": "GRT155R60J475ME13D",
+   "marca": "Murata Electronics",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 9131,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0432
+    ],
+    [
+     100,
+     0.0347
+    ],
+    [
+     300,
+     0.0304
+    ],
+    [
+     1000,
+     0.0271
+    ],
+    [
+     5000,
+     0.0245
+    ],
+    [
+     10000,
+     0.0232
+    ]
+   ]
+  },
+  {
+   "codigo": "C157354",
+   "modelo": "0402X475K6R3NT",
+   "marca": "FH (Guangdong Fenghua Advanced Tech)",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 13654,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0237
+    ],
+    [
+     200,
+     0.0192
+    ],
+    [
+     600,
+     0.0168
+    ],
+    [
+     2000,
+     0.0153
+    ],
+    [
+     10000,
+     0.0122
+    ],
+    [
+     20000,
+     0.0115
+    ]
+   ]
+  }
+ ],
+ "33R 0402": [
+  {
+   "codigo": "C25105",
+   "modelo": "0402WGF330JTCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 3737182,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "codigo": "C25161",
+   "modelo": "0402WGJ0330TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 213375,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0009
+    ],
+    [
+     1000,
+     0.0007
+    ],
+    [
+     3000,
+     0.0006
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "codigo": "C100382",
+   "modelo": "CR0402FF33R0G",
+   "marca": "LIZ Elec",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 1,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0007
+    ],
+    [
+     1000,
+     0.0006
+    ],
+    [
+     3000,
+     0.0005
+    ],
+    [
+     10000,
+     0.0004
+    ],
+    [
+     50000,
+     0.0004
+    ],
+    [
+     50200,
+     0.0004
+    ]
+   ]
+  },
+  {
+   "codigo": "C100638",
+   "modelo": "CR0402JF0330G",
+   "marca": "LIZ Elec",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 8747,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0033
+    ],
+    [
+     1000,
+     0.0024
+    ],
+    [
+     3000,
+     0.002
+    ],
+    [
+     10000,
+     0.0018
+    ],
+    [
+     50000,
+     0.0016
+    ],
+    [
+     50200,
+     0.0016
+    ]
+   ]
+  },
+  {
+   "codigo": "C102978",
+   "modelo": "RTT02330JTH",
+   "marca": "RALEC",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 32903,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0011
+    ],
+    [
+     1000,
+     0.0009
+    ],
+    [
+     3000,
+     0.0008
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "codigo": "C102986",
+   "modelo": "RTT0233R0FTH",
+   "marca": "RALEC",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 53160,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "codigo": "C131563",
+   "modelo": "RK73B1ETTP330J",
+   "marca": "KOA Speer Elec",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 27221,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0046
+    ],
+    [
+     1000,
+     0.0036
+    ],
+    [
+     3000,
+     0.003
+    ],
+    [
+     10000,
+     0.0027
+    ],
+    [
+     50000,
+     0.0024
+    ],
+    [
+     100000,
+     0.0022
+    ]
+   ]
+  },
+  {
+   "codigo": "C137880",
+   "modelo": "RC0402JR-0733RL",
+   "marca": "YAGEO",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 546298,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0013
+    ],
+    [
+     1000,
+     0.001
+    ],
+    [
+     3000,
+     0.0008
+    ],
+    [
+     10000,
+     0.0008
+    ],
+    [
+     50000,
+     0.0006
+    ],
+    [
+     50200,
+     0.0006
+    ]
+   ]
+  },
+  {
+   "codigo": "C138002",
+   "modelo": "RC0402FR-0733RL",
+   "marca": "YAGEO",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 4293184,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0025
+    ],
+    [
+     1000,
+     0.0019
+    ],
+    [
+     3000,
+     0.0016
+    ],
+    [
+     10000,
+     0.0014
+    ],
+    [
+     50000,
+     0.0012
+    ],
+    [
+     50200,
+     0.0012
+    ]
+   ]
+  },
+  {
+   "codigo": "C144060",
+   "modelo": "AF0402JR-0733RL",
+   "marca": "YAGEO",
+   "pacote": "0402",
+   "classe": "Extended",
+   "estoque": 1860,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0043
+    ],
+    [
+     1000,
+     0.0034
+    ],
+    [
+     3000,
+     0.003
+    ],
+    [
+     10000,
+     0.0026
+    ],
+    [
+     50000,
+     0.0023
+    ],
+    [
+     50200,
+     0.0023
+    ]
+   ]
+  }
+ ],
+ "rubber foot": [],
+ "Foot pad": [],
+ "anti-slip": [],
+ "sponge": [],
+ "acoustic foam": [],
+ "buffer pad": [
+  {
+   "codigo": "C31248061",
+   "modelo": "PADS9219RHAR",
+   "marca": "Texas Instruments",
+   "pacote": "VQFN-40(6x6)",
+   "classe": "Extended",
+   "estoque": 2,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     152.2201
+    ],
+    [
+     3,
+     152.2201
+    ],
+    [
+     5,
+     152.2201
+    ],
+    [
+     30,
+     144.3514
+    ],
+    [
+     32,
+     144.3514
+    ],
+    [
+     34,
+     144.3514
+    ]
+   ]
+  },
+  {
+   "codigo": "C3753611",
+   "modelo": "SP5511ASKGMPAD",
+   "marca": "Zarlink",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.4812
+    ],
+    [
+     10,
+     0.4812
+    ],
+    [
+     12,
+     0.4812
+    ],
+    [
+     200,
+     0.1862
+    ],
+    [
+     500,
+     0.1797
+    ],
+    [
+     1000,
+     0.1765
+    ]
+   ]
+  }
+ ]
 }

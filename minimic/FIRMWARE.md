@@ -169,7 +169,7 @@ Contando CLK + DATA + 12 + 5 + 2 = **21 GPIOs**, como na SPEC.
 
 Ruído próprio medido com o sensor tapado, resposta contra um microfone de referência, calibração do limiar SAT (b) a 128 dB SPL, jitter do CLK no osciloscópio, margem de tempo do PIO, consumo real, e a lista de celulares (modelo, sistema, resultado) para UAC1 × UAC2. Nada foi gravado em hardware do J.
 
-## Perguntas para o design
+## Perguntas para o design (F1)
 
 1. **Cristal e clock (R3MIC, §5-1):** posso contar com o cristal de 12 MHz comum e rodar o RP2040 a **153,6 MHz** (20 % acima do nominal, com a tensão do regulador interno em 1,15 V)? Se a resposta for "só 133 MHz", o PDM sai do divisor fracionário e o jitter da borda vira questão de bancada.
 2. **Sensor:** confirmam que só se compra a **IM72D128VV01** (queda em 11 Hz)? A V01 (20 Hz) não cumpre a meta de graves.
@@ -179,3 +179,100 @@ Ruído próprio medido com o sensor tapado, resposta contra um microfone de refe
 6. **Ferramentas:** posso instalar o pico-sdk (cmake, arm-none-eabi-gcc) ou o núcleo arduino-pico na máquina do J para o F2? Qual dos dois prefere?
 7. **UAC:** começo o F2 em UAC2 (TinyUSB nativo) e deixo o UAC1 como segundo caminho documentado, ou o contrário?
 8. **Pinos:** a eletrônica fecha os 21 GPIOs acima em `pcb/PINOS.md`? Preciso do valor de RTERM e do resistor série do CLK, e de qual lado é L.
+
+---
+
+# F1b — orçamento com USB UAC2 e opções de CPU (R3MIC, SPEC §10 itens 8 a 12)
+
+**Decisões do J, adotadas:** medidor por **pico por amostra** (item 4 do F1 fechado); toolchain **pico-sdk**; **UAC2**; mudo de 50 ms no arranque; clock de 153,6 MHz autorizado, mas **o J prefere margens**. Meta de folga: **≥ 40 % por núcleo no pior caso.** Script: `minimic/firmware/sim/f1b.py` (gera `out/f1b.json`, `out/f1b_variantes.png`, `out/f1b_opcoes.png`). Nada foi instalado, compilado nem gravado.
+
+## F1b.1 O que o F1 não contava
+
+O total de 91 Mc/s do F1 trazia o USB como 4 Mc/s "a verificar". Agora a conta inclui a pilha, a interface e uma margem de barramento. **Todas as contas abaixo são estimativas de ciclos por contagem de instruções, sem compilar; as hipóteses estão na tabela.**
+
+| Item | Hipótese | RP2040 pess. / otim. (Mc/s) | RP2350 M33 pess. / otim. |
+|---|---|---|---|
+| USB UAC2, TinyUSB audio, 1 quadro/ms | por ms: IRQ de fim de buffer do EP IN (`dcd_rp2040`) ≈ 700, fila de eventos + `tud_task` ≈ 1200, driver de áudio (copia FIFO → buffer do EP, 288–294 B) ≈ 1500, empacotar 24 bits ≈ 0 (o DSP já grava empacotado), controle de nível de FIFO ≈ 200, SOF e pedidos de controle ≈ 600; o pessimista soma cache frio e filas: 9 000 ciclos/ms | **9,0 / 4,0** | 6,5 / 2,8 |
+| LEDs | PWM por **hardware** nos 12 do medidor (zero CPU depois de configurar; só o duty a cada ms); charlieplex por interrupção de timer a 2 kHz (ou PIO + DMA, zero CPU); **brilho igual por cor** = um duty por cor (verde, amarelo, vermelho, azul), constantes em tabela; **meio brilho** do charlieplex = metade do tempo da fatia | 0,9 / 0,45 (LEDs) | — |
+| Botões | debounce a 1 kHz + repetição | 0,15 / 0,08 | — |
+| Flash do ganho | só 3 s depois da última mudança: programação de 1 página (≈ 0,5 a 1 ms) a cada gravação; apagamento de setor (≈ 45 ms) a cada 16 gravações (rodízio de páginas) | média < 0,1 | — |
+| Contenção de SRAM / DMA | +10 % em todo o pior caso (suposição: duas CPUs e DMA nos mesmos bancos; tabelas do sinc em bancos separados dos buffers do USB) | ×1,10 | ×1,10 |
+
+**Restrição de pinos:** o PWM do RP2040 tem 16 canais (GPIO *n*: fatia (n/2) mod 8, canal n mod 2); os 12 LEDs do medidor precisam de GPIOs que **não repitam** (fatia, canal): GPIO *n* e *n*+16 colidem. É pedido à eletrônica (§F1b.7).
+
+**Pilha UAC2 (TinyUSB, `CFG_TUD_AUDIO`):** dispositivo só de entrada: entidade de relógio interna de 48 kHz fixa (sem lista de taxas), terminal de entrada "microfone" com 2 canais, **sem unidade de função** (mudo e volume do host brigariam com o ganho dos LEDs), terminal de saída USB; interface de fluxo com *alt 0* sem banda e *alt 1* de 2 canais × 3 bytes; **endpoint isócrono IN, assíncrono** (atributos 0x05, sem endpoint de realimentação, porque o relógio de amostragem é nosso, o cristal), tamanho máximo **294 B** (49 quadros × 6 B), nominal 288 B/ms: 2,3 Mbit/s dos 12 do Full Speed. **Controle de taxa:** o cristal e o relógio SOF do host diferem de algumas dezenas de ppm; o nível do FIFO escolhe o tamanho do pacote (47, 48 ou 49 quadros), sem reamostragem; FIFO do USB com 4 ms. Se o TinyUSB não deixar o tamanho do pacote variar, o F2 escreve o tratamento de `tx_done` à mão (risco médio, a verificar).
+
+## F1b.2 Variantes do DSP (custo em atenuação, medido na simulação)
+
+Mesmo fluxo de bits em todas (ruído do sensor, 2,4 s). "Alias" = pior ganho, acima de 20 kHz, de qualquer frequência que dobra para dentro da banda indicada; "ruído" = excesso A-ponderado sobre a decimação ideal; DSP em Mc/s do RP2040 (pess. / otim.), só o DSP.
+
+| Variante | Taps das meias-bandas | Alias → 0–16 kHz | Alias → 0–20 kHz | Ondulação 100 Hz–16 kHz; ganho em 20 kHz | Ruído | DSP RP2040 (Mc/s) |
+|---|---|---|---|---|---|---|
+| **Base** (sinc⁵ R16, HB 100/90 dB, passante 20 kHz) | 23 + 71 | −90 dB | −88 dB | 0 a +0,08 dB; −0,12 dB | +0,01 dB | 87,0 / 70,2 |
+| HB de 80 dB | 19 + 63 | −87 dB | −79 dB | idem | +0,02 | 81,6 / 66,4 |
+| Passante 18 kHz, 90 dB | 23 + 47 | −90 dB | −36 dB (os 18 a 20 kHz dobram para dentro) | idem; −0,27 dB | 0,00 | 78,9 / 64,5 |
+| Passante 18 kHz, 80 dB | 19 + 43 | −86 dB | −36 dB | idem; −0,29 dB | +0,01 | 74,9 / 61,6 |
+| Sinc⁴ R16 + base | 23 + 71 | −83 dB | −75 dB | idem | +0,06 | 82,4 / 66,4 |
+| **K**: sinc⁶ **R32** → 96 kHz, **uma** meia-banda de 71 taps, compensação de 5 taps | 71 | −84 dB | −70 dB | −0,13 a +0,03 dB; −0,41 dB | −0,08 | **70,9 / 57,8** |
+| K5: sinc⁵ R32, uma meia-banda | 71 | −70 dB | −58 dB | idem | +0,19 | 66,3 / 53,9 |
+| K18: sinc⁶ R32, passante 18 kHz, 80 dB | 43 | −84 dB | −39 dB | −0,58 dB em 20 kHz | −0,09 | 61,5 / 51,0 |
+
+Leitura: menos taps custa atenuação e a economia é pequena (de 5 a 16 Mc/s). A variante **K** poupa 16 Mc/s (−18 %) ao tirar a meia-banda de 192 → 96 kHz; o preço é aliasing de −70 dB em 20–28 kHz (contra −88) e −0,41 dB em 20 kHz (as tabelas passam a arredondar em 2⁻⁷ LSB por entrada, −135 dBFS, desprezível). **Não vale aceitar essa perda se os 40 % já vêm de outro lado (§F1b.4).**
+
+Outras otimizações do RP2040, avaliadas:
+- **Desentrelaçar no PIO:** duas máquinas de estado em lockstep, uma por canal (a segunda sem `side-set`, ligada com `pio_enable_sm_mask_in_sync`), cada uma já entrega um fluxo por canal: **−6 Mc/s** e nenhum risco de clock, mas ocupa 1 SM a mais e exige a fase certa entre elas (medir na bancada). Opcional.
+- **DMA:** já traz os bits (zero CPU). Também poderia copiar a saída para o buffer do USB (−0,4 Mc/s), pouco ganho. O sniffer do DMA soma mas não conta bits; uma sinc inteira por DMA encadeado (endereços de tabela montados pelo PIO) é possível em teoria, de risco alto: **descartado**.
+- **Pré-decimação no PIO:** o PIO não tem somador; contar 1s de 16 bits custaria mais instruções do que cabem por período de PDM. **Descartado.**
+- **Tabelas e código em SRAM:** já assumido; o programa inteiro em RAM (`copy_to_ram`) tira a flash do caminho do áudio e permite apagar a flash sem parar o DSP nem o USB (nenhum acesso a XIP). 10 KB de tabelas + ≈ 60 KB de TinyUSB e código (estimativa) dos 264 KB.
+- **PDM a 2,4 MHz** (ficha: SNR 70,5 contra 71,5 dB(A)): decimar 50 = 25 × 2 pede quadros de 25 bits (desalinhados de bytes: 8 fases de tabela, ≈ 128 KB de SRAM), poupa uns 8 Mc/s, perde 1 dB de SNR e perde o divisor inteiro. **Não recomendado** (estimativa, não simulada).
+- **Divisão de núcleos (a mais eficaz):** núcleo 1 = desentrelaçar + sinc + meia-banda 192 → 96, em interrupção de DMA a 1 kHz, tudo em RAM; núcleo 0 = meia-banda 96 → 48, compensação, DC, ganho, medidor, USB, LEDs, botões, flash. Falam por um anel de 96 amostras/ms por canal (768 kB/s).
+
+## F1b.3 Opções comparadas (pior caso = pessimista, +10 % de contenção)
+
+Os valores do núcleo 0 incluem USB 9,0 + interface 1,25 Mc/s. Divisão: núcleo 1 = desentrelaçar + sinc + HB1 (52,2 Mc/s pess., base); núcleo 0 = o resto (45,0).
+
+| Opção | Mc/s por núcleo (pess.) | Folga por núcleo, pior caso | Folga, caso otimista | Sobra para erro | Risco |
+|---|---|---|---|---|---|
+| **a1** RP2040 133 MHz, núcleo único, DSP base | 97,3 | **20 %** | 44 % | nenhuma | alto: não cumpre 40 % |
+| **a2** RP2040 133 MHz, 2 núcleos, DSP base | 45,0 / 52,2 | **63 % / 57 %** | 77 % / 67 % | > 20 Mc/s em cada núcleo | baixo no CPU; **clock PDM fracionário** (jitter de ±7,5 ns na borda do CLK) |
+| **a3** 133 MHz, 2 núcleos, DSP K | 45,8 / 35,3 | 62 % / 71 % | 76 % / 77 % | mais | igual ao a2, com 18 dB menos de aliasing; sem necessidade |
+| **b1** RP2040 153,6 MHz, núcleo único, DSP base | 97,3 | **30 %** | 51 % | pouca | médio: não cumpre 40 % |
+| **b2** RP2040 153,6 MHz, 2 núcleos, DSP base | 45,0 / 52,2 | **68 % / 63 %** | 80 % / 72 % | ≥ 30 Mc/s em cada núcleo | baixo; clock PDM **exato** (÷ 5 no PIO) |
+| **b3** 153,6 MHz, 2 núcleos, DSP K | 45,8 / 35,3 | 67 % / 75 % | 79 % / 80 % | mais | só se faltar CPU |
+| **c1** RP2350A 150 MHz (M33), núcleo único, DSP base | 52,9 | 61 % | 75 % | boa | **suposição:** contagens do M33 (SMLAL de 32×32+64 em 1 ciclo, cargas em pipeline: lookup 4, par de MAC 5, produto de 64 bits 4); em 150 MHz o divisor do PIO é fracionário (usar 153,6) |
+| **c2** RP2350A 150 MHz, 2 núcleos | 21,8 / 31,1 | 84 % / 77 % | 91 % / 84 % | muita | o mesmo; **troca de peça**: footprint e pinout diferentes (QFN-60), estoque e preço na LCSC/JLCPCB não conferidos; errata de silício a conferir (suposição não verificada: GPIO com pull-down interno, corrigida em passo posterior) |
+
+Barras em `out/f1b_opcoes.png`. **O que dá a folga é dividir os núcleos, não o clock**: com a divisão, até o RP2040 a 133 MHz cumpre os 40 %. O clock de 153,6 MHz soma ≈ 5 pontos de folga e, sobretudo, o **PDM exato**.
+
+## F1b.4 Pontos do pior caso que a tabela não mostra
+
+- **Apagamento de flash (≈ 45 ms, a cada 16 gravações):** com `copy_to_ram` nenhum código nem tabela vem da flash, então o apagamento não para o DSP nem o USB; só bloqueia o núcleo que chama a ROM (45 ms). Plano: chamar do **núcleo 1**, com o anel de DMA do PDM de 64 KB (≈ 83 ms de bits). O núcleo 1 recupera 45 ms em ≈ 26 ms (carga de 37 % em b2). O USB pode ter um vazio de 1 a 2 quadros, junto do toque do usuário no botão. A conferir na Fase 2.
+- **Arranque:** mudo de 50 ms (aprovado) e arranque rápido do bloqueio de DC (F1, §3.8).
+- **Medidor por pico por amostra:** subestima em até 1,25 dB tons de 8 a 16 kHz; aceito.
+
+## F1b.5 Recomendação
+
+**Opção b2: RP2040 a 153,6 MHz, os dois núcleos, DSP base do F1 (sinc⁵ R16, meias-bandas de 23 e 71 taps, aliasing −88 dB), programa inteiro em RAM.**
+- Folga no pior caso: **68 % no núcleo 0 e 63 % no núcleo 1** (meta 40 %), 72 a 80 % no caso otimista. Mesmo com o USB custando o dobro do estimado (18 Mc/s), o núcleo 0 fica com ≈ 56 %.
+- Qualidade intacta (aliasing −88 dB, ondulação < 0,2 dB).
+- Clock exato: PDM com divisor inteiro (153,6 / 5 = 30,72 MHz de PIO, 10 ciclos por período) e USB em 48,000 MHz com o cristal de 12 MHz. O RP2040 roda 15 % acima de 133 MHz (regulador interno a 1,15 V; consumo a medir).
+- Plano B sem overclock: **a2** (133 MHz, mesmos 2 núcleos), com 57 a 63 % de folga, mas volta ao divisor fracionário e ao jitter.
+- **RP2350 (c2) fica como rota de evolução**, não neste ciclo: troca a peça, a eletrônica e o plano de pinos, e os números do M33 são suposição sem compilação.
+- Reservas se algo apertar: PIO com 2 SMs para desentrelaçar (−6 Mc/s no núcleo 1), variante K (−16 Mc/s, com 18 dB menos de aliasing), sinc⁴ (−5 Mc/s).
+
+**O que seria instalado (só com o OK do J; nada foi instalado):** pico-sdk 2.x com seus submódulos (TinyUSB incluído), Arm GNU Toolchain `arm-none-eabi` (≈ 0,5 GB), CMake ≥ 3.13, Ninja, `picotool`, Python 3 (já existe); no Windows, o instalador oficial do Raspberry Pi Pico ou a extensão do VS Code traz tudo; tamanho total estimado de 1 a 2 GB. Para o RP2350 o SDK precisa ser o 2.0 ou mais novo. Compilar não exige hardware.
+
+## F1b.6 Pedidos à eletrônica (acréscimos ao F1; sem decidir `pcb/PINOS.md`)
+
+- 12 GPIOs do medidor com **canais de PWM distintos** (nenhum par *n* e *n*+16); brilho igual por cor e meio brilho viram duty por cor: preciso da corrente e da intensidade luminosa de cada LED (verde, amarelo, vermelho, azul).
+- 5 GPIOs quaisquer para o charlieplex (varredura por timer ou PIO).
+- Cristal de **12 MHz** (já pedido), sem 12,288 MHz.
+
+## Perguntas para o design
+
+1. **Recomendação b2** (RP2040 a 153,6 MHz, 2 núcleos, programa em RAM) aceita? Se o J preferir ficar nos 133 MHz, o plano a2 também cumpre 40 %, mas o PDM sai de divisor fracionário.
+2. **Vazio de 1 a 2 quadros de USB a cada 16 gravações do ganho** (apagamento de flash) é aceitável, já que acontece logo depois de o usuário mexer no ganho? Alternativa: nunca apagar em uso (só gravar páginas livres e apagar ao ligar).
+3. **UAC2 sem unidade de função (mudo/volume):** o celular não mostra controle de volume do microfone, só vale o ganho dos LEDs. Concordam?
+4. **Pico-sdk:** posso instalar (lista em F1b.5) quando o J disser? Pede de 1 a 2 GB de disco.
+5. **RP2350 como evolução:** a eletrônica abre um estudo de peça na E1 (QFN-60, estoque, preço, errata) ou fica fora deste ciclo?
+6. **Brilho por cor:** a eletrônica pode passar a corrente nominal e a intensidade (mcd) de cada LED, para calcular os duty de PWM e o meio brilho do charlieplex?

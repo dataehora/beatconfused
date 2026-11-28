@@ -90,3 +90,51 @@ O pior caso A fica a 76 % do limite da ficha e perto de 125 °C no sol dentro do
 1. A variante B (ULN2003A, 5 V para verde e SAT) é aceitável em área e ordem das cores na placa de 72 × 22 mm, ou o design prefere tudo a 3,3 V (variante A, brilho desigual no verde e no azul)?
 2. O medidor deve atingir o brilho máximo (≈ 3 mA/LED) o tempo todo, ou o firmware pode usar brilho de ≈ 2 mA com PWM sem desagradar o J? A diferença é de ≈ 10 mA no pior caso.
 3. Vale gastar 0,02-0,30 US$ por placa num LDO melhor (TLV75533, SOT-23-5) só para ganhar folga térmica e de ruído, ou fica o XC6206 Basic?
+
+---
+
+# E1b — Orçamento de corrente com LEDs de brilho igual e forte (SPEC R3MIC §10 itens 10-12)
+
+**Data:** 28 nov 2026. **Atende:** R3MIC §10-10 (medidor de 12 LEDs fortes e iguais; barra de ganho branca com metade do brilho) e §10-12 (tensão dos LEDs). Números marcados como no `ELETRONICA.md` (E1b, seção 4 tem as candelas e os resistores): **ficha / loja / conta / estimativa**. Esta seção **substitui** os valores de LED das variantes A e B acima; o consumo sem LEDs continua o da tabela acima.
+
+## Premissas (conta, ver `ELETRONICA.md` E1b 4.2)
+- Medidor: **12 LEDs a ≈ 100 mcd cada**, a 5 V (VBUS) por **2 × ULN2003A** (lado baixo, PWM nas entradas), um resistor por cor. Correntes por LED: vermelho 10,0 mA (×2), amarelo 11,7 mA (×3), verde 1,15 mA (×6), azul SAT 5,0 mA (×1). **Todo aceso: 67,0 mA**, que **não passa pelo LDO**.
+- Entradas do ULN2003A: ≈ 0,7 mA por canal ligado a 3,3 V (conta; ficha do ULN de memória): **8,4 mA** com os 12 acesos, **passam pelo LDO**.
+- Barra de ganho (charlieplex a 3,3 V, R = 150 Ω por pino, 1 a 2 LEDs acesos, meio brilho = 0,69 mA médios): **≤ 2,3 mA** instantâneos.
+- Consumo sem LEDs: **62,35 mA** (RP2040 a 125 MHz, pior caso), **64,7** (133 MHz), **70,7** (153,6 MHz: +0,29 mA/MHz, ficha fig. 173, ± 2 mA); típico 32,5 / 34,8 / 40,8. **RP2350A: sem ficha lida**, ordem de 25-35 mA (medir; não entra na conta).
+
+## Resultado
+
+| Caso | Corrente do VBUS | vs 100 mA | vs 150 mA |
+|---|---|---|---|
+| **Pior caso empilhado**, RP2040 125 MHz, medidor todo aceso a 100 mcd | 62,35 + 67,0 + 8,4 + 2,3 = **140,1 mA** | **excede 40 %** | cabe, sobra 10 mA |
+| idem, RP2040 153,6 MHz | 70,7 + 67,0 + 8,4 + 2,3 = **148,4 mA** | excede | **fecha por 1,6 mA** |
+| idem, T = 60 mcd (medidor todo aceso 40,2 mA, entradas 8,4) | 62,35 + 40,2 + 8,4 + 2,3 = **113,3 mA** | excede 13 % | cabe |
+| **Com limite de firmware: LED total ≤ 55 mA**, RP2040 153,6 MHz | 70,7 + 55 + 8,4 + 2,3 = **136,4 mA** | excede | **cabe, sobra 13,6 mA** |
+| idem, RP2040 125 MHz | **128,1 mA** | excede | cabe, sobra 21,9 mA |
+| **Realista** (RP2040 125 MHz típico 32,5; barra até −6 dBFS = 9 LEDs: 6 verdes + 3 amarelos = 7,0 + 35,1 = 42,1 mA; entradas 6,3; ganho 1,0) | **≈ 82 mA** (87 a 153,6 MHz) | cabe | cabe |
+| Varredura de partida (15 brancos um a um, medidor apagado) | 62,35 + 2,3 = ≈ 65 mA | cabe | cabe |
+
+**Conclusão: o limite de 100 mA do USB não fecha com LEDs fortes e iguais, nem com o firmware limitando o brilho (o pior caso sem LEDs já é 62 mA).** Duas saídas, que o J escolhe:
+
+1. **Declarar bMaxPower = 150 mA** (75 unidades no descritor) **e o firmware limitar a corrente total de LED a 55 mA**: o limite só atua nos degraus 11 e 12 do medidor (todo aceso 67 mA × 0,82; com o meter até o degrau 10, 52 mA, nada é limitado) e **aplica o mesmo fator às quatro cores**, de modo que o brilho continua igual entre elas. Margem no pior caso: **13,6 mA a 153,6 MHz**.
+2. **Declarar 200 mA** (100 unidades) e **não** limitar: pior caso 148 mA, margem de 52 mA, o brilho nunca cai.
+
+Em qualquer caso o dispositivo **mede no hardware** a corrente real na Fase 2 (microamperímetro no VBUS, 3 celulares) antes de fixar o número. **Risco de compatibilidade:** a Type-C anuncia ≥ 500 mA (USB 2.0) com resistor de 5,1 kΩ no CC (conta, regra da especificação); mas **iPhone/iPad com acessório de áudio podem aplicar um limite de corrente próprio (valor não conferido)**: testar na Fase 2 com 150 mA; a saída de segurança é T = 40 mcd (≈ 27 mA de LED).
+
+## LDO (variante recomendada: LEDs do medidor a 5 V)
+- Corrente no LDO: 62,35 (sem LEDs) + 8,4 (entradas dos ULN) + 2,3 (ganho) = **73,1 mA** (RP2040 125 MHz) a **81,4 mA** (153,6 MHz). P = (5,25 − 3,3) × I = **0,143 a 0,159 W** (conta), **57 a 64 % do limite de 0,25 W** da ficha; Tj ≈ 82 a 89 °C a 25 °C de ambiente (θJA ≈ 400 K/W, dedução do Pd). **Melhor que a variante A (0,19 W), sem trocar o XC6206.**
+- **Dissipação nos ULN2003A:** Vce(sat) ≈ 0,8 V × 67 mA = ≈ 54 mW no total (cada pacote < 40 mW): desprezível.
+- Capacitores como antes (10 µF na entrada do LDO e na saída; limite de partida a quente da USB).
+
+## Pontos para a E3 e o firmware
+1. **Tabela de brilho por cor em flash** (ganho por cor): igualar as 4 cores medindo na Fase 2; o firmware só **reduz** (PWM), não aumenta.
+2. **Corrente total de LED ≤ 55 mA** é regra de firmware (não há sensor de corrente): calcular por LED aceso × corrente da cor e escalar o PWM.
+3. **Barra de ganho:** PWM 30-100 % por fase (conta), buffer de entrada desligado nas linhas em alta impedância do charlieplex (`gpio_set_input_enabled(false)`), exigência do erratum RP2350-E9 se o RP2350A for escolhido.
+4. **Entradas do ULN2003A** dos 12 LEDs a 3,3 V: ≈ 0,7 mA cada; se o firmware usar PWM em alta frequência, a corrente média cai com o duty.
+5. **bMaxPower** do descritor (UAC2): 75 (150 mA) ou 100 (200 mA), decisão do J.
+
+## Perguntas para o design (E1b)
+1. O medidor pode ser a **5 V por 2 × ULN2003A** (≈ 10,3 × 6,4 mm cada em SOIC-16, ou 6,4 × 5,0 mm em TSSOP-16 Extended) mais 12 resistores na face dos LEDs? (Sem isso, o brilho forte e igual não sai de GPIO a 3,3 V.)
+2. **150 mA declarados com limite de 55 mA de LED**, ou **200 mA sem limite**? E o J aceita o teste com iPhone na Fase 2?
+3. O SAT passa a **0805 azul (KT-0805B, 100 mcd)** no lugar do 1206?

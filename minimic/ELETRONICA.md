@@ -1,7 +1,7 @@
 # Liebling (Batschauer) — Eletrônica, E1 (peças) e E2 (custo e energia)
 
 **Atende:** SPEC **R3MIC** (versão A: 2 × IM72D128 PDM + RP2040), blocos R3MIC §7 (ajustes às tarefas) e §12 da R2MIC.
-**Data das consultas:** 28 nov 2026. **Nada foi comprado nem encomendado** (Fase 1).
+**Data das consultas:** 28 nov 2026. **Nada foi comprado nem encomendado** (Fase 1). **A seção E1b (plugue, VV01, calço, LEDs iguais, RP2350A; SPEC §10) está no fim deste arquivo e corrige dois pontos deste texto: o resistor do charlieplex e o clock de 153,6 MHz (o item 6 do resumo vale só até 133 MHz).**
 **Autor:** agente `mic-eletronica`. Só escrevi em `minimic/pcb/`, `minimic/ELETRONICA.md` e `minimic/POWER.md`.
 
 **Convenção dos números:** **ficha** = datasheet do fabricante (citado); **loja** = biblioteca de peças da JLCPCB/LCSC no dia
@@ -278,3 +278,257 @@ Respostas necessárias antes da E3 (esquema) e da E4 (posicionamento).
 7. **SAT em 1206:** o KT-1206B (30-70 mcd a 5 mA, Vf 3,1 V) é o único azul 1206 com estoque (1 102). Aceita o 0805 azul (KT-0805B, 100 mcd, estoque 38 816) se o brilho do 1206 não bastar?
 
 Fontes (todas consultadas em 28 nov 2026): datasheets IM72D128V01 (LCSC) e IM72D128VV01 rev. 1.1 (Infineon); RP2040 datasheet (Raspberry Pi); W25Q16JV (Winbond via LCSC); XC6206 (Torex via LCSC); desenhos JXTCONN TYPE-C-MBB008 e MAB169, Hanbo MC-239, BXCONN TYPE-C-24P-GON-LT (LCSC); páginas `jlcpcb.com/partdetail/…`; biblioteca de peças da JLCPCB (API `selectSmtComponentList`); Element14, Future Electronics e Octopart (via busca; Octopart bloqueado). Scripts: `minimic/pcb/consulta_jlc.py`, `minimic/pcb/custo_e2.py`.
+
+
+---
+
+# E1b — plugue, VV01, calço e espuma, LEDs iguais, RP2350A
+
+**Atende:** SPEC **R3MIC**, §10 itens 1 a 12 (decisões do J de 28 nov: placa de 1,6 mm, plugue soldado pela JLCPCB, sem cola, VV01 no projeto, conceito "pronta da JLCPCB", LEDs de brilho igual, estudo de margem de processamento).
+**Data das consultas:** 28 nov 2026. **Nada foi comprado, encomendado ou cotado em portal.** Só li `minimic/`; só escrevi em `minimic/pcb/` (scripts de consulta já existentes), `minimic/ELETRONICA.md` e `minimic/POWER.md`.
+Convenção: **ficha** = datasheet/desenho do fabricante; **loja** = JLCPCB/LCSC/distribuidor no dia; **conta** = cálculo meu; **estimativa** = sem ficha nem cotação.
+Desenhos lidos desta vez (renderizados e conferidos à vista): JXTCONN MBB008, GCT USB4155 (rev. A1, 2021), XUNPU TYPEC-955-ARP24, Same Sky UP32-C-H-G-SMT-3 / UP32-C-F-G-FL / UP32-C-V-G-TH, Assmann A-USBC-32M1-EG-xST01, guia "Hardware design with RP2350" (Raspberry Pi).
+
+## E1b — Resumo
+
+| # | Achado | Efeito |
+|---|---|---|
+| 1 | **Nenhum plugue USB-C macho em linha para placa de 1,6 mm existe** nos catálogos que li (JXTCONN, XUNPU, GCT, Same Sky, Assmann, Würth): todos pedem **0,8 mm** (JXTCONN, XUNPU, Würth, UP32-FL/TH) ou **0,8 a 1,0 mm** (GCT USB4155, Same Sky UP32-SMT-3). Os que a JLCPCB tem em estoque: MBB008 e MAB169 (0,80 ± 0,05), XUNPU 955 (0,80), GCT USB4155-03-C (0,8-1,0; **só Standard, com gabarito, dificuldade alta**) | A decisão "1,6 mm + plugue soldado pela JLCPCB" **não fecha com peça de catálogo**. O J precisa escolher (ver 1.4) |
+| 2 | O plugue sai **9,6 mm (MBB008) a ≈ 12,5 mm (GCT) além da borda da placa**, não 6,65 mm | Com o plugue inserido ≈ 6,5 mm no celular, a placa fica a **≈ 3,1 mm (MBB008) a ≈ 6 mm (GCT)** do corpo do celular: muda alavanca, calço e a imagem de "queixo" (design) |
+| 3 | VV01: DigiKey **0 em estoque, prazo 30 semanas** (loja, hoje); element14 NZ/MY mostrou 2 300 e 3 645 (busca; não consegui reabrir a página). Caminho: **Global Sourcing da JLCPCB (a conferir no portal, 9-20 dias úteis)** ou **consignação** (US$ 85 por pedido + taxas) | +≈ US$ 0,2 a +1,6 por placa a 100 un.; a 10 un. dobra o custo da placa (consignação); **Economic provavelmente não serve** (a ajuda da JLCPCB não diz) |
+| 4 | Calço e espuma: **a JLCPCB não monta nada macio** (a biblioteca de SMT não tem gaxeta nem espuma). Única brecha: a ajuda de peças consignadas cita "acessórios extras (arruelas, porcas) montados em conjunto" a US$ 0,078 por peça | **Exceção explícita** ao "pronta da JLCPCB" (seção 3) |
+| 5 | LEDs de brilho igual a ≈ 100 mcd: **67 mA** com o medidor todo aceso (conta), contra 34 mA da variante A. Pior caso empilhado **≈ 140-148 mA**: **o limite de 100 mA não fecha**. Proposta: **declarar 150 mA** (bMaxPower = 75) **e o firmware limitar a corrente total de LED a 55 mA** | `POWER.md` reescrito (seção E1b lá) |
+| 6 | **Correção ao E1:** com um resistor por pino (charlieplex padrão) o LED branco passa por **2 resistores em série**: com 1 kΩ a corrente é ≈ 0,05-0,3 mA (quase apagado), não 0,3-0,6 mA. Resistor certo: **≈ 150 Ω por pino** (seção 4) | LEDs brancos a 3,3 V ficam com ±2:1 de brilho de placa para placa |
+| 7 | **RP2350A é viável e mais seguro que o RP2040 a 153,6 MHz**: 150 MHz é a especificação; 153,6 MHz fica **2,4 % acima** (o RP2040 a 153,6 fica 15,5 % acima de 133). Custo: **+US$ 0,6 a 0,9 por placa a 10 un., +0,5 a 0,6 a 100 un.** (chip + indutor Extended + capacitores). Exige o **cristal ABM8-272 (ESR ≤ 50 Ω)** e atenção ao **erratum E9** (corrigido do A3 em diante; o estoque da JLCPCB não informa o stepping) | Seção 5 |
+| 8 | **Correção ao E1 (item 6 do resumo):** 3,072 MHz **exatos saem de 12 MHz com sysclk de 153,6 MHz** (VCO 768 MHz, ÷ 5; plano de clock do `clock_plan.py` do firmware). O que não sai exato é a 133 MHz e a 150 MHz | idem |
+
+---
+
+## 1. Plugue USB-C macho para placa de 1,6 mm
+
+### 1.1 O que a ficha diz (espessura de placa aceita)
+
+| Peça | Código JLCPCB | Tipo | Placa (ficha) | Fonte |
+|---|---|---|---|---|
+| **JXTCONN TYPE-C-MBB008** | C53432944 | "clamp plate" (a placa entra entre duas fileiras de terminais; 24 terminais nas **duas faces**) | **0,80 ± 0,05 mm** | desenho do fabricante |
+| JXTCONN TYPE-C-MAB169 | C53432943 | idem, 16 contatos | **0,80 ± 0,05 mm** | desenho (E1) |
+| XUNPU TYPEC-955-ARP24 | C2895018 | idem (desenho: layout "t = 0,80 ± 0,05", componente na face de cima) | **0,80** | desenho |
+| **GCT USB4155-03-C** | C5183853 | "edge mount", 2 fileiras de terminais **numa face só** + 2 abas de carcaça em furo oblongo | **0,8 a 1,0 mm** (± 0,05) | desenho rev. A1 |
+| Same Sky UP32-C-H-G-SMT-3-P24-TR | (JLCPCB C9900336629, estoque 0) | idem, horizontal | **0,8 ou 1,0 mm** | ficha 09/12/2024 |
+| Same Sky UP32-C-F-G-FL-1 / -3 e UP32-C-V-G-TH | — | com flange / vertical | **0,80** | fichas |
+| Assmann A-USBC-32M1-EG-KST01 | C20642710 (estoque 0) | "straddle" | desenho sem nota de espessura (cota 0,80 ± 0,15 na região dos terminais; **não consegui confirmar a espessura**) | desenho |
+| Würth (plugue) | — | — | 0,80 mm; **trava por parafuso** para placa de 1,6 mm (busca) | busca, não li a ficha |
+
+**Mid-mount / sandwich e entalhe de borda:** os dois tipos que existem são (a) o "clamp plate" com **entalhe de borda** (MBB008: entalhe de 6,25 × 0,65 mm) e (b) o "edge mount" da GCT/Same Sky. **Nenhum é para 1,6 mm.** O motivo físico é a fenda de 0,8 mm entre as duas fileiras de terminais: numa placa de 1,6 mm a borda não entra. Para 1,6 mm só encontrei a trava por parafuso da Würth (muda o conceito) e receptáculos (fêmeas), não plugues.
+
+### 1.2 Comparação dos candidatos que a JLCPCB tem
+
+| | MBB008 | MAB169 | XUNPU 955 | GCT USB4155-03-C |
+|---|---|---|---|---|
+| Placa | 0,8 | 0,8 | 0,8 | **0,8-1,0** |
+| Comprimento externo | 10,25 ± 0,08 (frente até a borda de trás do corpo; **9,6 além da borda da placa**, conta: 10,25 − 0,65 do entalhe) | 10,25 (mesma linha) | 12,55 ± 0,3 (carcaça + corpo, desenho) | carcaça 12,50 ± 0,2 + corpo 2,50 + aba 1,0; **≈ 12,5 além da borda** (conta, leitura do desenho) |
+| Casca (largura × espessura) | 8,25 × 2,40 | 8,25 × 2,40 | 8,25 × 2,40 | 8,25 × 2,40 |
+| Retenção | carcaça **15 kgf de extração**; ponto de solda a laser **100 N mín.** (ficha) | carcaça **50 N mín.** (ficha) | n/d (ficha só dá força de inserção 2 kgf) | n/d (duas abas de carcaça em furo) |
+| Pernas | 4 de carcaça + 24 terminais SMD (12 por face) | idem, 16 | idem | 24 terminais numa face + 2 abas |
+| Estoque JLCPCB | 245 | 155 | **1 765** | 165 |
+| Preço 10 / 100 un. | US$ 0,4183 / 0,3134 (a 120) | 0,29 (50) / 0,254 (120) | 0,6217 / 0,438 | 1,7077 / 1,268 |
+| Classe / montagem (loja, página da peça) | Extended; **Economic e Standard**, sem aviso de dificuldade | Extended | Extended | Extended; **só Standard**, "gabarito necessário", dificuldade **alta** |
+| Biblioteca JLCPCB | sim | sim | sim | sim |
+
+**Duas faces e Economic/Standard.** O MBB008 tem terminais nas duas faces; a JLCPCB anuncia "Economic e Standard" sem dizer como solda a face de baixo. **Não sei** se a Economic realmente monta as duas faces desse conector. Se exigir Standard: **+≈ US$ 10 a 25 por pedido** (estimativa: segunda fase de máquina e estêncil em dobro; sem cotação). O GCT, de uma face só, **exige Standard** (a loja diz). Pergunta ao portal/DFM na Fase 2.
+
+### 1.3 Recomendação
+
+**Com a decisão atual (1,6 mm) não há plugue recomendável**: nenhum aceita 1,6 mm.
+
+Se o J ceder na espessura, a escolha é entre:
+- **A) 1,0 mm + GCT USB4155-03-C (C5183853):** única peça da biblioteca que aceita 1,0 mm; terminais numa face; **Standard** (+ US$ 10-25 por pedido, estimativa); estoque 165 (cobre 165 placas); US$ 1,27 a 100 un. Retenção sem número de ficha; carcaça mais longa (12,5 mm além da borda). Flexão da placa de 1,0 mm (conta: tensão ∝ 1/t², deflexão ∝ 1/t³ sobre o `FIT_CHECK`): **2 N na ponta = 0,85 mm e ≈ 161 MPa** (a de 1,6 mm dá 63 MPa; o admissível que o design adotou é 100 MPa).
+- **B) 0,8 mm + JXTCONN MBB008 (C53432944):** a mais firme na ficha (15 kgf de carcaça), a mais curta (9,6 mm além da borda), barata, Economic/Standard. Flexão (mesma conta): **2 N na ponta = 1,65 mm e ≈ 252 MPa**: **falha** o critério do design.
+- **C) 1,6 mm só com uma língua de 0,8 mm** (fresagem de profundidade controlada na ponta): a JLCPCB **não oferece** (não confirmei no portal), e o conjunto não viria "pronto da JLCPCB".
+- **D) 1,6 mm com mini-placa de 0,8 mm do plugue** presa à placa principal por meios-furos (castelo): são duas placas, a solda final fica fora da JLCPCB (exceção), e a junção de meios-furos é frágil sob a alavanca. **Não recomendo.**
+- **E) Plugue vertical** (Hanbo MC-239, BXCONN, pernas THT firmes, 0,8 ± 0,1 mm de nota): o eixo fica perpendicular à placa; **destrói o conceito "queixo em linha"**. Descartado.
+
+**Minha recomendação:** **A (1,0 mm + GCT USB4155-03-C)** é a única que a JLCPCB monta *e* cabe numa espessura maior que 0,8; custa Standard e deixa o design com uma placa 1,0 mm que **precisa de nova checagem de flexão**. Se o J mantiver 1,6 mm, é preciso abrir mão de "plugue soldado pela JLCPCB" (soldar a mini-placa fora) ou aceitar a opção C num fabricante com fresagem de profundidade. **Decisão do J.**
+
+### 1.4 Números finais para o `gerar_envelope.py` (e o que reconciliar)
+
+O design supôs **entalhe 9,24 × 2,6 mm e 6,65 mm para fora**; eu disse **6,25 × 0,65 e 10,25**. A conta correta, do desenho:
+- **O entalhe de 9,24 × 2,6 é o do receptáculo**, não do plugue. O MBB008 pede **entalhe de 6,25 mm (largura, com tolerância de + 0,1) × 0,65 mm (profundidade)**, centrado, na borda; a casca de 8,25 mm de largura fica **fora** do entalhe, sobre as duas faces da placa.
+- **Para fora:** 10,25 é o comprimento total do plugue; a borda da placa entra 0,65 no plugue, então **9,60 mm além da borda** (MBB008). O 6,65 mm do design é a **casca padrão de um plugue de cabo**, que não existe em plugue de placa.
+
+| Parâmetro (`plug`) | MBB008 (0,8 mm), valor para o envelope | GCT USB4155 (1,0 mm), valor para o envelope |
+|---|---|---|
+| `notch` x | 32,875 a 39,125 (6,25 centrado em 36; folga + 0,1 total) | sem entalhe (usar `outline_no_notch`) |
+| `notch` y | 0 a 0,65 | — |
+| casca | 8,25 × 2,40, centrada em z = metade da espessura | idem |
+| para fora da borda | **9,60** | **≈ 12,5** (conta) |
+| `leg_pad_zone` | x 31,7 a 40,3 (8,45 de solda + 0,15), y 0 a 4,7 (desenho: 4,65) | x 31,3 a 40,7 (7,40 entre furos + 2 × 1,0), y 0 a 3,0 (furos a 1,7-2,5 da borda, conta) |
+| passo dos terminais | 0,50; 12 por face, vão de 5,50 (A12-A1) | 0,50, vão de 5,50; 2 furos oblongos de 1,0 × 1,8 nas pontas |
+| zona sem nada | pads de terminal de cada face a 0,25 da borda da casca | idem |
+
+**O que o design precisa mudar:** (a) trocar o entalhe 9,24 × 2,6 por 6,25 × 0,65 (ou nenhum, no GCT); (b) a saliência de 6,65 mm vira **9,6 a 12,5 mm**: o centro de massa e o braço de alavanca do estudo mudam (o peso fica ≈ 3 a 6 mm mais longe do celular), a folga placa-celular deixa de ser "0 a 0,55" e passa a **≈ 3 a 6 mm** (a placa não encosta no celular; o calço de 0,5 mm do §2.5 do `FIT_CHECK` perde o sentido nessa posição: ver seção 3), e a capinha de 2-3 mm deixa de ser problema; (c) refazer a flexão na espessura escolhida; (d) as coordenadas do `leg_pad_zone` acima.
+
+---
+
+## 2. Como comprar o IM72D128VV01XTMA1
+
+Estado (loja, 28 nov): LCSC e JLCPCB **0** (C36405960); **DigiKey 0 em estoque, prazo de fábrica 30 semanas**, cut tape US$ 2,80 (1) / 2,132 (10) / 1,921 (25) / 1,649 (100) / 1,495 (250) / 1,441 (500), carretel de 5 000 a 1,177; Future Electronics 0, 30 semanas, MOQ 5 000; element14 Cingapura/NZ/MY: 2 300 e 3 645 em estoque (**busca, não consegui reabrir a página; reconferir**).
+
+| Caminho | Como se pede | Custo extra (loja da JLCPCB, conta) | Prazo | Montagem |
+|---|---|---|---|---|
+| **1. Global Sourcing da JLCPCB** | Parts Manager → Order Parts → Global Sourcing, buscar `IM72D128VV01XTMA1`, escolher fornecedor, pagar em 1 h; a peça fica na sua biblioteca de peças; **não é enviada a você**. Revisão 1-3 dias úteis; a JLCPCB **cancela se a peça "não for montável"** | Sem taxa de frete; **taxa por peça solta de US$ 0,017 por pino (≤ 5 pinos) ≈ US$ 0,085 por microfone, ≈ 0,17 por placa**; a taxa de inspeção de US$ 20 é para chaves, fusíveis, conectores e baterias (não deve valer para microfone); preço da peça "pode diferir um pouco" do da DigiKey | **9 a 20 dias úteis** depois da revisão; **e só se algum fornecedor da lista tiver estoque** (DigiKey tem 0) | **Não sei** se vale em Economic: a ajuda não diz (verificar no portal; sem acesso à conta, não testei) |
+| **2. Consignação (você compra e envia)** | Comprar no element14 (ou DigiKey, quando chegar estoque), enviar à JLCPCB com etiqueta do pedido | **US$ 85 por pedido** (1-50 códigos; US$ 70 por 50 + 15 de manuseio, "peças consignadas do exterior"); peça solta (fora de fita/carretel): **US$ 0,142 + 0,017 por pino ≈ 0,227 por microfone**; frete e alfândega por sua conta; a ajuda diz que peças consignadas só se combinam com peças de Global Sourcing, **nunca com estoque da JLCPCB do mesmo código**; a JLCPCB **não testa** nem responde por peça consignada | compra (1 semana se for estoque em MY/NZ) + frete + conferência | idem: **não sei** se Economic aceita (Standard é a suposição segura) |
+| **3. Solda manual** (ar quente ou chapa quente com pasta e o estêncil da própria placa) | Plano B da Fase 2, até ≈ 10 placas | só tempo; MSL 1; **não lavar, não aspirar a porta, sem ultrassom** (ficha); fluxo pode entrar na porta pelo furo de baixo | dias | **fora da JLCPCB: exceção ao "pronta"** |
+| **4. V01 (20 Hz) no primeiro lote** | já está no estoque (4 837) | **+US$ 1,85 (10 un.) / +0,77 (100 un.) por placa** (E2) | imediato | Economic |
+
+**LGA de 4 × 3 mm, solda à mão:** são 5 pads (ficha: PG-LLGA-5-3, porta por baixo, furo de Ø 0,8 mm). É viável para poucas placas com pasta e chapa quente, e **é arriscado em volume**: o furo acústico exposto recebe fluxo, não se lava, e não há inspeção de junta (sem vista lateral). Para 10 placas aceitável; para 100 **não**.
+
+**Efeito no custo por placa** (BOM de peças E2: US$ 6,59 a 10 un.; 5,88 a 100 un., VV01 a preço de tabela da JLCPCB, **que não vale com estoque 0**):
+
+| | 10 placas (25 sensores: 20 + 5 de reposição) | 100 placas (205 sensores: 200 + 5) |
+|---|---|---|
+| Sensor a preço DigiKey (loja) | 2 × 1,921 = 3,84 contra 3,44 na tabela: **+0,40** | 2 × 1,495 = 2,99 contra 3,33: **−0,34** |
+| Global Sourcing (sem fornecedor confirmado): taxa por pino | **+0,17** | **+0,17** |
+| Consignação: taxa de US$ 85 / N + peça solta | **+8,5 + 0,45 = +8,95** | **+0,85 + 0,45 = +1,30** |
+| Frete da peça até Shenzhen (estimativa US$ 30-60 por remessa) | **+3 a 6** | **+0,3 a 0,6** |
+| **Total extra** (conta, sem o possível Standard) | **GS ≈ +0,6; consignação ≈ +12 a +15** | **GS ≈ −0,2 a +0,2; consignação ≈ +1,3 a +1,6** |
+| Possível Standard no lugar de Economic | **+1 a +2,5** | **+0,1 a +0,25** |
+
+**Recomendação:** (1) **pedir primeiro a cotação de Global Sourcing** (não custa nada checar, mas exige login: **o J precisa dar o OK e a conta**; não fiz); se a JLCPCB aceitar a peça e algum fornecedor tiver estoque, é o caminho mais barato e "pronto da JLCPCB". (2) Se não, **consignação com compra no element14 (MY/NZ) e envio direto à JLCPCB** a partir de 100 placas (extra ≈ US$ 1,5 por placa); a 10 placas a consignação **não compensa** (≈ US$ 13 por placa): usar a V01 ou o plano 3 (solda manual dos 20 sensores) na Fase 2. (3) A **escolha Economic × Standard** fica em aberto até o portal responder; orçar Standard por segurança.
+
+---
+
+## 3. Calço macio de 0,5 mm e espuma Ø10 sem cola
+
+**O que a JLCPCB monta:** SMT de componentes elétricos da biblioteca. A busca na biblioteca por "rubber bumper", "foam gasket", "sponge", "acoustic foam", "rubber foot", "silicone pad", "anti-slip" não devolveu **nenhuma peça montável** (só chapas de silicone de 15 a 16 US$ por folha, sem montagem). Não existe peça SMD macia nem espuma na biblioteca. A única brecha na ajuda é a taxa de **US$ 0,078 por peça** para "acessórios extras (arruelas, porcas) montados em conjunto" no serviço de peças consignadas: **perguntar ao suporte** se aceitam montar uma luva de espuma e um anel de silicone enviados por consignação (custo adicional da consignação: US$ 85 por pedido). **Sem essa resposta, os dois itens são EXCEÇÃO explícita ao "pronta da JLCPCB".**
+
+### 3.1 Espuma Ø10 sem cola (porta por baixo; espuma na face oposta à dos componentes)
+
+| Opção | Como prende | Feito por | Avaliação |
+|---|---|---|---|
+| **a) Luva de espuma (capa de ponta)**: bloco de espuma de célula aberta de PU, 14 × 22 mm, com uma fenda de 1,0-1,6 mm (a espessura da placa) em que a ponta da placa entra | atrito e compressão da própria espuma; a luva cobre as duas faces da ponta; a face de cima precisa de um rebaixo de 1,2 mm para o microfone | mão (usuário ou embalagem) | **recomendada**: zero furos, zero cola, serve aos dois lados (L e R), as 3 pares por embalagem continuam valendo |
+| b) Espuma com dois pinos de 1,0 mm em furos ao lado da porta | atrito do pino no furo (furo metalizado com anel dourado) | mão | exige 2 furos por microfone e a espuma "em duas peças"; perde área acústica |
+| c) Anel de silicone ou borracha elástica em volta da ponta | tensão elástica sobre duas ranhuras de borda | mão | seguro mas cobre a ponta da placa; mais caro que (a) |
+| d) Espuma colada | — | — | **proibido** (SPEC §10-2) |
+
+**Recomendação: (a).** Pergunta ao design: reservar na ponta (x 0 a 12 e 60 a 72, toda a altura) um volume livre de peças altas além dos 1,0 mm do microfone; nenhum LED, botão ou serigrafia obrigatória dentro de 12 mm da borda.
+
+### 3.2 Calço macio de 0,5 mm entre a placa e o celular
+
+Com o plugue de 9,6 mm (ou 12,5 mm), **a placa não encosta no celular** (folga de ≈ 3 a 6 mm), então um calço de 0,5 mm na **borda da placa** não toca o celular. O calço só faz sentido **no plugue**, na boca da porta do celular:
+
+| Opção | Como prende | Feito por | Avaliação |
+|---|---|---|---|
+| **a) Colar de silicone em volta da casca**: anel plano em forma de pista (8,25 × 2,40 por dentro, interferência de 0,1 mm; 0,5 mm de espessura × 1,5 mm de largura), colocado a ≈ 6,3 mm da ponta | elasticidade do silicone sobre a casca (sem cola); o anel fica na boca da porta e **amortece a folga de 0,16 mm do receptáculo** (a causa do balanço de 1,7°) | mão (desliza pela frente do plugue) | **recomendada** e mais barata; também veda poeira |
+| b) Tira de silicone ou espuma de 0,5 mm na borda da placa | precisa de cola ou de ranhuras | mão | só valeria se o plugue fosse curto; não aplicável |
+| c) Elevação do cobre ou máscara na borda | integrada | JLCPCB | não é macia: só um batente de 0,1 mm; **não serve** ao amortecimento |
+
+**Recomendação: (a).** É uma peça de silicone solta (não montada pela JLCPCB) que acompanha a placa na embalagem (ou o suporte aceita montá-la como "acessório"). Se o J não quiser nenhuma peça solta, o balanço de 1,7° fica e vale o filtro < 15 Hz do firmware (E1 e `FIT_CHECK` §2.4).
+
+### 3.3 Exceções ao "pronta da JLCPCB" (para o J decidir)
+
+1. **Luva de espuma** (2 por placa) e **colar de silicone** do plugue: não montáveis pela JLCPCB. Pergunta ao suporte: aceitam montar como acessório consignado? Se não, ficam como peças que o J/usuário encaixa (zero ferramentas).
+2. **Plugue em 1,6 mm:** sem peça de catálogo (seção 1.3).
+3. **VV01:** só pronta se o Global Sourcing da JLCPCB a aceitar (seção 2).
+4. **Montagem Economic:** provavelmente inviável (plugue de duas faces; VV01 por Global Sourcing/consignação).
+
+---
+
+## 4. LEDs: brilho FORTE e IGUAL no medidor, brancos com metade
+
+### 4.1 Peças e candelas (loja, LCSC/JLCPCB; corrente de ensaio da loja ou **hipótese** marcada)
+
+| LED | Código | mcd (loja) | Corrente de ensaio | Vf (loja) | Classe |
+|---|---|---|---|---|---|
+| Vermelho 0805 NCD0805R1 | C84256 | 195 | **não dada (campo "25 mA" é o máximo)**: **hipótese 20 mA** | 1,6-2,6 V | Basic |
+| Amarelo 0805 KT-0805Y | C2296 | 175 | **não dada**: **hipótese 20 mA** | 1,8-2,4 V | Basic |
+| Verde 525 nm KT-0805G | C2297 | 430 | 5 mA | 2,6-3,1 V | Basic |
+| **Azul 0805 KT-0805B (SAT)** | C2293 | 100 | 5 mA | 3,1 V | Extended |
+| Azul 1206 KT-1206B (SAT atual) | C72691 | 30-70 | 5 mA | 3,1 V | Extended |
+| Branco 0603 KT-0603W (ganho) | C2290 | 360 | 5 mA | 2,6-3,1 V | Basic |
+
+Para igualar a intensidade luminosa percebida uso a candela (já é fotométrica, ponderada pelo olho), com escala linear mcd ∝ I (hipótese). **Antes do E3 é preciso ler as fichas de Kento e Nationstar para as correntes de ensaio do vermelho e do amarelo**; o resultado abaixo muda proporcionalmente.
+
+### 4.2 Conta: alvo T = 100 mcd por LED do medidor (corrente a 5 V, resistor por cor)
+
+| Cor | LEDs | I para 100 mcd (conta) | Resistor (E24) | I real (conta; VBUS 5,0 V; Vce(sat) do ULN 0,8 V; Vf típico) | mcd real |
+|---|---|---|---|---|---|
+| Vermelho | 2 | 100/195 × 20 = **10,3 mA** | 220 Ω | 10,0 mA | ≈ 97 |
+| Amarelo | 3 | 100/175 × 20 = **11,4 mA** | 180 Ω | 11,7 mA | ≈ 102 |
+| Verde | 6 | 100/430 × 5 = **1,16 mA** | 1,3 kΩ | 1,15 mA | ≈ 99 |
+| Azul 0805 (SAT) | 1 | 100/100 × 5 = **5,0 mA** | 220 Ω | 5,0 mA | ≈ 100 |
+| **Medidor todo aceso** | 12 | | | **67,0 mA** | |
+| Branco (ganho, **metade = 50 mcd**) | 15 (1-2 acesos) | 50/360 × 5 = **0,69 mA** por LED aceso | 5 × ≈ 150 Ω | 0,6-1,8 mA (ver 4.3) | 40-120 |
+
+Variação (conta): VBUS de 4,75 a 5,25 V muda a corrente de **−14 a +11 % (vermelho), −17 a +17 % (verde), −22 a +22 % (azul)**; Vf dentro do lote ± 0,1 V acrescenta ± 5 a 10 %. **Igualdade de ± 20 % entre cores é o que se pode prometer sem calibração.** O firmware pode **só reduzir** o brilho por cor (PWM) para igualar depois de medir a placa com um fotômetro ou câmera na Fase 2: **tabela de ganho por cor em flash (peça ao firmware)**. Observação: mcd igual não garante "brilho igual" ao olho para o azul de 465 nm; medir.
+
+Se o J quiser **menos corrente**: T = 60 mcd dá 40,2 mA (todo aceso); T = 150 mcd dá 100 mA. A alavanca mais eficaz é **trocar o vermelho e o amarelo por modelos de maior eficiência** (a loja mostra 175-195 mcd a 20 mA contra 430 mcd a 5 mA do verde: o vermelho/amarelo comem 52 dos 67 mA). Procurar na E3 vermelho/amarelo 0805 Basic ≥ 400 mcd.
+
+### 4.3 As três opções de tensão (SPEC §10-12)
+
+| | (a) tudo a 3,3 V, LEDs de Vf baixa | **(b) verde+azul+(agora) todo o medidor a 5 V por ULN2003A** | (c) driver de corrente constante |
+|---|---|---|---|
+| Como | GPIO → R → LED | **5 V → R → LED → ULN2003A (dreno) ← GPIO (PWM)** | MBI5024GP-TD (C42422039, SSOP-24, 16 canais, 3-45 mA por R externo, 3 GPIO + OE) |
+| Brilho igual | **impossível**: verde 525 nm e azul têm Vf 2,6-3,1 / 3,1 V contra VOH ≈ 3,2 V (folga 0,1-0,6 V): corrente 0,3 a 1,8 mA, 6:1 | **± 20 %** (conta acima), por cor | **± 5 %** (independente de Vf), mas **uma só corrente para os 16 canais** (R único); a cor se acerta só pelo PWM de OE ou pela varredura do firmware |
+| LEDs de Vf baixa | verde "amarelado" **KT-0805YG** (C2292, 576 nm, Vf 1,8-2,4 V, 70 mcd a 20 mA, **Extended**, estoque 32 353) fecha a 3,3 V, mas **é lima-amarelado, vizinho do amarelo de 596 nm**: perde a distinção verde/amarelo do medidor | n/a | n/a |
+| Peças | 12 resistores | **2 × ULN2003ADR (C7512, SOIC-16, Basic, US$ 0,093 a 150 un., estoque 382 252) + 12 resistores** | MBI5024GP-TD: **Extended** (US$ 0,62 a 10 un., 0,4676 a 100, estoque 2 127) + 1 R; mais um ULN ou 2º driver para as outras cores |
+| Área (placa de 22 mm de largura) | 0 | **2 × SOIC-16 ≈ 10,3 × 6,4 mm (conta)** cada, **ou TSSOP-16 ULN2003APWR (C126289, Extended) ≈ 6,4 × 5,0 mm**, mais 12 resistores 0402 | SSOP-24 ≈ 9 × 6 mm |
+| Corrente de entrada (GPIO, a 3,3 V) | direta (3-10 mA nos vermelhos) | ≈ 0,7 mA por canal ligado ((3,3 − 1,4)/2,7 kΩ; **ficha do ULN de memória, conferir**) | — |
+| Custo por placa | ≈ US$ 0,005 | **+US$ 0,19 + 12 R (≈ 0,01)** | **+US$ 0,62 + 3,09/N de tipo Extended** |
+
+**Recomendação: (b)**, com o medidor inteiro (12 canais, 2 ULN2003A) a 5 V. **Os LEDs vermelho e amarelo não podem sair direto do GPIO**: a 10-11 mA por pino, 5 pinos somam 51 mA no IOVDD do RP2040 (o limite por pino é 12 mA; o total do IOVDD não li na ficha). **O SAT azul passa a 0805 (C2293, 100 mcd)**: o 1206 (30-70 mcd a 5 mA) é pouco para ficar com 100 mcd. **Pergunta ao design (§4):** achar 2 × 10,3 × 6,4 mm (ou 2 × 6,4 × 5,0 mm em TSSOP) e os 12 resistores na face dos LEDs, com o contorno de 22 mm; o SAT em 0805 (menor).
+
+**Barra de ganho branca (3,3 V, charlieplex), conta corrigida.** Num charlieplex com um resistor por pino, a corrente passa por **dois resistores em série** (o do pino que sobe e o do que desce). Com **1 kΩ** (E1) a corrente é (3,2 − 0,05 − Vf)/2 kΩ = 0,17 mA (Vf 2,8 V) e **quase zero a 3,0 V**: errado. Com **R = 150 Ω** por pino: (3,15 − Vf)/300 Ω, com Vf de baixa corrente ≈ 2,45-2,95 V (um LED branco desce ≈ 0,15-0,2 V de 5 mA para 1 mA; **hipótese**) → **0,67 a 2,3 mA** instantâneo. Para meio brilho (50 mcd = 0,69 mA contínuo), o firmware usa **PWM 30-100 %** por fase; dois LEDs vizinhos acesos (meio passo) dividem o tempo em 50 %. **A variação de ± 2:1 de placa para placa fica** (a folga de tensão é de 0,2 a 0,7 V); se a Fase 2 medir mais que isso, **opção (c)** (MBI5024 a 5 V para os 15 brancos, 3 mA e PWM de OE a 25 %), ao custo de um chip SSOP-24 e de um tipo Extended. Os 5 resistores de 150 Ω são Basic (código a conferir na E3).
+
+---
+
+## 5. RP2040 × RP2350A: margem de processamento (UAC2)
+
+O J pediu folga com UAC2 e celulares modernos. O firmware mede a CPU; aqui está o hardware.
+
+### 5.1 Quatro configurações
+
+| | RP2040 a 133 MHz | RP2040 a 153,6 MHz | RP2350A a 150 MHz | RP2350A a 153,6 MHz |
+|---|---|---|---|---|
+| Na especificação | **sim** (133) | **não: +15,5 %** (autorizado pelo J; tensão do regulador interno 1,15 V, a conferir na Fase 2) | **sim** (150, ficha) | **+2,4 %** (conta; pouco acima) |
+| Chip (JLCPCB) | **C2040**, LQFN-56 7 × 7, Extended, **89 462** em estoque, **US$ 1,0023 (10) / 0,858 (100)** | idem | **C42411118 "RP2350A"**, QFN-60-EP 7 × 7, passo 0,4, Extended, **5 652** em estoque, **US$ 1,2369 (10) / 1,1663 (100)** | idem |
+| Diferença de preço do chip (conta) | — | — | **+0,235 (10) / +0,308 (100)** por placa | idem |
+| Clock exato de 12 MHz (conta) | 133,0 MHz (VCO 1596, ÷ 6 ÷ 2); **3,072 MHz não é exato**: PIO ÷ 43,29 fracionário, **jitter de ± 7,5 ns** | **153,6 MHz (VCO 768, ÷ 5): 3,072 MHz = ÷ 50 exato, 48 kHz exatos; USB 48 MHz exato** (PLL separada) | 150 MHz (VCO 1500, ÷ 5 ÷ 2): **3,072 não é exato** (÷ 48,83); a 3,0 MHz o decimador de 64 daria 46,875 kHz | **153,6 MHz (VCO 1536, ÷ 5 ÷ 2, ou 768 ÷ 5): 3,072 MHz exato**; **VCO ≤ 1600 MHz (RP2350: limite de memória, conferir)** |
+| Peças novas no esquema | — | — | **ver 5.2** | idem |
+| Consumo do núcleo | ≈ 0,29 mA/MHz acima de 125 MHz (ficha, fig. 173, ± 2 mA): **+2,3 mA (133) / +8,3 mA (153,6)** sobre os 37 mA a 125 MHz | idem | **sem ficha lida**: ordem de 25-35 mA no total em 150 MHz com o regulador chaveado (de memória; **medir**) | idem |
+
+**Conta honesta:** o RP2040 a 153,6 MHz é a única opção em que **3,072 MHz saem exatos com 12 MHz sem jitter**, mas roda **15,5 % acima da ficha**. O RP2350A a 150 MHz está **na especificação**, mas 3,072 MHz fica fracionário (jitter de ± 6,7 ns); **a 153,6 MHz o RP2350A tem 3,072 MHz exatos com só 2,4 % de excesso**. As duas margens de CPU do `FIRMWARE.md` (59 % a 153,6 MHz com 2 canais no M0+) são do RP2040: o M33 do RP2350A tem multiplicador de 64 bits e instruções DSP; **quanto cai a carga é medida pelo firmware (F1b)**, não por mim.
+
+### 5.2 O que muda no esquema e na BOM do RP2350A
+
+Do guia "Hardware design with RP2350" (ficha, lido):
+- **Regulador chaveado interno de 1,1 V**: precisa de **L1 = Abracon AOTA-B201610S3R3-101-T** (3,3 µH, 0806, **com ponto de polaridade**, em fita alinhada) **C42411119** (JLCPCB: Extended, **4 727** em estoque, **US$ 0,3135 (1) / 0,2481 (50) / 0,1849 (500)**); a Raspberry Pi diz que **o indutor tem que estar na direção certa** e que a **falta do arranjo recomendado é por conta e risco do projetista**. **C6, C7 e C9 = 4,7 µF 0402** (Basic C23733, US$ 0,0075), **R3 = 33 Ω** (Basic C25105) e filtro RC no VREG_AVDD (33 Ω + 4,7 µF).
+- **Cristal: ABM8-272-T3** (12 MHz, **ESR ≤ 50 Ω**, CL 10 pF, 2 × 15 pF, **1 kΩ em série**, ficha do guia). JLCPCB **C20625731**, Extended, 6 134 em estoque, **US$ 0,327 (50)**. O cristal da E1 (YXC C9002, Basic, **ESR 80 Ω**) **excede o ESR de 50 Ω** que o guia diz ter ajustado ao resistor de 1 kΩ; o guia avisa que "qualquer desvio exige testes extensos". **Troca recomendada para os dois chips** (+0,26 por placa, +3,09 de tipo Extended por pedido).
+- **USB:** 27 Ω em D+ e D− (ficha do guia; sem pull-ups externos). Igual ao RP2040.
+- **Flash:** QSPI, W25Q16JV como já está; **R de 1 kΩ do QSPI_SS ao botão de boot** como no RP2040 (de memória do guia; conferir). Sem flash interno no RP2350A (o RP2354A tem).
+- **Footprint:** QFN-60 7 × 7, passo 0,4, pad térmico; o do RP2040 é QFN-56 7 × 7: **mesma área de pouso**, pinagem diferente; 30 GPIO como no RP2040. **A BOM e o esquema do RP2040 não reaproveitam o pad do chip.**
+- **Custo (conta):** chip +0,235 (10) / +0,308 (100); indutor ≈ 0,28 (10) / 0,22 (100); 3 caps + 33 Ω ≈ +0,025; **+1 tipo Extended (indutor) = +3,09/N = +0,31 (10) / +0,03 (100)**; **total ≈ +0,85 (10) / +0,58 (100)** por placa, **mais** o cristal ABM8-272 (+0,26 + 0,31/0,03). Conta: **≈ +1,1 (10) / +0,9 (100)** com o cristal. O RP2040 também ganharia o cristal (+0,57 / +0,29).
+
+### 5.3 Erratas conhecidas que importam (fontes: Hackaday e Hackster sobre o datasheet; **não li o apêndice de erratas do datasheet**)
+
+- **RP2350-E9 (corrente de fuga em GPIO com o buffer de entrada ligado e a tensão do pino entre os níveis lógicos; reproduzido com e sem pull-down; o pino "gruda" em ≈ 2 V):** presente no **A2**; **corrigido em hardware no A3**; o **A4 só tem correções de bootrom**. **O estoque da JLCPCB (C42411118) não diz o stepping**: pedir ao suporte (ou ler a marcação da primeira unidade). Para **este projeto:** os botões já têm **pull-up externo de 10 kΩ** (BOM E2) e o nível é sempre alto (3,3 V) ou baixo (0 V), nunca intermediário: **sem efeito**; as 5 linhas do **charlieplex** em alta impedância devem usar **`gpio_set_input_enabled(pino, false)`** (buffer de entrada desligado) em vez de "entrada com buffer": **sem efeito**; a linha DATA do PDM é guiada pelo sensor: **sem efeito** (só um instante de alta impedância entre os dois sensores; fuga, não falha).
+- **Clock:** **não encontrei erratum do cristal ou do PLL**; o guia exige o cristal ABM8-272 (acima). **Verificar o apêndice de erratas** (E2, bootrom, SIO etc.) **antes de fechar**.
+- O boot por USB do RP2350 também pressupõe **12 MHz** (como o RP2040): **não usar 12,288 MHz**.
+
+### 5.4 Conclusão
+
+**RP2350A é viável e dá a folga que o J quer, com o hardware mais "dentro da ficha" a 153,6 MHz (+2,4 %) do que o RP2040 (+15,5 %), por ≈ US$ 1 a mais por placa a 10 un. e ≈ 0,9 a 100 un.** (inclui indutor Extended e o cristal ABM8-272). Não há erratum de GPIO que atinja charlieplex ou botões **se** o charlieplex desligar o buffer de entrada e os botões mantiverem o pull-up externo. As condições: **(1)** confirmar o stepping (A3 ou A4) com a JLCPCB, **(2)** aceitar o indutor polarizado e o layout de referência do regulador (o roteamento precisa copiar o da Raspberry Pi), **(3)** trocar o cristal. **Se o J preferir não pagar isso, o RP2040 a 153,6 MHz fica**, com o excesso de 15,5 % já autorizado e a margem de CPU do F1 (59 %) que o firmware vai refinar com UAC2. **Recomendação: RP2350A**, decidida **antes do E3** (o esquema é outro).
+
+---
+
+Fontes E1b (todas em 28 nov 2026): desenhos JXTCONN MBB008 (LCSC), XUNPU TYPEC-955-ARP24 (LCSC), GCT USB4155 rev. A1 (components.ru), Same Sky UP32 (cuidevices.com), Assmann ASS 9265 CO; DigiKey (UP32, USB4155-03-C, A-USBC-32M1, IM72D128VV01XTMA1); páginas `jlcpcb.com/partdetail/…` (C5183853, C53432944, C18077640); ajudas da JLCPCB "How to use JLCPCB Global Sourcing Parts Service" e "Consignment part terms conditions"; guia RP-008280-DS-2 "Hardware design with RP2350" (Raspberry Pi); Hackaday/Hackster (erratum E9 e steppings A2/A3/A4); WebSearch (Würth, JAE, Hackaday sobre USB-C em PCB de 1,6 mm). Scripts: `minimic/pcb/consulta_jlc.py`.
+
+## E1b — Perguntas para o design
+
+1. **Espessura e plugue (seção 1.3).** Nenhum plugue em linha aceita 1,6 mm. Escolher **A (1,0 mm + GCT USB4155-03-C, Standard)**, **B (0,8 mm + MBB008, falha o critério de flexão)** ou **abrir mão do plugue soldado pela JLCPCB**. Qual espessura o estudo de flexão deve usar (a 1,0 mm dá ≈ 161 MPa com 2 N na ponta, conta)?
+2. **Saliência do plugue:** usar **9,6 mm** (MBB008) ou **≈ 12,5 mm** (GCT) em vez de 6,65; refazer o centro de massa, o braço de alavanca, a folga placa-celular (**3 a 6 mm**) e a imagem de "queixo". Trocar o entalhe de 9,24 × 2,6 por **6,25 × 0,65** (MBB008) ou nenhum (GCT). Dimensões em 1.4.
+3. **Espuma (3.1):** concorda com a **luva de espuma** (volume livre de 12 × 22 mm em cada ponta, sem peça alta nem serigrafia obrigatória)? **Calço (3.2):** concorda com o **colar de silicone em volta do plugue** (peça solta) no lugar do calço na borda da placa?
+4. **Área para o medidor a 5 V (4.3):** 2 × ULN2003A (SOIC-16 ≈ 10,3 × 6,4 mm, ou TSSOP-16 ≈ 6,4 × 5,0 mm, Extended) + 12 resistores na face dos LEDs. Onde? E o **SAT em 0805** (no lugar do 1206).
+5. **SPEC §9 (corrente):** declarar **bMaxPower = 150 mA** (75) com o firmware limitando a corrente total de LED a **55 mA** (ver `POWER.md`, seção E1b)? Isso é decisão do J e do firmware, e depende de um teste com **iPhone** (a regra de corrente de acessório da Apple **não conferi**).
+6. **RP2350A (5.4):** aprovar a troca antes do E3. O firmware (F1b) fecha a conta de CPU; o design só precisa saber que o contorno e o tamanho do chip não mudam (QFN-60 7 × 7 contra QFN-56 7 × 7), mas entra **1 indutor 0806** perto do chip.
+7. **Exceções** (3.3): listar para o J decidir qual aceita (luva, colar, plugue em 1,6 mm, VV01, Economic).

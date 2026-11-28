@@ -1,0 +1,493 @@
+{
+ "variantes": [
+  {
+   "nome": "base: sinc5 R16, HB 23/71 (20 kHz)",
+   "taps": [
+    23,
+    71
+   ],
+   "pares": [
+    6,
+    18
+   ],
+   "lookups_por_saida": 10,
+   "fs_sinc": 192000,
+   "alias_pior_para_0_16k_db": -90.16468611295954,
+   "alias_pior_para_0_20k_db": -88.23104207726786,
+   "ondulacao_100_16k_db": [
+    1.0168131074255868e-05,
+    0.07759196869642032
+   ],
+   "ganho_em_20k_db": -0.12163896435875221,
+   "ganho_em_18k_db": -0.02756087789908344,
+   "ruido_excesso_A_db": 0.014265421741484374,
+   "Mc_dsp_m0_pess": 87.0108,
+   "Mc_dsp_m0_otim": 70.23,
+   "Mc_dsp_m33_pess": 45.174,
+   "Mc_dsp_m33_otim": 33.9036,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 26.112,
+    "hb1": 19.968,
+    "hb2": 26.112,
+    "compensacao": 2.3808,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "HB 80 dB: 80/80",
+   "taps": [
+    19,
+    63
+   ],
+   "pares": [
+    5,
+    16
+   ],
+   "lookups_por_saida": 10,
+   "fs_sinc": 192000,
+   "alias_pior_para_0_16k_db": -86.62339308542325,
+   "alias_pior_para_0_20k_db": -78.7163689520939,
+   "ondulacao_100_16k_db": [
+    1.150633019202798e-05,
+    0.0780845405414422
+   ],
+   "ganho_em_20k_db": -0.1200326093396965,
+   "ganho_em_18k_db": -0.02639650772181398,
+   "ruido_excesso_A_db": 0.016425554258361785,
+   "Mc_dsp_m0_pess": 81.6348,
+   "Mc_dsp_m0_otim": 66.39,
+   "Mc_dsp_m33_pess": 43.254,
+   "Mc_dsp_m33_otim": 32.7516,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 26.112,
+    "hb1": 17.28,
+    "hb2": 23.424,
+    "compensacao": 2.3808,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "passante 18 kHz: 90/90",
+   "taps": [
+    23,
+    47
+   ],
+   "pares": [
+    6,
+    12
+   ],
+   "lookups_por_saida": 10,
+   "fs_sinc": 192000,
+   "alias_pior_para_0_16k_db": -89.6375029491004,
+   "alias_pior_para_0_20k_db": -36.45235825520522,
+   "ondulacao_100_16k_db": [
+    1.0867465798946035e-05,
+    0.0780868478945565
+   ],
+   "ganho_em_20k_db": -0.2695434875328977,
+   "ganho_em_18k_db": -0.027988737934128437,
+   "ruido_excesso_A_db": 0.004549124694563034,
+   "Mc_dsp_m0_pess": 78.9468,
+   "Mc_dsp_m0_otim": 64.47,
+   "Mc_dsp_m33_pess": 42.294,
+   "Mc_dsp_m33_otim": 32.1756,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 26.112,
+    "hb1": 19.968,
+    "hb2": 18.048,
+    "compensacao": 2.3808,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "passante 18 kHz, 80 dB",
+   "taps": [
+    19,
+    43
+   ],
+   "pares": [
+    5,
+    11
+   ],
+   "lookups_por_saida": 10,
+   "fs_sinc": 192000,
+   "alias_pior_para_0_16k_db": -86.3274329748649,
+   "alias_pior_para_0_20k_db": -35.592095496690305,
+   "ondulacao_100_16k_db": [
+    1.3255807174033712e-05,
+    0.07852354954830892
+   ],
+   "ganho_em_20k_db": -0.28531156398345003,
+   "ganho_em_18k_db": -0.025796887385105986,
+   "ruido_excesso_A_db": 0.009596597642385518,
+   "Mc_dsp_m0_pess": 74.9148,
+   "Mc_dsp_m0_otim": 61.59,
+   "Mc_dsp_m33_pess": 40.854,
+   "Mc_dsp_m33_otim": 31.3116,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 26.112,
+    "hb1": 17.28,
+    "hb2": 16.704,
+    "compensacao": 2.3808,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "sinc4 R16 + base",
+   "taps": [
+    23,
+    71
+   ],
+   "pares": [
+    6,
+    18
+   ],
+   "lookups_por_saida": 8,
+   "fs_sinc": 192000,
+   "alias_pior_para_0_16k_db": -83.10417047982553,
+   "alias_pior_para_0_20k_db": -74.69644524657629,
+   "ondulacao_100_16k_db": [
+    7.624755665078922e-06,
+    0.06119010994188778
+   ],
+   "ganho_em_20k_db": -0.09700669674946061,
+   "ganho_em_18k_db": -0.022028917720770532,
+   "ruido_excesso_A_db": 0.061140045778202534,
+   "Mc_dsp_m0_pess": 82.4028,
+   "Mc_dsp_m0_otim": 66.39,
+   "Mc_dsp_m33_pess": 42.102,
+   "Mc_dsp_m33_otim": 31.5996,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 21.504,
+    "hb1": 19.968,
+    "hb2": 26.112,
+    "compensacao": 2.3808,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "K: sinc6 R32 -> 96k, uma HB (20 kHz, 90 dB), comp 5",
+   "taps": [
+    71
+   ],
+   "pares": [
+    18
+   ],
+   "lookups_por_saida": 24,
+   "fs_sinc": 96000,
+   "alias_pior_para_0_16k_db": -83.80518695566296,
+   "alias_pior_para_0_20k_db": -69.96383915935996,
+   "ondulacao_100_16k_db": [
+    -0.1333469683447167,
+    0.032802539573944856
+   ],
+   "ganho_em_20k_db": -0.41407465514768127,
+   "ganho_em_18k_db": -0.1037801373081364,
+   "ruido_excesso_A_db": -0.07616919504360453,
+   "Mc_dsp_m0_pess": 70.9212,
+   "Mc_dsp_m0_otim": 57.75,
+   "Mc_dsp_m33_pess": 39.702,
+   "Mc_dsp_m33_otim": 30.4284,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 29.184,
+    "hb1": 26.112,
+    "compensacao": 3.1872000000000003,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "K5: sinc5 R32 -> 96k, uma HB, comp 5",
+   "taps": [
+    71
+   ],
+   "pares": [
+    18
+   ],
+   "lookups_por_saida": 20,
+   "fs_sinc": 96000,
+   "alias_pior_para_0_16k_db": -69.83842734815853,
+   "alias_pior_para_0_20k_db": -58.29635860894841,
+   "ondulacao_100_16k_db": [
+    -0.10331183820225093,
+    0.02612863121923681
+   ],
+   "ganho_em_20k_db": -0.3382060790917003,
+   "ganho_em_18k_db": -0.08424347011579594,
+   "ruido_excesso_A_db": 0.19136330407373237,
+   "Mc_dsp_m0_pess": 66.3132,
+   "Mc_dsp_m0_otim": 53.91,
+   "Mc_dsp_m33_pess": 36.63,
+   "Mc_dsp_m33_otim": 28.1244,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 24.576,
+    "hb1": 26.112,
+    "compensacao": 3.1872000000000003,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  },
+  {
+   "nome": "K18: sinc6 R32, HB 18 kHz 80 dB, comp 5",
+   "taps": [
+    43
+   ],
+   "pares": [
+    11
+   ],
+   "lookups_por_saida": 24,
+   "fs_sinc": 96000,
+   "alias_pior_para_0_16k_db": -83.80551564473659,
+   "alias_pior_para_0_20k_db": -38.76609509970279,
+   "ondulacao_100_16k_db": [
+    -0.13324672198116216,
+    0.03361548283415461
+   ],
+   "ganho_em_20k_db": -0.5789009538452676,
+   "ganho_em_18k_db": -0.10300768738266883,
+   "ruido_excesso_A_db": -0.08692413726521409,
+   "Mc_dsp_m0_pess": 61.5132,
+   "Mc_dsp_m0_otim": 51.03,
+   "Mc_dsp_m33_pess": 36.342,
+   "Mc_dsp_m33_otim": 28.4124,
+   "itens_m0_pess_Mc": {
+    "desentrelacar": 6.144,
+    "sinc": 29.184,
+    "hb1": 16.704,
+    "compensacao": 3.1872000000000003,
+    "dc": 1.344,
+    "ganho": 4.32,
+    "medidor": 0.63
+   }
+  }
+ ],
+ "opcoes": {
+  "a1: RP2040 133 MHz, nucleo unico, DSP base": {
+   "opcao": "a1: RP2040 133 MHz, nucleo unico, DSP base",
+   "clock_MHz": 133,
+   "pess": {
+    "nucleo unico": {
+     "Mc": 97.2608,
+     "carga_pct": 80.44126315789474,
+     "folga_pct": 19.55873684210526
+    }
+   },
+   "otim": {
+    "nucleo unico": {
+     "Mc": 74.85,
+     "carga_pct": 56.278195488721806,
+     "folga_pct": 43.721804511278194
+    }
+   }
+  },
+  "a2: RP2040 133 MHz, dois nucleos (divisao A), DSP base": {
+   "opcao": "a2: RP2040 133 MHz, dois nucleos (divisao A), DSP base",
+   "clock_MHz": 133,
+   "pess": {
+    "nucleo 0": {
+     "Mc": 45.0368,
+     "carga_pct": 37.24848120300752,
+     "folga_pct": 62.75151879699248
+    },
+    "nucleo 1": {
+     "Mc": 52.224,
+     "carga_pct": 43.19278195488722,
+     "folga_pct": 56.80721804511278
+    }
+   },
+   "otim": {
+    "nucleo 0": {
+     "Mc": 31.074,
+     "carga_pct": 23.36390977443609,
+     "folga_pct": 76.6360902255639
+    },
+    "nucleo 1": {
+     "Mc": 43.776,
+     "carga_pct": 32.91428571428571,
+     "folga_pct": 67.08571428571429
+    }
+   }
+  },
+  "a3: RP2040 133 MHz, dois nucleos, DSP K (sinc6 R32 + 1 HB)": {
+   "opcao": "a3: RP2040 133 MHz, dois nucleos, DSP K (sinc6 R32 + 1 HB)",
+   "clock_MHz": 133,
+   "pess": {
+    "nucleo 0": {
+     "Mc": 45.8432,
+     "carga_pct": 37.91542857142857,
+     "folga_pct": 62.08457142857143
+    },
+    "nucleo 1": {
+     "Mc": 35.328,
+     "carga_pct": 29.218646616541356,
+     "folga_pct": 70.78135338345865
+    }
+   },
+   "otim": {
+    "nucleo 0": {
+     "Mc": 31.65,
+     "carga_pct": 23.796992481203006,
+     "folga_pct": 76.203007518797
+    },
+    "nucleo 1": {
+     "Mc": 30.72,
+     "carga_pct": 23.097744360902254,
+     "folga_pct": 76.90225563909775
+    }
+   }
+  },
+  "b1: RP2040 153,6 MHz, nucleo unico, DSP base": {
+   "opcao": "b1: RP2040 153,6 MHz, nucleo unico, DSP base",
+   "clock_MHz": 153.6,
+   "pess": {
+    "nucleo unico": {
+     "Mc": 97.2608,
+     "carga_pct": 69.65291666666667,
+     "folga_pct": 30.34708333333333
+    }
+   },
+   "otim": {
+    "nucleo unico": {
+     "Mc": 74.85,
+     "carga_pct": 48.73046875,
+     "folga_pct": 51.26953125
+    }
+   }
+  },
+  "b2: RP2040 153,6 MHz, dois nucleos (divisao A), DSP base": {
+   "opcao": "b2: RP2040 153,6 MHz, dois nucleos (divisao A), DSP base",
+   "clock_MHz": 153.6,
+   "pess": {
+    "nucleo 0": {
+     "Mc": 45.0368,
+     "carga_pct": 32.252916666666664,
+     "folga_pct": 67.74708333333334
+    },
+    "nucleo 1": {
+     "Mc": 52.224,
+     "carga_pct": 37.4,
+     "folga_pct": 62.6
+    }
+   },
+   "otim": {
+    "nucleo 0": {
+     "Mc": 31.074,
+     "carga_pct": 20.23046875,
+     "folga_pct": 79.76953125
+    },
+    "nucleo 1": {
+     "Mc": 43.776,
+     "carga_pct": 28.5,
+     "folga_pct": 71.5
+    }
+   }
+  },
+  "b3: RP2040 153,6 MHz, dois nucleos, DSP K": {
+   "opcao": "b3: RP2040 153,6 MHz, dois nucleos, DSP K",
+   "clock_MHz": 153.6,
+   "pess": {
+    "nucleo 0": {
+     "Mc": 45.8432,
+     "carga_pct": 32.830416666666665,
+     "folga_pct": 67.16958333333334
+    },
+    "nucleo 1": {
+     "Mc": 35.328,
+     "carga_pct": 25.300000000000004,
+     "folga_pct": 74.69999999999999
+    }
+   },
+   "otim": {
+    "nucleo 0": {
+     "Mc": 31.65,
+     "carga_pct": 20.60546875,
+     "folga_pct": 79.39453125
+    },
+    "nucleo 1": {
+     "Mc": 30.72,
+     "carga_pct": 20.0,
+     "folga_pct": 80.0
+    }
+   }
+  },
+  "c1: RP2350A 150 MHz (M33), nucleo unico, DSP base": {
+   "opcao": "c1: RP2350A 150 MHz (M33), nucleo unico, DSP base",
+   "clock_MHz": 150,
+   "pess": {
+    "nucleo unico": {
+     "Mc": 52.924,
+     "carga_pct": 38.81093333333333,
+     "folga_pct": 61.18906666666667
+    }
+   },
+   "otim": {
+    "nucleo unico": {
+     "Mc": 37.3236,
+     "carga_pct": 24.8824,
+     "folga_pct": 75.1176
+    }
+   }
+  },
+  "c2: RP2350A 150 MHz (M33), dois nucleos, DSP base": {
+   "opcao": "c2: RP2350A 150 MHz (M33), dois nucleos, DSP base",
+   "clock_MHz": 150,
+   "pess": {
+    "nucleo 0": {
+     "Mc": 21.82,
+     "carga_pct": 16.001333333333335,
+     "folga_pct": 83.99866666666667
+    },
+    "nucleo 1": {
+     "Mc": 31.104,
+     "carga_pct": 22.809600000000003,
+     "folga_pct": 77.1904
+    }
+   },
+   "otim": {
+    "nucleo 0": {
+     "Mc": 13.5156,
+     "carga_pct": 9.0104,
+     "folga_pct": 90.9896
+    },
+    "nucleo 1": {
+     "Mc": 23.808,
+     "carga_pct": 15.872,
+     "folga_pct": 84.128
+    }
+   }
+  }
+ },
+ "itens_usb_ui": {
+  "usb_Mc_m0": [
+   9.0,
+   4.0
+  ],
+  "usb_Mc_m33": [
+   6.5,
+   2.8
+  ],
+  "ui_Mc_m0": [
+   1.25,
+   0.62
+  ]
+ }
+}
