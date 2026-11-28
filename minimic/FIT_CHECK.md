@@ -594,3 +594,78 @@ A figura `design/img/serigrafia_cima_v1.svg` mostra a arte sobre os pads reais.
 1. A E4 pode afastar **C104 e C117** (e o **U2**, **U3**, **U6** da faixa de flexão) antes do portão P?
 2. A luva de **3,0 mm** de parede de baixo é suficiente (folga pior caso de 0,15) ou subimos para 3,5 mm? (muda a altura total para 7,0 mm)
 3. A E4 confirma as **alturas suposta** do RP2350A, do indutor e do cristal na ficha para fechar este estudo?
+
+---
+
+# D6, acabamento da face de cima: 4 opções (A atual; B, C, D = aproximações da imagem de referência)
+
+Revisão: **R3MIC**, versão A, V1. Referência do J: `design/img/referencia_acabamento_j.png` (conceitual; vale **BATSCHAUER.AUDIO**, não "BATSCHAUR"). **Nada foi roteado e `pcb/kicad/liebling_v1.kicad_pcb` não foi alterado** (as cópias só para render estão em `pcb/build/liebling_v1_arteA..D.kicad_pcb`).
+Arquivos novos: `design/acabamento_d6.py` (gera as opções), `design/arte_d6_A.json` a `_D.json` (arte de cada uma: polígonos de cobre exposto, linhas, serigrafia, contorno), `design/d6_resultados.json`, `pcb/acabamento_aplica.py` (KiCad python: aplica a arte numa cópia) e `pcb/acabamento_render.py` (renders claros; importa o `render_claro.py` sem alterá-lo). Figuras em `design/img/`: `acabamento_A..D.svg/.png`, `acabamento_comparacao.png`, `render_acabamento_A..D_cima.png`, `_cima_leds.png`, `_perspectiva.png`.
+
+## D6.1 As quatro opções
+
+| | A (atual, D5) | B refinada | C aproximada | D mais próxima |
+|---|---|---|---|---|
+| "BATSCHAUER.AUDIO" | traço 0,34 monolinear | **DejaVu Sans Bold comprimida a 85 %**, preenchida, cap 1,8 mm, 23,7 mm de largura | = B | = B |
+| "Liebling" | STIX Bold Italic | igual | igual | igual |
+| linhas separadoras (x 14 a 58) | não | **sim**, serigrafia 0,15 | sim, serigrafia 0,15 | sim, **cobre ENIG 0,2** |
+| anéis dos microfones | fio r 3,2 x 0,3 | fio r 3,2 x 0,3 | **anel largo** Ø9,6 (largura 1,3) com **8 pontos Ø0,5** | = C |
+| emblema LB + 3 ondas | não | não | **geométrico**: anel Ø5,2 + L e B (STIX Bold Italic) + 3 arcos de 0,3 | **ornamentado**: anel duplo (0,35 e 0,15) + 2 floreios de 0,15 |
+| 5 almofadas douradas sob o plugue | não | não | não | **sim** (decorativas) e "GAIN dB" alinhado à esquerda |
+| contorno dourado | 0,22 a 0,55 da borda | **0,35** a 0,65 | **0,40** a 0,70 | 0,40 a 0,70 |
+| cantos chanfrados | 1,5 atrás / 3,0 frente | **4 x 3,0** | **4 x 3,5** | **4 x 4,0** |
+| luva sobre os anéis | n/a | n/a | fecha (anel escondido) | **janela circular Ø10,4** na parede de cima |
+
+![comparação](design/img/acabamento_comparacao.png)
+
+**Viabilidade (ENIG/JLCPCB) e conferência, todas com 0 conflitos de texto sobre pad, sobre texto, sobre o contorno e sobre a marca** (rodado com os 98 pads reais da face de cima):
+- **Cobre exposto:** letras de "BATSCHAUER.AUDIO" com haste de ~0,42 mm; perda nas pontas finas (abertura morfológica) **0,6 % a 0,127 mm e 1,0 % a 0,15 mm**. "Liebling" (STIX): 2,5 % e 4,4 %. Letras do emblema: 0,4 % e 1,5 %. **Linhas de 0,2 e 0,3 mm e anel com web de 0,4 mm** (anel 1,3 mm com furo de 0,5): acima do mínimo de 0,15 mm. **Floreios de 0,15 mm (D)** estão no limite e são frágeis; o filigrana da imagem (linhas ≤ 0,1 mm) **não é fabricável** em ENIG.
+- **Serigrafia:** altura 1,0 mm, traço 0,16, linhas separadoras de 0,15 (no limite do mínimo de 0,15).
+- **Cobre à borda:** contorno a **0,475 mm** (B) e **0,50 mm** (C, D) da borda (mínimo 0,3). **Folga ao pad:** cobre exposto ao pad mais perto **1,14 mm (B), 0,59 mm (C), 0,51 mm (D)**.
+- **Cantos:** a peça mais perto de um chanfro fica a **≥ 8,1 mm** (os cantos estão sob as luvas, sem peça): **os chanfros de 3 a 4 mm não tocam nenhuma peça**; a área da placa cai de 1573 para 1566 (3,0), 1560 (3,5) ou 1552 mm² (4,0): flexão e massa praticamente iguais.
+- **Luva:** nenhuma opção muda a luva de 13,3 mm, exceto a janela da D.
+
+## D6.2 O que muda no layout (números em mm)
+
+1. **Anel largo e a luva (item 1).** Anel de **raio interno 3,5 e externo 4,8** (largura 1,3, 8 pontos Ø0,5 no raio 4,15): fica a **0,8 mm dos pads do microfone** (que vão a 2,7 do centro) e **0,8 mm do contorno**; **ocupa x 1,7 a 11,3, y 6,2 a 15,8**, ou seja, **fica inteiro sob a luva (x < 13,3)**. Variantes:
+   - **(i) só decorativo sob a luva:** zero custo; o anel só aparece sem a luva (foto de produto, luva tirada).
+   - **(ii) luva com janela circular Ø10,4 na parede de cima (opção D):** **não afeta o vento nem a porta acústica**, porque a porta do IM72D128VV01 é **por baixo** (furo Ø0,8 atravessando a placa) e a espuma de 3 mm que protege o furo está na **parede de baixo**; a parede de cima só prende e protege o corpo do microfone. A janela tira ~85 mm² dos 286 da parede de cima (30 %): a retenção por atrito cai ~15 % (de ~1,4 N para ~1,2 N, a medir) e o microfone e o anel ficam **expostos a dedo e poeira**.
+   - **(iii) anel menor fora da luva: não cabe.** O anel é centrado no microfone (x = 6,5); para ficar fora da luva (x ≥ 13,3) o microfone teria de estar a x ≥ 18,1, o que reduz os 59 mm entre microfones a ~36 mm (muda a SPEC).
+2. **Linhas separadoras (item 2): cabem sem mover LEDs, botões nem plugue, só deslocando os números e a marca:**
+   - números do ganho de **y = 10,0 para 9,0** (folga ao pad do LED cai de 1,2 para 0,22 mm; o `+42` vai 0,4 mm à esquerda para não tocar o pad do botão);
+   - linha 1 em **y = 9,855** (0,2 mm de folga ao número e ao "Liebling");
+   - "Liebling" com topo em 10,13 e linha de base **12,58** (era 13,2), caixa y 10,13 a 13,29;
+   - "BATSCHAUER.AUDIO" em y 13,49 a 15,35 (era 14,13 a 16,27);
+   - linha 2 em **y = 15,68**, a 0,74 mm do pad dos LEDs do medidor (y 16,5).
+   Sem mover os números (y = 10,0) não cabe (folga de 0,17 mm onde precisa de 0,45). Pede mover só **textos e marca** (nenhuma peça).
+3. **Emblema (item 3).** Geométrico: círculo Ø5,2 (anel 0,35) com **L e B serifados** (STIX Bold Italic, 3,0 mm de altura, sobrepostos) e **3 arcos** (raios 3,5; 4,2; 4,9, ±38 graus, 0,3 de largura) à direita: **ocupa x 20,0 a 27,6, y 10,14 a 15,34**. Como o texto "BATSCHAUER.AUDIO" (23,7 mm) não cabe à direita dele na posição atual, **o bloco marca desloca para a direita**: texto em **x 28,3 a 52,0** e "Liebling" centrado sobre ele (x 34,1 a 46,2); o emblema usa a região x 14 a 21 só em parte (começa em 20,0). A versão ornamentada (D) é a mesma com anel duplo e floreios de 0,15: **perda nas pontas 1,5 % a 0,15 mm** nas letras, mas os floreios de 0,15 estão no limite; uma ornamentação como a da imagem não sai em 0,15 mm.
+4. **Fonte (item 4):** DejaVu Sans Bold (do matplotlib; licença Bitstream Vera/DejaVu, permissiva, sem restrição de uso nem de incorporação do contorno), comprimida a 85 %. A Michroma (OFL) em `etutti/hardware/student_v02/case/fontes/` existe, mas é regular e larga: não serve ao "bold condensada".
+5. **Contorno e cantos (item 5):** contorno de 0,35 (B) ou 0,40 mm (C, D); chanfros nos 4 cantos: 3,0 / 3,5 / 4,0 mm; o `outline` do envelope passa de 8 vértices assimétricos a 8 simétricos (as luvas ganham cantos chanfrados, sem peça). A face interna da linha dourada fica a ≥ 0,3 mm das caixas de texto (o `LEVEL dBFS` é o mais perto).
+6. **Almofadas sob o plugue (item 6):** **não são a zona de pads do GCT** (os pads A e B ficam sob o corpo do plugue, y 0,2 a 2,5, e os pads da imagem estão fora dele): **decidi tratá-las como decoração** (só na D): 5 retângulos ENIG de 1,6 x 0,9 em x = 31,2 a 40,8, passo 2,4, **y 4,05 a 4,95** (0,55 mm da zona do plugue, 0,85 dos LEDs), sem rede; o "GAIN dB" passa a x = 22 alinhado à esquerda. Risco: parecem contatos para o usuário.
+
+## D6.3 Renders (rota de `aplica_arte_render.py` + `render_claro.py`, em cópias separadas)
+
+![C perspectiva](design/img/render_acabamento_C_perspectiva.png)
+![D com LEDs acesos](design/img/render_acabamento_D_cima_leds.png)
+
+- `render_acabamento_<X>_cima.png`, `_cima_leds.png` (vista de cima com LEDs acesos) e `_perspectiva.png` para X = A, B, C, D.
+- **LEDs coloridos:** o `kicad-cli` renderiza o corpo do LED sem cor própria. Na **vista de cima** acendi os LEDs por **sobreposição de brilho** (Pillow, 11 do medidor, mais um LED de ganho): mapeamento mm para pixel pela caixa da placa, com um deslocamento ajustado à mão (~0,7 mm de erro vertical que não consegui eliminar). Na **perspectiva** os LEDs ficam sem cor. Para um render com **LEDs coloridos e brilho de verdade**, o caminho é o pipeline do Blender do repositório (`etutti/hardware/manual3d/`, Blender 5.2 em `C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe`, nada a instalar): exportar a placa em GLB (`kicad-cli pcb export glb`) e, no Blender, trocar o material do corpo de cada LED por emissivo na cor do LED e renderizar em Cycles; não fiz.
+- O ouro do KiCad renderiza amarelo vivo: o ENIG real é champanhe mais fosco.
+
+## D6.4 Recomendação
+
+**Opção C**: troca "BATSCHAUER.AUDIO" por sans bold condensada, acrescenta as duas linhas separadoras, o emblema LB geométrico com ondas, anéis largos decorativos sob a luva, contorno de 0,4 mm e quatro chanfros de 3,5 mm. É fabricável em ENIG sem nenhum traço abaixo de 0,15 mm, só mexe em textos e marca (números do ganho 1,0 mm para cima, bloco de marca para a direita) e **não toca em nenhuma peça**. **B** é a alternativa de risco mínimo (sem emblema nem anéis). **D** só se o J quiser a janela na luva (expõe o microfone) e as almofadas decorativas; os floreios de 0,15 mm são frágeis.
+
+## D6.5 O que cada opção exige da eletrônica (E5/roteamento)
+
+- **B, C, D:** nenhum pad nem peça muda. A E5 importa `arte_d6_<X>.json` (polígonos de cobre exposto e abertura de máscara, linhas, serigrafia, contorno e `outline`) no lugar do `arte_d5.json`; o `outline` novo (chanfros nos 4 cantos) substitui o `Edge.Cuts` (as luvas ganham cantos chanfrados; sem peça ali).
+- **C, D:** o cobre exposto (emblema, anéis, ondas) é **isolado (sem rede)** ou GND; **0,5 a 0,6 mm** de folga aos pads vizinhos.
+- **D:** 5 almofadas de ENIG sem rede em y 4,05 a 4,95, e luva com janela (peça de espuma diferente).
+
+## D6.6 Perguntas para o design/gestão
+
+1. **Qual opção:** B, C (recomendada) ou D?
+2. Os **anéis largos sob a luva** só aparecem sem ela: aceitável como decoração, ou o J quer a **janela na luva** (D), expondo o microfone?
+3. As **5 almofadas sob o plugue** são só decoração (aceito o risco de parecerem contatos)?
+4. A fonte DejaVu Sans Bold comprimida serve ou o J prefere outra (por exemplo uma DIN-like OFL a baixar, com a sua autorização)?
+5. Quer o render de LEDs coloridos pelo Blender (o pipeline já existe no repositório)?

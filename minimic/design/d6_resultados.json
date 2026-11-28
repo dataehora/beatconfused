@@ -1,0 +1,207 @@
+{
+ "A": {
+  "nome": "A: atual (D5)",
+  "checagem": {
+   "conflitos": [],
+   "cobre_exposto_ao_pad_mais_perto_mm": [
+    0.23,
+    [
+     "batschauer_audio_0",
+     "D3.1"
+    ]
+   ],
+   "contorno_borda_ao_cobre_mm": 0.44,
+   "peca_mais_perto_do_chanfro_mm": [
+    8.78,
+    [
+     "MK2",
+     "F"
+    ]
+   ]
+  },
+  "min_feature": {
+   "liebling": {
+    "perda_0.100": 0.015,
+    "perda_0.127": 0.035,
+    "perda_0.150": 0.078
+   },
+   "batschauer": "traço 0,34 uniforme, sem pontas finas"
+  },
+  "stack": null,
+  "notes": []
+ },
+ "B": {
+  "nome": "B: refinada (marca em sans condensada, linhas separadoras, contorno 0,35, 4 chanfros de 3 mm)",
+  "checagem": {
+   "conflitos": [],
+   "cobre_exposto_ao_pad_mais_perto_mm": [
+    1.14,
+    [
+     "batschauer_audio",
+     "D5.1"
+    ]
+   ],
+   "contorno_borda_ao_cobre_mm": 0.48,
+   "peca_mais_perto_do_chanfro_mm": [
+    8.78,
+    [
+     "MK2",
+     "F"
+    ]
+   ]
+  },
+  "min_feature": {
+   "liebling": {
+    "perda_0.100": 0.015,
+    "perda_0.127": 0.025,
+    "perda_0.150": 0.044
+   },
+   "batschauer_audio": {
+    "perda_0.100": 0.004,
+    "perda_0.127": 0.006,
+    "perda_0.150": 0.01
+   }
+  },
+  "stack": {
+   "nums": 9.0,
+   "line1": 9.855,
+   "lieb_top": 10.13,
+   "liebling_base": 12.577,
+   "line2": 15.68,
+   "batsch_bbox": [
+    24.14,
+    13.49,
+    47.86,
+    15.35
+   ],
+   "liebling_bbox": [
+    29.97,
+    10.13,
+    42.03,
+    13.29
+   ],
+   "emblema_cx": null
+  },
+  "notes": []
+ },
+ "C": {
+  "nome": "C: B + anéis largos com 8 pontos + emblema LB geométrico com 3 ondas, contorno 0,4, chanfros 3,5",
+  "checagem": {
+   "conflitos": [],
+   "cobre_exposto_ao_pad_mais_perto_mm": [
+    0.59,
+    [
+     "onda_2",
+     "D4.1"
+    ]
+   ],
+   "contorno_borda_ao_cobre_mm": 0.5,
+   "peca_mais_perto_do_chanfro_mm": [
+    8.43,
+    [
+     "MK2",
+     "F"
+    ]
+   ]
+  },
+  "min_feature": {
+   "liebling": {
+    "perda_0.100": 0.015,
+    "perda_0.127": 0.025,
+    "perda_0.150": 0.044
+   },
+   "batschauer_audio": {
+    "perda_0.100": 0.004,
+    "perda_0.127": 0.006,
+    "perda_0.150": 0.01
+   },
+   "emblema_letras": {
+    "perda_0.100": 0.001,
+    "perda_0.127": 0.004,
+    "perda_0.150": 0.015
+   }
+  },
+  "stack": {
+   "nums": 9.0,
+   "line1": 9.855,
+   "lieb_top": 10.13,
+   "liebling_base": 12.577,
+   "line2": 15.68,
+   "batsch_bbox": [
+    28.29,
+    13.49,
+    52.01,
+    15.35
+   ],
+   "liebling_bbox": [
+    34.12,
+    10.13,
+    46.18,
+    13.29
+   ],
+   "emblema_cx": 22.59
+  },
+  "notes": []
+ },
+ "D": {
+  "nome": "D: C + emblema ornamentado + 5 almofadas douradas + linhas em cobre + luva com janela, chanfros 4",
+  "checagem": {
+   "conflitos": [],
+   "cobre_exposto_ao_pad_mais_perto_mm": [
+    0.51,
+    [
+     "sep_cima",
+     "SW1.3"
+    ]
+   ],
+   "contorno_borda_ao_cobre_mm": 0.5,
+   "peca_mais_perto_do_chanfro_mm": [
+    8.08,
+    [
+     "MK2",
+     "F"
+    ]
+   ]
+  },
+  "min_feature": {
+   "liebling": {
+    "perda_0.100": 0.015,
+    "perda_0.127": 0.025,
+    "perda_0.150": 0.044
+   },
+   "batschauer_audio": {
+    "perda_0.100": 0.004,
+    "perda_0.127": 0.006,
+    "perda_0.150": 0.01
+   },
+   "emblema_letras": {
+    "perda_0.100": 0.001,
+    "perda_0.127": 0.004,
+    "perda_0.150": 0.015
+   }
+  },
+  "stack": {
+   "nums": 9.0,
+   "line1": 9.855,
+   "lieb_top": 10.13,
+   "liebling_base": 12.577,
+   "line2": 15.68,
+   "batsch_bbox": [
+    28.29,
+    13.49,
+    52.01,
+    15.35
+   ],
+   "liebling_bbox": [
+    34.12,
+    10.13,
+    46.18,
+    13.29
+   ],
+   "emblema_cx": 22.59
+  },
+  "notes": [
+   "emblema ornamentado: anel duplo (0,35 e 0,15 mm) e dois floreios de 0,15 mm"
+  ]
+ }
+}
