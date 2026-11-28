@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\minimic\\pcb\\kicad\\liebling.kicad_sch")
-		(date "2026-11-28T16:34:10")
+		(date "2026-11-28T21:33:00")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")

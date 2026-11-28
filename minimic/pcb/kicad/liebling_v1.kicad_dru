@@ -1,5 +1,5 @@
 (version 1)
-# Liebling (R3MIC, E4) -- keep-out rules of the design's envelope (written by build_board.py)
+# Liebling (R3MIC, E4b) -- keep-out rules of the design's envelope (written by build_board.py)
 (rule "Luvas de espuma: sem peca (so os microfones)"
     (condition "A.Type == 'Footprint' && A.Reference != 'MK1' && A.Reference != 'MK2' && (A.intersectsArea('luva_L') || A.intersectsArea('luva_R'))")
     (constraint disallow footprint))

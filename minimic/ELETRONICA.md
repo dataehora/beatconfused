@@ -898,3 +898,45 @@ Montagem de **duas faces** (+≈ US$ 34 por pedido); **USB 27 Ω a 9-11 mm** do 
 6. **Portão P:** o **"aprovado" do J** libera o roteamento (E5), o silkscreen D3 e o pour de GND.
 
 **O portão P espera o "aprovado" do J.**
+
+---
+
+# E4b — Três posicionamentos (V1, V2, V2-TSSOP) com modelos 3D, sem rotear
+
+**Atende:** SPEC **R3MIC** §10 itens 13 a 24, `design/pcb_envelope.json` v3, `design/arte_d4.json` e `FIT_CHECK.md` D4. **Data:** 28 nov 2026. **Nada foi roteado, comprado nem cotado em portal.** O relatório completo (tabela V1 × V2 × V2-TSSOP, riscos, perguntas) está em **`minimic/POSICIONAMENTO.md`**; aqui o resumo.
+
+## E4b.1 Resultado
+
+| | V1 | V2 | V2-TSSOP |
+|---|---|---|---|
+| Tamanho | **72 × 22 mm** | **72 × 31,25 mm** (mínimo, folga 0,25 mm entre pátios) | **72 × 30,75 mm** (mínimo) |
+| Peças por face (a montar) | cima 32 / baixo 70 | cima 102 / baixo 0 | cima 102 / baixo 0 |
+| Montagem JLCPCB | duas faces (+≈ US$ 34 por pedido) | uma face | uma face (+US$ 0,26 por placa do TSSOP Extended) |
+| DRC | 0 erros e 0 avisos de posicionamento (231 ligações sem trilha, esperado) | idem | idem |
+| Paridade com o esquema | 0 | 0 | 0 |
+| Braço do empurrão (D4: profundidade − 2 mm) | ≈ 20 mm | ≈ 29,25 mm (+46 %) | ≈ 28,75 mm (+44 %) |
+
+- **`pcb/build_board.py --variante V1|V2|V2-TSSOP [--profundidade D] [--sufixo S]`** gera `kicad/liebling_<v>.kicad_pcb` (+ `.kicad_pro`, `.kicad_dru`, o empilhamento preto fosco/ENIG e os modelos 3D), roda o DRC com paridade (numa cópia, porque a paridade exige o esquema com o mesmo nome; para a V2-TSSOP a cópia leva os campos TSSOP-16 do U4/U5) e escreve `build/posicionamento_<v>.json` e `.svg`. **`--busca`** acha a menor profundidade que empacota. **`--explora`** testou 24 posições e giros do RP2350A na V1.
+- **Tamanho mínimo da V2:** achado **31,25 mm (SOIC-16)** e **30,75 mm (TSSOP-16)**, com folga de 0,25 mm; o D4 estimou 30,0 e 28,5. **A causa:** o pátio do RP2350A (8,29 mm) dita a profundidade da tira de componentes; **o TSSOP só economiza 0,5 mm**. Com mais folga, `liebling_v2_folgado` e `liebling_v2_tssop_folgado` (72 × 33,5 mm): desacopladores do U1 a 3,3 mm em média (contra 4,7 mm nas mínimas).
+- **O que se resolveu (E4):** na V1 os **27 Ω do USB e o Rd do CC ficam a 2 a 3 mm dos pads do plugue**; RP2350A e cristal a 6,3 mm; desacopladores a 4,2 mm em média (máx. 6,4). **O que não:** na V2 os 27 Ω ficam a 8,8 e 9,8 mm do plugue (a legenda "GAIN dB", a barra de ganho e a linha dourada ocupam a frente do plugue); desacopladores a 4,7 mm em média (máx. 7,7).
+
+## E4b.2 Modelos 3D e renders
+
+- **Baixados da EasyEDA por código LCSC** (`pcb/baixa_modelos.py`, 5 pedidos a 20 s, sem 403): **TS-1187A (C318884), plugue GCT (C5183853), microfone (C36405960), RP2350A (C42411118) e indutor (C42411119)**; `pcb/modelos_kicad.py` põe cada um no referencial do footprint pelo encaixe dos pads (erro 0,00 a 0,125 mm). Pasta `minimic/pcb/modelos/` fora do git (`minimic/pcb/.gitignore`). Os outros vêm da biblioteca do KiCad; **nenhuma peça virou caixa**.
+- **`pcb/renders.py <v>`** gera, com `kicad-cli pcb render` (preto fosco, ENIG, fundo preto), `build/<v>_cima.png`, `_baixo.png`, `_perspectiva.png`, `_perspectiva_baixo.png`, e exporta `liebling_<v>.step` e `.glb`. **O TS-1187A aparece nos renders.** Para `v1`, `v2`, `v2_tssop`, `v2_folgado` e `v2_tssop_folgado`.
+- **CPL e BOM provisórios por variante:** `pcb/cpl_jlc.py <v>`, em `build/liebling_<v>_cpl_provisorio.csv` e `_bom_provisoria.csv` (erro de encaixe ≤ 0,40 mm; TSSOP-16 do ULN2003A **C126289 Extended**, pads da EasyEDA confirmados).
+- `pcb/check_distancias.py <v>` imprime as distâncias de desacopladores, cristal e 27 Ω.
+
+## E4b.3 Riscos
+
+Ver `POSICIONAMENTO.md` §5-6: desacopladores a 4 a 8 mm dos pinos; ponto do indutor L1; V1 com 70 peças de até 1,75 mm embaixo; V2 com alavanca +45 %; abas do GCT em y = 2,3 (o envelope tem 2,1); marca ENIG e silkscreen só na E5.
+
+## E4b — Perguntas para o design
+
+1. **V1, V2 ou V2-TSSOP?** A V2-TSSOP é a menor de uma face (72 × 30,75, +US$ 0,26 por placa); a V1 é a menor e a mais forte, com duas faces (+≈ US$ 34 por pedido). A V2 pede novo estudo de alavanca.
+2. **Linha dourada na V2:** pode ser aberta junto do RP2350A (≈ 1 mm de profundidade)?
+3. **Legenda "GAIN dB" (y 4,1 a 5,3):** pode sair da frente do plugue para os 27 Ω ficarem a ≈ 3 mm do GCT na V2?
+4. **Envelope:** abas do GCT em y = 2,3 e pads das fileiras a ±0,125 mm do centro.
+5. **V1:** a face de baixo (SOIC de 1,75 mm) pode tocar o celular, a espuma ou a capinha?
+
+**O roteamento só começa quando o J pedir.**

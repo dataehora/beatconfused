@@ -12,12 +12,12 @@
  "C103": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C104": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C105": {
   "lcsc": "C1525",
@@ -37,22 +37,22 @@
  "C108": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C109": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C110": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C111": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C112": {
   "lcsc": "C1525",
@@ -72,22 +72,22 @@
  "C115": {
   "lcsc": "C23733",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C116": {
   "lcsc": "C23733",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C117": {
   "lcsc": "C23733",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C201": {
   "lcsc": "C19702",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C202": {
   "lcsc": "C19702",
@@ -97,27 +97,27 @@
  "C301": {
   "lcsc": "C19702",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C302": {
   "lcsc": "C52923",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C303": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C304": {
   "lcsc": "C52923",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "C305": {
   "lcsc": "C1525",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "D1": {
   "lcsc": "C2297",
@@ -347,8 +347,8 @@
   "lcsc": "C42411119",
   "como": "numeros",
   "erro_max_mm": 0.0,
-  "giro_easyeda": 270,
-  "kicad_orientacao": 90.0,
+  "giro_easyeda": 180,
+  "kicad_orientacao": 0.0,
   "lado": "baixo"
  },
  "MK1": {
@@ -370,7 +370,7 @@
  "R101": {
   "lcsc": "C25105",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R102": {
   "lcsc": "C11702",
@@ -380,7 +380,7 @@
  "R103": {
   "lcsc": "C11702",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R201": {
   "lcsc": "C25905",
@@ -390,12 +390,12 @@
  "R202": {
   "lcsc": "C25100",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R203": {
   "lcsc": "C25100",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R301": {
   "lcsc": "C25092",
@@ -405,62 +405,62 @@
  "R401": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R402": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R403": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R404": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R405": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R406": {
   "lcsc": "C25879",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R407": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R408": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R409": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R410": {
   "lcsc": "C25117",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R411": {
   "lcsc": "C25117",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R412": {
   "lcsc": "C25117",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R413": {
   "lcsc": "C25900",
@@ -525,22 +525,22 @@
  "R425": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R426": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R427": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R428": {
   "lcsc": "C25104",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R429": {
   "lcsc": "C25104",
@@ -550,12 +550,12 @@
  "R430": {
   "lcsc": "C25744",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "R431": {
   "lcsc": "C25744",
   "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
-  "lado": "cima"
+  "lado": "baixo"
  },
  "SW1": {
   "lcsc": "C318884",
@@ -577,8 +577,8 @@
   "lcsc": "C42411118",
   "como": "numeros",
   "erro_max_mm": 0.125,
-  "giro_easyeda": 180,
-  "kicad_orientacao": 0.0,
+  "giro_easyeda": 0,
+  "kicad_orientacao": 180.0,
   "lado": "baixo"
  },
  "U2": {
@@ -593,9 +593,9 @@
   "lcsc": "C5446",
   "como": "numeros",
   "erro_max_mm": 0.397,
-  "giro_easyeda": 180,
+  "giro_easyeda": 0,
   "kicad_orientacao": 0.0,
-  "lado": "cima"
+  "lado": "baixo"
  },
  "U4": {
   "lcsc": "C7512",
@@ -619,14 +619,14 @@
   "erro_max_mm": 0.012,
   "giro_easyeda": 270,
   "kicad_orientacao": 0.0,
-  "lado": "cima"
+  "lado": "baixo"
  },
  "Y1": {
   "lcsc": "C20625731",
   "como": "numeros",
   "erro_max_mm": 0.0,
-  "giro_easyeda": 270,
-  "kicad_orientacao": 90.0,
+  "giro_easyeda": 0,
+  "kicad_orientacao": 180.0,
   "lado": "baixo"
  }
 }

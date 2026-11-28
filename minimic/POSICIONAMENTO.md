@@ -1,104 +1,90 @@
-# Liebling (Batschauer) — Posicionamento (E4, portão P), R3MIC
+# Liebling (Batschauer) — Posicionamento (E4b, portão P), R3MIC
 
-**Atende:** SPEC **R3MIC** §10 itens 13 a 17; `design/pcb_envelope.json` v2.1 e `design/arte_d3.json` (D3). **Data:** 28 nov 2026.
-**Autor:** agente `mic-eletronica`. **Nada foi roteado, comprado, cotado em portal ou commitado.** Convenção: **ficha** (datasheet/desenho), **loja** (JLCPCB/LCSC), **conta** (cálculo meu).
+**Atende:** SPEC **R3MIC** §10 itens 13 a 24; `design/pcb_envelope.json` **v3** e `design/arte_d4.json` (D4: plugue no centro, barra de ganho e botões em y = 7,0, marca no meio, medidor em y = 17,2). **Data:** 28 nov 2026.
+**Autor:** agente `mic-eletronica`. **NADA foi roteado, comprado, cotado em portal ou commitado.** Convenção: **ficha** (datasheet/desenho), **loja** (JLCPCB/LCSC), **conta** (cálculo meu).
+Este arquivo **substitui** o da E4 (a placa única de duas faces com o layout D3). O que a E4 achou continua valendo (RP2350A, ULN2003A e flash não cabem numa face só com a interface na frente; a numeração dos pads do IM72D128 está certa).
 
-> **O portão P espera o "aprovado" do J.** Não há trilha nem cobre derramado na placa; só as peças, o contorno, as zonas declaradas e as regras.
+> **O roteamento só começa quando o J pedir. O portão P espera o "aprovado" do J** sobre uma das três opções abaixo.
 
-## 1. Resposta curta: cabe?
+## 1. As três variantes, lado a lado
 
-**Em UMA face só (a de cima), não cabe. Em duas faces, cabe, com DRC limpo.**
+`minimic/pcb/build_board.py --variante V1|V2|V2-TSSOP` (KiCad 10 python) gera cada placa a partir do esquema da E3 e do envelope v3. As posições da interface vêm do envelope; as peças livres foram posicionadas por busca (grade de 0,05 mm, folga entre pátios **≥ 0,25 mm**, bordas a ≥ 0,3 mm).
 
-| Medida (conta, grade de 0,05 mm, face de cima fora das luvas) | Valor |
-|---|---|
-| Área livre na face de cima depois do que o design fixa (plugue, microfones, 27 LEDs, 2 botões TS-1187A, textos e marca D3, luvas) | **504 mm²** |
-| Área que as peças livres pedem (pátios com 0,2 mm de folga: ULN2003A ×2, RP2350A, flash, cristal, indutor, LDO, ESD, 62 passivos) | **540 mm²** → **faltam ≥ 36 mm²** (e o espaço está em pedaços) |
-| **Maior retângulo livre** na face de cima | **25,4 × 4,05 mm** (x 33,3 a 58,7; y 7,4 a 11,45) |
-| Pátio do **RP2350A** (QFN-60) | **8,29 × 8,29 mm** (não cabe: o retângulo livre tem 4,05 de altura) |
-| Pátio de cada **ULN2003A** (SOIC-16) | **7,49 × 10,49 mm** (não cabe) |
-| Tentativa de pôr TUDO em cima (busca automática) | **cabem todas, menos U1, U4 e U5** |
-
-**Os três que faltam são justamente as três peças grandes**; os 62 passivos e as outras ICs cabem em cima. Tirar os botões do caminho **não resolve** (sem SW1 e SW2 o maior retângulo livre sobe só para 25,4 × 4,8 mm; sem SW1 abre-se uma coluna de ≈ 7,4 × 13,7 mm, 0,1 mm mais estreita que o pátio do ULN2003A). Um **botão menor** (por exemplo o ALPS SKRPACE010, 4,2 × 3,2 mm, C139797, Extended, 2,5 mm de altura) devolve ≈ 38 mm² (a área que falta), mas **continua sem abrir um retângulo de 8,3 × 8,3 mm para o RP2350A**: **o botão menor ajuda a área, não a geometria; não basta**.
-
-### Opções (para o J decidir)
-
-| # | Opção | O que muda | Custo/risco |
+| | **V1** (interface na frente, resto atrás) | **V2** (tudo na frente, ULN2003A SOIC-16) | **V2-TSSOP** (ULN2003A em TSSOP-16) |
 |---|---|---|---|
-| **A** (adotada neste posicionamento) | **Duas faces**: RP2350A, flash, cristal, indutor, 2 ULN2003A e os 15 passivos delas (31 peças) vão à face de baixo; tudo o mais fica em cima | a JLCPCB monta **duas faces na Standard** | **+US$ 25,56 de preparação + US$ 8,21 de estêncil por pedido (loja, ajuda "PCB assembly price", 28 nov)** ≈ +US$ 34 por pedido: +3,4 por placa a 10 un., +0,34 a 100 un. |
-| B | Liberar um bloco de ≈ 9 × 9 mm em cima para o U1 (e a coluna de 7,5 × 10,5 para cada ULN) | o design move a barra de ganho, os botões ou a marca D3 | mexe na arte aprovada |
-| C | ULN2003A em TSSOP-16 (C126289, Extended, pátio ≈ 7,4 × 5,4 mm) + botão menor | economiza ≈ 60 mm², mas **o U1 continua sem lugar em cima** | +1 tipo Extended; não fecha a face única |
-| D | Aumentar o contorno (por exemplo, 72 × 30 mm) | muda a "placa-queixo" e a flexão | só se o J aceitar |
+| **Tamanho** | **72 × 22 mm** | **72 × 31,25 mm** (mínimo que coube) | **72 × 30,75 mm** (mínimo que coube) |
+| **Área da placa** (com chanfros) | **1 573 mm²** | **2 239 mm²** (+42 %) | **2 203 mm²** (+40 %) |
+| Estimativa do D4 (para comparar) | 22,0 | 30,0 (justo) / 30,5 (folgado) | 28,5 / 29,0 |
+| **Arquivos** | `kicad/liebling_v1.kicad_pcb` | `kicad/liebling_v2.kicad_pcb` | `kicad/liebling_v2_tssop.kicad_pcb` |
+| Versões com mais folga | — | `liebling_v2_folgado` (72 × 33,5 mm) | `liebling_v2_tssop_folgado` (72 × 33,5 mm) |
+| **Peças em cada face** (a montar; + 6 pontos de teste) | **cima 32** (plugue, 2 microfones, 27 LEDs, 2 botões); **baixo 70** (+ 6 pontos de teste) | **cima 102**, baixo 0 (+ 6 pontos de teste em cima) | **cima 102**, baixo 0 (+ 6 pontos de teste em cima) |
+| **Faces montadas pela JLCPCB** | **duas** | **uma** | **uma** |
+| **DRC** (`kicad-cli pcb drc`, todas as severidades) | **0 erros, 0 avisos** de posicionamento; só **231 ligações não roteadas** (esperado) | idem | idem |
+| **Paridade com o esquema** | **0** | **0** | **0** (esquema da variante: U4/U5 TSSOP-16) |
+| **Folga mínima entre pátios** (fora os pares fixos do próprio envelope) | **0,257 mm** | **0,272 mm** | **0,260 mm** |
+| Desacopladores do U1 (distância no plano, pino ↔ capacitor) | máx. **6,4**, média **4,2 mm** | máx. **7,7**, média **4,7 mm** | máx. **7,7**, média **4,7 mm** |
+| RP2350A ↔ cristal | **6,3 mm** | 6,8 mm | 6,6 mm |
+| 27 Ω do USB ↔ pads do plugue | **2,1 e 2,8 mm** (resolvido) | 8,8 e 9,8 mm | 8,8 e 9,8 mm |
+| **Custo extra de montagem** (loja, ajuda "PCB assembly price", 28 nov) | **+US$ 25,56 de preparação + 8,21 de estêncil por pedido** (duas faces) ≈ **+US$ 34 por pedido** (+3,4 por placa a 10 un.; +0,34 a 100 un.) | nenhum (uma face) | nenhum na montagem; ULN2003A TSSOP-16 **C126289, Extended**, US$ 0,2413 (50 un.) contra 0,1103 do SOIC-16 C7512 Basic: **+US$ 0,26 por placa** (conta); mesmo número de tipos, então sem taxa de tipo a mais na Standard |
+| **Preço do PCB** | a mesma faixa de preço que as outras: as três cabem em 100 × 100 mm (conferir na cotação; estimativa) | idem | idem |
+| **Risco mecânico** (braço do empurrão na borda livre, conta com a convenção do D4: profundidade − 2 mm) | **≈ 20 mm** (referência) | **≈ 29,25 mm (+46 %)**: a força em cada aba do GCT sobe na mesma proporção (do D4: 16,6 N para ≈ 24 N com 2 N na borda) | **≈ 28,75 mm (+44 %)** |
+| Modelos 3D, renders, STEP/GLB | `build/v1_*.png`, `liebling_v1.step/.glb` | `build/v2_*.png`, `liebling_v2.step/.glb` | `build/v2_tssop_*.png`, `liebling_v2_tssop.step/.glb` |
 
-**Recomendo a A**: as peças da face de baixo são só IC grande e passivos de apoio, longe do plugue e dos LEDs.
+### O que a comparação diz
 
-## 2. O que foi posicionado (`pcb/build_board.py`; KiCad 10 python)
+- **O tamanho mínimo da V2 é ditado pelo RP2350A**, não pelo ULN2003A: o pátio dele é 8,29 × 8,29 mm e a tira abaixo da linha dourada (y = 21,45) pede 8,29 + 2 × 0,25 + 0,3 de borda + 0,45 de margem da linha. **Trocar o ULN2003A por TSSOP-16 só economiza 0,5 mm (31,25 para 30,75)**, não os 1,5 mm estimados no D4; o D4 usou outra folga e o empacotador dele era mais otimista. Se o J abrir a linha dourada junto do U1 (ou a subir), a V2 pode perder ≈ 1 mm.
+- **V1 é a única que cabe em 72 × 22.** Custo: **duas faces na JLCPCB** (≈ +US$ 34 por pedido) e todas as 70 peças livres na face de baixo (passivos a 4 a 6 mm dos pinos).
+- **V2 e V2-TSSOP** montam numa face só, mas a **placa cresce 40 %** e a alavanca do plugue piora em ≈ 45 % (risco: a flexão e a retenção do plugue pedem novo estudo de alavanca; não fiz). Com a placa de 1,0 mm e os 3 N de sobrevivência aceitos, o design decide se isso é tolerável.
+- **Mais folga na V2 (72 × 33,5 mm):** os desacopladores do U1 ficam a 3,3 mm em média (máx. 6,5): `liebling_v2_folgado` e `liebling_v2_tssop_folgado`.
 
-- **Contorno:** 72 × 22 mm (envelope: chanfros 3 mm na frente e 1,5 mm atrás), **espessura 1,0 mm**, 2 camadas.
-- **Fixas do envelope** (face de cima): **J1** GCT em (36; 0) (origem na borda; 12,5 mm para fora); **MK1 (L)** em (6,5; 11) girado **+90°** e **MK2 (R)** em (65,5; 11) girado **−90°** (corpo de 4 mm em x, pads voltados ao centro); **M1-M12** (0805) em y = 6,3; **G1-G15** (0603 a 90°) em y = 15,5; **SW1** (17,1; 14,3) e **SW2** (54,9; 14,3) TS-1187A 5,1 × 5,1.
-- **Livres:** na face de cima, **U6 (ESD)** (45; 2,11) e **U3 (LDO)** (49,6; 2,11) ao lado do plugue; resistores do medidor, charlieplex, pull-ups e os passivos dos microfones espalhados nas faixas livres; na face de baixo: **U1 (36; 16,4)**, **U4 (17,4; 16,4)**, **U5 (54,8; 16,4)**, **U2 flash (26,6; 17,4)**, **Y1** (42,25; 14,25), **L1** (41,5; 19,75) e 22 passivos (a lista completa em `pcb/build/posicionamento.json`).
+## 2. O que foi posicionado
 
-### Peças na face de baixo e por quê (31 peças a montar + pontos de teste TP2-TP5)
+**Interface (do envelope v3, igual nas três):** J1 GCT em (36; 0), 12,5 mm para fora; MK1 (L) em (6,5; 11) e MK2 (R) em (65,5; 11), girados ±90° (corpo de 4 mm em x, pads para o centro); **barra de ganho G1-G15** em y = 7,0 (x = 22 a 50, passo 2,0, 0603 a 90°); **TS-1187A** em (17,1; 7,0) e (54,9; 7,0); **medidor M1-M12** em y = 17,2 (x = 15,925 a 56,075); textos e marcas de `arte_d4.json` e a linha dourada a 0,55 mm da borda como obstáculos (peças ≥ 0,3 mm de qualquer um).
 
-U1, U4, U5 (não cabem em cima: seção 1); **U2, Y1, L1** (precisam ficar a ≤ 4 mm dos pinos do U1: SPI do flash, XIN/XOUT, VREG_LX); **C101, C102, C105, C106, C107, C112, C113, C114** (desacoplamento e cristal, mesma face do U1); **R102** (série do cristal); **R413-R424** (os 12 resistores de 4,7 kΩ da entrada dos ULN2003A, entre os GPIO e os ULN); **R429** (charlieplex), **R201, R301, C202** (sobrou lugar em baixo). Os outros desacopladores do U1 (C103, C108, C110, C111, C115, C116, C117, R101, R103) ficaram **em cima, logo atrás dos pinos do U1 (0 a 2 mm no plano, com via através da placa)**: a face de baixo ao redor do U1 enche por causa da regra "sem capacitor cerâmico nem cristal em x 22 a 50, y 0 a 12".
+**V1 (face de baixo):** U1 RP2350A em **(17,6; 13,0), girado 180°** (fora da zona de flexão em x, para os capacitores do lado dos pinos VREG/QSPI caberem em y < 12; a busca de 24 posições pelo melhor resultado de desacoplamento escolheu esta), 2 × ULN2003A, flash, cristal, indutor, ESD e LDO, e **todos os passivos**. Os 27 Ω e o CC de 5,1 kΩ ficam **a 2 a 3 mm dos pads do plugue** (logo abaixo da zona de 3,5 mm do plugue), resolvido. **ESD a 7,2 mm; LDO a 14,8 mm do plugue** (só VBUS).
 
-## 3. Regras de projeto escritas (`kicad/liebling.kicad_pro` e `.kicad_dru`)
+**V2 / V2-TSSOP (face de cima):** a **tira abaixo de y = 22** leva o U1 (centro), o flash, o cristal, o indutor, os 2 ULN2003A e os passivos de apoio ao redor; o resto dos passivos ocupa as bolsas livres entre a arte. **Os 27 Ω ficam a 8,8 e 9,8 mm do plugue**, **não** a 2 mm: a zona do plugue, a legenda **"GAIN dB" (y 4,1 a 5,3)**, a barra de ganho (y 5,8 a 8,2) e a linha dourada não deixam nenhum lugar a menos de ≈ 8 mm dos pads (pergunta 3).
 
-| Item | Valor | Justificativa |
+**Regras (iguais às da E4):** largura mínima 0,15 / padrão 0,2; potência 0,4; via 0,6/0,3; folga 0,15; cobre à borda 0,2 na regra (os pads B do GCT estão a 0,20 mm da borda); zonas de GND sólido declaradas em F.Cu e B.Cu, sem pour; áreas de regra: luvas (x < 13,3 e x > 58,7, y 0 a 23,2: **na V2 a tira abaixo de y = 23,2 fica fora da luva**), zona do plugue (y 0 a 3,5), FLEX_COPPER (x 22-50, y 0-12: sem capacitor nem cristal), sem via em y 2,5 a 8 e x 28 a 44, furos acústicos.
+
+## 3. Modelos 3D e renders
+
+- **Modelos baixados da EasyEDA pelo código LCSC** (5 pedidos, 20 s de intervalo, sem 403; STEP em `minimic/pcb/modelos/`, que fica fora do git): **TS-1187A (C318884, 1,5 MB; aparece nos renders, com a carcaça e o êmbolo)**, **plugue GCT USB4155 (C5183853)**, **microfone IM72D128VV01 (C36405960)**, **RP2350A (C42411118; o KiCad não tem o QFN-60)** e o **indutor AOTA (C42411119)**. Cada STEP foi posto no referencial do footprint pelo encaixe dos pads da EasyEDA nos do KiCad (erro 0,00 a 0,125 mm; `modelos_kicad.py`). Os demais (SOIC, TSSOP, SOT-23, cristal, LEDs, 0402/0603) usam os modelos da biblioteca do KiCad. **Nenhuma peça virou caixa**; os pontos de teste não têm modelo (só o pad).
+- **Renders (kicad-cli `pcb render`, máscara preta fosca e acabamento ENIG do empilhamento, fundo preto):** `build/<v>_cima.png`, `<v>_baixo.png`, `<v>_perspectiva.png`, `<v>_perspectiva_baixo.png` para `v1`, `v2`, `v2_tssop`, `v2_folgado` e `v2_tssop_folgado`. **STEP e GLB** de cada placa (`build/liebling_<v>.step`, `.glb`, 15 e 7 MB).
+- **SVG de posicionamento** (pátios, pads, zonas, textos da arte): `build/posicionamento_<v>.svg`. A marca em ENIG e a serigrafia ainda não estão no 3D (D4 → E5).
+
+## 4. CPL e BOM provisórios (por variante)
+
+`build/liebling_<v>_cpl_provisorio.csv` e `liebling_<v>_bom_provisoria.csv` (102 peças, 31 tipos), pelo encaixe dos pads da EasyEDA (`cpl_jlc.py <v>`; erro máximo ≤ 0,40 mm; passivos simétricos pela origem do KiCad). A numeração do IM72D128VV01 foi **confirmada** (erro 0,00 mm, giro 270° em MK1 e 90° em MK2) e o footprint do GCT, **corrigido na E4** (fileiras A e B); o TSSOP-16 do ULN2003A (C126289) também encaixa. **Provisórios:** mudam com o roteamento.
+
+## 5. O que mudou de risco desde a E4
+
+| Risco | E4 | E4b |
 |---|---|---|
-| Largura mínima / padrão | 0,15 / **0,2** mm | JLCPCB faz 0,127; 0,15 dá folga; os pads do QFN-60 (0,2 de largura, passo 0,4) pedem 0,15 de folga |
-| Folga | **0,15** mm | idem |
-| **Potência** (VBUS, +3V3, DVDD_1V1, VREG_AVDD, MIC_VDD) | **0,4** mm | 150 mA declarados; sobra muito |
-| **LED** (MA*, MC*) | 0,25 mm | até 6,4 mA |
-| USB (D+/D−) | 0,25 mm | FS 12 Mb/s, curto, sem impedância controlada |
-| PDM | 0,2 mm | |
-| Via | **0,6 / furo 0,3** mm | mínimo da JLCPCB em 2 camadas (furo ≥ 0,3; anel ≥ 0,15) |
-| Furo a furo | 0,5 mm | JLCPCB |
-| **Cobre à borda** | **0,2** mm na regra do projeto | **os pads da fileira B do plugue GCT ficam a 0,20 mm da borda, pelo desenho do fabricante**; o resto fica a ≥ 0,3 mm porque o posicionamento já respeita 0,3 |
-| Zonas de GND sólido | **declaradas em F.Cu e B.Cu** (não derramadas; pour só depois de rotear), conexão térmica, folga 0,15 | padrão do J |
-| Áreas de regra (rule areas) | `luva_L` (x < 13,3), `luva_R` (x > 58,7): **sem peça, exceto MK1 e MK2**; `zona_plugue` (x 30,5-41,5, y 0-3,5): só o J1; `FLEX_COPPER` (x 22-50, y 0-12): **sem capacitor nem cristal** nas duas faces; `sem_via_flexao` (x 28-44, y 2,5-8): **sem via**; `furo_acustico_*` (r 0,7 em volta das portas): sem cobre | envelope v2.1 |
+| Face única | não cabia (U1, U4, U5) | **cabe na V2 e na V2-TSSOP**, ao custo de **+8,75 a +11,5 mm de profundidade**; V1 mantém as duas faces |
+| 27 Ω perto do plugue | a 9 a 11 mm | **V1: 2 a 3 mm (resolvido)**; V2: 9 a 10 mm (a legenda "GAIN dB" e a barra de ganho ocupam a frente do plugue) |
+| Cristal ↔ RP2350A | 6 mm | 6,3 (V1) a 6,8 mm (V2); aceitável, não ideal (o guia pede o cristal junto do chip) |
+| Desacopladores | alguns atrás dos pinos, em outra face (via) | **na mesma face**, mas a 4 a 6 mm (média) dos pinos; **o mais crítico (pino com margem de 2 mm) fica a 6,4 a 7,7 mm** |
+| Alavanca / flexão | placa de 72 × 22 | **V2: braço +45 %**; V1 igual |
+| Montagem | duas faces (+≈ US$ 34) | V1 igual; V2/V2-TSSOP **uma face** |
+| Modelo 3D | sem modelos | **com modelos** (TS-1187A incluído) |
 
-## 4. Verificações
+## 6. Riscos que ficam
 
-| Item | Resultado |
-|---|---|
-| **DRC** (`kicad-cli pcb drc --schematic-parity`, todas as severidades) | **0 erros; 0 avisos de posicionamento**; só **231 "ligações não conectadas"** (a rede ainda sem trilhas: esperado) |
-| **Paridade com o esquema** | **0** diferenças (os 108 símbolos ligados por caminho/uuid; todas as redes iguais) |
-| Pátios sem sobreposição; todas as peças a ≥ 0,3 mm da borda (exceto os pads da fileira B do J1) | sim |
-| Regras da luva, do plugue, de flexão | sem violação |
-
-## 5. IM72D128VV01: numeração dos pads **confirmada**
-
-O datasheet mostra a vista de baixo (figura 12: porta embaixo, pino 1 em cima à esquerda) e o footprint (figura 13: porta em cima, "Pin1" em baixo à esquerda). Comparei com o **footprint EasyEDA do C36405960** (método do `cpl_jlc.py` da Student V01): os pads 1 a 4 casam **por número, erro de 0,00 mm**, com o footprint da E3 **girado 180°** (a vista de baixo é a imagem espelhada; o footprint do KiCad e o da EasyEDA concordam em que o pino 1 é o mais longe da porta). Então a numeração da E3 está **certa** (CLOCK no pino 3, DATA no 1, SELECT no 4). **Giro no CPL: MK1 = 270°, MK2 = 90°** (a coluna "Rotation" do CPL provisório); no KiCad os dois ficam com +90° e −90° (corpo de 4 mm em x, pads para o centro).
-
-**Correção ao footprint do plugue GCT (a mesma comparação achou o erro):** na E3 a fileira A estava espelhada e deslocada de 0,125 mm. O certo (EasyEDA C5183853, erro 0,00 mm depois da correção, giro 180°): **A1 à esquerda** (x = −2,875 + 0,5(n−1)) e **B1 à direita** (x = 2,875 − 0,5(n−1)), fileiras deslocadas ±0,125 do centro; **abas "SH" em x = ±3,70 e y = 2,30** (o envelope tem y = 2,1). Corrigido em `footprints.py`.
-
-## 6. CPL e BOM provisórios
-
-`pcb/build/liebling_cpl_provisorio.csv` (102 peças, 71 em cima e 31 em baixo) e `liebling_bom_provisoria.csv` (31 tipos). Cada peça com pads da EasyEDA tem posição e giro achados pelo encaixe dos pads (erro máximo 0,40 mm, no LDO; ICs e LEDs ≤ 0,26 mm); os passivos 0402/0603 usam a origem e a orientação do KiCad (simétricos). **Provisórios**: mudam se o J mover algo e depois do roteamento.
-
-## 7. Riscos e pontos fracos do posicionamento
-
-1. **A face de baixo** exige **montagem de duas faces** (+≈ US$ 34 por pedido; seção 1). Se o J não aceitar, é preciso abrir a geometria (opções B ou D).
-2. **USB:** os resistores de 27 Ω (R202, R203) ficaram a 9 a 11 mm do U1, em cima (perto do plugue); o guia da Raspberry Pi os quer perto do chip. Para USB Full Speed curto não é crítico, mas **a E5 pode trocar a face deles**.
-3. **Desacopladores do U1 na face oposta** (atrás dos pinos, com via): aceitável, mais indutância que na mesma face.
-4. **Indutor L1:** **orientação do ponto a copiar do layout de referência da Raspberry Pi** (não consegui ler a figura do guia).
-5. **Botão 5,1 × 5,1:** com o pátio de 7,2 × 5,4 cabem a 17,1 e 54,9, a 0,3 mm das luvas e dos LEDs vizinhos (nada sobra).
-6. **Foam:** as luvas (6,5 mm de altura) só tocam o plugue e os microfones; nenhuma peça fica em x < 13,3 ou x > 58,7 (regra).
-7. **Cobre sólido de GND:** zonas declaradas; a flexão (SPEC §10-17) fica garantida só depois do pour.
-8. **3D:** os modelos 3D das peças não estão ligados (as renderizações mostram corpos genéricos), só os pads e os contornos.
-
-## 8. Figuras e arquivos
-
-- `minimic/pcb/build/render_top.png`, `render_bottom.png` (kicad-cli; a vista de baixo é a da placa virada: o x aparece espelhado) e **`posicionamento.svg`** (as duas faces, pátios, pads, zonas e caixas de arte D3).
-- `minimic/pcb/build_board.py` (gera a placa), `cpl_jlc.py` (CPL/BOM provisórios), `baixa_easyeda.py` (pads da EasyEDA), `footprints.py` (corrigido), `kicad/liebling.kicad_pcb`.
+1. **Todos os desacopladores a 4 a 8 mm** dos pinos: com 2 camadas e GND sólido o laço é maior que o do guia da Raspberry Pi (≈ 1 a 2 mm no layout de referência); pode ser necessário trocar a face de alguns na E5 ou ganhar profundidade (V2 folgado: média 3,3 mm).
+2. **Indutor L1:** orientação do ponto a copiar do layout de referência da Raspberry Pi (a figura do guia não foi lida).
+3. **V1:** 70 peças na face de baixo com 1,75 mm de altura (SOIC); a luva de espuma e a face de baixo encostam em quê? (a luva só cobre x < 13,3 e x > 58,7).
+4. **V2:** a linha dourada a 0,55 mm da borda e a faixa FLEX (x 22-50, y 0-12) tiram espaço onde estavam os desacopladores; **flexão e retenção do plugue pioram (+45 % de braço)**.
+5. **Plugue:** abas do GCT em y = 2,3 (o envelope ainda tem 2,1) e pads das fileiras a ±0,125 mm do centro.
+6. **Marca e silkscreen** (cobre exposto ENIG, textos) ainda não entram no CPL nem no 3D.
 
 ## Perguntas para o design
 
-1. **Duas faces** (opção A, ≈ +US$ 34 por pedido na JLCPCB) ou **abrir geometria** (B ou D)? O U1 e os 2 ULN2003A não cabem em cima de jeito nenhum com a arte D3 como está.
-2. **Botão:** o TS-1187A 5,1 × 5,1 (padrão) ou um menor? O menor **devolve área, mas não resolve o U1**; só vale a pena se o J quiser folga extra ou abrir o bloco de 9 × 9 mm.
-3. **Plugue:** o envelope tem as abas do GCT em y = 2,1; o desenho e a EasyEDA dão **2,3** e as fileiras de pads deslocadas de ±0,125 mm do centro. Atualizar o `plug` (zona de pads x 31,6 a 40,4, y 0 a 3,5 continua válida).
-4. **Microfones:** corpo girado em 90° (3 mm em y), pads voltados para o centro, MK1 = L e MK2 = R: confirma?
-5. **Altura:** nada em cima ultrapassa 1,75 mm fora o plugue (2,4 mm acima do eixo); em baixo, os ULN2003A e o flash têm 1,75 mm: a face de baixo encosta no celular? A espuma e a luva só cobrem as pontas.
-6. **Silkscreen e marca (D3):** entram na E5 (depois do roteamento), com os textos "sem peça embaixo": a marca "Liebling" em cobre exposto fica a ≈ 1 mm do U1? (o U1 está em baixo, a marca em cima.)
+1. **Qual das três?** V1 (72 × 22, duas faces, +≈ US$ 34 por pedido), V2 (72 × 31,25) ou V2-TSSOP (72 × 30,75, +US$ 0,26 por placa). Minha leitura: **a V2-TSSOP é a única de uma face com menos de 31 mm**; a V1 é a menor e a mais forte; a decisão depende do estudo de alavanca da V2 (braço ≈ 28,75 mm).
+2. **Linha dourada na V2:** pode ser aberta ou deslocada junto do RP2350A (ganha ≈ 1 mm de profundidade)?
+3. **Legenda "GAIN dB" (y 4,1 a 5,3) e a frente do plugue:** pode subir ou mudar de lugar para os 27 Ω do USB ficarem a ≈ 3 mm do GCT na V2?
+4. **Abas do plugue em y = 2,3** e fileiras de pads a ±0,125 mm: atualizar o envelope.
+5. **V1:** a face de baixo, com SOIC de 1,75 mm, pode tocar o celular, a espuma ou a capinha? Ou preciso limitar a altura (ULN2003A em TSSOP-16 na V1 também: 1,2 mm)?
+6. **Marca em ENIG:** nenhuma peça fica a menos de 0,3 mm das caixas da marca; a faixa dourada de 0,55 mm junto da borda na V2 passa a conviver com as peças da tira?
 
-**O portão P espera o "aprovado" do J.**
+**O roteamento só começa quando o J pedir.**

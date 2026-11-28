@@ -1,6 +1,6 @@
 """Liebling (E4): PROVISIONAL CPL and BOM for JLCPCB, from the placed board and the EasyEDA pads of each LCSC code.
 
-    "C:/Program Files/KiCad/10.0/bin/python.exe" minimic/pcb/cpl_jlc.py
+    "C:/Program Files/KiCad/10.0/bin/python.exe" minimic/pcb/cpl_jlc.py v1|v2|v2_tssop
 
 Method of etutti/hardware/student_v01/fornecimento/cpl_jlc.py: JLCPCB places a part by the EasyEDA footprint of its LCSC code,
 so, for each part with EasyEDA pads (easyeda_pads.json, read by baixa_easyeda.py), the turn (0/90/180/270) and the shift that lay
@@ -20,7 +20,8 @@ import sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BOARD = os.path.join(HERE, "kicad", "liebling.kicad_pcb")
+TAG = sys.argv[1] if len(sys.argv) > 1 else "v1"          # v1, v2 or v2_tssop
+BOARD = os.path.join(HERE, "kicad", "liebling_%s.kicad_pcb" % TAG)
 PADS = json.load(open(os.path.join(HERE, "easyeda_pads.json"), encoding="utf-8"))
 MM = pcbnew.ToMM
 
@@ -82,20 +83,20 @@ def main():
             report[ref] = {"lcsc": code, "como": "origem e orientacao do KiCad (passivo simetrico, sem pads da EasyEDA)",
                            "lado": "baixo" if bottom else "cima"}
         assembled[ref] = (fp.GetValue(), name, code)
-    with open(os.path.join(HERE, "build", "liebling_cpl_provisorio.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(HERE, "build", "liebling_%s_cpl_provisorio.csv" % TAG), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         w.writerows(rows)
     groups = {}
     for ref, (val, pkg, code) in assembled.items():
         groups.setdefault((code, val, pkg), []).append(ref)
-    with open(os.path.join(HERE, "build", "liebling_bom_provisoria.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(HERE, "build", "liebling_%s_bom_provisoria.csv" % TAG), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Qtd"])
         for (code, val, pkg), refs in sorted(groups.items(), key=lambda kv: kv[0][0]):
             w.writerow([val, ",".join(sorted(refs, key=lambda r: (r.rstrip("0123456789"), int(r.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))))),
                         pkg, code, len(refs)])
-    json.dump(report, open(os.path.join(HERE, "build", "cpl_jlc.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(report, open(os.path.join(HERE, "build", "cpl_jlc_%s.json" % TAG), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for ref in ("MK1", "MK2", "J1", "U1", "U4", "SW1", "L1", "D1", "D13"):
         print(ref, report.get(ref))
     print("pecas no CPL:", len(rows), "| tipos na BOM:", len(groups))
