@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "liebling") (type "KiCad") (uri "${KIPRJMOD}/liebling.pretty") (options "") (descr "Liebling footprints, written by footprints.py"))
+)

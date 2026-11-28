@@ -1,0 +1,59 @@
+{
+ "conflitos": [],
+ "luva_mais_proximos": [
+  [
+   "T_L",
+   -7.23
+  ],
+  [
+   "T_R",
+   -7.23
+  ],
+  [
+   "SW_DN",
+   0.65
+  ],
+  [
+   "SW_UP",
+   0.65
+  ],
+  [
+   "T_LEVEL",
+   0.92
+  ],
+  [
+   "M1",
+   1.12
+  ],
+  [
+   "T_M12",
+   1.12
+  ],
+  [
+   "M12",
+   1.18
+  ]
+ ],
+ "marca_bbox": [
+  21.0,
+  8.85,
+  33.05,
+  12.01
+ ],
+ "marca_traco_minimo": {
+  "perda_aberta_0.100": 0.0179,
+  "perda_aberta_0.127": 0.039,
+  "perda_aberta_0.150": 0.079
+ },
+ "botao_antigo": {
+  "x": 16,
+  "env": [
+   4.2,
+   3.4
+  ]
+ },
+ "botao_E1c_em_x16_borda_esquerda": 12.85,
+ "folga_luva_se_botao_ficasse_em_x16": -0.45,
+ "comprimento_maximo_da_fenda_para_0.6_com_botao_em_x16": 11.95,
+ "x_minimo_do_botao_para_luva_13_0": 17.05
+}

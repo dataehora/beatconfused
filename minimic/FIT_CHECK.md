@@ -381,3 +381,93 @@ Mesmo quadro (origem no canto superior esquerdo, y para baixo). **Mudanças:** `
 4. **Serigrafia L e R** fica coberta pelas luvas (x < 13,3): imprimir L/R nas próprias luvas, ou deslocar os textos (a zona de botões e LEDs não tem espaço)?
 5. **Retenção da luva** (~1,4 N suposta) é baixa: aceitar, ou prender com um pino de 0,8 mm numa abertura da placa (a SPEC §10 fechou "sem cola"; furo não foi dito)?
 6. Com 12,5 mm de plugue a **capinha deixa de limitar** (até ~5,5 mm). Registrar na SPEC?
+
+---
+
+# D3, arte da PCB (face de cima), R3MIC, SPEC §10 itens 13 a 17
+
+Revisão: **R3MIC**, versão A. Arquivos novos: `design/gerar_arte_d3.py`, `design/arte_d3.json` (**o arquivo que a E4 importa**), `design/img/arte_face_cima.svg`, `design/img/arte_conferencia.json`, `design/fontes/LICENSE_STIX_OFL.txt`, `design/pcb_envelope_v2.json` (cópia da v2) e `design/pcb_envelope.json` agora em **versão 2.1** (só os botões e a serigrafia mudaram, ver D3.2).
+
+## D3.1 A arte como dados
+
+- **Marca "Liebling" em cobre exposto (ENIG):** polígonos com furos (as letras b e e) gerados do contorno da fonte **STIX General Bold Italic**, **SIL Open Font License 1.1**. **Nada foi baixado:** é a fonte que já acompanha o matplotlib instalado no venv do CadQuery (`matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf`); a licença está em `design/fontes/LICENSE_STIX_OFL.txt` (a OFL permite usar e embutir; a fonte não é redistribuída aqui, só os contornos das 8 letras). Tamanho de 3,5 mm, **x 21,0 a 33,05, y 8,85 a 12,01** (linha de base 11,3; as descidas do "g" chegam a 12,0). Regular e Bold Italic foram comparadas: na regular as pontas finas perdem 9,5 % da área num disco de 0,127 mm; na bold perdem **3,9 %** (1,8 % com 0,10 mm), só em pontas de serifa, o que cabe no mínimo de cobre de 0,127 mm da JLCPCB.
+- **Contorno dourado** (polilinha, 0,22 mm, a 0,8 mm da borda, aberta a ±5,4 do centro), **anéis dourados** dos microfones (raio 3,2 mm no centro do traço, 0,3 de largura) e **chanfros** (`edge_cuts`: 1,5 mm no lado do plugue, 3 mm na frente, 8 vértices): copiados do contrato v2.
+- **Serigrafia branca:** fonte de traços própria (script, sem licença de terceiros), **altura 1,0 mm, traço 0,16 mm**, em polilinhas por texto (`layers.F.Silkscreen.strokes`) e também como objetos de texto do KiCad (`kicad_text`: posição do centro, tamanho 0,8 x 1,0, espessura 0,16). Textos: `LEVEL dBFS`, `GAIN dB`, `BATSCHAUER`, os 11 números do medidor (-42 a 0) e `SAT`, os rótulos de ganho (0, +12, +24, +36, +42), `+`, `-`, `L`, `R`. **Sem frase de saturação.**
+- **Camadas no JSON:** `edge_cuts`, `layers.F.Cu.exposed` (`brand`, `contour`, `mic_rings`), `layers.F.Mask` (a abertura de máscara é igual ao cobre exposto; nenhuma abertura sobre a serigrafia), `layers.F.Silkscreen`, e `inked_bboxes` (a caixa de tinta de cada texto, já com a meia largura do traço).
+- **Conferência** (`img/arte_conferencia.json`, com a geometria real dos traços e a marca, não estimativas de texto): **0 conflitos** de texto sobre texto, texto sobre pad (estimado), texto sobre o corpo do plugue, sobre o contorno dourado, sobre o anel ou sobre a borda.
+
+![arte](design/img/arte_face_cima.svg)
+
+## D3.2 Cor x número x significado, outra vez, com a BOM E1c e o brilho
+
+| posição (x) | LED / código | cor | dBFS (serigrafia) | significa | resistor | PWM para igualar (E1c) |
+|---|---|---|---|---|---|---|
+| M1 a M6 (15,9 a 34,2) | KT-0805G, C2297 | verde | -42, -36, -30, -24, -20, -16 | baixo, baixo, baixo, baixo, bom, bom | 2,2 kΩ | 72 % |
+| M7 a M9 (37,8 a 45,1) | KT-0805Y, C2296 | amarelo | -12, -9, -6 | forte: alvo dos picos do bayan | 330 Ω | 80 % |
+| M10, M11 (48,8 e 52,4) | NCD0805R1, C84256 | vermelho | -3, 0 | limite, no teto | 470 Ω | 100 % |
+| M12 (56,05) | KT-0805B, C2293 | azul | texto "SAT" | saturou (pisca com os dois vermelhos) | 470 Ω | 88 % |
+| G1 a G15 (21,5 a 50,5) | KT-0603W, C2290 | branco | 0, +12, +24, +36, +42 (G1, G5, G9, G13, G15) | 0 a +42 dB em passos de 3 dB | 330 Ω | ~33 a 100 % |
+
+Conferido: **cor x número x significado batem com a SPEC §3 e com a BOM E1c** (6 verdes, 3 amarelos, 2 vermelhos, 1 azul; 15 brancos); a ordem física M1..M12 é a ordem dos GPIO0..11 (verdes 0-5, amarelos 6-8, vermelhos 9-10, azul 11); os 12 do medidor são **0805** (SAT agora igual aos outros). **Brilho:** os 12 do medidor ficam **iguais em ~45 mcd** (46 vermelho, 56 amarelo, 63 verde e 51 azul brutos, igualados por PWM; o vermelho é o limite e fica ~10 % abaixo dos 50 mcd pedidos); a barra branca fica em **~25 mcd, 56 % do medidor ≈ metade**, com a ressalva da E1c de ±2:1 de placa a placa na corrente dos brancos (sem controle de Vf). As correntes de ensaio do vermelho e do amarelo (20 mA) são hipótese da eletrônica.
+
+**Achado do D3 (afeta o contrato):** a BOM E1c escolheu o botão **TS-1187A (C318884), 5,1 x 5,1 x 1,5 mm**, mas o protótipo e o contrato v2 desenhavam um botão de **3,4 x 2,6 mm**. Com 5,1 mm (envelope com as pernas **suposto** 6,3 x 6,3) o botão em x = 16 invade a luva (borda a 13,3) e bate em BATSCHAUER, em GAIN dB e no rótulo "−". **Ajuste feito no contrato 2.1:**
+- botões em **(17,1; 14,3) e (54,9; 14,3)** (antes x = 16 e 56, y = 15,5); y = 14,3 para que o pad do botão (até y 17,45) não toque o rótulo "+42" (y 17,6 a 18,8);
+- marca e BATSCHAUER passam a x = 21,0 (antes 14,5 e 14,7) e `GAIN dB` a x = 46 (antes 36);
+- glifos `+` e `-` em y = 19,4.
+Alternativa a decidir pela gestão e pela eletrônica: **um botão menor** (até ~3,9 x 3,0 mm, Basic) devolve as posições do protótipo.
+
+## D3.3 A luva de espuma e a folga de 0,6 mm (botão e LED M1)
+
+Luva: fenda de **13,0 mm de profundidade ± 0,3** (borda da luva em x = 13,3 no pior caso; o espelho, em x = 58,7).
+
+| item | folga à luva (13,3) com o botão **em x = 16** (o do protótipo) | com o botão **em x = 17,1** (contrato 2.1) |
+|---|---|---|
+| botão TS-1187A, envelope suposto 6,3 | **−0,45 mm (invade)**: borda do pad em 12,85 | **0,65 mm** |
+| botão, corpo de 5,1 | −0,25 mm (invade) | **1,25 mm** |
+| pad do LED M1 (0805, 2,95 estimado) | 1,12 mm | 1,12 mm |
+| pad do LED M12 (SAT) | 1,18 mm | 1,18 mm |
+| texto `LEVEL dBFS` e números `-42`, `SAT` | 0,92 a 1,12 mm | 0,92 a 1,12 mm |
+
+Conclusões:
+1. **O LED M1 mantém folga de 1,1 mm** (acima dos 0,6 mm pedidos), com a luva de 13,0 mm.
+2. **O botão TS-1187A de 5,1 mm NÃO mantém 0,6 mm em x = 16**: mover para **x ≥ 17,05** (propus 17,1) resolve e **a luva continua de 13,0 mm**. Se a eletrônica preferir manter o botão em x = 16, **a luva tem de ter fenda ≤ 11,9 mm** (11,95 = 16 − 3,15 − 0,6 − 0,3).
+3. **Limite inferior da luva:** a espuma Ø10 em torno do microfone chega a x = 11,5; com a tolerância de 0,3 a fenda não pode passar de **11,8 mm** para baixo. A fenda de 11,8 a 11,9 mm é o piso e perde ~9 % da área de atrito (a retenção, já baixa, de ~1,4 N cai para ~1,3 N): **só encolher se o botão não puder sair de x = 16.**
+4. O envelope das 4 pernas do botão (6,3 x 6,3) é suposto: se o footprint real for 0,3 mm maior de cada lado, o x mínimo do botão sobe para 17,35 (a 54,65 no outro lado; a folga ao último LED de ganho G15 cai a 0,33 mm).
+
+## D3.4 O que a E4 precisa de mim (portão P): contorno, zonas, posições fixas e o que pode mover
+
+Fonte: `design/pcb_envelope.json` (2.1) e `design/arte_d3.json`. Quadro: origem no canto superior esquerdo, y para baixo (KiCad), face de cima = F.Cu; z = 0 face de baixo.
+
+**Parâmetros do contorno:** placa **72 x 22 x 1,0 mm** (tolerância pedida ± 0,05), 2 camadas, sem entalhe, polígono `board.outline` de 8 vértices (chanfro 1,5 mm no lado do plugue e 3 mm na frente), cobre a ≥ 0,3 mm da borda, máscara preta fosca, ENIG.
+
+**Posições FIXAS (não mover):**
+- plugue GCT em x = 36 (casca 8,25 x 2,40, 12,5 mm além da borda; pads A/B e abas conforme o desenho: B y 0,2 a 1,0; A y 1,7 a 2,5; abas 1,0 x 1,8 em x = 36 ± 3,7, y 1,3 a 3,1);
+- microfones em (6,5; 11) e (65,5; 11): 59 mm entre si, furo Ø0,8, porta por baixo;
+- os **12 LEDs do medidor** (M1..M12: x = 15,9 + 3,65 i; y = 6,3) e os **15 LEDs de ganho** (x = 21,5 + 29/14 i; y = 15,5);
+- a **marca, o contorno dourado, os anéis** e a **serigrafia** (posições em `arte_d3.json`).
+
+**Zonas de exclusão:**
+- **luvas**: x < 13,3 e x > 58,7, a placa inteira (y 0 a 22): nenhuma peça além do microfone; nada alto;
+- **corpo do plugue**: x 30,5 a 41,5, y 0 a 3,5 (suposto): sem peça e sem serigrafia;
+- **furo acústico**: círculo r = 0,7 mm (Ø0,8 + 0,3): sem cobre de outra rede, sem via;
+- **FLEX_COPPER** x 22 a 50, y 0 a 12: **GND sólido nas duas faces, sem capacitor cerâmico, cristal nem via em y 2,5 a 8, x 28 a 44**; LEDs e resistores podem ficar;
+- a faixa dourada fica aberta junto ao plugue (a polilinha termina a ±5,4 do centro).
+
+**O que a eletrônica PODE mover** (o design não fixa; o `pcb_envelope.json` dá só as restrições):
+- **os 2 botões**, desde que fiquem em y ~ 13 a 15, x ≥ 17,05 (esquerdo) e ≤ 54,95 (direito), sem tocar a luva a menos de 0,6 mm, e que os glifos `+` e `-` acompanhem (ajuste do script);
+- **tudo o que não é LED, botão, microfone, plugue ou arte:** RP2350A, flash, ULN2003A (2), LDO, cristal, indutor, resistores e capacitores: livres na região central x 14 a 58, **fora** dos pads e da serigrafia, **perto da borda do plugue (y < 12) e no meio** (centro de massa), e **na face de baixo** quando o roteamento pedir (a face de baixo é toda livre, exceto sob as luvas: x < 13,3 e x > 58,7 só tem a espuma de 3 mm sobre o furo);
+- os **números do medidor** podem subir ou descer 0,3 mm se um pad exigir (hoje y = 4,7, entre o corpo do plugue e os pads dos LEDs).
+
+**Pedidos de contrato à E4/eletrônica:**
+1. confirmar o footprint do TS-1187A (envelope das pernas) e aceitar a mudança de posição dos botões (D3.2);
+2. pads reais dos LEDs 0805 e 0603: rodar `gerar_arte_d3.py` outra vez (os pads estimados estão em `pcb_envelope.json`) e devolver a lista de conflitos;
+3. o contorno dourado e os anéis são **cobre isolado** (sem rede) ou GND, à escolha da E3; a marca idem;
+4. nenhuma abertura de máscara sobre serigrafia; a serigrafia **L** e **R** (x = 6,5 e 65,5, y = 19,4) fica **sob a luva**.
+
+## D3.5 Perguntas para o design/gestão
+
+1. **Botão:** mover o TS-1187A para x = 17,1 e 54,9 (contrato 2.1) ou trocar por um botão de até 3,9 x 3,0 mm para manter o desenho do protótipo?
+2. A luva fica em **13,0 mm de fenda** (botões movidos) ou **11,9 mm** (botões onde estavam)?
+3. **L e R** ficam sob a luva (invisíveis com ela posta): imprimir L/R na própria luva?
+4. A marca em **fonte STIX Bold Italic** (OFL; já na máquina) serve, ou o J quer outra fonte (a E4 aceita qualquer polígono)?
+5. O envelope das 4 pernas do TS-1187A (6,3 x 6,3) é suposição: a eletrônica o confirma com o footprint do KiCad.

@@ -1,0 +1,903 @@
+{
+ "schema": "minimic_pcb_envelope/2",
+ "revision": "R3MIC (versão A), D1b: SPEC §10 itens 13 a 16",
+ "date": "2026-11-28",
+ "owner": "mic-design (a eletrônica só lê; mudanças são pedidas no relatório)",
+ "units": "mm",
+ "frame": {
+  "origin": "canto superior esquerdo da placa, vista de cima (face de componentes = F.Cu)",
+  "x": "para a direita, 0..72",
+  "y": "para BAIXO, 0..22 (sentido do KiCad, sem espelhar); y = 0 é o lado do plugue",
+  "z": "0 = face de baixo, 1.0 = face de cima",
+  "note": "peças na face de baixo: espelhar só em x"
+ },
+ "changes_since_v1": [
+  "espessura 1,2 -> 1,0",
+  "sem entalhe (outline_no_notch vira outline)",
+  "plugue GCT: saliência 12,5, 2 furos oblongos",
+  "SAT 1206 -> 0805",
+  "luvas de espuma nas pontas (keepouts)",
+  "microfone: porta por baixo, furo Ø0,8, espuma na face de baixo",
+  "números do medidor em y = 4,7",
+  "colar de silicone no plugue",
+  "zona de cobre sólido (flexão)"
+ ],
+ "board": {
+  "size": [
+   72.0,
+   22.0
+  ],
+  "thickness": 1.0,
+  "layers": 2,
+  "mask": "preta fosca",
+  "finish": "ENIG",
+  "outline": [
+   [
+    1.5,
+    0.0
+   ],
+   [
+    70.5,
+    0.0
+   ],
+   [
+    72.0,
+    1.5
+   ],
+   [
+    72.0,
+    19.0
+   ],
+   [
+    69.0,
+    22.0
+   ],
+   [
+    3.0,
+    22.0
+   ],
+   [
+    0.0,
+    19.0
+   ],
+   [
+    0.0,
+    1.5
+   ]
+  ],
+  "notch": null,
+  "chamfer_front_mm": 3.0,
+  "chamfer_back_mm": 1.5,
+  "copper_to_edge_min": 0.3,
+  "area_mm2": 1572.75
+ },
+ "plug": {
+  "id": "J1",
+  "mpn": "GCT USB4155-03-C",
+  "lcsc": "C5183853",
+  "x": 36.0,
+  "z_center": 0.5,
+  "shell_wxh": [
+   8.25,
+   2.4
+  ],
+  "exposed_length_from_board_edge": 12.5,
+  "box": {
+   "x0": 31.875,
+   "x1": 40.125,
+   "y0": -12.5,
+   "y1": 0.0
+  },
+  "oblong_holes": [
+   {
+    "id": "OB1",
+    "x": 32.3,
+    "y": 2.1,
+    "w": 1.0,
+    "h": 1.8,
+    "plated": true
+   },
+   {
+    "id": "OB2",
+    "x": 39.7,
+    "y": 2.1,
+    "w": 1.0,
+    "h": 1.8,
+    "plated": true
+   }
+  ],
+  "leg_pad_zone": {
+   "x0": 31.3,
+   "x1": 40.7,
+   "y0": 0.0,
+   "y1": 3.0
+  },
+  "body_keepout": {
+   "x0": 30.5,
+   "x1": 41.5,
+   "y0": 0.0,
+   "y1": 3.5,
+   "kind": "no_parts_no_silk"
+  },
+  "terminals": {
+   "count": 24,
+   "pitch": 0.5,
+   "span_A12_A1": 5.5,
+   "face": "uma só (a eletrônica define no footprint)"
+  },
+  "mass_g": 1.4,
+  "pad_advice": "pads das abas o maiores possível (anel de cobre ≥ 1,5 mm em volta de cada oblongo, até y = 3,5), cantos arredondados r ≥ 0,3, sem trilha fina cruzando a borda da zona de pads",
+  "assumptions": [
+   "saliência 12,5 (conta do desenho rev. A1 pelo E1b)",
+   "furos oblongos a 7,4 mm centro a centro e y = 2,1",
+   "casca centrada na espessura (z = 0,5)",
+   "corpo+aba de 4,0 mm sobre a placa (keepout)",
+   "massa 1,4 g",
+   "capacidade da aba soldada 25 N (ficha sem número)",
+   "os 24 terminais SMD não contam na resistência"
+  ]
+ },
+ "phone_interface": {
+  "board_to_phone_body_nominal": 6.0,
+  "receptacle_depth_assumed": 6.5,
+  "plug_insertion_nominal": 6.5,
+  "silicone_collar": {
+   "inner": [
+    8.25,
+    2.4
+   ],
+   "outer": [
+    11.25,
+    5.4
+   ],
+   "thickness": 0.5,
+   "interference": 0.1,
+   "distance_from_plug_tip": 6.3,
+   "material": "silicone 40 Shore A, peça solta, desliza na casca; sem cola",
+   "note": "não é peça da PCB: está aqui só para a folga"
+  }
+ },
+ "mics": [
+  {
+   "id": "MK_L",
+   "channel": "L",
+   "x": 6.5,
+   "y": 11.0,
+   "body": [
+    4.0,
+    3.0
+   ],
+   "acoustic_hole_d": 0.8,
+   "gold_ring": {
+    "r_center": 3.2,
+    "width": 0.3
+   },
+   "foam_d": 10.0,
+   "foam_h": 3.0,
+   "mount_face": "top",
+   "port": "bottom (furo atravessa a placa)",
+   "foam_face": "bottom"
+  },
+  {
+   "id": "MK_R",
+   "channel": "R",
+   "x": 65.5,
+   "y": 11.0,
+   "body": [
+    4.0,
+    3.0
+   ],
+   "acoustic_hole_d": 0.8,
+   "gold_ring": {
+    "r_center": 3.2,
+    "width": 0.3
+   },
+   "foam_d": 10.0,
+   "foam_h": 3.0,
+   "mount_face": "top",
+   "port": "bottom (furo atravessa a placa)",
+   "foam_face": "bottom"
+  }
+ ],
+ "mic_pair": {
+  "spacing": 59.0,
+  "margin_from_ends": 6.5,
+  "port_note": "IM72D128VV01: porta por baixo, furo Ø0,8 (ficha lida pelo E1b); posição do furo no encapsulamento SUPOSTA no centro"
+ },
+ "leds_meter": [
+  {
+   "id": "M1",
+   "x": 15.9,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -42,
+   "label": "-42",
+   "meaning": "baixo"
+  },
+  {
+   "id": "M2",
+   "x": 19.55,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -36,
+   "label": "-36",
+   "meaning": "baixo"
+  },
+  {
+   "id": "M3",
+   "x": 23.2,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -30,
+   "label": "-30",
+   "meaning": "baixo"
+  },
+  {
+   "id": "M4",
+   "x": 26.85,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -24,
+   "label": "-24",
+   "meaning": "baixo"
+  },
+  {
+   "id": "M5",
+   "x": 30.5,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -20,
+   "label": "-20",
+   "meaning": "bom"
+  },
+  {
+   "id": "M6",
+   "x": 34.15,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "green",
+   "hex": "#3ddc6a",
+   "dbfs": -16,
+   "label": "-16",
+   "meaning": "bom"
+  },
+  {
+   "id": "M7",
+   "x": 37.8,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "yellow",
+   "hex": "#ffd23f",
+   "dbfs": -12,
+   "label": "-12",
+   "meaning": "forte (picos do bayan aqui)"
+  },
+  {
+   "id": "M8",
+   "x": 41.45,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "yellow",
+   "hex": "#ffd23f",
+   "dbfs": -9,
+   "label": "-9",
+   "meaning": "forte"
+  },
+  {
+   "id": "M9",
+   "x": 45.1,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "yellow",
+   "hex": "#ffd23f",
+   "dbfs": -6,
+   "label": "-6",
+   "meaning": "forte"
+  },
+  {
+   "id": "M10",
+   "x": 48.75,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "red",
+   "hex": "#ff4a3d",
+   "dbfs": -3,
+   "label": "-3",
+   "meaning": "limite"
+  },
+  {
+   "id": "M11",
+   "x": 52.4,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "red",
+   "hex": "#ff4a3d",
+   "dbfs": 0,
+   "label": "0",
+   "meaning": "no teto"
+  },
+  {
+   "id": "M12",
+   "x": 56.05,
+   "y": 6.3,
+   "pkg": "0805",
+   "color": "blue",
+   "hex": "#4aa8ff",
+   "dbfs": null,
+   "label": "SAT",
+   "meaning": "saturou (pisca com os dois vermelhos, ~8 Hz, ~2 s)"
+  }
+ ],
+ "leds_gain": [
+  {
+   "id": "G1",
+   "x": 21.5,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 0,
+   "label": "0"
+  },
+  {
+   "id": "G2",
+   "x": 23.571,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 3,
+   "label": null
+  },
+  {
+   "id": "G3",
+   "x": 25.643,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 6,
+   "label": null
+  },
+  {
+   "id": "G4",
+   "x": 27.714,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 9,
+   "label": null
+  },
+  {
+   "id": "G5",
+   "x": 29.786,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 12,
+   "label": "+12"
+  },
+  {
+   "id": "G6",
+   "x": 31.857,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 15,
+   "label": null
+  },
+  {
+   "id": "G7",
+   "x": 33.929,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 18,
+   "label": null
+  },
+  {
+   "id": "G8",
+   "x": 36.0,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 21,
+   "label": null
+  },
+  {
+   "id": "G9",
+   "x": 38.071,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 24,
+   "label": "+24"
+  },
+  {
+   "id": "G10",
+   "x": 40.143,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 27,
+   "label": null
+  },
+  {
+   "id": "G11",
+   "x": 42.214,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 30,
+   "label": null
+  },
+  {
+   "id": "G12",
+   "x": 44.286,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 33,
+   "label": null
+  },
+  {
+   "id": "G13",
+   "x": 46.357,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 36,
+   "label": "+36"
+  },
+  {
+   "id": "G14",
+   "x": 48.429,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 39,
+   "label": null
+  },
+  {
+   "id": "G15",
+   "x": 50.5,
+   "y": 15.5,
+   "pkg": "0603",
+   "rot": 90,
+   "color": "white",
+   "gain_db": 42,
+   "label": "+42"
+  }
+ ],
+ "buttons": [
+  {
+   "id": "SW_DN",
+   "x": 16.0,
+   "y": 15.5,
+   "body": [
+    3.4,
+    2.6
+   ],
+   "pads_est": [
+    4.2,
+    3.4
+   ],
+   "glyph": "-"
+  },
+  {
+   "id": "SW_UP",
+   "x": 56.0,
+   "y": 15.5,
+   "body": [
+    3.4,
+    2.6
+   ],
+   "pads_est": [
+    4.2,
+    3.4
+   ],
+   "glyph": "+"
+  }
+ ],
+ "foam_sleeves": {
+  "type": "luva de espuma de PU de célula aberta com fenda, encaixada por atrito (sem cola), uma em cada ponta",
+  "count": 2,
+  "slot_depth_from_end": 13.0,
+  "slot_depth_tolerance": 0.3,
+  "end_wall": 2.0,
+  "slot_gap": 0.8,
+  "outer_wxh": [
+   15.0,
+   24.0
+  ],
+  "height": 6.5,
+  "top_wall": 2.5,
+  "top_pocket_for_mic": [
+   4.6,
+   3.6,
+   1.3
+  ],
+  "bottom_wall_over_hole": 3.0,
+  "board_zone_left": {
+   "x0": 0.0,
+   "x1": 13.3
+  },
+  "board_zone_right": {
+   "x0": 58.7,
+   "x1": 72.0
+  },
+  "clearance_to_button_pad": 0.6,
+  "clearance_to_button_body": 1.0,
+  "clearance_to_first_led_pad": 1.22,
+  "note": "dentro de x < 13,3 e x > 58,7 não há LED, botão nem peça alta; a silkscreen L/R fica coberta pela luva (pergunta à gestão)"
+ },
+ "keepouts": [
+  {
+   "id": "KO_SLEEVE_L",
+   "kind": "no_parts_except_mic_no_tall",
+   "shape": "rect",
+   "x0": 0.0,
+   "x1": 13.3,
+   "y0": 0.0,
+   "y1": 22.0
+  },
+  {
+   "id": "KO_SLEEVE_R",
+   "kind": "no_parts_except_mic_no_tall",
+   "shape": "rect",
+   "x0": 58.7,
+   "x1": 72.0,
+   "y0": 0.0,
+   "y1": 22.0
+  },
+  {
+   "id": "KO_HOLE_L",
+   "kind": "no_copper_no_mask_bridge",
+   "shape": "circle",
+   "cx": 6.5,
+   "cy": 11.0,
+   "r": 0.7
+  },
+  {
+   "id": "KO_HOLE_R",
+   "kind": "no_copper_no_mask_bridge",
+   "shape": "circle",
+   "cx": 65.5,
+   "cy": 11.0,
+   "r": 0.7
+  },
+  {
+   "id": "KO_PLUG",
+   "kind": "no_parts_no_silk",
+   "shape": "rect",
+   "x0": 30.5,
+   "x1": 41.5,
+   "y0": 0.0,
+   "y1": 3.5
+  },
+  {
+   "id": "FLEX_COPPER",
+   "kind": "solid_copper_both_layers_no_ceramic_no_crystal",
+   "shape": "rect",
+   "x0": 22.0,
+   "x1": 50.0,
+   "y0": 0.0,
+   "y1": 12.0,
+   "note": "zona de flexão: pour sólido de GND nas duas faces (nos intervalos sem pads), sem capacitor cerâmico nem cristal; LEDs e resistores podem ficar; sem trilha fina paralela à borda y = 3"
+  },
+  {
+   "id": "KO_EDGE",
+   "kind": "copper_to_edge",
+   "value": 0.3
+  }
+ ],
+ "heavy_parts_advice": "RP2350A, flash, ULN2003A, regulador, os dois botões e os maiores capacitores o mais perto possível da borda do plugue (y < 12) e no meio (x 20 a 52): o centro de massa fica perto do eixo do plugue",
+ "gold": {
+  "mic_rings": [
+   {
+    "cx": 6.5,
+    "cy": 11.0,
+    "r_center": 3.2,
+    "width": 0.3
+   },
+   {
+    "cx": 65.5,
+    "cy": 11.0,
+    "r_center": 3.2,
+    "width": 0.3
+   }
+  ],
+  "contour": {
+   "width": 0.22,
+   "polyline": [
+    [
+     30.6,
+     0.8
+    ],
+    [
+     1.9,
+     0.8
+    ],
+    [
+     0.8,
+     1.9
+    ],
+    [
+     0.8,
+     18.6
+    ],
+    [
+     3.4,
+     21.2
+    ],
+    [
+     68.6,
+     21.2
+    ],
+    [
+     71.2,
+     18.6
+    ],
+    [
+     71.2,
+     1.9
+    ],
+    [
+     70.1,
+     0.8
+    ],
+    [
+     41.4,
+     0.8
+    ]
+   ],
+   "note": "a linha termina a ±5,4 do centro; com o plugue sem entalhe, a eletrônica pode abri-la em x 30,5 a 41,5 (keepout do plugue)"
+  },
+  "brand": {
+   "text": "Liebling",
+   "x": 14.5,
+   "y_baseline": 11.7,
+   "size": 3.0,
+   "bbox": [
+    14.5,
+    9.5,
+    26.5,
+    12.4
+   ]
+  }
+ },
+ "silkscreen": {
+  "min_height": 1.0,
+  "width": 0.8,
+  "stroke": 0.15,
+  "color": "white",
+  "texts": [
+   {
+    "id": "T_LEVEL",
+    "text": "LEVEL dBFS",
+    "x": 14.3,
+    "y_center": 1.8,
+    "height": 1.0,
+    "anchor": "left"
+   },
+   {
+    "id": "T_M1",
+    "text": "-42",
+    "x": 15.9,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M2",
+    "text": "-36",
+    "x": 19.55,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M3",
+    "text": "-30",
+    "x": 23.2,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M4",
+    "text": "-24",
+    "x": 26.85,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M5",
+    "text": "-20",
+    "x": 30.5,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M6",
+    "text": "-16",
+    "x": 34.15,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M7",
+    "text": "-12",
+    "x": 37.8,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M8",
+    "text": "-9",
+    "x": 41.45,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M9",
+    "text": "-6",
+    "x": 45.1,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M10",
+    "text": "-3",
+    "x": 48.75,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M11",
+    "text": "0",
+    "x": 52.4,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_M12",
+    "text": "SAT",
+    "x": 56.05,
+    "y_center": 4.7,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_G1",
+    "text": "0",
+    "x": 21.5,
+    "y_center": 18.2,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_G5",
+    "text": "+12",
+    "x": 29.786,
+    "y_center": 18.2,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_G9",
+    "text": "+24",
+    "x": 38.071,
+    "y_center": 18.2,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_G13",
+    "text": "+36",
+    "x": 46.357,
+    "y_center": 18.2,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_G15",
+    "text": "+42",
+    "x": 50.5,
+    "y_center": 18.2,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_GAIN",
+    "text": "GAIN dB",
+    "x": 36.0,
+    "y_center": 13.0,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_SW_DN",
+    "text": "-",
+    "x": 16.0,
+    "y_center": 18.6,
+    "height": 1.4,
+    "anchor": "center"
+   },
+   {
+    "id": "T_SW_UP",
+    "text": "+",
+    "x": 56.0,
+    "y_center": 18.6,
+    "height": 1.4,
+    "anchor": "center"
+   },
+   {
+    "id": "T_L",
+    "text": "L",
+    "x": 6.5,
+    "y_center": 19.4,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_R",
+    "text": "R",
+    "x": 65.5,
+    "y_center": 19.4,
+    "height": 1.0,
+    "anchor": "center"
+   },
+   {
+    "id": "T_BATSCH",
+    "text": "BATSCHAUER",
+    "x": 14.7,
+    "y_center": 13.0,
+    "height": 0.9,
+    "anchor": "left"
+   }
+  ],
+  "rules": "sem texto sobre pad, sem texto sobre texto, sem frase de saturação; só SAT sob M12"
+ },
+ "heights": {
+  "board_top_z": 1.0,
+  "led": 0.6,
+  "button": 1.6,
+  "mic": 1.0,
+  "sleeve_total": 6.5,
+  "plug_shell_z": [
+   -0.7,
+   1.7
+  ]
+ },
+ "status": "plugue, furos oblongos, corpo e massa SUPOSTOS pelo E1b/design; a eletrônica confirma e troca os pads estimados pelos footprints"
+}

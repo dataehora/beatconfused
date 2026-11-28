@@ -1,6 +1,6 @@
 {
- "schema": "minimic_pcb_envelope/2",
- "revision": "R3MIC (versão A), D1b: SPEC §10 itens 13 a 16",
+ "schema": "minimic_pcb_envelope/2.1",
+ "revision": "R3MIC (versão A), D1b + D3",
  "date": "2026-11-28",
  "owner": "mic-design (a eletrônica só lê; mudanças são pedidas no relatório)",
  "units": "mm",
@@ -493,31 +493,35 @@
  "buttons": [
   {
    "id": "SW_DN",
-   "x": 16.0,
-   "y": 15.5,
+   "x": 17.1,
+   "y": 14.3,
    "body": [
-    3.4,
-    2.6
+    5.1,
+    5.1
    ],
    "pads_est": [
-    4.2,
-    3.4
+    6.3,
+    6.3
    ],
-   "glyph": "-"
+   "glyph": "-",
+   "part": "TS-1187A-B-A-B (C318884) 5,1 x 5,1 x 1,5",
+   "note": "D3: o protótipo desenhava 3,4 x 2,6; a peça da E1c tem 5,1 x 5,1 (envelope com as 4 pernas SUPOSTO 6,3 x 6,3: a eletrônica confirma o footprint)"
   },
   {
    "id": "SW_UP",
-   "x": 56.0,
-   "y": 15.5,
+   "x": 54.9,
+   "y": 14.3,
    "body": [
-    3.4,
-    2.6
+    5.1,
+    5.1
    ],
    "pads_est": [
-    4.2,
-    3.4
+    6.3,
+    6.3
    ],
-   "glyph": "+"
+   "glyph": "+",
+   "part": "TS-1187A-B-A-B (C318884) 5,1 x 5,1 x 1,5",
+   "note": "D3: o protótipo desenhava 3,4 x 2,6; a peça da E1c tem 5,1 x 5,1 (envelope com as 4 pernas SUPOSTO 6,3 x 6,3: a eletrônica confirma o footprint)"
   }
  ],
  "foam_sleeves": {
@@ -547,8 +551,8 @@
    "x0": 58.7,
    "x1": 72.0
   },
-  "clearance_to_button_pad": 0.6,
-  "clearance_to_button_body": 1.0,
+  "clearance_to_button_pad": 0.65,
+  "clearance_to_button_body": 1.25,
   "clearance_to_first_led_pad": 1.22,
   "note": "dentro de x < 13,3 e x > 58,7 não há LED, botão nem peça alta; a silkscreen L/R fica coberta pela luva (pergunta à gestão)"
  },
@@ -676,21 +680,23 @@
   },
   "brand": {
    "text": "Liebling",
-   "x": 14.5,
-   "y_baseline": 11.7,
-   "size": 3.0,
+   "font": "STIX General Bold Italic (SIL OFL 1.1)",
+   "size_mm": 3.5,
+   "x": 21.0,
+   "y_baseline": 11.3,
    "bbox": [
-    14.5,
-    9.5,
-    26.5,
-    12.4
-   ]
+    21.0,
+    8.853,
+    33.054,
+    12.01
+   ],
+   "polygons_in": "arte_d3.json -> layers.F.Cu.exposed.brand"
   }
  },
  "silkscreen": {
   "min_height": 1.0,
   "width": 0.8,
-  "stroke": 0.15,
+  "stroke": 0.16,
   "color": "white",
   "texts": [
    {
@@ -840,7 +846,7 @@
    {
     "id": "T_GAIN",
     "text": "GAIN dB",
-    "x": 36.0,
+    "x": 46.0,
     "y_center": 13.0,
     "height": 1.0,
     "anchor": "center"
@@ -848,16 +854,16 @@
    {
     "id": "T_SW_DN",
     "text": "-",
-    "x": 16.0,
-    "y_center": 18.6,
+    "x": 17.1,
+    "y_center": 19.4,
     "height": 1.4,
     "anchor": "center"
    },
    {
     "id": "T_SW_UP",
     "text": "+",
-    "x": 56.0,
-    "y_center": 18.6,
+    "x": 54.9,
+    "y_center": 19.4,
     "height": 1.4,
     "anchor": "center"
    },
@@ -880,13 +886,14 @@
    {
     "id": "T_BATSCH",
     "text": "BATSCHAUER",
-    "x": 14.7,
+    "x": 21.0,
     "y_center": 13.0,
-    "height": 0.9,
+    "height": 1.0,
     "anchor": "left"
    }
   ],
-  "rules": "sem texto sobre pad, sem texto sobre texto, sem frase de saturação; só SAT sob M12"
+  "rules": "sem texto sobre pad, sem texto sobre texto, sem frase de saturação; só SAT sob M12",
+  "geometry_in": "arte_d3.json -> layers.F.Silkscreen"
  },
  "heights": {
   "board_top_z": 1.0,
@@ -899,5 +906,11 @@
    1.7
   ]
  },
- "status": "plugue, furos oblongos, corpo e massa SUPOSTOS pelo E1b/design; a eletrônica confirma e troca os pads estimados pelos footprints"
+ "status": "plugue, furos oblongos, corpo e massa SUPOSTOS pelo E1b/design; a eletrônica confirma e troca os pads estimados pelos footprints",
+ "changes_since_v2": [
+  "botões TS-1187A 5,1 x 5,1 em (17,1; 14,3) e (54,9; 14,3) (eram 3,4 x 2,6 em x 16 e 56, y 15,5)",
+  "marca e BATSCHAUER em x = 21,0; GAIN dB centrado em x = 46",
+  "glifos + e − em y = 19,4",
+  "serigrafia e marca com geometria real (arte_d3.json)"
+ ]
 }
