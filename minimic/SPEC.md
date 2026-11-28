@@ -108,6 +108,8 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 
 25. **Variante escolhida: V1** (72 × 22 × 1,0 mm; interface na frente, todos os demais componentes atrás; **montagem de duas faces** na JLCPCB, ≈ +US$ 34 por pedido). V2 e V2-TSSOP ficam registradas e congeladas. O posicionamento V1 (`pcb/kicad/liebling_v1.kicad_pcb`) ainda **não foi aprovado no portão P** e **nada é roteado até o J pedir**.
 
+26. **Posicionamento inicial da V1 aprovado (portão P, 28 nov, noite).** Isso **não** autoriza o roteamento: **nada é roteado até o J pedir explicitamente.**
+
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
 

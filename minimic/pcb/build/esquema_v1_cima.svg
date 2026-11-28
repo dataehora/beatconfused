@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 468" font-family="system-ui,Segoe UI,sans-serif">
+<rect width="100%" height="100%" fill="#f4f4f1"/>
+<text x="72" y="31" font-size="17" fill="#222" font-weight="700">V1 · face de cima (interface)</text>
+<polygon points="90.0,72.0 918.0,72.0 936.0,90.0 936.0,300.0 900.0,336.0 108.0,336.0 72.0,300.0 72.0,90.0" fill="#1b1b20" stroke="#000" stroke-width="2"/>
+<rect x="72.0" y="72.0" width="159.6" height="264.0" fill="#7a7a82" opacity=".45" stroke="#cfcfd6" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="776.4" y="72.0" width="159.6" height="264.0" fill="#7a7a82" opacity=".45" stroke="#cfcfd6" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="438.0" y="72.0" width="132.0" height="42.0" fill="none" stroke="#ff7b6b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="336.0" y="72.0" width="336.0" height="144.0" fill="#ffb347" opacity=".10" stroke="#ffb347" stroke-width="1.2" stroke-dasharray="8 4"/>
+<circle cx="150.0" cy="204.0" r="8.4" fill="none" stroke="#fff" stroke-width="1"/>
+<circle cx="858.0" cy="204.0" r="8.4" fill="none" stroke="#fff" stroke-width="1"/>
+<rect x="246.0" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="640.2" y="270.0" width="34.2" height="16.8" fill="#ff4a3d" stroke="#a3281f" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="684.0" y="270.0" width="34.2" height="16.8" fill="#ff4a3d" stroke="#a3281f" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="727.8" y="270.0" width="34.2" height="16.8" fill="#4aa8ff" stroke="#1d4f99" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="330.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="354.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="378.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="402.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="426.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="450.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="474.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="289.8" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="498.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="522.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="546.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="570.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="594.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="618.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="642.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="666.3" y="141.3" width="11.4" height="29.4" fill="#f1f1ea" stroke="#9a9a90" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="333.6" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="377.4" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="421.2" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="465.0" y="270.0" width="34.2" height="16.8" fill="#3ddc6a" stroke="#1f8a3e" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="508.8" y="270.0" width="34.2" height="16.8" fill="#ffd23f" stroke="#b08a00" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="552.6" y="270.0" width="34.2" height="16.8" fill="#ffd23f" stroke="#b08a00" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="596.4" y="270.0" width="34.2" height="16.8" fill="#ffd23f" stroke="#b08a00" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="453.6" y="74.4" width="100.8" height="36.0" fill="#c3c7ce" stroke="#6b7078" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="137.5" y="189.3" width="41.3" height="29.4" fill="#cfd2d8" stroke="#6b7078" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="829.1" y="189.3" width="41.3" height="29.4" fill="#cfd2d8" stroke="#6b7078" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="235.2" y="129.0" width="84.0" height="54.0" fill="#8d929c" stroke="#4a4e56" stroke-width="1" opacity=".95" rx="2"/>
+<rect x="688.8" y="129.0" width="84.0" height="54.0" fill="#8d929c" stroke="#4a4e56" stroke-width="1" opacity=".95" rx="2"/>
+<text x="263.1" y="282.6" font-size="6.5" fill="#111" text-anchor="middle" font-weight="700">D1</text>
+<text x="744.9" y="282.6" font-size="6.5" fill="#111" text-anchor="middle" font-weight="700">D12</text>
+<text x="504.0" y="96.6" font-size="8" fill="#111" text-anchor="middle" font-weight="700">J1</text>
+<text x="158.2" y="208.2" font-size="8" fill="#111" text-anchor="middle" font-weight="700">MK1</text>
+<text x="849.8" y="208.2" font-size="8" fill="#111" text-anchor="middle" font-weight="700">MK2</text>
+<text x="277.2" y="160.2" font-size="8" fill="#111" text-anchor="middle" font-weight="700">SW1</text>
+<text x="730.8" y="160.2" font-size="8" fill="#111" text-anchor="middle" font-weight="700">SW2</text>
+<text x="504.0" y="355.2" font-size="11" fill="#555" text-anchor="middle">72 mm</text>
+<text x="944.4" y="204.0" font-size="11" fill="#555">22 mm</text>
+<text x="72.0" y="64.8" font-size="11" fill="#555">lado do plugue (y = 0)</text>
+<rect x="72.0" y="365.8" width="13" height="13" rx="2" fill="#5aa0ff" stroke="#1d4f99"/>
+<text x="90.0" y="376.8" font-size="11" fill="#333">RP2350A</text>
+<rect x="169.2" y="365.8" width="13" height="13" rx="2" fill="#7ec3ff" stroke="#1d4f99"/>
+<text x="187.2" y="376.8" font-size="11" fill="#333">flash</text>
+<rect x="266.4" y="365.8" width="13" height="13" rx="2" fill="#c59bff" stroke="#6b3aa8"/>
+<text x="284.4" y="376.8" font-size="11" fill="#333">cristal</text>
+<rect x="363.6" y="365.8" width="13" height="13" rx="2" fill="#ffb347" stroke="#a8640a"/>
+<text x="381.6" y="376.8" font-size="11" fill="#333">indutor</text>
+<rect x="460.8" y="365.8" width="13" height="13" rx="2" fill="#ff7b6b" stroke="#a8332a"/>
+<text x="478.8" y="376.8" font-size="11" fill="#333">ULN2003A</text>
+<rect x="558.0" y="365.8" width="13" height="13" rx="2" fill="#ffb347" stroke="#a8640a"/>
+<text x="576.0" y="376.8" font-size="11" fill="#333">LDO / ESD</text>
+<rect x="655.2" y="365.8" width="13" height="13" rx="2" fill="#c3c7ce" stroke="#6b7078"/>
+<text x="673.2" y="376.8" font-size="11" fill="#333">plugue GCT</text>
+<rect x="752.4" y="365.8" width="13" height="13" rx="2" fill="#cfd2d8" stroke="#6b7078"/>
+<text x="770.4" y="376.8" font-size="11" fill="#333">microfone</text>
+<rect x="72.0" y="383.8" width="13" height="13" rx="2" fill="#8d929c" stroke="#4a4e56"/>
+<text x="90.0" y="394.8" font-size="11" fill="#333">botão</text>
+<rect x="169.2" y="383.8" width="13" height="13" rx="2" fill="#3ddc6a" stroke="#1f8a3e"/>
+<text x="187.2" y="394.8" font-size="11" fill="#333">LED verde</text>
+<rect x="266.4" y="383.8" width="13" height="13" rx="2" fill="#ffd23f" stroke="#b08a00"/>
+<text x="284.4" y="394.8" font-size="11" fill="#333">amarelo</text>
+<rect x="363.6" y="383.8" width="13" height="13" rx="2" fill="#ff4a3d" stroke="#a3281f"/>
+<text x="381.6" y="394.8" font-size="11" fill="#333">vermelho</text>
+<rect x="460.8" y="383.8" width="13" height="13" rx="2" fill="#4aa8ff" stroke="#1d4f99"/>
+<text x="478.8" y="394.8" font-size="11" fill="#333">SAT azul</text>
+<rect x="558.0" y="383.8" width="13" height="13" rx="2" fill="#f1f1ea" stroke="#9a9a90"/>
+<text x="576.0" y="394.8" font-size="11" fill="#333">LED branco</text>
+<rect x="655.2" y="383.8" width="13" height="13" rx="2" fill="#d8d8e0" stroke="#8a8a96"/>
+<text x="673.2" y="394.8" font-size="11" fill="#333">passivos</text>
+<rect x="752.4" y="383.8" width="13" height="13" rx="2" fill="#c9a24a" stroke="#7a5e1c"/>
+<text x="770.4" y="394.8" font-size="11" fill="#333">pontos de teste</text>
+<text x="72.0" y="415.2" font-size="10" fill="#777">cinza tracejado = luva de espuma · laranja tracejado = zona de flexão · vermelho tracejado = zona do plugue · círculo branco = furo acústico</text>
+</svg>
