@@ -471,3 +471,72 @@ Fonte: `design/pcb_envelope.json` (2.1) e `design/arte_d3.json`. Quadro: origem 
 3. **L e R** ficam sob a luva (invisíveis com ela posta): imprimir L/R na própria luva?
 4. A marca em **fonte STIX Bold Italic** (OFL; já na máquina) serve, ou o J quer outra fonte (a E4 aceita qualquer polígono)?
 5. O envelope das 4 pernas do TS-1187A (6,3 x 6,3) é suposição: a eletrônica o confirma com o footprint do KiCad.
+
+---
+
+# D4, novo layout da face de cima, marca em ENIG, variantes V1 e V2 (SPEC §10 itens 18 a 24)
+
+Revisão: **R3MIC**, versão A. **Nada foi roteado** nem posicionado por trilhas; as posições de peças abaixo são só de empacotamento por área. Referência de layout: `design/img/referencia_layout_j.png` (respeitei o layout; os microfones continuam sendo os 2 IM72D128VV01 com luva).
+Arquivos novos: `design/gerar_d4.py`, `design/arte_d4.json` (arte: marca em polígonos, contorno, anéis, serigrafia), `design/d4_resultados.json`, `design/pcb_envelope.json` (**versão 3**; a 2.1 ficou em `pcb_envelope_v2_1.json`), figuras `design/img/layout_v1.svg/.png`, `layout_v2.svg/.png`, `layout_v2_tssop.svg/.png`.
+
+## D4.1 Novo layout da face de cima (72 x 22 x 1,0 mm, igual em V1 e V2 até y = 22)
+
+| fileira | y (mm) | observação |
+|---|---|---|
+| plugue GCT e corpo | 0 a 3,5 | como está (zona sem peça nem silk) |
+| `+` e `-` (glifos) | 2,4 | acima dos botões |
+| `GAIN dB` | 4,7 | centrado em x = 36; 0,6 mm da zona do plugue |
+| **barra de ganho**: 15 LEDs 0603 | **7,0** (pads 5,8 a 8,2) | **2,3 mm do corpo do plugue**; passo **2,0 mm**, x = 22 a 50 (era 2,07) |
+| **botões TS-1187A** 5,1 x 5,1 nas pontas da barra | centro **(17,1; 7,0)** e **(54,9; 7,0)** | folga de 0,65 mm às luvas (13,3 e 58,7), 0,77 ao primeiro e último LED de ganho |
+| números 0 / +12 / +24 / +36 / +42 | 9,4 | sob os LEDs G1, G5, G9, G13, G15 |
+| marca "Liebling" | linha de base 12,9 (caixa y 10,45 a 13,61, x 29,97 a 42,03) | cobre exposto, centrada em x = 36 |
+| marca "BATSCHAUER.AUDIO" | centro 15,2 (caixa y 14,13 a 16,27, x 21,68 a 50,32) | cobre exposto |
+| **barra de feedback**: 11 LEDs + SAT, 0805 | **17,2** (pads 16,5 a 17,9) | x = 15,9 a 56,1, passo 3,65, **da esquerda para a direita, nível crescente** (-42 verde ... 0 vermelho, SAT azul) |
+| números de dBFS e `SAT` | 18,7 | embaixo dos LEDs |
+| `LEVEL dBFS` | 20,2 | embaixo dos números, centrado |
+| contorno dourado | a **0,55 mm** da borda (era 0,8) | ajustado para a serigrafia de baixo ficar **dentro** do contorno (a ~0,55 mm da linha) |
+| microfones L (6,5; 11) e R (65,5; 11), luvas | como estão | `L` e `R` em y = 19,4 sob a luva |
+
+O botão é o limite horizontal (x 17,1 e 54,9). A barra de ganho ficou em **y = 7,0**, o que o J pediu ("em torno de 7 mm"): fica a 2,3 mm do corpo do plugue, fora da zona de pads e dentro da faixa de flexão (cobre sólido de GND, sem cerâmico).
+**Conferência de serigrafia: 0 conflitos** (texto sobre texto, sobre pad estimado, sobre a zona do plugue, sobre o contorno dourado, sobre a borda; margem de 0,15 mm), com a caixa de tinta real de cada texto e das duas marcas.
+
+![V1](design/img/layout_v1.png)
+
+## D4.2 Marca toda em ENIG
+
+- **"Liebling"**: STIX General Bold Italic (SIL OFL 1.1, a mesma de D3, já no matplotlib; nada baixado), tamanho 3,5 mm. Perda nas pontas finas por abertura morfológica: **1,8 % a 0,10 mm, 3,9 % a 0,127 mm, 7,9 % a 0,15 mm** (só pontas de serifa; o mínimo de cobre da JLCPCB é 0,127 mm, então vale o risco documentado no D3).
+- **"BATSCHAUER.AUDIO"**: **letras desenhadas por script** (fonte de traços grossa, sem serifa, sem licença de terceiros), cap de 1,8 mm, **traço de 0,34 mm** em toda a extensão e pontas arredondadas: **sem perda de pontas finas** (traço duas vezes o mínimo de 0,15 mm). Convertida em polígonos (81 cápsulas que se sobrepõem na mesma rede; a E4 mescla na importação) e em polilinhas com largura. Não é a DIN da imagem de referência: é uma sans monolinear grossa; se o J quiser um desenho mais parecido, a alternativa OFL que já está na máquina é a Michroma (regular, larga), ainda não testada para ENIG.
+- Todo o resto da serigrafia branca fica com altura 1,0 mm e traço 0,16 mm.
+
+## D4.3 Variantes V1 e V2 (`pcb_envelope.json` v3, `variants`)
+
+**V1 (interface na frente, resto atrás), 72 x 22 mm.** Face de cima = a arte acima. Face de baixo: tudo o mais (RP2350A, 2 x ULN2003A, flash, cristal, LDO, ESD, indutor, 62 passivos, 6 pontos de teste: 76 peças móveis, área de pátio **450 mm²** com os pátios que usei: 0402 1,9 x 1,0; 0603 3,0 x 1,5; QFN 8,29 x 8,29; SOIC-16 7,49 x 10,49; SOIC-8 7,4 x 5,4; cristal 3225 4,2 x 3,4). Área livre atrás (menos luvas, zona do plugue, FLEX x 22 a 50 y 0 a 12 e a borda de 0,3 mm): **644 mm²**. Empacotador por área: **as 76 peças cabem com 0,25 mm entre pátios**; com 0,5 mm, o empacotador guloso deixa 16 resistores de fora (utilização de 70 %): **cabe, mas apertado**, e a E4 precisa fazer à mão (já fez um parecido). Risco: face de baixo com peças de 1,75 mm de altura.
+
+**V2 (todos os componentes na frente).** Com este layout a face de cima, até y = 22, tem **só 245 mm² livres** (depois de LEDs, botões, marca, textos, plugue, luvas, FLEX e a borda de 0,9 mm junto ao contorno dourado) contra **450 mm² de peças**: **não cabe em 72 x 22**. Acrescentei uma **tira de componentes abaixo do medidor** (a arte de y < 22 fica igual; o contorno dourado fecha com uma linha reta em y = 21,45); a tira usa toda a largura (as luvas de 24 mm cobrem só y -1 a 23).
+
+| opção | D2 mínimo (pátios a 0,25 mm) | D2 com folga (0,5 mm) | área da placa |
+|---|---|---|---|
+| **ULN2003A em SOIC-16** (como hoje) | **30,0 mm** | **30,5 mm** | 72 x 30,5 = 2 185 mm² |
+| **ULN2003A em TSSOP-16** (C126289, Extended, pátio 7,4 x 5,4) | **28,5 mm** | **29,0 mm** | 72 x 29,0 = 2 077 mm² |
+
+O TSSOP reduz D2 em **1,5 mm** (de 30,5 para 29,0). Entrego as duas no JSON (`variants.V2.indicative_front_placement` e `..._tssop`, posições indicativas de empacotamento, sem roteamento) e nas figuras `layout_v2.png` (D2 = 30,5) e `layout_v2_tssop.png` (D2 = 29,0). A V2 mantém a largura de 72 e o plugue no centro.
+
+![V2](design/img/layout_v2.png)
+![V2 TSSOP](design/img/layout_v2_tssop.png)
+
+## D4.4 Riscos
+
+1. **V2 é uma placa 39 % maior em área (72 x 30,5):** o braço do empurrão na borda livre passa de 20 para ~28,5 mm: a força em cada aba do GCT sobe ~43 % (de 16,6 N para ~24 N com 2 N, margem de 1,5 para ~1,05 com os 25 N supostos), e o centro de massa vai de 11 para ~13-14 mm da borda: **a flexão e a retenção do plugue pioram na V2**; o 3 N na ponta (D1b) muda pouco (a asa fica mais larga). A V2 pede novo estudo de alavanca (não feito aqui).
+2. **V1 é montagem em duas faces** (≈ + US$ 34 por pedido, E4) e a face de baixo fica apertada (utilização de 70 %).
+3. **Marca em ENIG junto de peças:** na V1 a marca está em cima e não há peça sob ela; na V2 não há peça no cobre exposto (as peças ficam a ≥ 0,3 mm das caixas de texto).
+4. O empacotamento é guloso (primeiro encaixe): um posicionamento à mão pode reduzir D2 em ~1 a 2 mm.
+5. As luvas de 24 mm cobrem y -1 a 23: na V2 a tira abaixo de 23,2 fica fora da luva e **peças em x < 13,3 e x > 58,7 aparecem lá** (a luva não as cobre).
+6. O botão TS-1187A está a 0,65 mm das luvas (envelope das pernas suposto); o `T_L`/`T_R` ficam sob a luva.
+
+## D4.5 Perguntas para o design/gestão
+
+1. **V1 (72 x 22, duas faces, +≈ US$ 34 por pedido) ou V2 (72 x 30,5 ou 29,0 com TSSOP)?** A V2 pede nova checagem de flexão.
+2. **ULN2003A em TSSOP-16** (+1 tipo Extended) para a V2: vale 1,5 mm de profundidade?
+3. **"BATSCHAUER.AUDIO":** a sans monolinear de traços grossos (0,34 mm) serve ou o J prefere outra fonte (testar a Michroma)?
+4. O contorno dourado a **0,55 mm** da borda (era 0,8) passa para o J?
+5. Na V2, a linha dourada fecha em y = 21,45 e a tira abaixo é "fora da frente": aceitável visualmente?

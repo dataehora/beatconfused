@@ -1,0 +1,97 @@
+{
+ "conflitos_serigrafia": [],
+ "liebling_min_feature": {
+  "perda_aberta_0.100": 0.0179,
+  "perda_aberta_0.127": 0.039,
+  "perda_aberta_0.150": 0.079
+ },
+ "n_pecas_moveis": 76,
+ "area_pecas_sem_folga_mm2": 450.2,
+ "area_pecas_tssop_sem_folga_mm2": 372.9,
+ "y": {
+  "gain_led": 7.0,
+  "gain_label": 4.7,
+  "gain_nums": 9.4,
+  "glyph": 2.4,
+  "liebling_base": 12.9,
+  "batsch": 15.2,
+  "meter_led": 17.2,
+  "meter_nums": 18.7,
+  "level": 20.2,
+  "mic": 11.0
+ },
+ "botoes": {
+  "x": [
+   17.1,
+   54.9
+  ],
+  "y": 7.0
+ },
+ "bbox_marca": {
+  "liebling": [
+   29.97,
+   10.45,
+   42.03,
+   13.61
+  ],
+  "batschauer_audio": [
+   21.68,
+   14.13,
+   50.32,
+   16.27
+  ]
+ },
+ "V2_area_livre_frente_22mm_mm2": 245.0,
+ "V1_area_livre_atras_mm2": 644.0,
+ "V1_atras_gap0.25": {
+  "falharam": [],
+  "colocadas": 76
+ },
+ "V1_atras_gap0.50": {
+  "falharam": [
+   "R420",
+   "R409",
+   "R421",
+   "R410",
+   "R422",
+   "R411",
+   "R423",
+   "R412",
+   "R424",
+   "R425",
+   "R426",
+   "R427",
+   "R428",
+   "R429",
+   "R430",
+   "R431"
+  ],
+  "colocadas": 60
+ },
+ "V2": {
+  "soic16_justo": {
+   "D2": 30.0,
+   "colocadas": 76,
+   "area_livre_mm2": 796.9,
+   "area_placa_mm2": 2148.8
+  },
+  "soic16_folgado": {
+   "D2": 30.5,
+   "colocadas": 76,
+   "area_livre_mm2": 832.6,
+   "area_placa_mm2": 2184.8
+  },
+  "tssop16_justo": {
+   "D2": 28.5,
+   "colocadas": 76,
+   "area_livre_mm2": 689.8,
+   "area_placa_mm2": 2040.8
+  },
+  "tssop16_folgado": {
+   "D2": 29.0,
+   "colocadas": 76,
+   "area_livre_mm2": 725.5,
+   "area_placa_mm2": 2076.8
+  }
+ }
+}
