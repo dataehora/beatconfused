@@ -110,6 +110,8 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 
 26. **Posicionamento inicial da V1 aprovado (portão P, 28 nov, noite).** Isso **não** autoriza o roteamento: **nada é roteado até o J pedir explicitamente.**
 
+27. **Acabamento escolhido: opção C do D6** (`design/arte_d6_C.json`): "BATSCHAUER.AUDIO" preenchido em sans bold comprimida, 2 linhas separadoras de serigrafia, anéis largos Ø9,6 com 8 pontos nos microfones (sob a luva), emblema LB geométrico com 3 arcos, contorno dourado de 0,4 mm, chanfros de 3,5 mm nos quatro cantos. A arte entra na placa na E5, **depois** de o J pedir. **Fechamento da Fase 1 em 28 nov 2026:** ver `minimic/FECHAMENTO.md`. O J volta ao Chat para pesquisar mais do conceito antes de continuar.
+
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
 
