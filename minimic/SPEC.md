@@ -81,7 +81,14 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 5. **Serigrafia:** valem os textos do protótipo ("LEVEL dBFS", "GAIN dB", "BATSCHAUER", marca, números); só a frase de saturação sai.
 6. **Clock do RP2040 a 153,6 MHz autorizado** (fallback documentado: 120 MHz com PDM a 2,4 MHz).
 7. **Mudo de 50 ms no arranque aprovado** (por causa do DC do canal com SELECT em VDD).
-8. Pendentes de decisão do J: pico por amostra × verdadeiro; toolchain (pico-sdk × arduino-pico); UAC1 × UAC2 primeiro; tensão dos LEDs (3,3 V × 5 V com ULN2003A).
+8. **Medidor por pico por amostra**; **toolchain pico-sdk** (instalar exige o OK do J na hora); **UAC2** (celulares modernos).
+9. **Conceito de montagem:** a placa sai **pronta da JLCPCB** para plugar no smartphone: **sem cabos, sem apps, sem instalação e sem cases** (inclui calço, espuma e a escolha do plugue; o que não puder ser montado pela JLCPCB é registrado como exceção para o J decidir).
+10. **Brilho dos LEDs:**
+    - **Medidor (feedback):** os 12 LEDs com brilho **forte e igual em todas as cores** (a mesma intensidade luminosa percebida; corrente ou PWM por cor compensam a eficiência de cada LED).
+    - **Barra de ganho:** **branca, com metade do brilho** do medidor.
+    - Efeito: o orçamento de corrente muda; a eletrônica recalcula e diz se o limite de 100 mA do USB (SPEC §9) precisa subir (ex.: 150-200 mA declarados) ou se o medidor limita os LEDs acesos ao mesmo tempo.
+11. **Margem de processamento:** o J prefere folga. Estudo em andamento das opções (RP2040 a 133/153,6 MHz × RP2350 a 150 MHz, UAC2 no orçamento); a decisão vem depois dos relatórios E1b e F1b.
+12. Pendente de decisão do J: tensão dos LEDs (3,3 V × 5 V com ULN2003A), depois do E1b.
 
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
