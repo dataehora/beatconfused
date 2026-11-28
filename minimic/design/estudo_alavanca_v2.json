@@ -1,0 +1,431 @@
+{
+ "massa": {
+  "itens_g": {
+   "FR-4 (1,0 mm)": 2.91,
+   "cobre 2 camadas": 0.493,
+   "27 LEDs (12 de 0805 + 15 de 0603)": 0.405,
+   "2 botões": 0.2,
+   "RP2350A 0,11 + flash 0,03 + LDO 0,03 + ULN2003A 0,14 + 2 microfones 0,02": 0.33,
+   "~75 passivos": 0.23,
+   "cristal": 0.05,
+   "máscara, ENIG, solda": 0.15,
+   "2 luvas de espuma PU (13 x 24 x 6,5 mm, 30 kg/m3)": 0.12
+  },
+  "placa_g": 4.89,
+  "plugue_g_suposto": 1.4,
+  "colar_g": 0.1,
+  "total_g": 6.29,
+  "pior_caso_g": 8.0
+ },
+ "centro_de_massa": {
+  "da_borda_da_placa_mm": 11.0,
+  "da_boca_da_porta_mm": 17.0,
+  "do_conjunto_placa+plugue_a_partir_da_boca_mm": 13.2
+ },
+ "cargas": [
+  {
+   "caso": "peso 1 g (celular deitado, placa horizontal)",
+   "F_N": 0.078,
+   "M_juncao_Nmm": 0.9,
+   "M_boca_Nmm": 1.3,
+   "sigma_casca_boca_MPa": 0.3,
+   "F_aba_N": 0.4,
+   "margem_aba": 69.5
+  },
+  {
+   "caso": "balanço do pau de selfie, 10 g",
+   "F_N": 0.785,
+   "M_juncao_Nmm": 8.6,
+   "M_boca_Nmm": 13.3,
+   "sigma_casca_boca_MPa": 3.2,
+   "F_aba_N": 3.6,
+   "margem_aba": 6.95
+  },
+  {
+   "caso": "empurrão 2 N na borda livre (projeto)",
+   "F_N": 2.0,
+   "M_juncao_Nmm": 39.8,
+   "M_boca_Nmm": 51.8,
+   "sigma_casca_boca_MPa": 12.3,
+   "F_aba_N": 16.6,
+   "margem_aba": 1.51
+  },
+  {
+   "caso": "empurrão 5 N na borda livre (sobrevivência)",
+   "F_N": 5.0,
+   "M_juncao_Nmm": 99.5,
+   "M_boca_Nmm": 129.5,
+   "sigma_casca_boca_MPa": 30.6,
+   "F_aba_N": 41.5,
+   "margem_aba": 0.6
+  },
+  {
+   "caso": "empurrão 2 N na ponta (x = 70), torque",
+   "F_N": 2.0,
+   "M_juncao_Nmm": 68.0,
+   "M_boca_Nmm": null,
+   "sigma_casca_boca_MPa": null,
+   "F_aba_N": 9.2,
+   "margem_aba": 2.72
+  },
+  {
+   "caso": "empurrão 5 N na ponta (x = 70), torque",
+   "F_N": 5.0,
+   "M_juncao_Nmm": 170.0,
+   "M_boca_Nmm": null,
+   "sigma_casca_boca_MPa": null,
+   "F_aba_N": 23.0,
+   "margem_aba": 1.09
+  }
+ ],
+ "casca_Z_mm3": 4.23,
+ "empurrao_max_aba_N": {
+  "borda_livre": 3.02,
+  "ponta": 5.44
+ },
+ "flexao": {
+  "t1.0": {
+   "2N_ponta": {
+    "cenario": "2N_ponta",
+    "deflexao_mm": 0.893,
+    "sigma_nominal_MPa": 161.0,
+    "deformacao_%": 0.95,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "cenario": "5N_ponta",
+    "deflexao_mm": 2.233,
+    "sigma_nominal_MPa": 402.0,
+    "deformacao_%": 2.36,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "2N_borda": {
+    "cenario": "2N_borda",
+    "deflexao_mm": 0.128,
+    "sigma_nominal_MPa": 52.0,
+    "deformacao_%": 0.31,
+    "onde_x_y": [
+     31.5,
+     3.2
+    ]
+   },
+   "5N_borda": {
+    "cenario": "5N_borda",
+    "deflexao_mm": 0.32,
+    "sigma_nominal_MPa": 131.0,
+    "deformacao_%": 0.77,
+    "onde_x_y": [
+     31.5,
+     3.2
+    ]
+   }
+  },
+  "t1.2": {
+   "2N_ponta": {
+    "cenario": "2N_ponta",
+    "deflexao_mm": 0.517,
+    "sigma_nominal_MPa": 112.0,
+    "deformacao_%": 0.66,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "cenario": "5N_ponta",
+    "deflexao_mm": 1.292,
+    "sigma_nominal_MPa": 279.0,
+    "deformacao_%": 1.64,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "2N_borda": {
+    "cenario": "2N_borda",
+    "deflexao_mm": 0.074,
+    "sigma_nominal_MPa": 36.0,
+    "deformacao_%": 0.21,
+    "onde_x_y": [
+     31.5,
+     3.2
+    ]
+   },
+   "5N_borda": {
+    "cenario": "5N_borda",
+    "deflexao_mm": 0.185,
+    "sigma_nominal_MPa": 91.0,
+    "deformacao_%": 0.54,
+    "onde_x_y": [
+     31.5,
+     3.2
+    ]
+   }
+  },
+  "t1.6": {
+   "2N_ponta": {
+    "cenario": "2N_ponta",
+    "deflexao_mm": 0.218,
+    "sigma_nominal_MPa": 63.0,
+    "deformacao_%": 0.37,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "cenario": "5N_ponta",
+    "deflexao_mm": 0.545,
+    "sigma_nominal_MPa": 157.0,
+    "deformacao_%": 0.92,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "2N_borda": {
+    "cenario": "2N_borda",
+    "deflexao_mm": 0.031,
+    "sigma_nominal_MPa": 20.0,
+    "deformacao_%": 0.12,
+    "onde_x_y": [
+     40.5,
+     3.2
+    ]
+   },
+   "5N_borda": {
+    "cenario": "5N_borda",
+    "deflexao_mm": 0.078,
+    "sigma_nominal_MPa": 51.0,
+    "deformacao_%": 0.3,
+    "onde_x_y": [
+     40.5,
+     3.2
+    ]
+   }
+  },
+  "peso_1g_t1.0": {
+   "cenario": "peso 1 g",
+   "deflexao_mm": 0.007,
+   "sigma_nominal_MPa": 1.0,
+   "deformacao_%": 0.01,
+   "onde_x_y": [
+    40.8,
+    3.0
+   ]
+  },
+  "peso_10g_t1.0": {
+   "cenario": "10 g",
+   "deflexao_mm": 0.069,
+   "sigma_nominal_MPa": 14.0,
+   "deformacao_%": 0.09,
+   "onde_x_y": [
+    40.8,
+    3.0
+   ]
+  }
+ },
+ "mitigacoes_t1.0": [
+  {
+   "cenario": "A) base: placa lisa, ancoragem das 2 abas (9,4 mm)",
+   "2N_ponta": {
+    "deflexao_mm": 0.893,
+    "sigma_nominal_MPa": 161.0,
+    "deformacao_%": 0.95,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 2.233,
+    "sigma_nominal_MPa": 402.0,
+    "deformacao_%": 2.36
+   }
+  },
+  {
+   "cenario": "B) cobre sólido nas 2 faces na zona de flexão (x 22 a 50, y 0 a 12)",
+   "2N_ponta": {
+    "deflexao_mm": 0.69,
+    "sigma_nominal_MPa": 106.0,
+    "deformacao_%": 0.62,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 1.725,
+    "sigma_nominal_MPa": 266.0,
+    "deformacao_%": 1.56
+   }
+  },
+  {
+   "cenario": "C) cobre sólido nas 2 faces em TODA a placa",
+   "2N_ponta": {
+    "deflexao_mm": 0.558,
+    "sigma_nominal_MPa": 100.0,
+    "deformacao_%": 0.59,
+    "onde_x_y": [
+     40.8,
+     3.0
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 1.396,
+    "sigma_nominal_MPa": 251.0,
+    "deformacao_%": 1.48
+   }
+  },
+  {
+   "cenario": "D) pads maiores do plugue: ancoragem 11 x 3,5 mm",
+   "2N_ponta": {
+    "deflexao_mm": 0.795,
+    "sigma_nominal_MPa": 150.0,
+    "deformacao_%": 0.88,
+    "onde_x_y": [
+     41.8,
+     3.5
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 1.988,
+    "sigma_nominal_MPa": 374.0,
+    "deformacao_%": 2.2
+   }
+  },
+  {
+   "cenario": "E) B + D",
+   "2N_ponta": {
+    "deflexao_mm": 0.622,
+    "sigma_nominal_MPa": 99.0,
+    "deformacao_%": 0.58,
+    "onde_x_y": [
+     41.8,
+     3.5
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 1.556,
+    "sigma_nominal_MPa": 248.0,
+    "deformacao_%": 1.46
+   }
+  },
+  {
+   "cenario": "F) C + D",
+   "2N_ponta": {
+    "deflexao_mm": 0.497,
+    "sigma_nominal_MPa": 94.0,
+    "deformacao_%": 0.55,
+    "onde_x_y": [
+     41.8,
+     3.5
+    ]
+   },
+   "5N_ponta": {
+    "deflexao_mm": 1.243,
+    "sigma_nominal_MPa": 234.0,
+    "deformacao_%": 1.38
+   }
+  }
+ ],
+ "validacao": "mesma rotina do D1 (razão 0,91 contra viga em balanço 20 x 5 mm); malha 0,5 mm; engaste rígido na zona de pads",
+ "balanco_livre": {
+  "folga_receptaculo_mm": 0.16000000000000014,
+  "inclinacao_graus": 1.67,
+  "no_microfone_mm": 0.49,
+  "na_borda_livre_mm": 0.81,
+  "na_ponta_x70_ao_longo_de_x_mm": 0.0
+ },
+ "capinha": {
+  "tabela": [
+   {
+    "capinha_mm": 0.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 6.0,
+    "ok": true
+   },
+   {
+    "capinha_mm": 1.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 5.0,
+    "ok": true
+   },
+   {
+    "capinha_mm": 1.5,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 4.5,
+    "ok": true
+   },
+   {
+    "capinha_mm": 2.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 4.0,
+    "ok": true
+   },
+   {
+    "capinha_mm": 3.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 3.0,
+    "ok": true
+   },
+   {
+    "capinha_mm": 4.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 2.0,
+    "ok": true
+   },
+   {
+    "capinha_mm": 6.0,
+    "insercao_mm": 6.5,
+    "placa_ao_celular_mm": 0.0,
+    "ok": false
+   }
+  ],
+  "tc_max_pela_folga_mm": 5.5,
+  "tc_max_pela_insercao_mm": 7.5,
+  "folga_celular_nu_faixa_mm": [
+   5.4,
+   6.6
+  ]
+ },
+ "colar": {
+  "area_mm2": 41.0,
+  "rigidez_axial_N_por_mm": 164.0,
+  "ejecao_por_0.05mm_N": 8.2,
+  "ejecao_por_0.2mm_N": 32.8,
+  "rigidez_angular_Nmm_por_rad": 552.0,
+  "momento_ao_fechar_a_folga_Nmm": 16.1,
+  "empurrao_equivalente_na_borda_livre_N": 0.57,
+  "folga_do_colar_a_ponta_mm": 6.3,
+  "observacao": "o colar só amortece/limita a inclinação; não muda o momento na junção (equilíbrio da seção)"
+ },
+ "luva": {
+  "comprimento_ao_longo_de_x_mm": 13.0,
+  "tolerancia_mm": 0.3,
+  "parede_do_fundo_mm": 2.0,
+  "fenda_mm": 0.8,
+  "largura_y_mm": 24.0,
+  "altura_mm": 6.5,
+  "parede_de_cima_mm": 2.5,
+  "rebaixo_do_microfone_mm": [
+   4.6,
+   3.6,
+   1.3
+  ],
+  "parede_de_baixo_mm": 3.0,
+  "compressao_da_fenda_pct": 20,
+  "pressao_MPa": 0.01,
+  "area_mm2": 286.0,
+  "forca_normal_N": 2.9,
+  "atrito_mu": 0.5,
+  "retencao_N": 1.4,
+  "nota": "retenção SUPOSTA (duas faces, mu 0,5, 50 % da área em contato): conferir no protótipo"
+ }
+}

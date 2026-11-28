@@ -90,6 +90,12 @@ Conclusão: com o IM72D128 e o ganho de 0 a +42 dB, o que fica abaixo do estúdi
 11. **Margem de processamento:** o J prefere folga. Estudo em andamento das opções (RP2040 a 133/153,6 MHz × RP2350 a 150 MHz, UAC2 no orçamento); a decisão vem depois dos relatórios E1b e F1b.
 12. Pendente de decisão do J: tensão dos LEDs (3,3 V × 5 V com ULN2003A), depois do E1b.
 
+#### Decisões do J depois do E1b/F1b (28 nov) — valem sobre os itens acima
+13. **Chip: RP2350A** (QFN-60) no lugar do RP2040, a 153,6 MHz (3,072 MHz de PDM exatos com cristal de 12 MHz; 2,4 % acima dos 150 MHz da especificação, aceito). Cristal ABM8-272-T3 (ESR ≤ 50 Ω). Tratar a errata E9 (GPIO com buffer de entrada ligado): desligar o buffer nos pinos do charlieplex e manter pull-up externo nos botões; confirmar o stepping do estoque.
+14. **Espessura da placa: 1,0 mm**, para viabilizar o **plugue GCT USB4155-03-C** montado pela JLCPCB (Standard). O plugue sai ≈ 12,5 mm além da borda (a confirmar no desenho); a placa fica a ≈ 6 mm do corpo do celular, não encostada. Substitui as decisões de 1,6 mm e do entalhe 9,24 × 2,6.
+15. **Brilho dos LEDs: médio** (≈ 50 % do "forte": ≈ 50 mcd por LED do medidor, ≈ 25 mcd por LED da barra de ganho), buscando ficar no limite de corrente de **150 mA declarados no USB**. Se passar um pouco do limite, fica assim; se passar muito, o brilho é reduzido. Igualdade de brilho entre cores e meio brilho da barra branca continuam. Medidor a 5 V com ULN2003A, SAT em 0805 azul (propostas do E1b aceitas por tabela, a eletrônica confirma no esquema).
+16. **Lista de fornecimento:** `minimic/FORNECIMENTO.md` separa o que **não vem montado pela JLCPCB** e o que vai por **Global Sourcing** (o J faz os orçamentos).
+
 ### 9. Versões B e C (variantes, só para comparar)
 Página única com A, B e C: `minimic/design/liebling_r3_comparacao.html` (gerada por `proto_comp.py`, que usa `proto_r3.py` e `proto_b.py`).
 

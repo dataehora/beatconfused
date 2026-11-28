@@ -138,3 +138,48 @@ Em qualquer caso o dispositivo **mede no hardware** a corrente real na Fase 2 (m
 1. O medidor pode ser a **5 V por 2 × ULN2003A** (≈ 10,3 × 6,4 mm cada em SOIC-16, ou 6,4 × 5,0 mm em TSSOP-16 Extended) mais 12 resistores na face dos LEDs? (Sem isso, o brilho forte e igual não sai de GPIO a 3,3 V.)
 2. **150 mA declarados com limite de 55 mA de LED**, ou **200 mA sem limite**? E o J aceita o teste com iPhone na Fase 2?
 3. O SAT passa a **0805 azul (KT-0805B, 100 mcd)** no lugar do 1206?
+
+---
+
+# E1c — Orçamento de corrente com RP2350A a 153,6 MHz e LEDs de brilho médio (SPEC R3MIC §10 itens 13 a 15)
+
+**Data:** 28 nov 2026. **Substitui** as tabelas de corrente do RP2040 e dos LEDs fortes (E1b) acima; os números de LED da E1b (strong) ficam como referência de "brilho forte". Convenção: **ficha / loja / conta / estimativa**. Resistores, mcd e PWM por cor: `ELETRONICA.md`, E1c seção 3.
+
+## Premissas (conta)
+- **RP2350A:** regulador chaveado interno, núcleo a 1,1 V. **Ficha, tabela 1446 (3,3 V):** CoreMark, um núcleo, 150 MHz: **38,7 mW**; hello_usb: **52,7 mW** ⇒ **11,7 a 16 mA** no 3,3 V. **Para os dois núcleos, PIO, DMA e USB a 153,6 MHz adoto 25 mA no pior caso (estimativa, a medir) e 15 mA típico.**
+- **Flash W25Q16JV:** 18 mA de leitura (ficha, máx.), 4 mA típ.; **2 microfones VV01:** 1,05 mA (ficha, máx.) / 0,86 típ.; **XC6206:** Iq 3 µA.
+- **Sem LEDs: 44,0 mA pior caso, 20 mA típico.** (O RP2040 gastava 62,35 / 32,5 mA.)
+- **LEDs do medidor a 5 V (VBUS) pelo ULN2003A:** pior caso **44,1 mA** (VBUS 5,25 V, Vf mínima, sem PWM); nominal **35,4 mA**; igualado por PWM **30,3 mA**.
+- **Entradas do ULN2003A:** 12 × ≈ 0,26 mA = **3,1 mA** (4,7 kΩ em série; ficha do ULN de memória).
+- **Barra branca (charlieplex, 330 Ω por pino):** ≤ **1,1 mA** instantâneos.
+
+## Resultado
+
+| Caso | Corrente do VBUS | vs 150 mA | vs 100 mA |
+|---|---|---|---|
+| **Pior caso empilhado, brilho médio** | 44,0 + 44,1 + 3,1 + 1,1 = **92,3 mA** | **sobram 57,7 mA** | sobram 7,7 mA |
+| Pior caso, brilho **forte** (≈ 100 mcd; LED pior caso ≈ 77 mA) | ≈ **125 mA** | sobram 25 mA | **passa 25 mA** |
+| **Realista, médio** (típico 20; barra a 9 LEDs: 6 verdes + 3 amarelos igualados 18,7 mA; entradas 2,3; brancos 0,5) | **≈ 41 a 43 mA** | sobram ≈ 107 mA | sobram ≈ 57 mA |
+| Realista, forte | ≈ 65 mA | sobram 85 mA | sobram 35 mA |
+| Varredura de partida (15 brancos um a um, medidor apagado) | 44,0 + 1,1 = ≈ 45 mA | sobram 105 mA | sobram 55 mA |
+
+**Conclusões (SPEC §10-15):**
+1. **No brilho médio o pior caso empilhado é 92 mA: cabe até em 100 mA**; com **150 mA declarados** a folga é de **58 mA**. Não passa do limite em nenhum caso.
+2. **O limite de 55 mA de LED por firmware da E1b não é mais necessário** (o medidor tem no máximo 44 mA). O **orçamento de 150 mA aguentaria ≈ 130 mcd por LED** (conta: (150 − 44,0 − 3,1 − 1,1) = 101,8 mA de LED, contra 77 mA para 100 mcd), então o brilho médio **não** está no limite de 150 mA: sobra margem para subir.
+3. **bMaxPower:** declarar **75 (150 mA)** como o J decidiu; 100 mA só seria honesto se o RP2350A medir ≤ 25 mA no pior caso (a medir na Fase 2).
+
+## LDO (3,3 V)
+- Corrente no 3,3 V: RP2350A 25 + flash 18 + mics 1,05 + entradas ULN 3,1 + brancos 1,1 = **48,3 mA**; P = (5,25 − 3,3) × 0,0483 = **0,094 W** (conta), **38 % do limite de 0,25 W** do XC6206; Tj ≈ 63 °C a 25 °C de ambiente (θJA ≈ 400 K/W, dedução do Pd). **Melhor que as variantes A (0,19 W) e B (0,15 W)**; o LDO de 200 mA continua suficiente.
+- **ULN2003A:** 0,8 V × 44 mA = ≈ 35 mW; desprezível.
+- Capacitores: 10 µF na entrada do LDO (limite de partida a quente da USB) e saída; a E1c lista os 4,7 µF do regulador do RP2350A.
+
+## Pontos para a E3 e o firmware
+1. **PWM por cor** igualando em ≈ 45 mcd (vermelho 100 %, amarelo 80 %, verde 72 %, azul 88 %), tabela em flash; **só reduz**.
+2. **Barra branca:** PWM ≈ 33-100 % por fase e **buffer de entrada desligado nas linhas em Hi-Z** (E9).
+3. **Medir na Fase 2:** corrente real no VBUS (microamperímetro) com o RP2350A a 153,6 MHz, 2 núcleos, USB UAC2, em 3 celulares, **inclusive iPhone** (limite de acessório da Apple **não conferido**); temperatura do LDO.
+4. Se o J quiser o brilho forte: nenhum limite de firmware é necessário (125 mA no pior caso); o orçamento de corrente não é o fator limitante, e sim o brilho percebido.
+
+## Perguntas para o design (E1c)
+1. Brilho **médio** (50 mcd) fica a 92 mA no pior caso; o orçamento de 150 mA aguentaria ≈ 130 mcd. O J mantém o médio?
+2. O ULN2003A ×2, os 12 resistores de LED e os 12 de entrada (4,7 kΩ) cabem na face dos LEDs (placa de 22 mm)? (E1c, seção 3.2)
+3. Um **iPhone** com USB-C aceita 150 mA declarados? (teste da Fase 2)

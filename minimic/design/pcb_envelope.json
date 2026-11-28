@@ -1,23 +1,33 @@
 {
- "schema": "minimic_pcb_envelope/1",
- "revision": "R3MIC (versao A)",
+ "schema": "minimic_pcb_envelope/2",
+ "revision": "R3MIC (versão A), D1b: SPEC §10 itens 13 a 16",
  "date": "2026-11-28",
- "owner": "mic-design (a eletronica so le; mudancas sao pedidas no relatorio)",
+ "owner": "mic-design (a eletrônica só lê; mudanças são pedidas no relatório)",
  "units": "mm",
  "frame": {
   "origin": "canto superior esquerdo da placa, vista de cima (face de componentes = F.Cu)",
   "x": "para a direita, 0..72",
-  "y": "para BAIXO, 0..22 (mesmo sentido do KiCad; nao espelhar)",
-  "plug_side": "y = 0 (lado de 72 mm onde sai o plugue); y = 22 e a frente, longe do celular",
-  "z": "0 = face de baixo (B.Cu), 1.2 = face de cima; o plugue e centrado em z = 0.6",
-  "note": "para pecas na face de baixo, espelhar so em x (x' = 72 - x) ao ver por baixo"
+  "y": "para BAIXO, 0..22 (sentido do KiCad, sem espelhar); y = 0 é o lado do plugue",
+  "z": "0 = face de baixo, 1.0 = face de cima",
+  "note": "peças na face de baixo: espelhar só em x"
  },
+ "changes_since_v1": [
+  "espessura 1,2 -> 1,0",
+  "sem entalhe (outline_no_notch vira outline)",
+  "plugue GCT: saliência 12,5, 2 furos oblongos",
+  "SAT 1206 -> 0805",
+  "luvas de espuma nas pontas (keepouts)",
+  "microfone: porta por baixo, furo Ø0,8, espuma na face de baixo",
+  "números do medidor em y = 4,7",
+  "colar de silicone no plugue",
+  "zona de cobre sólido (flexão)"
+ ],
  "board": {
   "size": [
    72.0,
    22.0
   ],
-  "thickness": 1.2,
+  "thickness": 1.0,
   "layers": 2,
   "mask": "preta fosca",
   "finish": "ENIG",
@@ -27,22 +37,6 @@
     0.0
    ],
    [
-    31.38,
-    0.0
-   ],
-   [
-    31.38,
-    2.6
-   ],
-   [
-    40.62,
-    2.6
-   ],
-   [
-    40.62,
-    0.0
-   ],
-   [
     70.5,
     0.0
    ],
@@ -71,83 +65,97 @@
     1.5
    ]
   ],
-  "outline_no_notch": [
-   [
-    1.5,
-    0.0
-   ],
-   [
-    70.5,
-    0.0
-   ],
-   [
-    72.0,
-    1.5
-   ],
-   [
-    72.0,
-    19.0
-   ],
-   [
-    69.0,
-    22.0
-   ],
-   [
-    3.0,
-    22.0
-   ],
-   [
-    0.0,
-    19.0
-   ],
-   [
-    0.0,
-    1.5
-   ]
-  ],
-  "outline_area_mm2": 1548.73,
+  "notch": null,
   "chamfer_front_mm": 3.0,
   "chamfer_back_mm": 1.5,
   "copper_to_edge_min": 0.3,
-  "thickness_alternative": 1.6,
-  "thickness_note": "1.2 e o da SPEC; o estudo de alavanca (FIT_CHECK.md) recomenda 1.6: a eletronica deve poder trocar em 1 parametro"
+  "area_mm2": 1572.75
  },
  "plug": {
   "id": "J1",
-  "type": "USB-C macho, carcaca metalica, pernas soldadas (peca a escolher na E1)",
+  "mpn": "GCT USB4155-03-C",
+  "lcsc": "C5183853",
   "x": 36.0,
-  "y_axis": "perpendicular ao lado de 72 mm, saindo para y < 0",
-  "z_center": 0.6,
-  "envelope_wxh": [
-   8.94,
-   3.26
+  "z_center": 0.5,
+  "shell_wxh": [
+   8.25,
+   2.4
   ],
-  "envelope_note": "8.94 x 3.26 e o do protótipo (conservador); casca USB-C nominal 8.25 x 2.40",
-  "exposed_length_from_board_edge": 6.65,
-  "body_inside_board": 2.5,
+  "exposed_length_from_board_edge": 12.5,
   "box": {
-   "x0": 31.53,
-   "x1": 40.47,
-   "y0": -6.65,
-   "y1": 2.5
+   "x0": 31.875,
+   "x1": 40.125,
+   "y0": -12.5,
+   "y1": 0.0
   },
-  "notch": {
-   "enabled": true,
-   "x0": 31.38,
-   "x1": 40.62,
-   "y0": 0.0,
-   "y1": 2.6,
-   "clearance_per_side": 0.15,
-   "note": "entalhe do meio-montado; se a E1 escolher um plugue so THT na borda, usar board.outline_no_notch"
-  },
+  "oblong_holes": [
+   {
+    "id": "OB1",
+    "x": 32.3,
+    "y": 2.1,
+    "w": 1.0,
+    "h": 1.8,
+    "plated": true
+   },
+   {
+    "id": "OB2",
+    "x": 39.7,
+    "y": 2.1,
+    "w": 1.0,
+    "h": 1.8,
+    "plated": true
+   }
+  ],
   "leg_pad_zone": {
-   "x0": 30.9,
-   "x1": 41.1,
+   "x0": 31.3,
+   "x1": 40.7,
    "y0": 0.0,
-   "y1": 4.2,
-   "note": "pads das 4 pernas: a eletronica posiciona com o footprint da peca; nada mais nesta zona"
+   "y1": 3.0
   },
-  "min_exposed_length_requirement": "6.65 (qualquer plugue mais curto reduz a inserção; ver capinha no FIT_CHECK)"
+  "body_keepout": {
+   "x0": 30.5,
+   "x1": 41.5,
+   "y0": 0.0,
+   "y1": 3.5,
+   "kind": "no_parts_no_silk"
+  },
+  "terminals": {
+   "count": 24,
+   "pitch": 0.5,
+   "span_A12_A1": 5.5,
+   "face": "uma só (a eletrônica define no footprint)"
+  },
+  "mass_g": 1.4,
+  "pad_advice": "pads das abas o maiores possível (anel de cobre ≥ 1,5 mm em volta de cada oblongo, até y = 3,5), cantos arredondados r ≥ 0,3, sem trilha fina cruzando a borda da zona de pads",
+  "assumptions": [
+   "saliência 12,5 (conta do desenho rev. A1 pelo E1b)",
+   "furos oblongos a 7,4 mm centro a centro e y = 2,1",
+   "casca centrada na espessura (z = 0,5)",
+   "corpo+aba de 4,0 mm sobre a placa (keepout)",
+   "massa 1,4 g",
+   "capacidade da aba soldada 25 N (ficha sem número)",
+   "os 24 terminais SMD não contam na resistência"
+  ]
+ },
+ "phone_interface": {
+  "board_to_phone_body_nominal": 6.0,
+  "receptacle_depth_assumed": 6.5,
+  "plug_insertion_nominal": 6.5,
+  "silicone_collar": {
+   "inner": [
+    8.25,
+    2.4
+   ],
+   "outer": [
+    11.25,
+    5.4
+   ],
+   "thickness": 0.5,
+   "interference": 0.1,
+   "distance_from_plug_tip": 6.3,
+   "material": "silicone 40 Shore A, peça solta, desliza na casca; sem cola",
+   "note": "não é peça da PCB: está aqui só para a folga"
+  }
  },
  "mics": [
   {
@@ -159,13 +167,16 @@
     4.0,
     3.0
    ],
-   "acoustic_hole_d": 1.8,
+   "acoustic_hole_d": 0.8,
    "gold_ring": {
     "r_center": 3.2,
     "width": 0.3
    },
    "foam_d": 10.0,
-   "foam_h": 3.0
+   "foam_h": 3.0,
+   "mount_face": "top",
+   "port": "bottom (furo atravessa a placa)",
+   "foam_face": "bottom"
   },
   {
    "id": "MK_R",
@@ -176,19 +187,22 @@
     4.0,
     3.0
    ],
-   "acoustic_hole_d": 1.8,
+   "acoustic_hole_d": 0.8,
    "gold_ring": {
     "r_center": 3.2,
     "width": 0.3
    },
    "foam_d": 10.0,
-   "foam_h": 3.0
+   "foam_h": 3.0,
+   "mount_face": "top",
+   "port": "bottom (furo atravessa a placa)",
+   "foam_face": "bottom"
   }
  ],
  "mic_pair": {
   "spacing": 59.0,
   "margin_from_ends": 6.5,
-  "port_note": "face do som a confirmar na E1: o protótipo desenha o microfone e a espuma na face de CIMA; se o IM72D128 for de porta inferior, o furo atravessa a placa e a espuma vai do lado do som"
+  "port_note": "IM72D128VV01: porta por baixo, furo Ø0,8 (ficha lida pelo E1b); posição do furo no encapsulamento SUPOSTA no centro"
  },
  "leds_meter": [
   {
@@ -316,12 +330,12 @@
    "id": "M12",
    "x": 56.05,
    "y": 6.3,
-   "pkg": "1206",
+   "pkg": "0805",
    "color": "blue",
    "hex": "#4aa8ff",
    "dbfs": null,
    "label": "SAT",
-   "meaning": "saturou (blinks with the two reds, ~8 Hz, ~2 s)"
+   "meaning": "saturou (pisca com os dois vermelhos, ~8 Hz, ~2 s)"
   }
  ],
  "leds_gain": [
@@ -506,41 +520,56 @@
    "glyph": "+"
   }
  ],
- "foam": {
-  "diameter": 10.0,
-  "height": 3.0,
+ "foam_sleeves": {
+  "type": "luva de espuma de PU de célula aberta com fenda, encaixada por atrito (sem cola), uma em cada ponta",
   "count": 2,
-  "side": "face de cima (do protótipo)",
-  "centers": [
-   [
-    6.5,
-    11.0
-   ],
-   [
-    65.5,
-    11.0
-   ]
+  "slot_depth_from_end": 13.0,
+  "slot_depth_tolerance": 0.3,
+  "end_wall": 2.0,
+  "slot_gap": 0.8,
+  "outer_wxh": [
+   15.0,
+   24.0
   ],
-  "note": "esponja de celula aberta autocolante, 3 pares por embalagem; nenhuma peca alta sob ela alem do microfone"
+  "height": 6.5,
+  "top_wall": 2.5,
+  "top_pocket_for_mic": [
+   4.6,
+   3.6,
+   1.3
+  ],
+  "bottom_wall_over_hole": 3.0,
+  "board_zone_left": {
+   "x0": 0.0,
+   "x1": 13.3
+  },
+  "board_zone_right": {
+   "x0": 58.7,
+   "x1": 72.0
+  },
+  "clearance_to_button_pad": 0.6,
+  "clearance_to_button_body": 1.0,
+  "clearance_to_first_led_pad": 1.22,
+  "note": "dentro de x < 13,3 e x > 58,7 não há LED, botão nem peça alta; a silkscreen L/R fica coberta pela luva (pergunta à gestão)"
  },
  "keepouts": [
   {
-   "id": "KO_FOAM_L",
-   "kind": "no_parts_no_silk_no_tall",
-   "shape": "circle",
-   "cx": 6.5,
-   "cy": 11.0,
-   "r": 5.0,
-   "except": "MK_L"
+   "id": "KO_SLEEVE_L",
+   "kind": "no_parts_except_mic_no_tall",
+   "shape": "rect",
+   "x0": 0.0,
+   "x1": 13.3,
+   "y0": 0.0,
+   "y1": 22.0
   },
   {
-   "id": "KO_FOAM_R",
-   "kind": "no_parts_no_silk_no_tall",
-   "shape": "circle",
-   "cx": 65.5,
-   "cy": 11.0,
-   "r": 5.0,
-   "except": "MK_R"
+   "id": "KO_SLEEVE_R",
+   "kind": "no_parts_except_mic_no_tall",
+   "shape": "rect",
+   "x0": 58.7,
+   "x1": 72.0,
+   "y0": 0.0,
+   "y1": 22.0
   },
   {
    "id": "KO_HOLE_L",
@@ -548,8 +577,7 @@
    "shape": "circle",
    "cx": 6.5,
    "cy": 11.0,
-   "r": 1.2,
-   "note": "furo acustico Ø1.8 (do protótipo; E1 confirma no datasheet): sem cobre de outra rede, sem via"
+   "r": 0.7
   },
   {
    "id": "KO_HOLE_R",
@@ -557,27 +585,26 @@
    "shape": "circle",
    "cx": 65.5,
    "cy": 11.0,
-   "r": 1.2
+   "r": 0.7
   },
   {
-   "id": "KO_PLUG_TOP",
+   "id": "KO_PLUG",
    "kind": "no_parts_no_silk",
    "shape": "rect",
-   "x0": 30.9,
-   "x1": 41.1,
+   "x0": 30.5,
+   "x1": 41.5,
    "y0": 0.0,
-   "y1": 4.2,
-   "note": "o plugue passa 1.03 mm acima e abaixo da placa dentro do entalhe"
+   "y1": 3.5
   },
   {
-   "id": "KO_FLEX_NOTCH",
-   "kind": "no_ceramic_caps_no_crystal_no_via_farm",
+   "id": "FLEX_COPPER",
+   "kind": "solid_copper_both_layers_no_ceramic_no_crystal",
    "shape": "rect",
-   "x0": 26.0,
-   "x1": 46.0,
+   "x0": 22.0,
+   "x1": 50.0,
    "y0": 0.0,
-   "y1": 6.0,
-   "note": "zona de flexao em volta do plugue: sem capacitor ceramico, cristal ou peca grande; trilhas largas, cantos do entalhe com raio 0.3"
+   "y1": 12.0,
+   "note": "zona de flexão: pour sólido de GND nas duas faces (nos intervalos sem pads), sem capacitor cerâmico nem cristal; LEDs e resistores podem ficar; sem trilha fina paralela à borda y = 3"
   },
   {
    "id": "KO_EDGE",
@@ -585,6 +612,7 @@
    "value": 0.3
   }
  ],
+ "heavy_parts_advice": "RP2350A, flash, ULN2003A, regulador, os dois botões e os maiores capacitores o mais perto possível da borda do plugue (y < 12) e no meio (x 20 a 52): o centro de massa fica perto do eixo do plugue",
  "gold": {
   "mic_rings": [
    {
@@ -644,7 +672,7 @@
      0.8
     ]
    ],
-   "note": "linha de cobre 0.8 mm para dentro da borda, aberta na mascara (ENIG); aberta junto ao entalhe (±5.4 do centro)"
+   "note": "a linha termina a ±5,4 do centro; com o plugue sem entalhe, a eletrônica pode abri-la em x 30,5 a 41,5 (keepout do plugue)"
   },
   "brand": {
    "text": "Liebling",
@@ -656,18 +684,10 @@
     9.5,
     26.5,
     12.4
-   ],
-   "note": "marca em cobre aberto na mascara; 1.0 mm acima do protótipo (ver D3)"
-  },
-  "plug_band": {
-   "x0": 31.5,
-   "x1": 40.5,
-   "y0": 0.0,
-   "y1": 2.5,
-   "note": "faixa dourada do protótipo sobre o entalhe: e a area de solda do plugue, nao arte"
+   ]
   }
  },
- "silkscreen_proposal": {
+ "silkscreen": {
   "min_height": 1.0,
   "width": 0.8,
   "stroke": 0.15,
@@ -685,7 +705,7 @@
     "id": "T_M1",
     "text": "-42",
     "x": 15.9,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -693,7 +713,7 @@
     "id": "T_M2",
     "text": "-36",
     "x": 19.55,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -701,7 +721,7 @@
     "id": "T_M3",
     "text": "-30",
     "x": 23.2,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -709,7 +729,7 @@
     "id": "T_M4",
     "text": "-24",
     "x": 26.85,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -717,7 +737,7 @@
     "id": "T_M5",
     "text": "-20",
     "x": 30.5,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -725,7 +745,7 @@
     "id": "T_M6",
     "text": "-16",
     "x": 34.15,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -733,7 +753,7 @@
     "id": "T_M7",
     "text": "-12",
     "x": 37.8,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -741,7 +761,7 @@
     "id": "T_M8",
     "text": "-9",
     "x": 41.45,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -749,7 +769,7 @@
     "id": "T_M9",
     "text": "-6",
     "x": 45.1,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -757,7 +777,7 @@
     "id": "T_M10",
     "text": "-3",
     "x": 48.75,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -765,7 +785,7 @@
     "id": "T_M11",
     "text": "0",
     "x": 52.4,
-    "y_center": 3.4,
+    "y_center": 4.7,
     "height": 1.0,
     "anchor": "center"
    },
@@ -773,8 +793,8 @@
     "id": "T_M12",
     "text": "SAT",
     "x": 56.05,
-    "y_center": 3.4,
-    "height": 1.2,
+    "y_center": 4.7,
+    "height": 1.0,
     "anchor": "center"
    },
    {
@@ -866,21 +886,18 @@
     "anchor": "left"
    }
   ],
-  "note": "proposta de D3 (o protótipo usa letras de 0.7 mm, abaixo do minimo de silk da JLCPCB); a eletronica ajusta com o KiCad e re-roda a conferencia"
+  "rules": "sem texto sobre pad, sem texto sobre texto, sem frase de saturação; só SAT sob M12"
  },
  "heights": {
-  "board_top_z": 1.2,
-  "meter_led": 0.6,
-  "meter_sat": 0.7,
-  "gain_led": 0.5,
+  "board_top_z": 1.0,
+  "led": 0.6,
   "button": 1.6,
   "mic": 1.0,
-  "foam_above_board": 3.0,
-  "max_z_total": 4.2,
-  "plug_z_range": [
-   -1.03,
-   2.23
+  "sleeve_total": 6.5,
+  "plug_shell_z": [
+   -0.7,
+   1.7
   ]
  },
- "status": "provisorio nas pecas (footprints reais vem da E1/E3); definitivo nas posicoes de LEDs, botoes e microfones (as do protótipo aprovado)"
+ "status": "plugue, furos oblongos, corpo e massa SUPOSTOS pelo E1b/design; a eletrônica confirma e troca os pads estimados pelos footprints"
 }

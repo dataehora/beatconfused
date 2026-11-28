@@ -1,5 +1,7 @@
 # Liebling (Batschauer), FIT_CHECK, R3MIC, versão A (D1, D3 preliminar, nota de D2)
 
+> **Atenção: a seção "D1b" no fim deste arquivo (placa de 1,0 mm, plugue GCT, SPEC §10 itens 13 a 16) vale sobre as seções 0 a 9 abaixo.**
+
 Agente: `mic-design`. Revisão atendida: **R3MIC** (só a A; B e C congeladas). Data: 28 nov 2026. Nada foi comprado, medido em peça real nem
 conferido em celular: tudo abaixo é conta de projeto, com as premissas marcadas **ASSUMIDO** (a Fase 2 as troca por medição).
 Arquivos: `minimic/design/pcb_envelope.json` (contrato), `gerar_envelope.py`, `estudo_alavanca.py` / `estudo_alavanca.json`, figuras em `minimic/design/img/`.
@@ -244,3 +246,138 @@ Tudo aqui é conta; **nenhuma peça real foi medida** (Fase 1).
 5. **Serigrafia:** manter `LEVEL dBFS`, `GAIN dB` e `BATSCHAUER`, que a SPEC §5 não lista (a lista diz "número, +, −, L, R, SAT")?
 6. Para a **eletrônica (mic-eletronica)**: a porta do IM72D128 é superior ou inferior (muda a face da espuma e o furo acústico)? O furo Ø1,8 do protótipo é só do protótipo.
 7. As larguras de celular acima são de memória: o J quer que a Fase 2 meça 3 celulares reais (um estreito, um largo e um com capinha comum) antes de fixar plugue e espessura?
+
+---
+
+# D1b, decisões do J (SPEC §10 itens 13 a 16): placa de 1,0 mm, plugue GCT USB4155-03-C
+
+Revisão: **R3MIC**, versão A, com as decisões 13 a 16 (RP2350A, 1,0 mm, brilho médio, SAT em 0805, luvas, colar). **Esta seção vale sobre as anteriores** (§0 a §9 acima, do D1 de 1,2/1,6 mm, ficam como histórico: o entalhe, os 6,65 mm de plugue e a folga de 0 a 0,55 mm deixam de valer).
+Arquivos novos: `design/estudo_alavanca_v2.py` e `.json`, `design/gerar_envelope_v2.py`, `design/pcb_envelope.json` (**versão 2**; a v1 está em `design/pcb_envelope_v1.json`), figuras `design/img/envelope_v2.svg`, `alavanca_v2.png`, `flexao_v2.png`, `mapa_tensao_v2.png`, `luva_colar_v2.png`, `serigrafia_conferencia_v2.svg`.
+
+## D1b.1 O que foi suposto (a eletrônica confirma; tudo é parâmetro nos scripts e no JSON)
+
+| suposição | valor | origem |
+|---|---|---|
+| saliência do plugue além da borda | **12,5 mm** | E1b (conta do desenho rev. A1) |
+| zona de pads e abas | x 31,3 a 40,7, y 0 a 3,0 | E1b |
+| dois furos oblongos | 1,0 x 1,8 mm, **7,4 mm centro a centro, y = 2,1** | E1b dá 1,7 a 2,5 da borda: o centro é **suposto** |
+| casca | 8,25 x 2,40, **centrada na espessura (z = 0,5)** | suposto |
+| corpo + aba sobre a placa | 2,5 + 1,0 = **3,5 mm** (keepout y 0 a 3,5, x 30,5 a 41,5) | suposto |
+| massa do plugue | **1,4 g** (1,0 a 1,8) | suposto |
+| capacidade de cada aba soldada | **25 N** (a ficha do GCT não dá retenção) | suposto |
+| 24 terminais SMD (0,5 mm de passo, uma face) | **não contam** na resistência | conservador |
+| profundidade do receptáculo | 6,5 mm (6,1 a 6,9) | suposto (igual ao D1) |
+| furo acústico do IM72D128VV01 | Ø0,8, porta por baixo, **no centro do encapsulamento** | ficha lida pelo E1b; posição suposta |
+
+## D1b.2 Alavanca (placa 1,0 mm, plugue de 12,5 mm, placa a ~6 mm do celular)
+
+**Massa:** FR-4 2,91 g + cobre 0,49 + 27 LEDs 0,41 + botões 0,20 + RP2350A, flash, LDO, ULN2003A e 2 microfones 0,33 + ~75 passivos 0,23 + cristal 0,05 + máscara/ENIG/solda 0,15 + 2 luvas 0,12 = **placa 4,9 g**; com o plugue (1,4 g) **6,3 g** (pior caso nas contas: 8 g). O colar de silicone pesa 0,1 g e fica no plugue.
+**Centro de massa:** a 11 mm da borda da placa (placa simétrica em y), ou seja **17 mm da boca da porta** do celular (6 mm de folga + 11); o conjunto placa+plugue, a ~13 mm da boca.
+**O que a saliência longa muda e o que não muda:** o momento na junção plugue-placa é `F x braço até a seção da junção` (equilíbrio da seção): **não depende de quanto plugue há nem do apoio no celular**; o braço até a borda livre continua ~20 mm. O que cresce é o momento **na boca da porta** (+6 mm de braço): 52 N.mm com 2 N e 130 N.mm com 5 N na borda livre, o que dá 12 e 31 MPa na casca (Z = 4,23 mm3, escoamento ~200 MPa): **a casca não é o problema**. A massa do plugue (1,4 g a 6 mm) quase não pesa: 0,008 N.
+
+| caso | F | momento na junção (N.mm) | na boca (N.mm) | força em cada uma das 2 abas | margem (25 N) |
+|---|---|---|---|---|---|
+| peso 1 g, celular deitado | 0,08 N | 0,9 | 1,3 | 0,4 N | 70 |
+| balanço do pau de selfie, 10 g | 0,79 N | 8,6 | 13,3 | 3,6 N | 7,0 |
+| **empurrão 2 N na borda livre (projeto)** | 2 N | 39,8 | 51,8 | **16,6 N** | **1,5** |
+| empurrão 5 N na borda livre (sobrevivência) | 5 N | 99,5 | 129,5 | 41,5 N | 0,60 |
+| empurrão 2 N na ponta (torque, abas a 7,4 mm) | 2 N | 68 | n/a | 9,2 N | 2,7 |
+| empurrão 5 N na ponta | 5 N | 170 | n/a | 23,0 N | 1,09 |
+
+Com **só 2 abas** (no D1 eram 4 pernas) a junção aguenta, com a capacidade suposta de 25 N por aba, **3,0 N na borda livre e 5,4 N na ponta**: a carga de projeto (2 N) passa com margem 1,5; a de sobrevivência de 5 N na borda **não passa** (0,6). Sem cola e sem epóxi não há reforço de junção: a margem é a da solda das abas, que precisa ser **medida na Fase 2** (teste de empurrão no protótipo). Peso e balanço (até 10 g) passam folgados.
+
+**Balanço livre no receptáculo:** folga de 0,16 mm em 5,5 mm de inserção = 1,67 graus; com a placa a 6 mm dá **0,49 mm no microfone e 0,81 mm na borda livre** (no D1: 0,33 e 0,65): a saliência longa **piora** o balanço em ~50 %.
+
+**Efeito do colar de silicone** (arruela de 0,5 mm de espessura e 1,5 mm de largura, interior 8,25 x 2,40, a 6,3 mm da ponta, silicone 40 Shore A suposto, E = 2 MPa):
+- rigidez angular 552 N.mm/rad: ao fechar a folga de 1,67 graus devolve **16 N.mm**, o equivalente a um empurrão de **0,6 N na borda livre**. **Amortece o balanço, não o elimina**, e **não reduz** o momento na junção (equilíbrio da seção).
+- **Risco:** rigidez axial 164 N/mm. Uma compressão de 0,05 mm já empurra o plugue para fora com 8 N (a retenção do USB-C é ~8 N ou mais, de memória) e 0,2 mm daria 33 N. A tolerância (profundidade 6,1 a 6,9; saliência ± 0,2) é maior que isso: **o colar tem de ser solto (desliza na casca por atrito), sem pré-carga**: ao plugar, a boca da porta o empurra até onde parar. Fixo em 6,3 mm da ponta ele limitaria a inserção a 6,3 − tc (capinha de 1,5 mm daria 4,8 mm, abaixo de 5,0).
+
+**Capinha** (inserção = mín(6,5; 12,5 − tc); folga placa-capinha = 12,5 − 6,5 − tc):
+
+| capinha na borda da porta | inserção | placa à superfície da capinha |
+|---|---|---|
+| nu | 6,5 | 6,0 (faixa 5,4 a 6,6 pelas tolerâncias) |
+| 1,0 / 1,5 / 2,0 | 6,5 | 5,0 / 4,5 / 4,0 |
+| 3,0 / 4,0 | 6,5 | 3,0 / 2,0 |
+| 6,0 | 6,5 | 0 (a placa encosta) |
+
+Com o plugue de 12,5 mm **a capinha deixa de ser problema**: tolera ~5,5 mm de espessura com 0,5 mm de folga (7,5 mm pela inserção de 5,0). O que sobra é a **abertura da capinha**: 8,5 x 3,5 mm para a casca e, para o colar não ficar preso do lado de fora, 11,5 x 5,7 mm (capinha de abertura justa segura o colar fora da porta: aceitável, é só um amortecedor). Largura de 72 mm contra 70 a 77 mm: **sem mudança** (§4).
+
+![alavanca v2](design/img/alavanca_v2.png)
+
+## D1b.3 Flexão da PCB de 1,0 mm: a conta do E1b está certa, e o critério pede dois níveis
+
+**Confirmado:** a mesma grelha de vigas do D1 (malha 0,5 mm, E = 17 GPa, razão 0,91 contra viga em balanço), agora com a placa de 1,0 mm **sem entalhe e engastada na zona de pads do GCT (9,4 x 3,0 mm)**, dá com 2 N na ponta **0,89 mm e 161 MPa** (deformação 0,95 %), no canto da zona de pads (x = 40,8; y = 3,0): é o 161 MPa do E1b (112 x (1,2/1,0)²). Os outros casos, 1,0 mm:
+
+| carga | deflexão | tensão nominal | deformação |
+|---|---|---|---|
+| peso 1 g | 0,007 mm | 1 MPa | 0,01 % |
+| 10 g | 0,069 mm | 14 MPa | 0,09 % |
+| 2 N na borda livre (x = 36) | 0,13 mm | 52 MPa | 0,31 % |
+| 5 N na borda livre | 0,32 mm | 131 MPa | 0,77 % |
+| **2 N na ponta (x = 70)** | **0,89 mm** | **161 MPa** | **0,95 %** |
+| 5 N na ponta | 2,23 mm | 402 MPa | 2,36 % |
+
+Para comparar, no mesmo engaste: 1,2 mm dá 112 MPa e 1,6 mm dá 63 MPa com 2 N na ponta (a decisão 14, porém, é 1,0 mm).
+
+### 100 MPa é o critério certo?
+Não como critério único. O 100 MPa do D1 foi a **resistência à flexão do FR-4 (345 a 415 MPa, catálogo) dividida por ~3,5** (cobre, fadiga, concentração de tensão), pensado para carga **repetida**. Separando:
+- **Carga repetida** (manuseio, balanço de 10 g): 14 MPa. O FR-4 aguenta mais de 10^7 ciclos a ~40 % da resistência (~140 MPa): **vida infinita com folga enorme**.
+- **Carga ocasional** (empurrão de 2 N na ponta, rara): vale a **resistência estática com coeficiente de segurança 2 e fator de concentração Kt ≈ 1,5** (a grelha de 0,5 mm já suaviza parte do canto): `σ_nominal x 1,5 ≤ 345/2 = 172`, ou seja **σ_nominal ≤ ~115 MPa**. A placa lisa de 1,0 mm (161) **não passa**; com cobre e pads (94 a 106) passa.
+- **Deformação (o que racha cobre e juntas):** 0,95 % (lisa) contra 0,55 % (cobre + pads). O cobre de 35 um escoa a ~0,2 %: um evento não rompe nada, mas **nenhum capacitor cerâmico, cristal, trilha fina ou solda de peça deve ficar nessa região** (limite usual de capacitor cerâmico: 0,05 a 0,1 %).
+- **Sobrevivência de 5 N na ponta:** 402 MPa (lisa) e 234 (melhor mitigação), ambos acima de 345/1,5 = 230: **a placa pode trincar no canto da zona de pads** com um empurrão de ~2,9 N na ponta (lisa) ou ~4,9 N (melhor mitigação). **Os 5 N não são garantidos em 1,0 mm, qualquer que seja a mitigação** sem mudar a espessura. Proponho trocar o requisito de sobrevivência por "não trinca com 3 N na ponta" (pergunta 1).
+
+### Mitigações sem cola e sem mudar a espessura (mesma grelha; deformação máxima no engaste)
+
+| cenário | 2 N na ponta: deflexão / tensão / deformação | 5 N na ponta: tensão | passa 115 MPa? |
+|---|---|---|---|
+| A) base: placa lisa | 0,89 mm / 161 MPa / 0,95 % | 402 | não |
+| B) cobre sólido nas 2 faces na zona de flexão (x 22 a 50, y 0 a 12) | 0,69 / 106 / 0,62 % | 266 | **sim** |
+| C) cobre sólido nas 2 faces **em toda a placa** (GND nas duas camadas) | 0,56 / 100 / 0,59 % | 251 | sim |
+| D) pads/anéis maiores do plugue: ancoragem de 11 x 3,5 mm | 0,80 / 150 / 0,88 % | 374 | não |
+| E) B + D | 0,62 / 99 / 0,58 % | 248 | sim |
+| **F) C + D** | **0,50 / 94 / 0,55 %** | 234 | **sim** |
+
+Premissa do cobre: o fator de rigidez (EI com cobre sólido nas duas faces ÷ EI típico de placa com ~35 % de cobre) é **1,6** (conta: núcleo de 0,93 mm de FR-4 mais duas folhas de 35 um a 0,48 mm do centro, E = 110 GPa); estimativa a confirmar medindo uma placa de teste.
+
+- **Recomendo F (C + D):** **GND sólido nas duas faces em toda a placa que o roteamento deixar** e **anel de cobre de ≥ 1,5 mm em volta dos dois furos oblongos** (até y = 3,5), cantos dos pads com raio ≥ 0,3. O B sozinho já passa (106 MPa); C/F é o caminho mais barato (sem peça, sem espaço) e deixa 94 MPa.
+- **Largura da ligação:** o engaste de 9,4 mm é o que o plugue dá; **não há "ligação" a alargar**, só os pads (D). Ganho pequeno (161 para 150).
+- **Furos de alívio:** **não recomendo**: o canto crítico é de flexão pura de seção cheia; um furo tira material e piora. Quanto a **vias e furos** que estejam na faixa y = 3 a 6, devem **sair dela** (sem stitching ali).
+- **Posição das peças pesadas:** não muda a tensão do empurrão, mas muda o centro de massa e o balanço: RP2350A, flash, ULN2003A, regulador, botões e capacitores grandes **perto da borda do plugue (y < 12) e no meio (x 20 a 52)**.
+- **Nada de capacitor cerâmico, cristal ou fusível** na zona crítica (x 28 a 44, y 2,5 a 8) nem em linha com ela até a ponta.
+
+![flexão](design/img/flexao_v2.png)
+![mapa](design/img/mapa_tensao_v2.png)
+
+## D1b.4 Luva de espuma e colar (sem cola)
+
+**Luva** (espuma de PU de célula aberta, uma em cada ponta, por atrito): bloco **15 x 24 x 6,5 mm** (13,0 de fenda + 2,0 de parede de fundo; 24 de largura = 22 mm da placa + 1 mm de parede de cada lado); **fenda de 0,8 mm** para a placa de 1,0 mm (20 % de compressão); **3,0 mm de espuma sobre o furo**, na face de baixo; na face de cima, **rebaixo de 4,6 x 3,6 x 1,3 mm** para o microfone (1,0 mm), com parede de 2,5 mm. **Retenção suposta ~1,4 N** (pressão da espuma 10 kPa a 20 %, duas faces, atrito 0,5, 50 % da área): **baixa; a medir** na Fase 2 (se não prender, aumentar a compressão para 30 % ou o comprimento da fenda).
+**Zonas (no JSON):** nada de LED, botão ou peça alta em x < 13,3 e x > 58,7 (fenda 13,0 + 0,3 de tolerância).
+**Folgas medidas sobre o contrato:** luva a **0,6 mm do pad do botão** (estimado 4,2 x 3,4; 1,0 mm do corpo de 3,4 x 2,6), a **1,12 mm do pad do LED M1** e **1,18 mm do pad de M12 (SAT)**; ao texto mais próximo: `LEVEL dBFS` a 1,0 mm, marca a 1,2 mm, "SAT" a 1,3 mm. **O botão é o ponto apertado:** se a luva passar 0,3 mm da tolerância, toca no pad.
+A luva cobre a ponta inteira e o chanfro de 3 mm; a serigrafia **L e R fica coberta** (pergunta 4).
+
+![luva](design/img/luva_colar_v2.png)
+
+## D1b.5 `pcb_envelope.json`, versão 2
+
+Mesmo quadro (origem no canto superior esquerdo, y para baixo). **Mudanças:** `board.thickness` 1,0; `outline` sem entalhe (8 vértices); `plug` do GCT (saliência 12,5, 2 oblongos 1,0 x 1,8 em (32,3; 2,1) e (39,7; 2,1), zona de pads x 31,3 a 40,7 / y 0 a 3,0, `body_keepout` y 0 a 3,5, `assumptions`); `mics` com furo Ø0,8, porta e espuma por baixo; **SAT 0805** (M12 igual aos outros, passo 3,65: 0,7 mm de folga pad a pad; o S5 do D1 some); `foam_sleeves` com dimensões, zonas e folgas; `keepouts` (luvas, furos, plugue, **`FLEX_COPPER` x 22 a 50, y 0 a 12**: GND sólido nas duas faces, sem cerâmico nem cristal); `phone_interface` (6 mm, colar); `heavy_parts_advice`; `silkscreen` com todos os textos pedidos (altura 1,0 mm, traço 0,15, **sem frase de saturação**); `changes_since_v1`.
+**Serigrafia v2:** a conferência dá **0 conflitos** (texto sobre pad, sobre texto, sobre o corpo do plugue, sobre o contorno dourado, sobre o anel): números do medidor **em y = 4,7** (entre o corpo do plugue, até 3,5, e os pads dos LEDs, a 5,6), BATSCHAUER em y = 13,0 e a marca 1,0 mm acima do protótipo (como no D1). Pads estimados; a eletrônica refaz com os footprints (`gerar_envelope_v2.py`).
+
+![envelope](design/img/envelope_v2.svg)
+![serigrafia](design/img/serigrafia_conferencia_v2.svg)
+
+## D1b.6 Números que dependem da eletrônica
+
+1. **Geometria real do GCT:** saliência (12,5), centros e y dos oblongos (7,4 e 2,1), corpo (3,5), massa e **retenção das abas** (25 N supostos por aba: toda a D1b.2 escala com isso).
+2. **Pads reais** dos LEDs 0805, botões e microfone (hoje estimados) e a **posição do furo acústico** no encapsulamento do IM72D128VV01.
+3. **Cobre sólido** nas duas faces e anéis maiores nos oblongos (F): confirmar com o roteamento que cabe; o fator de rigidez de 1,6 é estimado.
+4. Se a Fase 2 medir retenção de aba abaixo de ~17 N, a carga de projeto de 2 N na borda livre deixa de passar (limite = 3,0 N x capacidade/25).
+
+## D1b.7 Perguntas para o design/gestão
+
+1. **Critério de flexão em dois níveis** (D1b.3): estático σ_nominal x 1,5 ≤ 172 MPa (~115 MPa) para a carga ocasional de 2 N na ponta, mais vida infinita para a repetida; e **o requisito de sobrevivência de 5 N na ponta relaxado para 3 N** (em 1,0 mm nenhuma mitigação sem mudar a espessura passa 5 N)? Ou a gestão prefere mudar a espessura (1,6 mm dá 63 MPa com 2 N e 157 MPa com 5 N na ponta)?
+2. **Cobre sólido nas duas faces** (mitigação F) vira regra do roteamento (`FLEX_COPPER` e GND em toda a placa), com vias de stitching fora da faixa y 3 a 6?
+3. **Colar de silicone solto** (sem pré-carga, desliza na casca) em vez de calço fixo: aceito? Pré-carga axial de 0,05 mm já ejeta o plugue com 8 N.
+4. **Serigrafia L e R** fica coberta pelas luvas (x < 13,3): imprimir L/R nas próprias luvas, ou deslocar os textos (a zona de botões e LEDs não tem espaço)?
+5. **Retenção da luva** (~1,4 N suposta) é baixa: aceitar, ou prender com um pino de 0,8 mm numa abertura da placa (a SPEC §10 fechou "sem cola"; furo não foi dito)?
+6. Com 12,5 mm de plugue a **capinha deixa de limitar** (até ~5,5 mm). Registrar na SPEC?

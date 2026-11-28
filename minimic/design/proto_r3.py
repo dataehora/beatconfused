@@ -20,6 +20,17 @@ GAIN_X = [21.5 + i * (29.0 / 14) for i in range(15)]  # 0 .. +42 dB em passos de
 MIC_X = (6.5, 65.5)
 MIC_Y = 11.0
 DX = DY = 0.0
+PLUG_OUT, PLUG_W, PLUG_T, GAP = 6.65, 8.94, 3.26, 0.8   # saliência, largura, espessura do plugue; folga placa-celular
+SLEEVE = False                                          # luva de espuma na ponta (R4) em vez do disco Ø10
+SAT_SMALL = False                                       # SAT em 0805 (R4) em vez de 1206
+
+
+def set_plug(out, w, t, gap, thickness=None, sleeve=True, sat_small=True):
+    """Versão R4: plugue GCT (12,5 mm de saliência), placa de 1,0 mm, luva de espuma, SAT 0805."""
+    global PLUG_OUT, PLUG_W, PLUG_T, GAP, T, SLEEVE, SAT_SMALL
+    PLUG_OUT, PLUG_W, PLUG_T, GAP, SLEEVE, SAT_SMALL = out, w, t, gap, sleeve, sat_small
+    if thickness:
+        T = thickness
 
 
 def set_size(w, d, mic_margin):
@@ -48,8 +59,10 @@ def plan(state="ok", gain=6, foam=True, plug=True, callouts=False, dims=False, o
     tr = '<g transform="translate(%s %s)">' % (DX, DY)
     if plug:
         o.append(tr)
-        o.append('<rect x="31.53" y="-6.65" width="8.94" height="9.15" rx="1.3" fill="#c3c7ce" stroke="#6b7078" stroke-width=".18"/>')
-        o.append('<rect x="32.6" y="-5.6" width="6.8" height="7" rx=".9" fill="none" stroke="#8c919a" stroke-width=".15"/>')
+        o.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.3" fill="#c3c7ce" stroke="#6b7078" stroke-width=".18"/>' % (
+            36 - PLUG_W / 2, -PLUG_OUT, PLUG_W, PLUG_OUT + 2.5))
+        o.append('<rect x="%s" y="%s" width="%s" height="%s" rx=".9" fill="none" stroke="#8c919a" stroke-width=".15"/>' % (
+            36 - PLUG_W / 2 + 1.0, -PLUG_OUT + 1.0, PLUG_W - 2.0, PLUG_OUT - 1.0))
         o.append('</g>')
     o.append('<polygon points="%s" fill="#17171c" stroke="#3a3a44" stroke-width=".15"/>' % outline_pts())
     o.append('<path d="%s" fill="none" stroke="%s" stroke-width=".22"/>' % (gold_line(), GOLD))
@@ -71,7 +84,7 @@ def plan(state="ok", gain=6, foam=True, plug=True, callouts=False, dims=False, o
             on = state == "sat"
             blink = on
             lab = "SAT"
-            w, h = 3.0, 1.6
+            w, h = (2.0, 1.2) if SAT_SMALL else (3.0, 1.6)
         if on:
             o.append('<circle cx="%.2f" cy="%s" r="%s" fill="%s" opacity=".30"/>' % (x, FB_Y, 2.6 if i == 11 else 1.9, col))
         o.append('<rect x="%.2f" y="%.2f" width="%s" height="%s" rx=".2" fill="%s" opacity="%s" %s/>' % (
@@ -128,8 +141,12 @@ def plan(state="ok", gain=6, foam=True, plug=True, callouts=False, dims=False, o
         o.append('<circle cx="%s" cy="%s" r="2.4" fill="none" stroke="%s" stroke-width=".3"/>' % (mx, MIC_Y, GOLD))
         o.append('<rect x="%s" y="%s" width="4" height="3" rx=".3" fill="#cfd2d8" stroke="#6b7078" stroke-width=".12"/>' % (mx - 2, MIC_Y - 1.5))
         o.append('<circle cx="%s" cy="%s" r=".9" fill="#050506" stroke="#fff" stroke-width=".1"/>' % (mx, MIC_Y))
-        if foam:
+        if foam and SLEEVE:  # luva de espuma de PU que abraça a ponta da placa (sem cola)
+            x0 = 0 if mx < W / 2 else W - 12.6
+            o.append('<rect x="%s" y="0" width="12.6" height="%s" rx="2" fill="#46464c" opacity=".78" stroke="#cfcfd6" stroke-width=".15" stroke-dasharray=".7 .5"/>' % (x0, D))
+        elif foam:
             o.append('<circle cx="%s" cy="%s" r="5" fill="#46464c" opacity=".8" stroke="#cfcfd6" stroke-width=".15" stroke-dasharray=".7 .5"/>' % (mx, MIC_Y))
+        if foam:
             for k in range(12):
                 a = k * 2.1
                 o.append('<circle cx="%.2f" cy="%.2f" r=".26" fill="#2a2a2e"/>' % (mx + 3.3 * math.cos(a) * (0.4 + (k % 3) * .3), MIC_Y + 3.3 * math.sin(a) * (0.45 + (k % 4) * .2)))
@@ -179,7 +196,7 @@ def components(state="ok", gain=6, mic="mems"):
             db, col = LEVELS[i]
             on, w, h, hh = db <= lit_to, 2.0, 1.2, .6
         else:
-            col, on, w, h, hh = B, state == "sat", 3.0, 1.6, .7
+            col, on, w, h, hh = B, state == "sat", (2.0 if SAT_SMALL else 3.0), (1.2 if SAT_SMALL else 1.6), .7
         items.append((x - w / 2, x + w / 2, FB_Y - h / 2, FB_Y + h / 2, hh, col if on else "#3b3b44", "#202026", col if on else "#2a2a30"))
     for i in range(15):
         x = GAIN_X[i]
@@ -207,7 +224,7 @@ def iso_flat(state="ok", mic="mems"):
     iso = Iso3(7.6)
     wd = lambda u, v, w=0: (u, v, w)
     # plugue (atrás da placa, saindo do lado y = 0)
-    iso.box(31.53 + DX, 40.47 + DX, -6.65 + DY, 2.5 + DY, T / 2 - 1.63, T / 2 + 1.63, "#c8ccd3", "#9ea3ab", "#b2b6be")
+    iso.box(36 - PLUG_W / 2 + DX, 36 + PLUG_W / 2 + DX, -PLUG_OUT + DY, 2.5 + DY, T / 2 - PLUG_T / 2, T / 2 + PLUG_T / 2, "#c8ccd3", "#9ea3ab", "#b2b6be")
     for k in range(6):
         iso.plan_on(lambda u, v, z=T * k / 6: (u, v, z), only_outline="#0d0d10")
     iso.plan_on(lambda u, v: (u, v, T), foam=False, plug=False, state=state, mic=mic)
@@ -215,6 +232,10 @@ def iso_flat(state="ok", mic="mems"):
     for u0, u1, v0, v1, h, top, side, front in items:
         iso.box(u0, u1, v0, v1, T, T + h, top, side, front, stroke="#111", sw=.2)
     for mx in MIC_X:
+        if SLEEVE and mic == "mems":
+            u0 = 0 if mx < W / 2 else W - 12.6
+            iso.box(u0, u0 + 12.6, 0, D, -0.9, T + 3.0, "#55555c", "#3a3a40", "#46464c", stroke="#111", sw=.3)
+            continue
         for r, h0, h1, top, side in mic_stack(mic):
             iso.cyl(mx, MIC_Y, T + h0, T + h1, r, top, side)
     return iso.svg()
@@ -223,11 +244,13 @@ def iso_flat(state="ok", mic="mems"):
 def iso_use(state="ok", mic="mems"):
     iso = Iso3(5.6)
     PH_W, PH_T, PH_H = 72.0, 8.5, 22.0
-    xc, y_mid, gap = 36.0, 4.25, 0.8
+    xc, y_mid, gap = 36.0, 4.25, GAP
     iso.box(0, PH_W, 0, PH_T, 0, PH_H, "#34373e", "url(#fade2)", "url(#fade)", stroke="#0b0b0d", sw=.5)
     P = iso.P
     iso.poly([P(3, PH_T, 3), P(PH_W - 3, PH_T, 3), P(PH_W - 3, PH_T, PH_H), P(3, PH_T, PH_H)], "url(#fade)", "#2a2d33", .4, .9)
-    iso.box(xc - 4.47, xc + 4.47, y_mid - 1.63, y_mid + 1.63, -gap, 0, "#c8ccd3", "#9ea3ab", "#b2b6be", stroke="#222", sw=.3)
+    iso.box(xc - PLUG_W / 2, xc + PLUG_W / 2, y_mid - PLUG_T / 2, y_mid + PLUG_T / 2, -gap, 0, "#c8ccd3", "#9ea3ab", "#b2b6be", stroke="#222", sw=.3)
+    if gap > 2:  # colar de silicone de 0,5 mm na boca da porta, em volta da casca do plugue
+        iso.box(xc - PLUG_W / 2 - .5, xc + PLUG_W / 2 + .5, y_mid - PLUG_T / 2 - .5, y_mid + PLUG_T / 2 + .5, -1.2, 0.2, "#6a6a72", "#4a4a52", "#55555d", stroke="#222", sw=.3)
     y0 = y_mid - T / 2
     ytop = y_mid + T / 2
     X0 = xc - W / 2
@@ -249,6 +272,10 @@ def iso_use(state="ok", mic="mems"):
     for u0, u1, v0, v1, h, top, side, front in sorted(components(state, mic=mic), key=lambda c: c[0] + c[1]):
         pbox(u0, u1, v0, v1, h, front, side, front)
     for mx in MIC_X:
+        if SLEEVE and mic == "mems":
+            u0 = 0 if mx < W / 2 else W - 12.6
+            pbox(u0, u0 + 12.6, 0, D, 3.0, "#55555c", "#3a3a40", "#46464c")
+            continue
         cx, cz = X0 + mx, -gap - MIC_Y
         n = 24
         for r, h0, h1, top, side in mic_stack(mic):

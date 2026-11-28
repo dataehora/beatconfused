@@ -1,7 +1,7 @@
 # Liebling (Batschauer) — Eletrônica, E1 (peças) e E2 (custo e energia)
 
 **Atende:** SPEC **R3MIC** (versão A: 2 × IM72D128 PDM + RP2040), blocos R3MIC §7 (ajustes às tarefas) e §12 da R2MIC.
-**Data das consultas:** 28 nov 2026. **Nada foi comprado nem encomendado** (Fase 1). **A seção E1b (plugue, VV01, calço, LEDs iguais, RP2350A; SPEC §10) está no fim deste arquivo e corrige dois pontos deste texto: o resistor do charlieplex e o clock de 153,6 MHz (o item 6 do resumo vale só até 133 MHz).**
+**Data das consultas:** 28 nov 2026. **Nada foi comprado nem encomendado** (Fase 1). **A seção E1c (RP2350A, GCT em 1,0 mm, LEDs médios, fornecimento; SPEC §10-13 a 16) está depois da E1b e prevalece sobre ela.** **A seção E1b (plugue, VV01, calço, LEDs iguais, RP2350A; SPEC §10) está no fim deste arquivo e corrige dois pontos deste texto: o resistor do charlieplex e o clock de 153,6 MHz (o item 6 do resumo vale só até 133 MHz).**
 **Autor:** agente `mic-eletronica`. Só escrevi em `minimic/pcb/`, `minimic/ELETRONICA.md` e `minimic/POWER.md`.
 
 **Convenção dos números:** **ficha** = datasheet do fabricante (citado); **loja** = biblioteca de peças da JLCPCB/LCSC no dia
@@ -532,3 +532,229 @@ Fontes E1b (todas em 28 nov 2026): desenhos JXTCONN MBB008 (LCSC), XUNPU TYPEC-9
 5. **SPEC §9 (corrente):** declarar **bMaxPower = 150 mA** (75) com o firmware limitando a corrente total de LED a **55 mA** (ver `POWER.md`, seção E1b)? Isso é decisão do J e do firmware, e depende de um teste com **iPhone** (a regra de corrente de acessório da Apple **não conferi**).
 6. **RP2350A (5.4):** aprovar a troca antes do E3. O firmware (F1b) fecha a conta de CPU; o design só precisa saber que o contorno e o tamanho do chip não mudam (QFN-60 7 × 7 contra QFN-56 7 × 7), mas entra **1 indutor 0806** perto do chip.
 7. **Exceções** (3.3): listar para o J decidir qual aceita (luva, colar, plugue em 1,6 mm, VV01, Economic).
+
+
+---
+
+# E1c — RP2350A, plugue GCT em 1,0 mm, LEDs de brilho médio, fornecimento
+
+**Atende:** SPEC **R3MIC**, §10 itens **13 a 16** (RP2350A a 153,6 MHz; placa de 1,0 mm com GCT USB4155-03-C montado pela JLCPCB em Standard; LEDs de brilho médio perto do limite de 150 mA declarados; lista de fornecimento). Complementa a E1b: onde esta seção discorda da E1b, **vale esta**.
+**Data das consultas:** 28 nov 2026. **Nada foi comprado, cotado em portal ou feito com login.** Escrevi só em `minimic/pcb/` (nada novo), `ELETRONICA.md`, `POWER.md` e `FORNECIMENTO.md`.
+Convenção: **ficha** = datasheet/desenho; **loja** = JLCPCB/LCSC/DigiKey no dia (e a ajuda de preços da JLCPCB); **conta** = cálculo meu; **estimativa** = sem ficha nem cotação.
+Lido agora: datasheet completo do RP2350 (build 2025-07-29, 90 mil linhas, cópia do LCSC), guia "Hardware design with RP2350", desenho GCT USB4155 rev. A1 (renderizado e medido), ajuda "PCB assembly price" da JLCPCB.
+
+## E1c — Resumo
+
+| # | Achado | Efeito |
+|---|---|---|
+| 1 | **O RP2350A faz a corrente cair:** o regulador chaveado interno entrega o núcleo a 1,1 V; a ficha mede **38,7 mW totais (CoreMark, um núcleo, 150 MHz)** e 52,7 mW com USB ativo, ou **11,7 a 16 mA a 3,3 V** (ficha, tabela 1446). O RP2040 gastava 43 mA só no núcleo e nos pads (linear) | Sem LEDs, o pior caso cai de 62 mA (RP2040) para **≈ 44 mA** (conta, os dois núcleos, flash 18 mA de ficha) |
+| 2 | **GCT USB4155: o plugue sai exatamente 12,50 ± 0,20 mm além da borda da placa** (confirmado na cota e no contorno tracejado do desenho); a casca tem **8,25 × 2,40**; a placa **não leva entalhe** (o plugue fica sobre a borda reta). Placa de 1,0 mm cabe (faixa 0,8-1,0) mas **no limite superior**; a tolerância de espessura da JLCPCB pode estourar | números finais em 2.3 |
+| 3 | JLCPCB, página da peça (loja): **Standard, "gabarito necessário", dificuldade alta, 165 em estoque**. A ajuda diz que o gabarito custa **US$ 8,21 cada, 2 gabaritos = US$ 16,42 para 1 a 29 placas** (loja); não há taxa separada de "dificuldade" | Standard custa: preparação **25,56** + estêncil **8,21** + alimentador **1,53 por tipo de peça, Basic e Extended** (29 tipos = **44,4**) + raio-X **por QFN/LGA** (3 por placa) |
+| 4 | **Brilho médio (≈ 50 mcd no medidor, ≈ 25 mcd nos brancos): 44 mA no pior caso de LED** (conta), 35 mA nominal; **pior caso empilhado ≈ 92 mA**, **sobram ≈ 58 mA contra 150 mA**. Mesmo o brilho forte (100 mcd) fecha em ≈ 125 mA. **O limite de LED de 55 mA do firmware não é mais necessário** | seção 3 e `POWER.md` |
+| 5 | Com o RP2350A, **o orçamento de 150 mA aguentaria ≈ 130 mcd por LED** do medidor; o J escolheu médio | o J pode subir o brilho sem mexer no USB |
+| 6 | Resistores todos **Basic** (470, 330, 2,2 k, 4,7 k): 390 Ω, 430 Ω e 2,7 kΩ são Extended (loja) | 0 tipos Extended novos nos resistores |
+| 7 | **E9 só afeta o stepping A2** (ficha, apêndice de erratas); **A3 corrige em hardware** e o **A4 é a versão de produção** (ficha, tabela 7). A marcação do chip traz o stepping ("A2", "A3" ou "A4") | plano de 4 camadas em 1.4; o hardware e o firmware já ficam seguros mesmo em A2 |
+| 8 | **Custo por placa (conta; estimativa nas taxas):** ≈ **US$ 24 (10 un.), ≈ 12 (100 un.), ≈ 9 (500 un.)**, com Standard, GCT, VV01 consignado a 100 un.: **o alvo de ≤ US$ 10 a 100 un. não fecha** (dominam o raio-X, o plugue GCT e a consignação do VV01) | seção 5 |
+
+---
+
+## 1. BOM com o RP2350A (153,6 MHz) e plano de GPIO
+
+### 1.1 Peças novas ou trocadas (códigos JLCPCB; estoque e preço = loja, 28 nov)
+
+| Ref | Peça | LCSC | Pacote | Classe | Estoque | US$ 10 / 100 un. | Notas |
+|---|---|---|---|---|---|---|---|
+| U1 | **RP2350A** | **C42411118** | QFN-60-EP 7 × 7, passo 0,4 | Extended | **5 652** | 1,2369 / 1,1663 | MSL 1 (ficha 14.7); stepping a confirmar (1.4) |
+| U2 | W25Q16JVSNIQ (flash, igual à E1) | C2456211 | SOIC-8 150 mil | Extended | 20 354 | 0,9695 / 0,7234 | o guia RP2350 lista W25Q16JV como flash suportada (§3.3) |
+| Y1 | **ABM8-272-T3** 12 MHz, ESR ≤ 50 Ω, CL 10 pF | **C20625731** | 3225-4P | Extended | 6 134 | 0,327 (a 50) | troca do YXC C9002 (ESR 80 Ω, fora da recomendação) |
+| C(Y) | 15 pF NP0 × 2 (cristal) | C1548 | 0402 | Basic | 1 268 028 | 0,0019 | guia: 2 × 15 pF |
+| R(Y) | **1 kΩ série no XOUT** | C11702 | 0402 | Basic | 24,9 M | 0,0011 | guia |
+| L1 | **Abracon AOTA-B201610S3R3-101-T** 3,3 µH, com ponto de polaridade | **C42411119** | 0806 | Extended | 4 727 | 0,2481 (a 50) / 0,1849 (a 500) | **o indutor é obrigatório e polarizado** (guia); ver 1.3 |
+| C6, C7, C9 | **4,7 µF** × 3 (VREG_VIN, saída do regulador, VREG_AVDD) | C23733 | 0402 | Basic | 4,99 M | 0,0075 | guia |
+| R3 | **33 Ω** (filtro RC do VREG_AVDD, com C9) | C25105 | 0402 | Basic | 3,7 M | 0,0008 | guia |
+| C(dec) | 100 nF × 12 (6 IOVDD, 3 DVDD, ADC_AVDD, USB_OTP_VDD, QSPI_IOVDD) | C1525 | 0402 | Basic | 27,8 M | 0,0007 | **estimativa de contagem**: um por pino de alimentação da ficha; **conferir contra o esquema do guia (Apêndice A) na E3** |
+| R(USB) | 27 Ω × 2 (D+ e D−) | C25100 | 0402 | **Extended** | 558 650 | 0,0012 | ficha do guia (27 Ω "para atender à impedância USB"); 22 Ω Basic (C25092) **não é o valor da ficha** |
+| SW(BOOT) | pad de teste em QSPI_SS + **1 kΩ** | C11702 | 0402 | Basic | — | — | guia: 1 kΩ entre QSPI_SS e o botão de boot; **10 kΩ de pull-up no QSPI_SS é opcional com o W25Q16JV** (guia: "o flash já puxa para cima") |
+| TP | RUN, SWCLK, SWDIO, GND, 3V3, BOOT | — | pads | — | — | — | |
+
+O resto da BOM (LDO C5446, microfones C36405960, plugue, botões C318884, LEDs) está na tabela de 1.5. **Diferença de custo do RP2350A sobre o RP2040 (conta, a 10 / 100 un.): chip +0,235 / +0,308; L1 +0,28 / +0,22; 3 × 4,7 µF, R3, 15 pF ×2, 1 kΩ, cristal: +0,30 / +0,29 (já com o ABM8-272); 1 tipo Extended novo (L1) e 1 (ABM8-272): + 6,14 por pedido (Economic) ou +2 × 1,53 (Standard).**
+
+### 1.2 Pinagem QFN-60 (ficha, figura 2, pinagem confirmada)
+
+| Pino | Nome | Ligação neste projeto |
+|---|---|---|
+| 1, 11, 20, 30, 38, 45 | IOVDD | 3,3 V + 100 nF |
+| 6, 23, 39 | DVDD | 1,1 V (saída do regulador) + 100 nF |
+| 44 | ADC_AVDD | 3,3 V + 100 nF |
+| 46 | VREG_AVDD | 3,3 V pelo filtro 33 Ω + 4,7 µF |
+| 47 | VREG_PGND | GND de potência (ligar só no GND do chip, como o guia) |
+| 48 | VREG_LX | L1 3,3 µH (polaridade conforme o ponto) |
+| 49 | VREG_VIN | 3,3 V + 4,7 µF |
+| 50 | VREG_FB | saída do regulador (1,1 V) |
+| 51 / 52 | USB_DM / USB_DP | 27 Ω em cada linha |
+| 53 | USB_OTP_VDD | 3,3 V + 100 nF |
+| 54 | QSPI_IOVDD | 3,3 V + 100 nF |
+| 55 / 56 / 57 / 58 / 59 / 60 | QSPI_SD3 / SCLK / SD0 / SD2 / SD1 / SS | W25Q16JV |
+| 21 / 22 | XIN / XOUT | ABM8-272 + 2 × 15 pF; 1 kΩ série no XOUT |
+| 24 / 25 / 26 | SWCLK / SWDIO / RUN | pads de teste |
+| 2 a 5, 7 a 10, 12 a 15 | GPIO0-11 | **meter: 12 entradas dos ULN2003A (PWM)** |
+| 16 / 17 | GPIO12 / GPIO13 | **PDM CLK / DATA** |
+| 18 / 19 | GPIO14 / GPIO15 | livres (UART de depuração) |
+| 27, 28, 29, 31, 32 | GPIO16-20 | **charlieplex (5 pinos, sem PWM de hardware)** |
+| 33 / 34 | GPIO21 / GPIO22 | **botões − e +** (pull-up externo de 10 kΩ) |
+| 35, 36, 37, 40-43 | GPIO23, 24, 25, 26-29 | livres (26-29 também ADC) |
+
+**PWM sem par n e n + 16 no mesmo canal (ficha: GPIO n e n + 16 caem no mesmo canal de PWM; sem coincidência dentro dos 30 GPIOs do QFN-60):** o meter usa GPIO0-11 (fatias 0 a 5, canais A/B distintos); **nenhum dos pares GPIO16-27 deles (os "n + 16") usa PWM** (o charlieplex e os botões são estáticos ou por temporizador/PIO). Os 4 GPIOs livres em que o PWM não colide com o meter são 14, 15, 28, 29. **Total usado: 21 de 30** (12 meter + 2 PDM + 5 charlieplex + 2 botões).
+
+### 1.3 O que muda no esquema
+
+- **Regulador interno** do RP2350A: indutor L1, três 4,7 µF, R3 e o filtro do VREG_AVDD (seção 1.1); **layout de referência da Raspberry Pi** (o guia: a polaridade do indutor importa e "quem não usa o exemplo corre o risco").
+- **VCO a 12 MHz:** FBDIV de 63 a 133 (ficha, 8.1; VCO de 756 a 1596 MHz); **153,6 MHz = VCO 1536 MHz (FBDIV 128) ÷ 5 ÷ 2** (conta), ou VCO 768 (FBDIV 64) ÷ 5 ÷ 1. **O clock máximo "nominal" é 150 MHz (ficha)**, +2,4 % aceito pelo J. **3,072 MHz exatos = ÷ 50.**
+- **USB e erratum E12:** o guia exige que **clk_sys seja ≥ 10 % maior que clk_usb (48 MHz)** quando o USB está ativo: 153,6 MHz = 3,2 × (ok).
+- **PIO e DMA:** os errata **E5 e E8** (ambos até o A4) tratam de CHAIN_TO do DMA: o PDM usa DMA em anel; **não usar transferências de comprimento zero nem ABORT em canal encadeado** (para o firmware). O **E4** (acesso ao barramento trava se o núcleo 1 dorme com clock cortado): **não pôr o núcleo 1 em sono profundo**.
+
+### 1.4 Errata E9 e como confirmar o stepping
+
+**Ficha (apêndice de erratas):** E9 = corrente de fuga ≈ 120 µA em GPIO de entrada (buffer ligado, saída desligada) quando a tensão do pino fica entre VIL e VIH; **o pino "gruda" em ≈ 2,2 V**; **o pull-down interno não vence**, o **pull-up interno funciona**; **desligar o buffer de entrada elimina a fuga**; um pull-down externo de **≤ 8,2 kΩ** vence. **Afeta só o A2** (A3 corrige no hardware; A4 é a versão de produção; tabela 7). Outros errata do QFN-60: **E3 (GPIO_NSMASK) só no A2**, sem uso aqui.
+
+**Plano para este projeto (vale mesmo em A2):**
+1. **Charlieplex (GPIO16-20):** nos estados em alta impedância, **`gpio_set_input_enabled(pino, false)`** (pico-sdk): sem E9.
+2. **Botões (GPIO21, 22):** **pull-up externo de 10 kΩ** (o nível é 3,3 V ou 0 V, nunca intermediário); o pull-up interno também funciona (ficha). Sem E9.
+3. **PDM DATA (GPIO13):** conduzido pelos sensores; só alguns ns de alta impedância entre os dois sensores: fuga, não falha.
+4. **GPIOs livres:** configurar como **saída em nível baixo** ou com o **buffer de entrada desligado**; nunca flutuando como entrada.
+5. **Confirmar o stepping do estoque da JLCPCB (C42411118):** (a) a **marcação do chip diz "RP2350A0" + "A2", "A3" ou "A4"** (ficha 14.4); **pedir ao suporte da JLCPCB uma foto da marcação do lote** antes do pedido, ou conferir na primeira peça recebida; (b) **a primeira placa da Fase 2** lê o registrador CHIP_ID/REVISION por SWD (o firmware já faz por ser o primeiro teste); (c) o pior caso, A2, não bloqueia nada (itens 1 a 4).
+
+### 1.5 BOM completa por placa (quantidades; classe; estoque da JLCPCB)
+
+| Grupo | Peça (LCSC) | Qtd | Classe |
+|---|---|---|---|
+| MCU | RP2350A (C42411118) | 1 | Extended |
+| Flash | W25Q16JVSNIQ (C2456211) | 1 | Extended |
+| Cristal | ABM8-272-T3 (C20625731) | 1 | Extended |
+| Indutor | AOTA-B201610S3R3-101-T (C42411119) | 1 | Extended |
+| Microfones | IM72D128VV01XTMA1 (C36405960, **estoque 0**) | 2 | Extended (Global Sourcing) |
+| Plugue | GCT USB4155-03-C (C5183853, estoque 165) | 1 | Extended |
+| LED azul (SAT) | KT-0805B (C2293) | 1 | Extended |
+| 27 Ω USB | C25100 | 2 | Extended |
+| LDO | XC6206P332MR (C5446) | 1 | Basic |
+| ULN2003ADR | C7512 | 2 | Basic |
+| LEDs 0805 | vermelho NCD0805R1 (C84256) × 2, amarelo KT-0805Y (C2296) × 3, verde KT-0805G (C2297) × 6 | 11 | Basic |
+| LED branco 0603 | KT-0603W (C2290) | 15 | Basic |
+| Botões | TS-1187A (C318884) | 2 | Basic |
+| Resistores 0402 | 470 Ω (C25117) × 3 [2 vermelhos, 1 azul]; 330 Ω (C25104) × 8 [3 amarelos + 5 do charlieplex]; 2,2 kΩ (C25879) × 6 [verdes]; 4,7 kΩ (C25900) × 12 [série das entradas dos ULN]; 1 kΩ (C11702) × 3; 10 kΩ (C25744) × 3; 5,1 kΩ (C25905) × 1 [CC]; 22 Ω (C25092) × 1 [filtro dos mics]; 33 Ω (C25105) × 1 | 38 | Basic |
+| Capacitores | 100 nF (C1525) × 16; 1 µF (C52923) × 4; 15 pF (C1548) × 2; 4,7 µF 0402 (C23733) × 3; 10 µF 0603 (C19702) × 3 | 28 | Basic |
+| **Tipos** | **8 Extended + 21 Basic = 29** | | |
+
+---
+
+## 2. Plugue GCT USB4155-03-C com placa de 1,0 mm
+
+### 2.1 O que o desenho do fabricante diz (rev. A1, 12 abr 2021, lido e medido)
+
+- **Contorno:** casca de aço **8,25 ± 0,03 (largura) × 2,40 ± 0,03 (espessura)**; **comprimento da ponta ao degrau de trás: 12,50 ± 0,20 mm**; corpo traseiro **8,80 de largura**, 2,90 de altura (com os ganchos), **7,40 ± 0,20 entre as abas**; trecho sobre a placa **2,50 mm** + gancho de **1,00 mm** (cota "2,50" e "1,00" do corte). **Placa: 0,8 a 1,0 mm, tolerância de layout ± 0,05**.
+- **Layout recomendado** (todas as cotas a partir da **linha "PCB Edge"**, a borda reta da placa; positivo = para dentro da placa, negativo = para fora):
+  - **Fileira B** (B1-B12): pads de **0,30 de largura** (passo 0,50, 12 pads, vão de 5,50 de centro a centro), de **y = 0,20 a 1,00** (0,8 de comprimento).
+  - **Fileira A** (A1-A12): mesmos pads, de **y = 1,70 a 2,50**, deslocados de 0,25 em x em relação à B (cota "0,25").
+  - **Abas da carcaça (2):** pads oblongos de **1,0 de largura × 1,8 de comprimento**, **centrados em x = ± 3,70** (7,40 entre eles), de **y = 1,30 a 3,10** (centro a 2,30); furo oblongo (**≈ 0,50 de largura**, cota "2x 0,50") dentro. **A largura de 0,5 mm do furo pode ficar abaixo do mínimo de fresagem de furo oblongo da JLCPCB (não conferi o mínimo: ≥ 0,65 mm de memória)**: perguntar ao suporte ou ao DFM.
+  - **Contorno do componente (tracejado):** de **y = +1,07 a −12,55**; 8,8 de largura nos primeiros ≈ 5,9 mm e 8,25 no resto.
+- **Altura (corte A-A):** o eixo do plugue fica ≈ **0,15 mm acima da face de cima da placa**; o gancho desce até **1,30** abaixo do eixo (leitura das cotas 0,15 / 0,90 / 1,30; **o STEP não foi lido**): com uma placa de 1,0 mm, a casca vai de **−1,05 a +1,35 mm** em relação à face de cima da placa (conta).
+- **Montagem:** **uma face só** (fileiras A e B na face de cima da placa); aba da carcaça entra no furo oblongo e é soldada.
+- **Entrega:** fita e carretel com **tampa de pick-and-place (cap)** de 9,85 × 16,35; perguntar à JLCPCB se a tampa sai depois do reflow (ficha: "Cap information").
+- **Força:** inserção 5 a 20 N, extração 8 a 20 N (ficha); retenção da solda das abas: **sem número** (a ficha da carcaça dá só os 8 a 20 N do USB).
+
+### 2.2 JLCPCB solda no Standard? Gabarito, dificuldade, quantidade
+
+| Item | Valor | Fonte |
+|---|---|---|
+| Classe e montagem | **Extended; "SMT Assembly [Fixture Required]"; PCBA Standard Only; dificuldade Alta**; MSL 1 | loja, `jlcpcb.com/partdetail/GCT-USB4155_03C/C5183853` |
+| **Economic** | **não** (só Standard) | loja |
+| Estoque | **165** (JLCPCB); DigiKey (CAD): 26 131 em estoque | loja, 28 nov |
+| Preço | US$ 2,0554 (1) / **1,7077 (10)** / 1,4911 (30) / **1,268 (100)** na JLCPCB | loja |
+| **Gabarito (fixture)** | a ajuda cita gabarito para peça cujo **centro de gravidade fica fora da placa**: **o plugue sai 12,5 mm**. **US$ 8,21 por gabarito; 1 a 29 placas = 2 gabaritos = US$ 16,42** (faixas maiores: "escalonadas", não li) | loja (ajuda de preços da JLCPCB) |
+| Taxa de "dificuldade" | **não há linha própria** na ajuda; o texto diz que montagem difícil "é avaliada depois" (pode haver cobrança extra no pedido) | loja |
+| **Peças por pedido** | **1 por placa**; **máximo de 165 placas por pedido** com o estoque de hoje; para mais, **Global Sourcing do mesmo código não se mistura com o estoque da biblioteca (ajuda)**: usar todo o lote por Global Sourcing, ou dividir em pedidos ≤ 165 | conta |
+| Raio-X | **US$ 1,64 por peça (1-10 peças) até 0,082 (3 001+)** para QFN e sem terminais visíveis (RP2350A e os 2 microfones): **3 peças por placa** | loja |
+
+**Standard completo, por pedido (conta; a ajuda é de 28 nov e pode mudar):** preparação 25,56 + estêncil 8,21 + alimentador 1,53 × 29 tipos = 44,37 + gabarito 16,42 + mão-de-obra manual 3,58 + juntas (0,0016 × ≈ 350 por placa) + raio-X por peça. **10 placas ≈ US$ 98 + raio-X (≈ US$ 30 a 49) + juntas 6 = ≈ 134 a 153 por pedido, ou ≈ US$ 13 a 15 por placa** (estimativa nas faixas intermediárias do raio-X); **100 placas ≈ US$ 98 + 25 a 75 (raio-X 300 peças a ≈ 0,1 a 0,25) + 56 = ≈ 180 a 230, ≈ US$ 2 por placa**; **500 placas** ≈ 98 + 100 a 250 (raio-X) + 280 + gabaritos maiores = ≈ US$ 0,9 por placa (estimativa).
+
+### 2.3 Números para o `gerar_envelope.py` (frame do contrato: y = 0 na borda do plugue, y para baixo = para dentro da placa; **y do desenho acima é invertido**)
+
+| Chave | Valor |
+|---|---|
+| `board.thickness` | **1,0** (faixa do plugue: 0,8 a 1,0; **a JLCPCB tem tolerância de espessura ± 0,1 mm (de memória, a conferir): pedir ± 0,05 ou testar com amostras**) |
+| `board.outline` | **sem entalhe** (`outline_no_notch`); remover o de 9,24 × 2,6 |
+| `plug.id` | J1 em x = 36 |
+| `plug.shell` | **8,25 (x) × 2,40 (z)**; eixo a **0,15 acima da face de cima** (conta) |
+| `plug.exposed_length_from_board_edge` | **12,50** (ponta até a linha "PCB Edge"); tolerância ± 0,20 |
+| `plug.box` | x **31,6 a 40,4** (8,8 de largura), y **−12,55 a +3,10** (+ gancho de 1,0 até **+3,50**) |
+| `plug.leg_pad_zone` | x **31,6 a 40,4**, y **0 a 3,5**: **nenhuma peça, nenhuma serigrafia, sem cobre de outra rede** |
+| pads | fileira B: y **0,20 a 1,00**; fileira A: y **1,70 a 2,50**; **12 pads de 0,30 × 0,8, passo 0,50**, vão de 5,50 (x = 36 ± 2,75), A deslocada 0,25 |
+| abas (pads oblongos) | **1,0 × 1,8** em x = **36 ± 3,70**, y **1,30 a 3,10**; furo oblongo ≈ 0,5 |
+| **inserção no celular** | **12,5 mm de casca**, contra a profundidade do receptáculo (≈ 6,5 a 6,9, ASSUMIDO pelo `FIT_CHECK`) e o mínimo de **6,55 mm** que o desenho GCT cita ("6.55 min.") |
+| **folga placa-celular** | **12,5 − profundidade inserida ≈ 5,6 a 6,0 mm** (conta): a placa **não encosta** no celular; capinha de até **≈ 5,9 mm** de espessura na boca da porta ainda deixa o plugue entrar até 6,55 mm |
+
+**O que o design precisa mudar:** (a) **espessura 1,0**; (b) tirar o entalhe; (c) saliência **12,5**; (d) pads e zona acima; (e) a flexão com a placa de 1,0 mm e o braço de ≈ 12,5 + 11 mm de centro de massa (a E1b deu ≈ 161 MPa com 2 N na ponta para a placa de 1,0 mm; agora o braço é maior); (f) reavaliar o colar de silicone (E1b 3.2) na boca da porta, que fica a ≈ 6,3 mm da ponta.
+
+---
+
+## 3. LEDs a brilho médio, ULN2003A e PWM (SPEC §10-15)
+
+### 3.1 Resistores (todos Basic) e correntes (conta; VBUS 5,0 V; Vce(sat) do ULN 0,8 V; Vf típica na corrente de uso)
+
+| Cor | LED (LCSC) | mcd (loja, ensaio a ...) | Resistor | I típ. | mcd bruto | PWM para igualar a ≈ 45 mcd | I eq. | I pior (5,25 V, Vf mín.) |
+|---|---|---|---|---|---|---|---|---|
+| Vermelho ×2 | C84256 | 195 (20 mA, **hipótese**) | **470 Ω** (C25117) | 4,68 mA | 46 | 100 % | 4,68 | 6,1 |
+| Amarelo ×3 | C2296 | 175 (20 mA, **hipótese**) | **330 Ω** (C25104) | 6,36 mA | 56 | 80 % | 5,1 | 8,0 |
+| Verde ×6 | C2297 | 430 (5 mA, loja) | **2,2 kΩ** (C25879) | 0,73 mA | 63 | 72 % | 0,52 | 0,84 |
+| Azul 0805 ×1 (SAT) | C2293 | 100 (5 mA, loja) | **470 Ω** (C25117) | 2,55 mA | 51 | 88 % | 2,24 | 2,87 |
+| **Medidor, todo aceso** | 12 | | | **35,4 mA (sem PWM)** | | | **30,3 mA (igualado)** | **44,1 mA (pior caso, sem PWM)** |
+| Barra branca ×15 | C2290 | 360 (5 mA) → 25 mcd = **0,35 mA médios por LED aceso** | **330 Ω** por pino (C25104; caminho de 660 Ω) | 0,30 a 1,06 mA a 100 % (Vf 2,95 a 2,45 V) | 22 a 76 | **PWM ≈ 33-100 %** | 0,35 | 1,1 |
+
+**Brilho:** o PWM só **reduz**; o firmware iguala as cores a ≈ 45 mcd (o vermelho é o mais fraco com 470 Ω: 46 mcd); isso fica ≈ 10 % abaixo dos 50 mcd pedidos, **aceitável** ou usar 430 Ω (Extended) no vermelho. **As correntes de ensaio do vermelho e do amarelo não aparecem na loja: 20 mA é hipótese** (E3 lê as fichas). A variação do VBUS (4,75 a 5,25 V) muda o verde ± 16 %, o azul ± 22 %, o vermelho ± 11 %.
+**Barra branca:** a variação de **Vf (2,6-3,1 V, loja) contra os 3,15 V de folga** deixa a corrente de 0,30 a 1,06 mA (**3,5 : 1**) entre placas; o firmware não sabe a Vf, então **a barra branca nominal fica em ≈ 25 mcd com ± 2 : 1 de placa para placa** (a opção (c) da E1b, um MBI5024, seria a correção).
+
+### 3.2 ULN2003A
+
+- **2 × ULN2003ADR (C7512)**, 5 V no catodo comum de saída; os LEDs ficam entre o resistor (ao +5 V) e a saída do ULN; **COM (pino 9) sem ligação**. Entradas: GPIO0-5 → U4 canais 1-6 (verdes); GPIO6 → U4 canal 7 + GPIO7-8 → U5 canais 1-2 (amarelos); GPIO9-10 → U5 canais 3-4 (vermelhos); GPIO11 → U5 canal 5 (azul); **2 canais livres**.
+- **Resistor em série com cada entrada: 4,7 kΩ** (C25900), para cada canal consumir **≈ 0,26 mA** do GPIO a 3,3 V ((3,3 − 1,4)/(2,7 k + 4,7 k); **ficha do ULN de memória, conferir**) em vez de 0,7 mA: **3,1 mA** com os 12 acesos, contra 8,4 mA sem o resistor. A 5 mA de coletor sobra corrente de base (conta).
+- **Dissipação:** 0,8 V × 44 mA = ≈ 35 mW no pior caso.
+- **PWM:** 12 canais de PWM do RP2350A em GPIO0-11, frequência ≥ 1 kHz (sem cintilação; **a depender do firmware**); a corrente média no ULN cai com o duty.
+
+### 3.3 Diga se passa ou sobra contra 150 mA (RP2350A a 153,6 MHz)
+
+| Caso | Corrente do VBUS | vs 150 mA |
+|---|---|---|
+| **Pior caso empilhado, brilho médio** (sem LEDs 44,0 + LED 44,1 + entradas ULN 3,1 + brancos 1,1) | **92,3 mA** | **sobram 57,7 mA** |
+| Pior caso, brilho **forte** (T = 100 mcd; LED pior caso ≈ 77 mA; E1b) | ≈ 125 mA | sobram 25 mA |
+| **Realista, médio** (RP2350A típico 15 + flash 4 + mics 0,9 + 9 LEDs: 6 verdes e 3 amarelos (23,5 mA sem PWM, 18,7 igualado) + entradas 2,3 + brancos 0,5) | **≈ 43 mA** | sobram 107 mA |
+| Realista, forte | ≈ 65 mA | sobram 85 mA |
+
+**O limite de 55 mA de LED da E1b não é mais necessário** (em médio, no máximo 44 mA; em forte, 77 mA com os 25 mA de folga). O **orçamento de 150 mA aguentaria até ≈ 130 mcd por LED** do medidor no pior caso empilhado. **Conclusão para o J:** com o RP2350A, **100 mA ainda fecha no brilho médio (92 mA, sobram 8)**; **150 mA declarados dá folga para brilho forte** sem limite de firmware. Detalhes e LDO em `POWER.md` (seção E1c).
+
+---
+
+## 4. Fornecimento
+
+`minimic/FORNECIMENTO.md` (novo) traz as tabelas A (não vem montado), B (Global Sourcing e consignação), C (tipos Extended), D (estoque baixo e risco de substituição) e E (o que informar nos orçamentos).
+
+---
+
+## 5. Custo por placa (conta; estimativa nas taxas e no PCB)
+
+BOM de peças: E2 (US$ 6,59 a 10 un., 5,88 a 100 un.) **+ RP2350A e periféricos (+0,83 / +0,79) + GCT no lugar do MBB008 (+1,29 / +0,95) + 2 ULN (+0,19) + resistores e SAT 0805 (+0,05)** = **≈ US$ 8,95 (10) / 7,86 (100)**; a 500 un. ≈ 7,2 (preços por faixa de 500; estimativa).
+Taxas do pedido Standard (2.2): **≈ 13-15 (10), ≈ 2,0 (100), ≈ 0,9 (500)** por placa. PCB 1,0 mm, ENIG, preta fosca: **1 a 4 (10), 0,4 a 1,2 (100), 0,3 a 0,8 (500)** (estimativa, sem cotação). VV01 por consignação: **+12 a 15 (10), +1,3 a 1,6 (100), ≈ +0,5 (500)** (E1b, conta).
+**Total ≈ US$ 24 a 29 (10, VV01 por Global Sourcing) ou 35 a 43 (10, VV01 por consignação), 12 a 13 (100), 9 a 10 (500)**: **o alvo de ≤ US$ 10 a 100 un. (SPEC §13) não fecha** (Standard, raio-X, GCT e VV01 consignado); a 500 un. ele quase fecha.
+
+---
+
+Fontes E1c (28 nov 2026): datasheet RP2350 (build 2025-07-29; pinagem, tabela 7 de steppings, 14.4, 14.9.7, apêndice de erratas E1-E28, 8.1 PLL), guia "Hardware design with RP2350" (RP-008280-DS-2), desenho GCT USB4155 rev. A1 (components.ru), ajuda JLCPCB "PCB assembly price", `jlcpcb.com/partdetail/GCT-USB4155_03C/C5183853`, API da biblioteca da JLCPCB (`consulta_jlc.py`), LCSC (`wmsc.lcsc.com`), DigiKey.
+
+## E1c — Perguntas para o design
+
+1. **Plugue GCT 12,5 mm:** o contrato precisa dos números de 2.3 (saliência 12,5, sem entalhe, 1,0 mm, zona sem peças x 31,6-40,4 × y 0-3,5). A placa fica a ≈ 6 mm do celular; **a imagem de "queixo" continua?**
+2. **Espessura 1,0 mm:** a faixa do plugue vai de 0,8 a 1,0 e a JLCPCB tem tolerância de ± 0,1 mm (de memória): topa testar amostras antes do lote, ou quer pedir ± 0,05 mm (pode ter sobretaxa)?
+3. **Flexão:** com o braço ≈ 12,5 mm + centro de massa a 11 mm e a placa de 1,0 mm, refazer o estudo (a E1b deu ≈ 161 MPa com 2 N na ponta).
+4. **Furos oblongos de 0,5 mm** do plugue: a JLCPCB pode recusar (mínimo de fresagem de furo oblongo ≥ 0,65 mm, de memória). Pergunto ao DFM na Fase 2, ou o design afasta o desenho?
+5. **Área:** 2 × ULN2003ADR (SOIC-16, ≈ 10,3 × 6,4 mm cada, ou TSSOP-16 Extended de 6,4 × 5,0), mais 12 resistores de entrada (4,7 kΩ), 12 resistores de LED e o indutor 0806 do RP2350A, na face dos LEDs.
+6. **Brilho:** como o orçamento de 150 mA aguentaria ≈ 130 mcd, o J quer **médio (50 mcd)** mesmo assim? Não há ganho de corrente a poupar (92 mA contra 100 mA ainda cabe).
+7. **Fornecimento (FORNECIMENTO.md):** o J aceita luva de espuma e colar de silicone como peças soltas, e Global Sourcing do VV01 e do GCT (a partir de 165 placas)?
