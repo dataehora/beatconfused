@@ -373,7 +373,7 @@ Os binários prontos de picotool e pioasm evitam um compilador de host (que não
 5. **Erratas do RP2350:** o passo (A2, A3, A4) só se sabe pela marcação do chip; o código trata o pior caso (A2).
 6. **Pico por amostra** subestima 8 a 16 kHz em até 1,25 dB (F1 §3.7).
 
-## Perguntas para o design
+## Perguntas para o design (F2)
 
 1. **Compilador de host:** o J autoriza um gcc de host (MinGW-w64 portátil, sem instalador, ≈ 300 MB) só para rodar `test/host_test.c` e provar o `dsp.c` em C bit a bit, sem depender do chip? (Hoje não está autorizado e não foi instalado.)
 2. **Brilho do charlieplex:** 25 % do tempo por LED (1 de 4 fatias) serve de ponto de partida para "metade do brilho do medidor"? A E1c dá de 33 a 100 %.
@@ -381,3 +381,43 @@ Os binários prontos de picotool e pioasm evitam um compilador de host (que não
 4. **L/R:** confirmam `PDM_SLOT0_IS_LEFT = 0` (primeira leitura = MK2 = R, LR no VDD), como em `PINOS.md`?
 5. **Mudo de 50 ms:** vale também para a barra de ganho ou os 15 LEDs brancos já mostram o ganho guardado desde o primeiro instante?
 6. **Primeira gravação no chip** (Fase 2): quem grava o UF2 e em qual placa? Nada foi gravado em hardware do J.
+
+---
+
+# F3 — decisões do J (SPEC §10 itens 18 a 24) e prova do `dsp.c` em C
+
+## F3.1 Decisões aplicadas
+| Decisão | Aplicação |
+|---|---|
+| gcc de host autorizado | instalado o **MinGW-w64 (WinLibs, GCC 16.2.0, UCRT, posix-seh, build r3)** em `C:\Users\julia\pico\mingw\` (portátil, zip de 276 MB, ≈ 0,95 GB extraído). Origem: github.com/brechtsanders/winlibs_mingw, release `16.2.0posix-23.1.3-14.0.0-ucrt-r3`; **SHA-256 do `.zip.sha256` do fabricante conferido (OK)**; nada de administrador, instalador nem PATH permanente. Só o `gcc.exe` foi executado |
+| Charlieplex a 25 % do tempo por LED | mantido (`CHARLIE_SLOTS 4`, 1 fatia por LED aceso) |
+| Corrente declarada: 150 mA | `TUD_CONFIG_DESCRIPTOR(..., 150)` no descritor, ou seja **`bMaxPower` = 75** |
+| `PDM_SLOT0_IS_LEFT = 0` | confirmado, sem mudança |
+| Mudo de 50 ms vale para a barra de ganho | a barra (charlieplex) fica apagada durante os 50 blocos de mudo (`ui_gain_bar_enable(back.mute_ms_left == 0)` no `main.c`, lido pela interrupção do charlieplex) e acende com o ganho guardado ao fim do mudo; o medidor e a saída do USB já ficavam parados |
+| Quem grava o UF2 | **não decidido: nada foi gravado** |
+| Marca "BATSCHAUER.AUDIO" | só em strings USB, e elas não mudam: produto "Liebling", fabricante "Batschauer" (conferido em `config_pins.h`) |
+
+## F3.2 O `dsp.c` em C é igual ao modelo do F1, bit a bit
+`test/host_test.c` (o MESMO `src/dsp.c` e `dsp_tables.c` que vão para o RP2350) foi compilado com o MinGW-w64 e rodado contra os vetores de `sim/test_equiv.py` (palavras do PIO, saída da meia-banda 192→96 kHz, saída final de 24 bits, máscara de 12 LEDs e índice de ganho por ms):
+
+| Cenário (500 ms cada) | Resultado |
+|---|---|
+| normal (1 kHz + 41 Hz, ganho 8 → 20 → 3) | **igual bit a bit** (500 blocos: frente 96 amostras/ms por canal, trás 48 quadros/ms, medidor) |
+| corte (ganho +42 dB, SAT por corte) | **igual bit a bit** |
+| sensor (127,5 dB SPL, SAT do sensor) | **igual bit a bit** |
+| mudo de 50 ms | **ok** (50 blocos de saída zero, medidor parado, depois anda) |
+
+Compilado com `-O0`, `-O2` e `-O3` (`-Wall -Wextra`, sem avisos): o mesmo resultado. O `-fsanitize=undefined` não existe neste pacote (falta `libubsan`); os asserts de estouro de int32/int64 continuam só no porte em Python. A prova agora é dupla: o porte em Python e o C compilado no PC dão o mesmo que o F1. A diferença em relação ao chip é só a aritmética de 32 bits do M33 (a mesma), o alinhamento e o tempo. Reproduzir: `powershell -NoProfile -ExecutionPolicy Bypass -File minimic\firmware\liebling\tools\host_test.ps1` (os vetores saem de `sim\test_equiv.py` e estão no `.gitignore`).
+
+## F3.3 Recompilação e estado
+- `tools/build.ps1` recompila **sem avisos**: `liebling.uf2` **69 632 B** (era 68 608), `.bin` **34 716 B**, `.text` 18,8 KB, `.bss` 97,2 KB, RAM ≈ 133 KB de 520 KB. A diferença de ≈ 0,5 KB vem do descritor, da flag da barra e do tratamento do mudo.
+- `tools/check_pins.py` × `pcb/PINOS.md`: **IGUAL** (30 GPIO, 12 cores, 15 pares do charlieplex).
+- Nada foi gravado em hardware; o UF2 só foi lido por `picotool info` (arquivo, sem placa).
+- **Continua dependendo do chip:** PDM no PIO e a margem de 130 ns, DMA e erratas, enumeração UAC2 e pacotes de 47/48/49 quadros em celulares, PWM e brilho por cor, charlieplex (25 % do tempo é ponto de partida; calibrar), botões, flash com apagamento no núcleo 1, consumo a 153,6 MHz e os ciclos medidos pelo DWT.
+
+## Perguntas para o design
+
+1. **Quem grava o UF2** e em qual placa na Fase 2 (item 6 ainda aberto)? Preciso saber se o primeiro teste usa BOOTSEL USB (TP6 `BOOT`) ou SWD.
+2. **Calibração do SAT do sensor** (hoje −4,6 dBFS pico antes do ganho, constante `DSP_SENSOR_THR`): o J consegue um alto-falante de teste a 128 dB SPL na Fase 2, ou prefere que eu proponha outra referência?
+3. **Brilho do charlieplex:** depois da primeira placa, quem mede o brilho dos 15 brancos para ajustar de 25 % para o valor final (E1c: 33 a 100 % por fase)?
+4. **Espaço em disco:** o MinGW pesa 0,95 GB e o Arm GNU 1,2 GB em `C:\Users\julia\pico\`; o J quer manter os dois depois da Fase 1 ou apagar o MinGW (a prova em C fica registrada neste relatório)?

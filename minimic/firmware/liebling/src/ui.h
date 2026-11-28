@@ -9,4 +9,6 @@ void ui_init(uint8_t gain_idx);
 uint8_t ui_tick_1ms(uint16_t meter_mask);
 /* true uma vez, 3 s depois da ultima mudanca de ganho: o nucleo 1 deve gravar */
 bool ui_save_pending(uint8_t *gain_idx);
+/* barra de ganho (charlieplex) apagada durante o mudo de 50 ms do arranque */
+void ui_gain_bar_enable(bool on);
 #endif

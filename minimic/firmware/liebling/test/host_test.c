@@ -76,9 +76,28 @@ static int run(const char *dir, const char *tag)
     return bad;
 }
 
+/* mudo de 50 ms: 50 blocos de saida zero e medidor parado, depois o medidor anda */
+static int test_mute(void)
+{
+    dsp_back_t *bk = malloc(sizeof *bk);
+    int32_t z[DSP_FRONT_OUT] = { 0 }, oa[DSP_BACK_OUT], ob[DSP_BACK_OUT];
+    int bad = 0;
+    dsp_back_init(bk, 8);
+    for (int b = 0; b < DSP_MUTE_MS; b++) {
+        dsp_back_block(bk, z, z, oa, ob);
+        for (int i = 0; i < DSP_BACK_OUT; i++) if (oa[i] || ob[i]) bad++;
+        if (bk->leds || bk->meter.t_ms) bad++;
+    }
+    dsp_back_block(bk, z, z, oa, ob);
+    if (bk->mute_ms_left != 0 || bk->meter.t_ms != 1) bad++;
+    printf("mudo de %d ms: %s\n", DSP_MUTE_MS, bad ? "FALHOU" : "ok");
+    free(bk);
+    return bad;
+}
+
 int main(int argc, char **argv)
 {
     const char *dir = argc > 1 ? argv[1] : "vectors";
-    int bad = run(dir, "normal") + run(dir, "corte") + run(dir, "sensor");
+    int bad = run(dir, "normal") + run(dir, "corte") + run(dir, "sensor") + test_mute();
     return bad ? 1 : 0;
 }

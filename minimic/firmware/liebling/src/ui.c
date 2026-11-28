@@ -18,6 +18,7 @@ static const uint8_t ch_anode[15] = CHARLIE_ANODE_LIST;
 static const uint8_t ch_cathode[15] = CHARLIE_CATHODE_LIST;
 
 static volatile uint16_t gain_bar_mask;         /* 15 bits */
+static volatile bool gain_bar_on;               /* falso durante o mudo de 50 ms */
 static uint8_t gain_idx;
 static uint32_t last_change_ms, now_ms;
 static bool save_flag;
@@ -46,7 +47,7 @@ static bool __not_in_flash_func(charlie_cb)(repeating_timer_t *t)
 {
     static uint8_t slot;
     (void)t;
-    const uint16_t m = gain_bar_mask;
+    const uint16_t m = gain_bar_on ? gain_bar_mask : 0;
     int lit[2] = { -1, -1 }, n = 0;
     for (int i = 0; i < 15 && n < 2; i++)
         if (m & (1u << i)) lit[n++] = i;
@@ -150,3 +151,5 @@ bool ui_save_pending(uint8_t *g)
     }
     return false;
 }
+
+void ui_gain_bar_enable(bool on) { gain_bar_on = on; }

@@ -81,6 +81,7 @@ int main(void)
         dsp_back_block(&back, s->a, s->b, oa, ob);
         __dmb();
         ring_tail++;
+        ui_gain_bar_enable(back.mute_ms_left == 0);     /* mudo de 50 ms: barra de ganho tambem apagada */
 
         /* o slot 0 do PDM e o sensor com LR no VDD */
 #if PDM_SLOT0_IS_LEFT
