@@ -1,4 +1,38 @@
-# Liebling (Batschauer) — SPEC R4MIC (caso base)
+# Liebling (Batschauer) — SPEC R5MIC
+
+## R5MIC — decisões do J (29 nov 2026, noite) sobre a entrega R4MIC (PR #241): valem sobre tudo abaixo
+
+O bloco R4MIC continua sendo o caso base; este bloco fecha as perguntas de E6, D7 e F4.
+
+### Mudanças desde a R4MIC
+1. **Portão P APROVADO** para o posicionamento de `pcb/kicad_r4/liebling_r4.kicad_pcb` (cápsulas em (6,5; 11,5) / (65,5; 11,5), MEMS com porta
+   em (6,5; 3,6) / (65,5; 3,6), conversor U7 no centro da face de baixo (36; 12)). **Regras para quando o roteamento for pedido** (o J ainda
+   NÃO pediu): os pares das cápsulas (HOT + CAPG de cada lado) correm juntos, longe do indutor L1 do RP2350A e das linhas dos LEDs a 5 V / ULN2003A,
+   com terra de guarda; nada de via de outra rede dentro dos recortes Ø6; o par USB segue as regras da V1.
+2. **Conversor TLV320ADC5120** aprovado (ADC3120 fica como alternativa pino a pino).
+3. **Desalinhamento cápsula × MEMS (o J observou):** os dois estão no mesmo x (o par estéreo de 59 mm vale igual para as duas vias), mas a
+   porta do MEMS fica 7,9 mm abaixo do eixo da cápsula e na face de trás. Distância entre os centros acústicos ≈ 10 mm = 30 µs = **1,6° de fase
+   em 150 Hz** (3° em 300 Hz): sem efeito audível no cruzamento, e o `delay_mems` do DSP cobre o resto. **Mantém-se como está:** o que conta é o
+   mesmo x (feito) e a porta do MEMS longe da abertura traseira da Primo (um furo ou peça no caminho traseiro estragaria o cardioide).
+4. **Luva E1** mantida com 10,7 mm no protótipo (2,6 mm de espuma acima da cápsula e abaixo da placa); é peça solta, ajusta-se depois.
+5. **Primo:** o J pede à Primo o desenho cotado e a regra de soldagem (e-mail redigido pelo Chat). **Exceção de compra ampliada:** junto com a
+   Raspberry Pi Pico 2 e um cabo OTG USB-C macho → micro-USB macho, **2 cápsulas EM297M1Z1** (DigiKey UK) para medir os pads e ouvir.
+6. **Folga de orçamento** (≈ US$ 6 abaixo do teto, sem a Primo): reserva de risco; nada novo na placa.
+7. **Firmware:** passa-altas de 25 Hz de **2ª ordem** (perde ≈ 0,6 dB em 41 Hz, não 1,95); **dois builds de teste da Pico 2**, com e sem Feature Unit
+   (mudo/volume), para um único teste no celular decidir; o build da placa segue o que o teste decidir (padrão: com Feature Unit). VID/PID
+   provisórios no protótipo; antes da venda, pedir PID da Raspberry Pi (VID 0x2E8A). EQ da Primo em 13 kHz provisório até a medição.
+
+### Tarefas para o Code (R5MIC) — sessão curta, uma tarefa de cada vez, sem rotear
+- **F5 (mic-firmware):** passa-altas de 2ª ordem; Feature Unit (mudo + volume do host, ligado ao ganho digital de saída, sem mexer no PGA) como
+  opção de compilação; `dist/liebling_r4_pico2_test_fu.uf2` e `dist/liebling_r4_pico2_test_sem_fu.uf2`; testes no PC atualizados; instrução de teste
+  no FIRMWARE.md com a tabela que o J preenche (aparelho, sistema, app, reconheceu, LED acendeu, 440/880 nos canais certos, estalos, variante FU/sem FU).
+- **E7 (mic-eletronica):** escrever as regras de roteamento do item 1 em `pcb/ROTEAMENTO_R4.md` (só o documento; o agente `roteamento` não é
+  chamado); conferir a nota de fase do item 3 na estrutura de ganho.
+- **Integração:** atualizar a seção Liebling do CLAUDE.md (portão P aprovado; roteamento só quando o J pedir).
+
+---
+
+# R4MIC (caso base) — SPEC R4MIC
 
 ## R4MIC — decisões do J (29 nov 2026): valem sobre tudo o que vem abaixo
 
