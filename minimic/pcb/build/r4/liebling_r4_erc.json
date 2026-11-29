@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-29T18:49:40",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff",
+            "violations": []
+        },
+        {
+            "path": "/P - Processador/",
+            "uuid_path": "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/cd808ee2-8ff9-5c31-aaa8-b9689b99445b",
+            "violations": []
+        },
+        {
+            "path": "/U - USB e energia/",
+            "uuid_path": "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a",
+            "violations": []
+        },
+        {
+            "path": "/A - Conversor e microfones/",
+            "uuid_path": "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732",
+            "violations": []
+        },
+        {
+            "path": "/L - LEDs e botoes/",
+            "uuid_path": "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/475cf85a-369c-5346-bdad-9e21ce47007b",
+            "violations": []
+        }
+    ],
+    "source": "liebling_r4.kicad_sch"
+}

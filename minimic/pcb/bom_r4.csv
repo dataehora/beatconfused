@@ -1,0 +1,38 @@
+lcsc,referencias,qtd,valor,footprint,classe_jlc,nota
+,MC1,1,EM297M1Z1 (L),EM297M1Z1_Primo,-,"Primo EM297M1Z1 cardioide, canal L (ADC canal 1). Compra na DigiKey; solda manual no prototipo (SPEC R4MIC 5)"
+,MC2,1,EM297M1Z1 (R),EM297M1Z1_Primo,-,"Primo EM297M1Z1 cardioide, canal R (ADC canal 2). Compra na DigiKey; solda manual no prototipo (SPEC R4MIC 5)"
+C11702,R102 R103,2,1k,R_0402_1005Metric,Basic,serie do cristal (guia Raspberry Pi)
+C1525,C101 C102 C103 C104 C105 C106 C107 C108 C109 C110 C111 C112 C303 C305 C307 C309 C311 C313,18,100nF,C_0402_1005Metric,Basic,IOVDD pino 1
+C1548,C113 C114,2,15pF,C_0402_1005Metric,Basic,cristal
+C17168,R332 R342,2,0,R_0402_1005Metric,Basic,liga o terra da capsula L ao plano num ponto so (o fio CAPG_L leva o terra ate a entrada M)
+C19702,C201 C202 C301 C306 C308 C310 C330 C340,8,10uF,C_0603_1608Metric,Basic,entrada do LDO (limite de partida a quente <= 10 uF)
+C20625731,Y1,1,12MHz ABM8-272-T3,Crystal_SMD_3225-4Pin_3.2x2.5mm,Extended,"ESR <= 50 ohm, CL 10 pF (guia Raspberry Pi); 15 pF x 2 e 1 k em serie no XOUT"
+C2290,D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27,15,white,LED_0603_1608Metric,Basic,
+C2293,D12,1,blue,LED_0805_2012Metric,Extended,
+C2296,D7 D8 D9,3,yellow,LED_0805_2012Metric,Basic,
+C2297,D1 D2 D3 D4 D5 D6,6,green,LED_0805_2012Metric,Basic,
+C23733,C115 C116 C117,3,4.7uF,C_0402_1005Metric,Basic,filtro RC do VREG_AVDD (guia: C9)
+C2456211,U2,1,W25Q16JVSNIQ,SOIC-8_3.9x4.9mm_P1.27mm,Extended,"flash QSPI 16 Mbit, SOIC-8 150 mil (SNIQ)"
+C25076,R331 R341,2,100,R_0402_1005Metric,Basic,filtro da polarizacao L: 100 ohm + 10 uF (polo 160 Hz)
+C25077,R302,1,10,R_0402_1005Metric,Basic,"rail analogico do conversor, das capsulas e dos MEMS: 10 ohm + 10 uF (polo ~ 1,6 kHz)"
+C25092,R301,1,22,R_0402_1005Metric,Basic,filtro dos MEMS: 22 ohm + 10 uF (polo ~ 720 Hz)
+C25100,R202 R203,2,27,R_0402_1005Metric,Extended,serie USB (guia: 27 ohm)
+C25104,R407 R408 R409 R425 R426 R427 R428 R429,8,330,R_0402_1005Metric,Basic,M7 (yellow) a 5 V
+C25105,R101 R313,2,33,R_0402_1005Metric,Basic,filtro RC do VREG_AVDD (guia)
+C25117,R410 R411 R412,3,470,R_0402_1005Metric,Basic,M10 (red) a 5 V
+C25744,R430 R431,2,10k,R_0402_1005Metric,Basic,pull-up externo (erratum E9: o pino nunca fica em nivel intermediario)
+C25879,R320 R321 R330 R340 R401 R402 R403 R404 R405 R406,10,2.2k,R_0402_1005Metric,Basic,pull-up do I2C
+C25900,R413 R414 R415 R416 R417 R418 R419 R420 R421 R422 R423 R424,12,4.7k,R_0402_1005Metric,Basic,"serie da entrada do ULN2003A (0,26 mA)"
+C25905,R201,1,5.1k,R_0402_1005Metric,Basic,Rd do dispositivo (so no CC A5)
+C2687116,U6,1,USBLC6-2SC6,SOT-23-6,Extended,ESD do D+/D-/VBUS (opcional)
+C318884,SW1 SW2,2,TS-1187A-B-A-B,SW_TS-1187A_5.1x5.1_XKB,Basic,"tatil SMD 5,1 x 5,1 x 1,6"
+C42411118,U1,1,RP2350A,QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm,Extended,"153,6 MHz (VCO 1536 MHz /5/2); GPIO0-11 PWM do medidor, 12/13/14 TDM do conversor, 16-20 charlieplex, 21/22 botoes, 26/27 I2C1; PINOS_R4.md"
+C42411119,L1,1,3.3uH AOTA-B201610S3R3-101-T,L_AOTA-B201610S3R3_Abracon,Extended,"POLARIDADE: copiar a orientacao do ponto do layout de referencia da Raspberry Pi (guia, secao 2.1)"
+C5119248,MK1,1,IM72D128V01 (L),IM72D128_LLGA-5_4x3_Infineon,Extended,"graves, canal L (ADC canal 3): SELECT a GND (dado na borda de DESCIDA). Vizinho da capsula MC1. IM72D128V01XTMA1, estoque 4835 na JLCPCB"
+C5119248,MK2,1,IM72D128V01 (R),IM72D128_LLGA-5_4x3_Infineon,Extended,"graves, canal R (ADC canal 4): SELECT a VDD (dado na borda de SUBIDA). Vizinho da capsula MC2"
+C5183767,U7,1,TLV320ADC5120IRTER,ADC_WQFN-20_RTE0020A_TI,Extended,"TI TLV320ADC5120 (alternativa pino a pino: TLV320ADC3120IRTER, C2875075). IN1 = Primo L, IN2 = Primo R (diferenciais, CA, 10 k); GPI2 (pino 19, antes MICBIAS) = dado PDM dos 2 MEMS (canais 3 e 4), GPIO1 = clock PDM; SDOUT = TDM de 4 slots; AVDD 3,3 V, AREG interno"
+C5183853,J1,1,USB4155-03-C,USB4155-03-C_Plug_GCT,Extended,"plugue macho (dispositivo UFP): CC = A5 com Rd 5,1 k; D+/D- nas linhas A6/A7; B5 (VCONN), SBU e SuperSpeed sem ligacao"
+C52923,C302 C304 C312 C331 C332 C341 C342,7,1uF,C_0402_1005Metric,Basic,VREF (pino 18): 1 uF (ficha)
+C5446,U3,1,XC6206P332MR-G,SOT-23,Basic,"pinagem SOT-23: 1 VSS, 2 VOUT, 3 VIN"
+C7512,U4 U5,2,ULN2003ADR,SOIC-16_3.9x9.9mm_P1.27mm,Basic,canais 1-7: M1-M7
+C84256,D10 D11,2,red,LED_0805_2012Metric,Basic,

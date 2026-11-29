@@ -1,0 +1,1677 @@
+(kicad_sch
+	(version 20250610)
+	(generator "liebling_schematic")
+	(generator_version "10.0")
+	(uuid "02ac545e-1d7e-5f66-aa95-307376228732")
+	(paper "A4")
+	(title_block (title "Liebling - A - Conversor e microfones") (date "2026-11-29") (rev "Liebling R4MIC E6") (company "Batschauer") (comment 1 "minimic/pcb/schematic_r4.py escreve este arquivo; nao editar a mao"))
+	(lib_symbols
+		(symbol "liebling:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762)
+					(xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762)
+					(xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "liebling:EM297M1Z1"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "MC"
+			(at 0 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EM297M1Z1"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Primo EM297M1Z1 cardioid electret capsule, 10 x 4.5 mm; pin 1 HOT, pin 2 GND (also the case)"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "EM297M1Z1_1_1"
+			(rectangle
+				(start -7.62 2.54)
+				(end 7.62 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -10.16 0.0 0)
+				(length 2.54)
+				(name "HOT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 0.0 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+		(symbol "liebling:IM72D128V01"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "MK"
+			(at 0 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "IM72D128V01"
+			(at 0 -8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Infineon IM72D128 PDM MEMS microphone, LLGA-5, port down (pin 4 = SELECT/LR)"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "IM72D128V01_1_1"
+			(rectangle
+				(start -10.16 5.08)
+				(end 10.16 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "DATA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 0.0 0)
+				(length 2.54)
+				(name "CLOCK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "SELECT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 12.7 0.0 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+		(symbol "liebling:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "liebling:TLV320ADC5120"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLV320ADC5120"
+			(at 0 -19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "TI TLV320ADC5120 (pin to pin with the ADC3120), WQFN-20 3x3: 2 analog + 2 PDM, TDM, I2C 0x4E"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TLV320ADC5120_1_1"
+			(rectangle
+				(start -17.78 15.24)
+				(end 17.78 -15.24)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -20.32 12.7 0)
+				(length 2.54)
+				(name "IN1P"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 10.16 0)
+				(length 2.54)
+				(name "IN1M"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 7.62 0)
+				(length 2.54)
+				(name "IN2P_GPI1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 5.08 0)
+				(length 2.54)
+				(name "IN2M_GPO1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 2.54 0)
+				(length 2.54)
+				(name "MICBIAS_GPI2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 0.0 0)
+				(length 2.54)
+				(name "GPIO1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 -2.54 0)
+				(length 2.54)
+				(name "SDOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 -5.08 0)
+				(length 2.54)
+				(name "BCLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 -7.62 0)
+				(length 2.54)
+				(name "FSYNC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 -10.16 0)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -20.32 -12.7 0)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 12.7 180)
+				(length 2.54)
+				(name "AVDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 10.16 180)
+				(length 2.54)
+				(name "IOVDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 20.32 7.62 180)
+				(length 2.54)
+				(name "DREG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 20.32 5.08 180)
+				(length 2.54)
+				(name "AREG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 20.32 2.54 180)
+				(length 2.54)
+				(name "VREF"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 0.0 180)
+				(length 2.54)
+				(name "VSS_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 -2.54 180)
+				(length 2.54)
+				(name "VSS_10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 -5.08 180)
+				(length 2.54)
+				(name "VSS_15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 -7.62 180)
+				(length 2.54)
+				(name "VSS_20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 20.32 -10.16 180)
+				(length 2.54)
+				(name "VSS_EP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	)
+	(text "A - Conversor e microfones: TLV320ADC5120 (canais 1-2 analogicos = 2 x Primo EM297M1Z1; canais 3-4 PDM = 2 x IM72D128V01 na mesma linha)." (exclude_from_sim no) (at 15 18 0) (effects (font (size 2 2)) (justify left)) (uuid "1cf9787a-969e-5b07-b084-18cd0fca4fdd"))
+	(text "Capsulas: RL 2,2 k a +3V3A filtrado, acoplamento CA 1 uF nas entradas P e M (terra sensado); MEMS: MK1 = L (SELECT a GND), MK2 = R (SELECT a VDD)." (exclude_from_sim no) (at 15 23 0) (effects (font (size 2 2)) (justify left)) (uuid "b93f8d42-546b-5e9e-b28e-cd8aa3e603b8"))
+	(text "TDM de 4 slots x 32 bits a 48 kHz (BCLK 6,144 MHz do RP2350A); I2C1 em 0x4E. O pino MICBIAS do conversor e a entrada PDM (as capsulas nao usam MICBIAS)." (exclude_from_sim no) (at 15 28 0) (effects (font (size 2 2)) (justify left)) (uuid "294384ac-fa06-5a59-af04-18fa03c5c0b1"))
+	(symbol (lib_id "liebling:R") (at 30.48 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "03b5c65d-14ab-5671-afdf-9e14f77cd0b0")
+		(property "Reference" "R302" (at 26.67 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10" (at 26.67 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 30.48 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 30.48 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "rail analogico do conversor, das capsulas e dos MEMS: 10 ohm + 10 uF (polo ~ 1,6 kHz)" (at 30.48 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25077" (at 34.29 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25077" (at 30.48 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 30.48 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "81842a54-656e-5cb2-b7e2-09c6b2c03098"))
+		(pin "2" (uuid "3b3eb4e6-f39c-5c46-84b1-37afcedcfb34"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R302") (unit 1))))
+	)
+	(wire (pts (xy 26.67 48.26) (xy 24.13 48.26)) (stroke (width 0) (type default)) (uuid "8541aa6b-766e-5d0f-8eff-c02e41fb2f6a"))
+	(global_label "+3V3" (shape passive) (at 24.13 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0f28d6db-fd4d-5933-b6cd-fb9a0802536e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 24.13 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 34.29 48.26) (xy 36.83 48.26)) (stroke (width 0) (type default)) (uuid "134b88af-458a-525f-b776-1082f3741af9"))
+	(global_label "+3V3A" (shape passive) (at 36.83 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a94c26cb-92af-56de-9592-9d97fb7aaa51") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 36.83 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 66.04 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "95602ccc-dced-5320-a4fd-94a2f3ba2f6b")
+		(property "Reference" "C306" (at 62.23 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 62.23 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 66.04 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 66.04 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "rail analogico" (at 66.04 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 69.85 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 66.04 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 66.04 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "038dd884-2b2c-5d57-b818-0442b0911b8f"))
+		(pin "2" (uuid "891a2031-6b3b-5169-9456-d1d8e9e4ceea"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C306") (unit 1))))
+	)
+	(wire (pts (xy 62.23 48.26) (xy 59.69 48.26)) (stroke (width 0) (type default)) (uuid "67bc9fab-8d1a-57db-a3f9-dab2ed3dd11a"))
+	(global_label "+3V3A" (shape passive) (at 59.69 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1fe52c7a-f679-5d53-a3c3-3694fa80be92") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 59.69 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 69.85 48.26) (xy 72.39 48.26)) (stroke (width 0) (type default)) (uuid "33aa2167-c4e7-52c3-a313-d52ca40d24a8"))
+	(global_label "GND" (shape passive) (at 72.39 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "59c990bf-305b-5104-ba72-89bcc2a01136") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 72.39 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:TLV320ADC5120") (at 119.38 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "26a89425-8928-51b8-824c-81431af34a37")
+		(property "Reference" "U7" (at 99.06 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "TLV320ADC5120IRTER" (at 99.06 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:ADC_WQFN-20_RTE0020A_TI" (at 119.38 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 119.38 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "TI TLV320ADC5120 (alternativa pino a pino: TLV320ADC3120IRTER, C2875075). IN1 = Primo L, IN2 = Primo R (diferenciais, CA, 10 k); GPI2 (pino 19, antes MICBIAS) = dado PDM dos 2 MEMS (canais 3 e 4), GPIO1 = clock PDM; SDOUT = TDM de 4 slots; AVDD 3,3 V, AREG interno" (at 119.38 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C5183767" (at 139.7 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C5183767" (at 119.38 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 119.38 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c1045c43-af02-5852-9c2d-92b4265da833"))
+		(pin "2" (uuid "6ecb759c-bafe-5823-9408-ac7801813259"))
+		(pin "3" (uuid "0e96a11a-32ed-596c-9972-ee2668adcd08"))
+		(pin "4" (uuid "d33cf95e-f0f4-52d5-8d67-bd9ff90bb627"))
+		(pin "19" (uuid "dc605c7b-998e-5aad-9cd1-9b34158a87df"))
+		(pin "11" (uuid "91a315ba-4e2a-5852-99b8-9dada8a32241"))
+		(pin "6" (uuid "fa582b89-9d09-53cc-a456-de0f58ba5f32"))
+		(pin "7" (uuid "8ff659cc-ae86-565f-bfe1-6ed231130174"))
+		(pin "8" (uuid "ecc86ded-d783-5e93-b50b-2e976b369939"))
+		(pin "12" (uuid "9689c089-5ff8-5fef-9338-fa9c35f57e89"))
+		(pin "13" (uuid "e82ed0b9-45f4-5dab-80a5-a0d74bce7482"))
+		(pin "16" (uuid "b088d3df-cab6-5db8-91e4-3c6f7d4e8ace"))
+		(pin "9" (uuid "99ed1fb9-0e18-50eb-8e92-a1d2a78069b9"))
+		(pin "14" (uuid "5c6747c1-7819-5f95-9419-91c1634912c5"))
+		(pin "17" (uuid "d11a2c31-a928-58f1-8eba-20abccdc8969"))
+		(pin "18" (uuid "65233d0c-5272-5b6f-b0f8-f8768fa85ed5"))
+		(pin "5" (uuid "99a3befa-2e3e-5db9-9c35-a7d60c5f8be3"))
+		(pin "10" (uuid "7d2be519-c166-522b-973d-1ba9db9a540d"))
+		(pin "15" (uuid "99155b6b-fb13-5f08-af6c-28a5c129dd19"))
+		(pin "20" (uuid "ec0e8329-0deb-572f-ab9e-579354730a7e"))
+		(pin "21" (uuid "90fb3299-7a55-5f83-a423-ce30cf1803f3"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "U7") (unit 1))))
+	)
+	(wire (pts (xy 99.06 48.26) (xy 96.52 48.26)) (stroke (width 0) (type default)) (uuid "5d874602-e455-56af-a445-9beb5b3c90a6"))
+	(global_label "ADC_IN1P" (shape passive) (at 96.52 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f0ef0428-df10-5881-a418-6d289f6a6c3e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 50.8) (xy 96.52 50.8)) (stroke (width 0) (type default)) (uuid "a6566093-c104-5457-bbf2-75f98d29a51e"))
+	(global_label "ADC_IN1M" (shape passive) (at 96.52 50.8 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "48f96d3e-50be-5b27-903c-b329d6f0122b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 50.8 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 53.34) (xy 96.52 53.34)) (stroke (width 0) (type default)) (uuid "db2639ee-0efc-5604-ad7c-44f804fbc8a4"))
+	(global_label "ADC_IN2P" (shape passive) (at 96.52 53.34 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2c7aa0d0-93ce-5fc2-96b6-b35dbdbc0727") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 55.88) (xy 96.52 55.88)) (stroke (width 0) (type default)) (uuid "ba8e326f-92d1-5091-ad60-b2a115ae74f1"))
+	(global_label "ADC_IN2M" (shape passive) (at 96.52 55.88 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bd02180f-ff22-5669-991f-ccf18ebf7e46") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 58.42) (xy 96.52 58.42)) (stroke (width 0) (type default)) (uuid "4e167181-8742-582a-80bc-5fb4cfd292f0"))
+	(global_label "PDM_DATA" (shape passive) (at 96.52 58.42 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f4f2ecab-8990-5c4d-8ed2-a7d2c0dc50d1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 58.42 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 60.96) (xy 96.52 60.96)) (stroke (width 0) (type default)) (uuid "ed62b388-0fb1-5db3-afbc-d4df560ed2cf"))
+	(global_label "PDM_CLK" (shape passive) (at 96.52 60.96 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c0c2ed59-55ec-5a52-a52f-e9df87c65664") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 60.96 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 63.5) (xy 96.52 63.5)) (stroke (width 0) (type default)) (uuid "78b90f5f-97ae-513e-a70a-d9a03cc33aff"))
+	(global_label "ADC_SDOUT" (shape passive) (at 96.52 63.5 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c75187df-278c-57cd-b5e6-659f4529a162") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 63.5 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 66.04) (xy 96.52 66.04)) (stroke (width 0) (type default)) (uuid "dfe27d54-8526-5c7f-9aa1-05426738ad99"))
+	(global_label "I2S_BCLK" (shape passive) (at 96.52 66.04 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "508e2037-c2d7-51e4-919f-4100902ade57") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 68.58) (xy 96.52 68.58)) (stroke (width 0) (type default)) (uuid "d289dfa4-5df9-5778-afc8-255ca77e908d"))
+	(global_label "I2S_FSYNC" (shape passive) (at 96.52 68.58 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbdaece1-35e6-5a14-8254-c886321191ec") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 71.12) (xy 96.52 71.12)) (stroke (width 0) (type default)) (uuid "5fcb5f4c-d561-5289-99cd-bfc751861f8f"))
+	(global_label "I2C_SDA" (shape passive) (at 96.52 71.12 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6ea279c9-37d7-5997-bea4-284f503b787a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 99.06 73.66) (xy 96.52 73.66)) (stroke (width 0) (type default)) (uuid "c58d4441-02ab-562f-81d0-31ef34ab0f12"))
+	(global_label "I2C_SCL" (shape passive) (at 96.52 73.66 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "76565d25-512b-5c5e-9d0c-ac9c7fcbc051") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 139.7 48.26) (xy 142.24 48.26)) (stroke (width 0) (type default)) (uuid "cc32fa01-fa88-53b5-834b-a858fb46bc2d"))
+	(global_label "+3V3A" (shape passive) (at 142.24 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "29c21d37-8814-50cb-afa5-c81c5d9fdfcb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 50.8) (xy 142.24 50.8)) (stroke (width 0) (type default)) (uuid "3c6e8a24-52e0-5bf0-88c8-59b8e50fa466"))
+	(global_label "+3V3" (shape passive) (at 142.24 50.8 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e079ea5-9c10-57c1-9383-84320897ede1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 50.8 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 53.34) (xy 142.24 53.34)) (stroke (width 0) (type default)) (uuid "4a26abf3-5d9e-5338-b6c4-3683aeda07dc"))
+	(global_label "ADC_DREG" (shape passive) (at 142.24 53.34 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3020fbfa-e0cb-59f4-b8ce-849ca7ac6514") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 55.88) (xy 142.24 55.88)) (stroke (width 0) (type default)) (uuid "a1f8b48f-c201-5528-a506-0619c50a68f7"))
+	(global_label "ADC_AREG" (shape passive) (at 142.24 55.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "82430cc6-265d-5b74-8d54-c4d7049fb75d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 55.88 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 58.42) (xy 142.24 58.42)) (stroke (width 0) (type default)) (uuid "53b0fa2e-deb8-55f4-b4dc-604ff70bae0b"))
+	(global_label "ADC_VREF" (shape passive) (at 142.24 58.42 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "70dae349-2571-513c-9ee7-50387ba25e65") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 58.42 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 60.96) (xy 142.24 60.96)) (stroke (width 0) (type default)) (uuid "6cd8c6af-4b99-55b0-8213-14a75cbe4f85"))
+	(global_label "GND" (shape passive) (at 142.24 60.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "49a4c00d-4ebe-5c90-9426-84ea30c7ccde") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 60.96 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 63.5) (xy 142.24 63.5)) (stroke (width 0) (type default)) (uuid "e555d2df-343a-57ee-91e9-26f999dc14aa"))
+	(global_label "GND" (shape passive) (at 142.24 63.5 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e1593002-65ff-5dfe-a344-5a26f256bbda") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 63.5 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 66.04) (xy 142.24 66.04)) (stroke (width 0) (type default)) (uuid "45103e1b-c313-5c96-83ce-7ba32402d242"))
+	(global_label "GND" (shape passive) (at 142.24 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "90521f7a-3322-55ad-8f64-d54cb336364c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 68.58) (xy 142.24 68.58)) (stroke (width 0) (type default)) (uuid "33338652-ba86-505e-9451-bc4689185553"))
+	(global_label "GND" (shape passive) (at 142.24 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "313cc509-785a-50fe-9c54-c5f8bfc5b640") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 71.12) (xy 142.24 71.12)) (stroke (width 0) (type default)) (uuid "fee35c61-0882-52dc-b575-60aae53aad77"))
+	(global_label "GND" (shape passive) (at 142.24 71.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6bfa3d1b-01b0-5e20-8dc2-968e3f1c3c34") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 177.8 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d795b7c4-5b81-5590-ac9e-69e1b0abc1b6")
+		(property "Reference" "R313" (at 173.99 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "33" (at 173.99 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "serie na saida TDM do conversor (ringing)" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25105" (at 181.61 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25105" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "1073db71-e7d7-563a-a522-d699e86e75e1"))
+		(pin "2" (uuid "367a3285-dd9d-5a8e-b846-bfb80e820107"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R313") (unit 1))))
+	)
+	(wire (pts (xy 173.99 48.26) (xy 171.45 48.26)) (stroke (width 0) (type default)) (uuid "f03777bd-11ac-5790-a6e4-9cc1b04a1414"))
+	(global_label "ADC_SDOUT" (shape passive) (at 171.45 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ac457a0d-a400-58b6-bcd2-29f0f0bb74a6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 181.61 48.26) (xy 184.15 48.26)) (stroke (width 0) (type default)) (uuid "f2300d9f-bb92-51f4-afa7-6ecdae4d135d"))
+	(global_label "I2S_SDOUT" (shape passive) (at 184.15 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b6d5d538-a9bd-5b10-88c2-e51b8d7ae5c0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 184.15 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 215.9 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "85916667-e7d9-5e48-9e81-0dd214465d05")
+		(property "Reference" "R320" (at 212.09 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2k" (at 212.09 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 215.9 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 215.9 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "pull-up do I2C" (at 215.9 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25879" (at 219.71 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25879" (at 215.9 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 215.9 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "f1fb7d06-7923-5eb9-8031-91af435d895a"))
+		(pin "2" (uuid "84057d7f-0523-58f2-9951-6877bcb0185c"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R320") (unit 1))))
+	)
+	(wire (pts (xy 212.09 48.26) (xy 209.55 48.26)) (stroke (width 0) (type default)) (uuid "5e7650fb-ef02-5fa6-b4d0-fad4e2f7127d"))
+	(global_label "+3V3" (shape passive) (at 209.55 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "847a854b-cb1e-517f-887d-61fcf9d11ef1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 209.55 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 219.71 48.26) (xy 222.25 48.26)) (stroke (width 0) (type default)) (uuid "4cd7ae2d-63dc-5e28-a245-34abdaaefd8b"))
+	(global_label "I2C_SDA" (shape passive) (at 222.25 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2af1b18e-4f0c-5f89-b115-c7f11e4247b0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 222.25 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 254 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f80488de-0a22-5f86-aef8-9601f09ca008")
+		(property "Reference" "R321" (at 250.19 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2k" (at 250.19 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 254 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 254 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "pull-up do I2C" (at 254 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25879" (at 257.81 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25879" (at 254 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 254 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "81995fb8-6846-5626-8c2a-4d10b3dafbb1"))
+		(pin "2" (uuid "cd8c257e-8fab-571d-af22-4975c3ffcf4a"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R321") (unit 1))))
+	)
+	(wire (pts (xy 250.19 48.26) (xy 247.65 48.26)) (stroke (width 0) (type default)) (uuid "7adafc60-ad76-5c16-a015-790f8bc727f3"))
+	(global_label "+3V3" (shape passive) (at 247.65 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "05e24544-dc33-5e97-8de0-07f2d0951549") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 247.65 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 257.81 48.26) (xy 260.35 48.26)) (stroke (width 0) (type default)) (uuid "73c16bd5-e29c-5813-8228-3954baed9b5a"))
+	(global_label "I2C_SCL" (shape passive) (at 260.35 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ca23c36c-02bd-546e-aac4-586193736fff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 260.35 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 30.48 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3a0bdf6f-ec0e-58a0-a4b2-ba2425818fae")
+		(property "Reference" "C307" (at 26.67 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 26.67 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 30.48 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 30.48 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "AVDD (pino 16)" (at 30.48 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 34.29 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 30.48 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 30.48 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "56cf5b8d-0f6f-56c9-a53f-488b38d81631"))
+		(pin "2" (uuid "c364b6f6-f0fe-5cf0-b410-bb74830da9ef"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C307") (unit 1))))
+	)
+	(wire (pts (xy 26.67 88.9) (xy 24.13 88.9)) (stroke (width 0) (type default)) (uuid "8509fbeb-4c30-53fa-a769-e8babe7ea4b1"))
+	(global_label "+3V3A" (shape passive) (at 24.13 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4830151f-21b6-506e-a085-cd92aff0e817") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 24.13 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 34.29 88.9) (xy 36.83 88.9)) (stroke (width 0) (type default)) (uuid "8d193fcd-40a4-578b-b6b4-4495fa448c63"))
+	(global_label "GND" (shape passive) (at 36.83 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dd0dc163-17ac-5759-8e5a-26412e6ecbf5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 36.83 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 68.58 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "db2afbe1-f8c8-5f6c-80a0-5d095f5d1368")
+		(property "Reference" "C308" (at 64.77 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 64.77 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 68.58 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 68.58 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "AREG (pino 17): 10 uF + 100 nF (ficha)" (at 68.58 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 72.39 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 68.58 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 68.58 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2db49e3c-6346-5e5a-9259-65b43c3bdb1b"))
+		(pin "2" (uuid "9c7da9c1-8bb0-52f2-b9c2-d952067baee2"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C308") (unit 1))))
+	)
+	(wire (pts (xy 64.77 88.9) (xy 62.23 88.9)) (stroke (width 0) (type default)) (uuid "c15654de-a094-5ab7-88d0-362625e1aaf7"))
+	(global_label "ADC_AREG" (shape passive) (at 62.23 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f57808bd-bdac-5748-b845-16cc8af6cb75") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 62.23 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 72.39 88.9) (xy 74.93 88.9)) (stroke (width 0) (type default)) (uuid "c899184d-b798-5b7d-9942-b748d5323ae5"))
+	(global_label "GND" (shape passive) (at 74.93 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "83b7ad79-808c-59d4-98a4-8628ae2a6055") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 104.14 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e8e62284-d60a-59b4-873c-0fc390c81317")
+		(property "Reference" "C309" (at 100.33 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 100.33 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 104.14 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 104.14 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "AREG" (at 104.14 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 107.95 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 104.14 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 104.14 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "a6d6dd6b-ff9c-5e92-81b5-796e5d7d92b5"))
+		(pin "2" (uuid "e6f24431-0048-5708-8057-8cb6721f2025"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C309") (unit 1))))
+	)
+	(wire (pts (xy 100.33 88.9) (xy 97.79 88.9)) (stroke (width 0) (type default)) (uuid "54c0863f-f734-5729-bd56-ee4f92471d7a"))
+	(global_label "ADC_AREG" (shape passive) (at 97.79 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b9dbe9c5-b904-57ee-8ab5-918a618ed564") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.79 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 107.95 88.9) (xy 110.49 88.9)) (stroke (width 0) (type default)) (uuid "0f28a2fb-b837-5975-9709-cc04803ef9ef"))
+	(global_label "GND" (shape passive) (at 110.49 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c896cbfd-8c09-529d-9206-cce9179a85cf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 110.49 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 139.7 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "834f04b9-d1da-5d2a-be97-383ff4026f53")
+		(property "Reference" "C310" (at 135.89 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 135.89 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 139.7 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 139.7 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "DREG (pino 14): 10 uF + 100 nF (ficha)" (at 139.7 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 143.51 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 139.7 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 139.7 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c12d6091-d52e-52a2-b851-49abb39dc98a"))
+		(pin "2" (uuid "401d2128-366e-517e-97f3-fdb9292f7aa0"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C310") (unit 1))))
+	)
+	(wire (pts (xy 135.89 88.9) (xy 133.35 88.9)) (stroke (width 0) (type default)) (uuid "a5d8cbbf-58b0-5d1b-91dd-7385e3a85a59"))
+	(global_label "ADC_DREG" (shape passive) (at 133.35 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cdc794b9-51d7-51f9-bae8-6e7ac3875731") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 133.35 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 143.51 88.9) (xy 146.05 88.9)) (stroke (width 0) (type default)) (uuid "dd783387-a158-5a07-b496-5e0c75d4c94f"))
+	(global_label "GND" (shape passive) (at 146.05 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "50e18fbe-c62a-541e-8137-6f8452db7a8c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 146.05 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 177.8 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5b985a84-3471-53dd-8661-1916e5564c81")
+		(property "Reference" "C311" (at 173.99 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 173.99 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 177.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 177.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "DREG" (at 177.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 181.61 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 177.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 177.8 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "49318bc0-e261-5388-aab3-7d94d5140d45"))
+		(pin "2" (uuid "cc9104fc-41bb-5232-acfc-68ac84e38adc"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C311") (unit 1))))
+	)
+	(wire (pts (xy 173.99 88.9) (xy 171.45 88.9)) (stroke (width 0) (type default)) (uuid "f6624ecb-cde5-51b1-ada4-81164d4f3ba0"))
+	(global_label "ADC_DREG" (shape passive) (at 171.45 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a5faec5e-5fe6-584d-aac7-c3186eb3be27") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 181.61 88.9) (xy 184.15 88.9)) (stroke (width 0) (type default)) (uuid "e9056024-8124-5224-8b5c-bfcd96259161"))
+	(global_label "GND" (shape passive) (at 184.15 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "04b08177-31fa-50d8-b3f9-0fa2ef42e7bd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 184.15 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 213.36 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7d12466-99e7-5e09-942e-7b3e02ea6667")
+		(property "Reference" "C312" (at 209.55 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 209.55 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 213.36 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 213.36 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "VREF (pino 18): 1 uF (ficha)" (at 213.36 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 217.17 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 213.36 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 213.36 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "11f05316-d6dc-5262-975e-6f6b6e532122"))
+		(pin "2" (uuid "95bc5ed3-1649-5963-b8f2-62afd52d5060"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C312") (unit 1))))
+	)
+	(wire (pts (xy 209.55 88.9) (xy 207.01 88.9)) (stroke (width 0) (type default)) (uuid "98944dbd-17a6-5b81-aec8-c4b9af87e73b"))
+	(global_label "ADC_VREF" (shape passive) (at 207.01 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "37d9d20c-67b2-5d6e-8cdb-23f02221ae5a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 217.17 88.9) (xy 219.71 88.9)) (stroke (width 0) (type default)) (uuid "7594cd27-f005-52ab-aeb1-bcc2ca790010"))
+	(global_label "GND" (shape passive) (at 219.71 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c207feed-e352-58e3-ae81-7a889b62f4e8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 219.71 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 246.38 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f00daf68-3040-5779-aa6b-3407e0ed95e4")
+		(property "Reference" "C313" (at 242.57 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 242.57 92.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 246.38 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 246.38 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "IOVDD (pino 9)" (at 246.38 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 250.19 85.09 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 246.38 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 246.38 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "a053459c-5d74-56b6-bc05-2f33d47efa53"))
+		(pin "2" (uuid "04f0eff7-066b-5170-a252-cc65bb96639d"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C313") (unit 1))))
+	)
+	(wire (pts (xy 242.57 88.9) (xy 240.03 88.9)) (stroke (width 0) (type default)) (uuid "7965e0a2-1037-56de-85f8-0a68951dbc3d"))
+	(global_label "+3V3" (shape passive) (at 240.03 88.9 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "180e5d53-bc1a-5c9b-b7d6-55a537dc69ff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 240.03 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 250.19 88.9) (xy 252.73 88.9)) (stroke (width 0) (type default)) (uuid "708af098-cd9f-5a6f-87e5-18c7e7ef60cf"))
+	(global_label "GND" (shape passive) (at 252.73 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4b5cb43c-f1ac-50a3-803a-80b19d678fb2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 252.73 88.9 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:EM297M1Z1") (at 38.1 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2706f3a6-3cc1-532b-adba-51d4abaa7eb4")
+		(property "Reference" "MC1" (at 27.94 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "EM297M1Z1 (L)" (at 27.94 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:EM297M1Z1_Primo" (at 38.1 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 38.1 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Primo EM297M1Z1 cardioide, canal L (ADC canal 1). Compra na DigiKey; solda manual no prototipo (SPEC R4MIC 5)" (at 38.1 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "" (at 48.26 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "" (at 38.1 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "peca avulsa (DigiKey), solda manual" (at 38.1 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "3234a8bb-13a8-53e7-a3f1-a0f0b3f09a78"))
+		(pin "2" (uuid "e1570b53-5e52-52b1-9017-4bebeb2ebdd2"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "MC1") (unit 1))))
+	)
+	(wire (pts (xy 27.94 104.14) (xy 25.4 104.14)) (stroke (width 0) (type default)) (uuid "6d51e0bb-70ba-58b4-a382-e13cd48e7862"))
+	(global_label "HOT_L" (shape passive) (at 25.4 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "984ab385-9851-564a-bbe4-0a50ba350f5c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 48.26 104.14) (xy 50.8 104.14)) (stroke (width 0) (type default)) (uuid "9ba89be7-8e13-5e33-9977-b4b28e0b3d5f"))
+	(global_label "CAPG_L" (shape passive) (at 50.8 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a0412ad6-c275-59f9-b22e-f3e770561f4c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 81.28 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "323bc3d9-9dd2-507b-bbf5-63bf0c62835a")
+		(property "Reference" "R330" (at 77.47 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2k" (at 77.47 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 81.28 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 81.28 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "RL da capsula L (ficha: 2 k a 3 V)" (at 81.28 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25879" (at 85.09 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25879" (at 81.28 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 81.28 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "3b5f8fa4-d838-50bd-9f6e-93b3fb668713"))
+		(pin "2" (uuid "8d58c924-a99f-5473-bc3d-67771b474c40"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R330") (unit 1))))
+	)
+	(wire (pts (xy 77.47 104.14) (xy 74.93 104.14)) (stroke (width 0) (type default)) (uuid "b9835718-202b-5718-9df7-4c282ba497fd"))
+	(global_label "BIAS_L" (shape passive) (at 74.93 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9a657abd-2ef7-5d42-8a65-30daf47ea8d6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 85.09 104.14) (xy 87.63 104.14)) (stroke (width 0) (type default)) (uuid "0ae90d00-643c-5d27-9c3e-4d26535168c8"))
+	(global_label "HOT_L" (shape passive) (at 87.63 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "254c0507-7cc0-567d-8861-c0425cbd9da8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 87.63 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 116.84 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97262d0f-a358-5150-8881-b105bb754896")
+		(property "Reference" "R331" (at 113.03 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100" (at 113.03 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 116.84 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 116.84 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "filtro da polarizacao L: 100 ohm + 10 uF (polo 160 Hz)" (at 116.84 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25076" (at 120.65 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25076" (at 116.84 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 116.84 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "785ecaa6-11c1-596e-be38-c07d924b48fe"))
+		(pin "2" (uuid "f663e044-f8fa-5144-93ff-e1121f660f7d"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R331") (unit 1))))
+	)
+	(wire (pts (xy 113.03 104.14) (xy 110.49 104.14)) (stroke (width 0) (type default)) (uuid "065628b2-97f7-566b-9c24-dfeeda32fd1e"))
+	(global_label "+3V3A" (shape passive) (at 110.49 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "658abd57-d260-5974-b7d4-654dba8c1b5d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 110.49 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 120.65 104.14) (xy 123.19 104.14)) (stroke (width 0) (type default)) (uuid "9758f791-f386-5556-9032-7eb584c1af65"))
+	(global_label "BIAS_L" (shape passive) (at 123.19 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1fc96a00-5c2d-59a5-8cc3-69df113f5859") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 154.94 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4d276938-f614-568c-9f1d-0d7f16a10c82")
+		(property "Reference" "C330" (at 151.13 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 151.13 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 154.94 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 154.94 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "filtro da polarizacao L" (at 154.94 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 158.75 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 154.94 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 154.94 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "dd315a9d-edef-5bbd-b189-e33be3f348c0"))
+		(pin "2" (uuid "66f1acf3-385c-50ab-9ca5-364c96168736"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C330") (unit 1))))
+	)
+	(wire (pts (xy 151.13 104.14) (xy 148.59 104.14)) (stroke (width 0) (type default)) (uuid "a86c595b-4eb8-5bee-ab20-885ece0cfe09"))
+	(global_label "BIAS_L" (shape passive) (at 148.59 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "59cacc98-d0b5-528b-b9e6-0b684aeac754") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 148.59 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 158.75 104.14) (xy 161.29 104.14)) (stroke (width 0) (type default)) (uuid "7a8be9cb-2fdd-578a-869f-d2941f49385c"))
+	(global_label "GND" (shape passive) (at 161.29 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f8d1deee-68a9-5c2d-b28a-fbfd32ce09d3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 161.29 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 187.96 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a526b4a7-64bd-5272-b697-b0ba5199b324")
+		(property "Reference" "C331" (at 184.15 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 184.15 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "acoplamento CA, entrada P do canal 1 (10 k + 1 uF: polo 16 Hz)" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 191.77 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "df95a7e3-3058-54e5-9291-5e1bbcfff909"))
+		(pin "2" (uuid "c8e83c64-0de7-54cb-a542-fabbc1a734f3"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C331") (unit 1))))
+	)
+	(wire (pts (xy 184.15 104.14) (xy 181.61 104.14)) (stroke (width 0) (type default)) (uuid "7184ce32-8754-5054-9fe3-2ce619f31194"))
+	(global_label "HOT_L" (shape passive) (at 181.61 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5efd4c3a-5274-5c13-8f43-192a9050ec45") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 181.61 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 191.77 104.14) (xy 194.31 104.14)) (stroke (width 0) (type default)) (uuid "387b153b-3662-599b-8fbf-8c4e3fda1d75"))
+	(global_label "ADC_IN1P" (shape passive) (at 194.31 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "978047e1-2d24-5649-8414-cbc5d1122bd5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 194.31 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 226.06 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5774062f-73f8-5ec3-bdda-3af886479924")
+		(property "Reference" "C332" (at 222.25 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 222.25 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 226.06 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "acoplamento CA, entrada M do canal 1 (sensor de terra da capsula)" (at 226.06 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 229.87 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 226.06 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 226.06 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "9e499ef0-4afd-5990-8963-52e5ab2348fb"))
+		(pin "2" (uuid "67ee07c5-1a42-5eec-8106-d8c058c65c3a"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C332") (unit 1))))
+	)
+	(wire (pts (xy 222.25 104.14) (xy 219.71 104.14)) (stroke (width 0) (type default)) (uuid "cbda2f8a-8dec-53f6-af92-6259a9f4970e"))
+	(global_label "CAPG_L" (shape passive) (at 219.71 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "950a63f5-ffb4-5cda-9d1a-20223a781b2a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 219.71 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 229.87 104.14) (xy 232.41 104.14)) (stroke (width 0) (type default)) (uuid "e54504ad-be9b-5104-9a5d-4f215a06db53"))
+	(global_label "ADC_IN1M" (shape passive) (at 232.41 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b81d2ec1-f6d8-5755-9dbf-5e198ab11d43") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 232.41 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 266.7 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "afeee2d3-b949-50cf-91f1-fa300d29cb5d")
+		(property "Reference" "R332" (at 262.89 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "0" (at 262.89 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "liga o terra da capsula L ao plano num ponto so (o fio CAPG_L leva o terra ate a entrada M)" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C17168" (at 270.51 100.33 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C17168" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4aa9de20-8ad7-5e57-86ca-139b7f098fe6"))
+		(pin "2" (uuid "56666bb8-6095-5895-a2f6-abdc1d7c169f"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R332") (unit 1))))
+	)
+	(wire (pts (xy 262.89 104.14) (xy 260.35 104.14)) (stroke (width 0) (type default)) (uuid "7a2256be-5287-5917-a61e-966014bcfcdd"))
+	(global_label "CAPG_L" (shape passive) (at 260.35 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "96d52567-f26e-5bf6-b406-621c1eacb26c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 260.35 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 270.51 104.14) (xy 273.05 104.14)) (stroke (width 0) (type default)) (uuid "61c6160b-51ff-5728-89da-0fb685851e8e"))
+	(global_label "GND" (shape passive) (at 273.05 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8700cdb4-c093-5d13-a3fc-9ccba3f82917") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 273.05 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:EM297M1Z1") (at 38.1 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0eb059e4-8e84-56bc-8a2e-d9d603d8d991")
+		(property "Reference" "MC2" (at 27.94 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "EM297M1Z1 (R)" (at 27.94 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:EM297M1Z1_Primo" (at 38.1 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 38.1 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Primo EM297M1Z1 cardioide, canal R (ADC canal 2). Compra na DigiKey; solda manual no prototipo (SPEC R4MIC 5)" (at 38.1 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "" (at 48.26 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "" (at 38.1 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "peca avulsa (DigiKey), solda manual" (at 38.1 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "e287ca4c-d10b-56cb-ac17-ab39f27f7589"))
+		(pin "2" (uuid "0ad78779-ab7e-5c17-aa6d-69f8d1c69d43"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "MC2") (unit 1))))
+	)
+	(wire (pts (xy 27.94 119.38) (xy 25.4 119.38)) (stroke (width 0) (type default)) (uuid "3e1063bc-2768-5420-b6a2-09ee41509667"))
+	(global_label "HOT_R" (shape passive) (at 25.4 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1a861552-b1ec-5938-b62e-f09d1cfceb2e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 25.4 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 48.26 119.38) (xy 50.8 119.38)) (stroke (width 0) (type default)) (uuid "80ed49e9-d56a-58b0-9718-c59461de57f0"))
+	(global_label "CAPG_R" (shape passive) (at 50.8 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e055d6b2-36df-5cf6-b59f-2fc1d65a8cb4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 81.28 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "579f983b-8384-5448-ab0e-4c298c203256")
+		(property "Reference" "R340" (at 77.47 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2k" (at 77.47 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 81.28 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 81.28 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "RL da capsula R (ficha: 2 k a 3 V)" (at 81.28 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25879" (at 85.09 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25879" (at 81.28 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 81.28 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c3cbd844-65e7-510c-b9cd-814d424804b6"))
+		(pin "2" (uuid "ddd4f4cd-245d-5580-b2d6-4bda51749048"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R340") (unit 1))))
+	)
+	(wire (pts (xy 77.47 119.38) (xy 74.93 119.38)) (stroke (width 0) (type default)) (uuid "a1515d31-186d-543d-85ea-fec6e6069732"))
+	(global_label "BIAS_R" (shape passive) (at 74.93 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ec78f1bc-840b-5490-b543-b3ffb4b2c97a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 85.09 119.38) (xy 87.63 119.38)) (stroke (width 0) (type default)) (uuid "193ec898-52e5-590b-a8bb-2df769d40d73"))
+	(global_label "HOT_R" (shape passive) (at 87.63 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5b876059-e511-541e-a15a-bf25f5fa3fe7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 87.63 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 116.84 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25440c1a-51db-56b2-9635-2ad64f3d0ad9")
+		(property "Reference" "R341" (at 113.03 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100" (at 113.03 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 116.84 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 116.84 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "filtro da polarizacao R: 100 ohm + 10 uF (polo 160 Hz)" (at 116.84 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25076" (at 120.65 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25076" (at 116.84 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 116.84 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "7950b4a0-621e-5abe-a594-1d4d19336731"))
+		(pin "2" (uuid "d569dc5a-a176-50e7-893b-3729c02efc95"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R341") (unit 1))))
+	)
+	(wire (pts (xy 113.03 119.38) (xy 110.49 119.38)) (stroke (width 0) (type default)) (uuid "252a26a9-8346-5e09-bb50-89fc2d9e3298"))
+	(global_label "+3V3A" (shape passive) (at 110.49 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a742ce62-0074-5aa8-8da2-d3af3b90ee07") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 110.49 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 120.65 119.38) (xy 123.19 119.38)) (stroke (width 0) (type default)) (uuid "578024c2-12ac-5534-abdc-ed1964599d76"))
+	(global_label "BIAS_R" (shape passive) (at 123.19 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b73e84ee-a4f5-5661-bc10-5efb355440c5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 154.94 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ba19324-07e1-5d57-a891-2e5fa3291a9d")
+		(property "Reference" "C340" (at 151.13 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 151.13 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 154.94 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 154.94 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "filtro da polarizacao R" (at 154.94 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 158.75 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 154.94 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 154.94 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "ca219faf-9c8c-5eae-954f-07fc792b90fe"))
+		(pin "2" (uuid "ff060199-ead8-5f7d-9520-c46dd516d6b4"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C340") (unit 1))))
+	)
+	(wire (pts (xy 151.13 119.38) (xy 148.59 119.38)) (stroke (width 0) (type default)) (uuid "a027e6f8-613f-532e-9304-3e60a8335c4e"))
+	(global_label "BIAS_R" (shape passive) (at 148.59 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1082489f-eb2c-5e37-8460-05a08ffd65b4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 148.59 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 158.75 119.38) (xy 161.29 119.38)) (stroke (width 0) (type default)) (uuid "906a0d05-0dbc-5a48-844b-5db79d58103d"))
+	(global_label "GND" (shape passive) (at 161.29 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2da68aa1-140a-55ab-ab6c-a20f4d998f1a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 161.29 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 187.96 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e9050c85-e3c2-5382-a33f-79670048cfe0")
+		(property "Reference" "C341" (at 184.15 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 184.15 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 187.96 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 187.96 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "acoplamento CA, entrada P do canal 2 (10 k + 1 uF: polo 16 Hz)" (at 187.96 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 191.77 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 187.96 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 187.96 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "15809c48-aebd-59d7-80b2-4bcd2b4159df"))
+		(pin "2" (uuid "b365e4c8-64db-59ab-959b-ca809bc70f91"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C341") (unit 1))))
+	)
+	(wire (pts (xy 184.15 119.38) (xy 181.61 119.38)) (stroke (width 0) (type default)) (uuid "ac741d7c-4eaf-554d-a8a0-bbfa3c28c7a0"))
+	(global_label "HOT_R" (shape passive) (at 181.61 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "33ce73e8-1a32-56d3-b388-e9badfc5b4bf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 181.61 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 191.77 119.38) (xy 194.31 119.38)) (stroke (width 0) (type default)) (uuid "9a5081c5-fa42-53ef-875a-29c4ae0b1acc"))
+	(global_label "ADC_IN2P" (shape passive) (at 194.31 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6c65588a-8422-5086-b571-7b8a2a1ee301") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 194.31 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 226.06 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e9cc142a-a032-5599-8dac-72d9a89b5ea8")
+		(property "Reference" "C342" (at 222.25 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 222.25 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 226.06 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "acoplamento CA, entrada M do canal 2 (sensor de terra da capsula)" (at 226.06 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 229.87 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 226.06 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 226.06 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "df70d74e-9a9b-5925-96b9-a9c253a3ed8a"))
+		(pin "2" (uuid "4a4dead3-6132-5102-857e-1c759f547bfe"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C342") (unit 1))))
+	)
+	(wire (pts (xy 222.25 119.38) (xy 219.71 119.38)) (stroke (width 0) (type default)) (uuid "466a85ef-143b-50f2-b49e-a08f49c3b3cd"))
+	(global_label "CAPG_R" (shape passive) (at 219.71 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7249d45f-60ed-562e-aa6e-63a305cbcb34") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 219.71 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 229.87 119.38) (xy 232.41 119.38)) (stroke (width 0) (type default)) (uuid "5d404cc7-068a-599c-8496-21ce26913311"))
+	(global_label "ADC_IN2M" (shape passive) (at 232.41 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9e507ebf-c2b5-57dc-ba74-9347e0a32cbe") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 232.41 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 266.7 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "58a50f25-f4ff-5ed8-baed-95e89bb9b86f")
+		(property "Reference" "R342" (at 262.89 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "0" (at 262.89 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 266.7 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 266.7 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "liga o terra da capsula R ao plano num ponto so (o fio CAPG_R leva o terra ate a entrada M)" (at 266.7 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C17168" (at 270.51 115.57 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C17168" (at 266.7 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 266.7 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "fe4bd2e1-b2be-5578-84bf-ea1f91b92a89"))
+		(pin "2" (uuid "b758328d-0a68-51f7-a2da-3ad40d845dcf"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R342") (unit 1))))
+	)
+	(wire (pts (xy 262.89 119.38) (xy 260.35 119.38)) (stroke (width 0) (type default)) (uuid "f6065a17-964f-570b-94b7-0449ada4a3f2"))
+	(global_label "CAPG_R" (shape passive) (at 260.35 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dfeba202-3bf1-5a2a-9044-d858c90e843f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 260.35 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 270.51 119.38) (xy 273.05 119.38)) (stroke (width 0) (type default)) (uuid "afee5b3c-8ca3-5339-b45c-c82ba0160682"))
+	(global_label "GND" (shape passive) (at 273.05 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f04a5b8a-6467-57b6-8f15-d7f85ee752f8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 273.05 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 30.48 134.62 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4d3c1f2d-3934-54f5-85e8-33d1633e6bfc")
+		(property "Reference" "R301" (at 26.67 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "22" (at 26.67 138.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 30.48 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 30.48 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "filtro dos MEMS: 22 ohm + 10 uF (polo ~ 720 Hz)" (at 30.48 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25092" (at 34.29 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25092" (at 30.48 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 30.48 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "195a9b3a-10e3-508b-8e3d-41128feea83b"))
+		(pin "2" (uuid "b2005e96-769b-5dfb-afc2-7b2a9fd90428"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "R301") (unit 1))))
+	)
+	(wire (pts (xy 26.67 134.62) (xy 24.13 134.62)) (stroke (width 0) (type default)) (uuid "01b9583d-177b-59d2-a91d-00fe0a975941"))
+	(global_label "+3V3A" (shape passive) (at 24.13 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "94b3118c-5974-58f0-b5a3-3e38d7c70419") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 24.13 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 34.29 134.62) (xy 36.83 134.62)) (stroke (width 0) (type default)) (uuid "b0d66f24-9340-541f-a167-8f898d50029d"))
+	(global_label "MIC_VDD" (shape passive) (at 36.83 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "091f62a4-c038-584b-89bf-3a3e89ec19f7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 36.83 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 71.12 134.62 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e3422e3b-3160-58d5-bb73-61f350b2c8b6")
+		(property "Reference" "C301" (at 67.31 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 67.31 138.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 71.12 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 71.12 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 71.12 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 74.93 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 71.12 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 71.12 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c17399e9-c85f-54c9-8c36-4ca7212e42f7"))
+		(pin "2" (uuid "b612443e-ba6b-5864-82f5-457ac15de174"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C301") (unit 1))))
+	)
+	(wire (pts (xy 67.31 134.62) (xy 64.77 134.62)) (stroke (width 0) (type default)) (uuid "4f0923e8-6b0f-59e4-8cae-84ef327453c4"))
+	(global_label "MIC_VDD" (shape passive) (at 64.77 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "06ac4da3-2c4f-506e-aa63-ce276f683253") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 64.77 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 74.93 134.62) (xy 77.47 134.62)) (stroke (width 0) (type default)) (uuid "2fba2ee1-0355-5808-a1ba-2a2692fc720d"))
+	(global_label "GND" (shape passive) (at 77.47 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c29a2d27-d8c0-5cee-81bf-0bac80a01cb2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 77.47 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:IM72D128V01") (at 116.84 137.16 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1b814ede-cc69-509e-ad86-9600b62ce9dd")
+		(property "Reference" "MK1" (at 104.14 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "IM72D128V01 (L)" (at 104.14 143.51 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:IM72D128_LLGA-5_4x3_Infineon" (at 116.84 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 116.84 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "graves, canal L (ADC canal 3): SELECT a GND (dado na borda de DESCIDA). Vizinho da capsula MC1. IM72D128V01XTMA1, estoque 4835 na JLCPCB" (at 116.84 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C5119248" (at 129.54 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C5119248" (at 116.84 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 116.84 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "cd71dd81-fb99-5ed8-8709-83b51f5ed07e"))
+		(pin "3" (uuid "18ad92aa-ffb9-5d0b-b76b-bc7a43a111e0"))
+		(pin "4" (uuid "bea7c2f8-8fec-5b9c-9974-84b7ccce1ccb"))
+		(pin "2" (uuid "0db73e8f-47e0-5fad-91c0-abc6a96f0bd5"))
+		(pin "5" (uuid "f039d298-7a24-5d1b-9810-442f08afa921"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "MK1") (unit 1))))
+	)
+	(wire (pts (xy 104.14 134.62) (xy 101.6 134.62)) (stroke (width 0) (type default)) (uuid "aafc3eb6-fe16-5a40-a7eb-5f90e5364efb"))
+	(global_label "PDM_DATA" (shape passive) (at 101.6 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d69b82a7-2885-5109-b554-42596ef43805") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 101.6 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 104.14 137.16) (xy 101.6 137.16)) (stroke (width 0) (type default)) (uuid "52b8675e-bb77-53a1-b384-216bbf07fd9e"))
+	(global_label "PDM_CLK" (shape passive) (at 101.6 137.16 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f6b2069a-9d02-5b54-8676-66a718fb94cc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 101.6 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 104.14 139.7) (xy 101.6 139.7)) (stroke (width 0) (type default)) (uuid "2896facb-c84d-573e-a3f1-e03907f8df33"))
+	(global_label "GND" (shape passive) (at 101.6 139.7 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ff4fd0a6-992a-50d0-814c-d08b0f1e8a54") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 101.6 139.7 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 129.54 134.62) (xy 132.08 134.62)) (stroke (width 0) (type default)) (uuid "432ea12f-b27e-5d29-a5e0-bfe70603af51"))
+	(global_label "MIC_VDD" (shape passive) (at 132.08 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "aa4aa7e9-abed-520c-b22d-ced44745780c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 132.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 129.54 137.16) (xy 132.08 137.16)) (stroke (width 0) (type default)) (uuid "d752e4c1-30a8-5b11-9fb8-6e89c355cc98"))
+	(global_label "GND" (shape passive) (at 132.08 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d8329d91-f791-5fb4-be38-daeec751498e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 132.08 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:IM72D128V01") (at 175.26 137.16 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e79c6f22-7bdd-51ed-b29d-65cedd516b24")
+		(property "Reference" "MK2" (at 162.56 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "IM72D128V01 (R)" (at 162.56 143.51 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:IM72D128_LLGA-5_4x3_Infineon" (at 175.26 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 175.26 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "graves, canal R (ADC canal 4): SELECT a VDD (dado na borda de SUBIDA). Vizinho da capsula MC2" (at 175.26 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C5119248" (at 187.96 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C5119248" (at 175.26 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 175.26 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5fec5872-9522-5559-8f38-d9d6e0db8912"))
+		(pin "3" (uuid "dc30f6d7-e72c-5009-bae1-47950221f7ab"))
+		(pin "4" (uuid "f63c6c8e-964f-50e8-8ab4-ed3848afaa5a"))
+		(pin "2" (uuid "6a3408cf-de56-5d07-8fdc-d5ae180294e1"))
+		(pin "5" (uuid "75a01c76-dd75-5ba2-9b9f-21b7bba52ea7"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "MK2") (unit 1))))
+	)
+	(wire (pts (xy 162.56 134.62) (xy 160.02 134.62)) (stroke (width 0) (type default)) (uuid "75340da5-4000-59d8-b90e-134766dd17a9"))
+	(global_label "PDM_DATA" (shape passive) (at 160.02 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bcdc560f-6661-593e-a8db-ca35b9efeb35") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 160.02 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 162.56 137.16) (xy 160.02 137.16)) (stroke (width 0) (type default)) (uuid "c4419525-7677-5431-9883-34991f360142"))
+	(global_label "PDM_CLK" (shape passive) (at 160.02 137.16 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fe071e20-0960-58b0-a3b1-fbcc0f6cd716") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 162.56 139.7) (xy 160.02 139.7)) (stroke (width 0) (type default)) (uuid "fff7fece-75e1-5a65-8d37-6e2b90316661"))
+	(global_label "MIC_VDD" (shape passive) (at 160.02 139.7 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a70d0b22-d449-5621-9649-f47dbe00a751") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 160.02 139.7 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 187.96 134.62) (xy 190.5 134.62)) (stroke (width 0) (type default)) (uuid "3b3db494-1324-5255-8a8e-68cc6de24614"))
+	(global_label "MIC_VDD" (shape passive) (at 190.5 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ffd9879d-ecf8-5800-aeb4-a2e0e16e4ac8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 190.5 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 187.96 137.16) (xy 190.5 137.16)) (stroke (width 0) (type default)) (uuid "fb771408-ed4e-5661-aa2d-ac3f87881667"))
+	(global_label "GND" (shape passive) (at 190.5 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5775fa23-2739-5fd1-a71d-01b3c94633c4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 190.5 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 223.52 134.62 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "70504d1c-2ada-5134-90d4-7f5dda89f642")
+		(property "Reference" "C302" (at 219.71 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 219.71 138.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 223.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 223.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "MK1 (ficha: 1 uF perto do VDD)" (at 223.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 227.33 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 223.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 223.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "31a3028e-fa52-5355-9455-38ea63037e12"))
+		(pin "2" (uuid "c7ba4608-e499-5271-9bbd-651bdc0ac450"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C302") (unit 1))))
+	)
+	(wire (pts (xy 219.71 134.62) (xy 217.17 134.62)) (stroke (width 0) (type default)) (uuid "7cd1bb94-f0d8-5e74-bcb3-51284d2c8cd2"))
+	(global_label "MIC_VDD" (shape passive) (at 217.17 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1782b796-e1ce-5f02-9bba-3edce795f047") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 217.17 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 227.33 134.62) (xy 229.87 134.62)) (stroke (width 0) (type default)) (uuid "9b122399-1b86-5b57-975b-096e624d1bf7"))
+	(global_label "GND" (shape passive) (at 229.87 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b007aebb-f0c4-51e8-9e37-5c29d53c9003") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 229.87 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 259.08 134.62 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e0328bd5-9805-53e5-b9db-4679152aaf69")
+		(property "Reference" "C303" (at 255.27 130.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 255.27 138.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 259.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 259.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "MK1" (at 259.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 262.89 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 259.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 259.08 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "363716ed-101f-5799-bf77-920a8240653a"))
+		(pin "2" (uuid "b4b505b6-f1ca-5d10-b4e6-fd3208214f40"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C303") (unit 1))))
+	)
+	(wire (pts (xy 255.27 134.62) (xy 252.73 134.62)) (stroke (width 0) (type default)) (uuid "0e8cc7c2-b97e-5e50-9505-efb04239387d"))
+	(global_label "MIC_VDD" (shape passive) (at 252.73 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "69a25eeb-5347-5ede-a6ee-5899dc20622b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 252.73 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 262.89 134.62) (xy 265.43 134.62)) (stroke (width 0) (type default)) (uuid "d59bfd95-cee2-503b-82da-077c30fa38d2"))
+	(global_label "GND" (shape passive) (at 265.43 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2916e0a5-4af1-5dc5-b299-e1303943949f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 265.43 134.62 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 33.02 154.94 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9ac5997c-bdfd-5a8d-bf0a-56a3cc5b5d44")
+		(property "Reference" "C304" (at 29.21 151.13 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1uF" (at 29.21 158.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 33.02 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 33.02 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "MK2" (at 33.02 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C52923" (at 36.83 151.13 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C52923" (at 33.02 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 33.02 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "72623178-13a1-575a-b598-88bc09302559"))
+		(pin "2" (uuid "6250e44a-d43c-545e-a984-96cae872d50c"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C304") (unit 1))))
+	)
+	(wire (pts (xy 29.21 154.94) (xy 26.67 154.94)) (stroke (width 0) (type default)) (uuid "0381d85f-64b6-570e-ab71-41706a0134de"))
+	(global_label "MIC_VDD" (shape passive) (at 26.67 154.94 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "94df9096-392a-503c-a4fb-58996f19cde8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 26.67 154.94 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 36.83 154.94) (xy 39.37 154.94)) (stroke (width 0) (type default)) (uuid "8712312d-18bd-5817-bc5d-2ea81dbb562d"))
+	(global_label "GND" (shape passive) (at 39.37 154.94 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d09f6b73-c159-5b22-bc47-06d2d1728b9a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 39.37 154.94 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 68.58 154.94 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1e064bc7-3f5b-5804-8110-0990122a2b2d")
+		(property "Reference" "C305" (at 64.77 151.13 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 64.77 158.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 68.58 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 68.58 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "MK2" (at 68.58 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C1525" (at 72.39 151.13 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C1525" (at 68.58 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 68.58 154.94 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "441a6fe4-2380-5999-8767-e0db7b766b61"))
+		(pin "2" (uuid "7fe70c53-a5bf-58e4-b19e-a724679e0690"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/02ac545e-1d7e-5f66-aa95-307376228732" (reference "C305") (unit 1))))
+	)
+	(wire (pts (xy 64.77 154.94) (xy 62.23 154.94)) (stroke (width 0) (type default)) (uuid "0d09bca4-f327-57f9-a3c4-76b1c31dc124"))
+	(global_label "MIC_VDD" (shape passive) (at 62.23 154.94 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c8f57553-d257-5083-86c2-75ddfd6bc045") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 62.23 154.94 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 72.39 154.94) (xy 74.93 154.94)) (stroke (width 0) (type default)) (uuid "61be5791-465a-5608-af17-623624194eec"))
+	(global_label "GND" (shape passive) (at 74.93 154.94 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a68e986d-c80c-5c7e-9f14-6cfd39dc0ddd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 154.94 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(embedded_fonts no)
+)

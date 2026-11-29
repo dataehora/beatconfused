@@ -1,4 +1,62 @@
-# Liebling — FIRMWARE (programação e som)
+# Liebling — FIRMWARE (programação e som); F4 (R4MIC) no topo
+
+**Seção F4 (R4MIC, 29 nov) logo abaixo: prevalece sobre F1 a F3.**
+
+# F4 — R4MIC: UAC1, TDM de 4 canais, DSP de duas vias e a Pico 2 de teste (29 nov 2026)
+
+**Atende:** SPEC **R4MIC**, tarefa F4. **Prevalece sobre F1 a F3 (R3MIC) no que trata de USB, entrada de áudio e DSP.** O firmware da V1 (`firmware/liebling/`, UAC2 + PDM por PIO) fica **congelado**; o novo é `firmware/liebling_r4/`. Pico-sdk 2.3.1 (TinyUSB 0.18.0), arm-none-eabi-gcc 14.2, na máquina do J (`C:\Users\julia\pico\`).
+**Resultado:** as duas construções **compilam sem avisos** (`powershell -File tools\build.ps1`): **placa** (`build\liebling_r4.uf2`, 52 KB de UF2) e **Pico 2 de teste** (`build_pico2\liebling_r4_pico2_test.uf2`, 34 KB; **cópia pronta em `firmware/liebling_r4/dist/`**). O DSP, o controle de fluxo do USB e o registrador de ganho passam nos testes no PC (`powershell -File tools\host_test.ps1`, saída em `test/host_test_saida.txt`). **Nada rodou em hardware: nem a placa (não existe), nem a Pico 2 em celular.** Este é o primeiro teste que o J pode fazer (7 abaixo).
+
+## 4.1 O que mudou em relação à V1
+
+| Parte | V1 (R3MIC) | R4MIC |
+|---|---|---|
+| USB | UAC2 pelo `audio_device` do TinyUSB | **UAC1** (SPEC R4MIC 8): o TinyUSB 0.18 só tem UAC2, então é um **driver de classe da aplicação** (`src/uac1.c`, `usbd_app_driver_get_cb`) com descritores escritos byte a byte (`usb_descriptors.c`): AC com terminal de entrada (microfone, L + R) e terminal de saída USB, **sem unidade de função**; AS alt 0 sem banda e alt 1 = PCM tipo I, 2 canais × 24 bits, **48 kHz única**; EP IN 0x81 isócrono **assíncrono**, 294 B, 1 ms; configuração de **108 bytes** (150 mA declarados) |
+| Entrada de áudio | PDM por PIO a 3,072 MHz + decimação (sinc⁵ + 2 meias-bandas) | **TDM de 4 slots × 32 bits** do TLV320ADC5120; o RP2350A é o **mestre**: BCLK **6,144 MHz = clk_sys / 25** (12 ciclos em baixo + 13 em cima), FSYNC 48 kHz exatos (128 BCLK); `tdm.pio` (SM0 gera o clock, SM1 amostra o SDOUT na descida do BCLK) + 1 canal de DMA em modo sem fim num anel de 4 KB (`tdm.c`; E5/E8: sem CHAIN_TO nem ABORT) |
+| Conversor | — | `adc3120.c`: I2C1 (GPIO26/27, 400 kHz, 0x4E), reset, TDM de 32 bits com TX_OFFSET = 1, canais 1-2 analógicos (microfone, diferencial, CA, 10 kΩ, **PGA em passos de 0,5 dB = 3 × índice**), PDM (clock no GPIO1, dado no GPI2 → canais 3 e 4), MICBIAS desligado |
+| DSP | decimação + compensação + DC + ganho em Q24 inteiro | `dsp2.c`, **ponto flutuante simples** (FPU do M33): por canal, **Primo** → EQ da ficha → LR4 passa-altas (150 Hz); **MEMS** → ganho digital (G − 12 dB) → LR4 passa-baixas (150 Hz) → **soma** → passa-altas de 25 Hz → clamp de 24 bits → medidor; atraso e polaridade ajustáveis da via do MEMS (`delay_mems`, `mems_sign`) para a medição da Fase 2 |
+| Ganho | só digital | **PGA do conversor (Primo) + ganho digital no MEMS**: `ganho_MEMS = G − 12 dB` mantém as duas vias no mesmo nível acústico (E6 6.5); botões e LEDs como na V1 (`ui.c` copiado sem mudança; `config_pins.h` novo) |
+| Pinos | PINOS.md | `pcb/PINOS_R4.md`; `tools/check_pins_r4.py` confere 24 GPIO: **OK** |
+
+## 4.2 O DSP (números do teste no PC; `dsp2.c` é o mesmo código do firmware)
+
+- **Linkwitz-Riley de 4ª ordem em 150 Hz** (2 biquads Butterworth em cascata por via): soma das duas vias **plana dentro de 0,001 dB de 20 Hz a 20 kHz**; cada via **−6,02 dB em fc**.
+- **EQ da Primo** (inverso de um passa-altas de 1ª ordem em 300 Hz, com polo de limite em 40 Hz = ganho máximo de 17,5 dB, mais um peaking −4 dB em 13 kHz, Q 1 contra o realce de 10-15 kHz da ficha). O modelo da cápsula dá −9,6 dB a 100 Hz e −13,8 dB a 60 Hz contra −11 e −14 lidos do gráfico da ficha. **Cápsula + EQ planos dentro de 0,64 dB de 100 Hz a 3 kHz** (acima disso o realce da cápsula não está no modelo de teste: ver Pergunta 3).
+- **Passa-altas de 25 Hz** (2ª ordem + 1ª ordem): −6 dB a 25 Hz, **−1,95 dB a 41 Hz (E1 do bayan)**, −0,28 dB a 100 Hz. *A SPEC não fixa a ordem; escolhi 3ª. Ela tira 2 dB da E1; com só a 2ª ordem tiraria ≈ 0,6 dB: o J decide (Pergunta 2).*
+- **De ponta a ponta** (Primo pelo modelo da cápsula + MEMS, ganho padrão): **−0,34 dB a 150 Hz, −0,11 dB a 300 Hz, −0,02 dB a 1 kHz, −0,40 dB a 5 kHz** (a 60 Hz a Primo não conta: −0,90 dB só do MEMS + filtros). **Ganho do MEMS:** índices 0, 8 e 28 dão −13,1, −1,1 e +28,9 dB: diferença de 12 e 30 dB, como deve ser. A via Primo não depende do índice (o ganho dela é do PGA).
+- **Clamp** de 24 bits em sobrecarga; **medidor** como o da V1 (limiares de −42 a 0 dBFS, SAT 2 s, mudo de 50 ms no arranque); o **SAT** agora também acende se o conversor chega a 0 dBFS ou o MEMS passa de −4,6 dBFS no PDM (antes do ganho).
+- **CPU (conta por instruções, sem medição):** 16 biquads por quadro (≈ 5 multiplicações e somas cada) ≈ 300 ciclos por quadro a 48 kHz ≈ **14 Mciclos/s = ≈ 9 % do núcleo a 153,6 MHz**, mais o USB, o medidor e as leituras do DMA: folga grande; o medidor e o USB ficam no mesmo laço do núcleo 0, a gravação do ganho no núcleo 1 (como na V1).
+
+## 4.3 USB UAC1: controle de fluxo e testes
+
+O endpoint é **assíncrono sem realimentação** (o dispositivo é a fonte do relógio, 48 kHz exatos do clock do RP2350A): a cada SOF (1 ms) o driver monta um pacote de **47, 48 ou 49 quadros** conforme o nível do FIFO (`uac1_flow.h`; alvo de 70 quadros vistos no SOF, sobram ≈ 22 depois de mandar 48), nunca mais do que há. **Simulação de 2 minutos com o relógio do chip ±100 ppm do host: o resíduo do FIFO fica entre 8 e 26 quadros** (sem estouro nem esvaziamento). Não há unidade de função: mudo e volume do host **não existem**.
+
+## 4.4 Pico 2 de teste (a exceção de compra da SPEC)
+
+Mesmo `uac1.c` e `usb_descriptors.c`, sem sensor: `main.c` com `LIEBLING_TEST_TONE` gera **440 Hz no canal L e 880 Hz no canal R a −18 dBFS** (seno em float, relógio do timer de 1 MHz do chip), e acende o LED da placa (GPIO25) **quando o host abre o fluxo**. É para testar **se o celular reconhece, abre e grava** o dispositivo UAC1.
+
+**Como gravar:** segure o botão BOOTSEL da Pico 2 ao ligar o USB, arraste `firmware/liebling_r4/dist/liebling_r4_pico2_test.uf2` para a unidade RP2350 que aparece. O dispositivo vira **"Liebling" (Batschauer), VID 0xCAFE / PID 0x4004 (provisórios)**, "microfone USB de 2 canais, 24 bits, 48 kHz".
+**O que verificar (celular):** (1) o aparelho **reconhece** o microfone (Android: aparece no app de gravação; iPhone USB-C: no gravador de voz/Câmera); (2) **abre o fluxo** (o LED da Pico 2 acende); (3) o **espectro** (app com analisador, ex.: Spectroid) mostra **440 Hz só no canal L e 880 Hz só no canal R**; (4) sem estalos em 1 minuto; (5) **anote** o modelo, a versão do sistema e o app; (6) se não reconhecer, **conecte a Pico 2 a um PC e diga o que o Windows mostra** (Gerenciador de Dispositivos: erro de descritor?).
+
+## 4.5 Riscos e incertezas (o que só o hardware e o celular provam)
+
+1. **O driver UAC1 compila mas nunca falou com um host.** Os pontos de maior risco: o tratamento de `SET_INTERFACE` pelo driver de classe do TinyUSB 0.18 (chamo `usbd_edpt_open`/`usbd_edpt_close` no alt 1/0; o `audio_device` do TinyUSB faz o mesmo com `usbd_edpt_iso_*` em outros controladores), o EP isócrono de 294 B no controlador do RP2040/RP2350, e a ordem do SOF contra a conclusão da transferência anterior.
+2. **Android e iOS sem unidade de função:** a maioria dos celulares aceita microfones UAC1 sem Feature Unit, mas isso só se prova em aparelho (a V1 já levantava o mesmo risco para UAC2). Se algum não aceitar, o plano é somar uma Feature Unit (mudo e volume) ao descritor, 3 linhas.
+3. **TDM:** a ordem dos bits (`TDM_BIT_OFFSET`, `ASI_CFG1.TX_OFFSET = 1`), o desvio de 1 BCLK entre o FSYNC e o MSB do slot 0 e a amostragem na descida do BCLK **só se provam com a placa**; um osciloscópio ou analisador lógico nos 3 pinos resolve em minutos.
+4. **Registradores do conversor:** `ASI_CFG1.TX_OFFSET`, `PDMIN_CFG` (a borda dos canais 3/4 só está descrita para 1/2), `DEV_STS0` (usado só em `adc_alive`, não no caminho do áudio) e `GPI_CFG0 = 0x05` foram lidos da ficha, não rodaram. Valores errados aparecem como canais trocados ou silêncio.
+5. **Fase entre as vias:** o atraso de grupo do caminho analógico e do PDM do conversor pode diferir (não li esse número); `delay_mems` e `mems_sign` existem para isso, mas o cruzamento só se acerta medindo (Fase 2).
+6. **EQ da Primo** é um modelo de 2 estágios lido de um gráfico; a resposta real (proximidade, bayan a 20-60 cm) muda tudo abaixo de 500 Hz. É ponto de partida.
+7. O **medidor, os botões e a gravação do ganho** são os da V1 (compilados, nunca rodados).
+
+## F4 — Perguntas para o design
+
+1. A **Pico 2 de teste** serve como está (440 Hz L, 880 Hz R, −18 dBFS)? Prefere outro sinal (varredura, ruído rosa, pulsos para medir a latência)?
+2. **Passa-altas de 25 Hz de 3ª ordem** (escolha minha; a SPEC não fixa a ordem) tira **1,95 dB da E1 (41 Hz)** do bayan; de 2ª ordem tiraria ≈ 0,6 dB. Manter 3ª ou 2ª?
+3. O modelo do EQ da Primo ignora o realce de 10-15 kHz da ficha (+5 dB): o `peaking −4 dB` em 13 kHz é uma tentativa; confirmar com a medição de uma cápsula na mão.
+4. **Feature Unit** (mudo/volume do host): devo acrescentar já na UAC1 para aumentar a compatibilidade, ou só se o teste na Pico 2 mostrar que algum celular a exige?
+5. **VID/PID:** 0xCAFE/0x4004 são provisórios. A SPEC diz que marca e certificação são tratadas fora; quando e com que identificador isso entra?
+
+---
 
 **Atende:** SPEC **R3MIC**, só a versão A (2 × Infineon IM72D128, RP2040, USB 2 canais, 24 bits, 48 kHz).
 **Etapa:** F1, simulação no PC. Nada foi comprado, nenhum hardware foi usado, nenhum firmware foi compilado ainda (o F2 vem depois).

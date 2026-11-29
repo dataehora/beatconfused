@@ -1,0 +1,43 @@
+﻿LR4 em 150 Hz: soma das duas vias
+  desvio maximo de |LP + HP| de 20 Hz a 20 kHz: 0.0010 dB
+  cada via em fc: -6.02 dB (LR4: -6 dB)
+EQ da Primo contra a capsula (passa-altas de 1a ordem em 300 Hz)
+    100 Hz: capsula -10.00 dB, EQ  +9.36 dB, soma -0.64 dB
+    150 Hz: capsula  -6.99 dB, EQ  +6.69 dB, soma -0.30 dB
+    200 Hz: capsula  -5.12 dB, EQ  +4.95 dB, soma -0.17 dB
+    300 Hz: capsula  -3.01 dB, EQ  +2.93 dB, soma -0.08 dB
+    500 Hz: capsula  -1.33 dB, EQ  +1.30 dB, soma -0.03 dB
+   1000 Hz: capsula  -0.37 dB, EQ  +0.35 dB, soma -0.02 dB
+   3000 Hz: capsula  -0.04 dB, EQ  -0.09 dB, soma -0.13 dB
+   8000 Hz: capsula  -0.01 dB, EQ  -1.27 dB, soma -1.28 dB
+  modelo da capsula: -9.6 dB a 100 Hz, -13.8 dB a 60 Hz (ficha, lido do grafico: -11 e -14)
+passa-altas de 25 Hz (2a + 1a ordem): -6.02 dB a 25 Hz, -1.95 dB a 41 Hz (E1 do bayan), -0.28 dB a 100 Hz
+dsp2_frame de ponta a ponta (Primo pelo modelo da capsula + MEMS, ganho padrao = vias no mesmo nivel acustico):
+     60 Hz: ganho total -0.90 dB (esperado ~ 0 dB; abaixo de ~100 Hz a Primo ja nao conta)
+    150 Hz: ganho total -0.34 dB (esperado ~ 0 dB; abaixo de ~100 Hz a Primo ja nao conta)
+    300 Hz: ganho total -0.11 dB (esperado ~ 0 dB; abaixo de ~100 Hz a Primo ja nao conta)
+   1000 Hz: ganho total -0.02 dB (esperado ~ 0 dB; abaixo de ~100 Hz a Primo ja nao conta)
+   5000 Hz: ganho total -0.40 dB (esperado ~ 0 dB; abaixo de ~100 Hz a Primo ja nao conta)
+  sobrecarga: pico de saida 8388607 (maximo 8388607)
+  so MEMS a 60 Hz: idx 0 -> -13.1 dB, idx 8 -> -1.1 dB, idx 28 -> +28.9 dB (esperado -12, 0, +30 mais o filtro)
+medidor a 600000 (-22.9 dBFS): mascara 0x00F
+controle de fluxo UAC1 (quadros no FIFO -> quadros no pacote)
+    0 -> 0
+   10 -> 10
+   46 -> 46
+   47 -> 47
+   48 -> 47
+   55 -> 47
+   56 -> 48
+   60 -> 48
+   70 -> 48
+   83 -> 48
+   84 -> 49
+  120 -> 49
+  300 -> 49
+  -100 ppm: FIFO entre 8 e 26 quadros em 2 min
+    +0 ppm: FIFO entre 35 e 35 quadros em 2 min
+  +100 ppm: FIFO entre 35 e 35 quadros em 2 min
+
+TODOS OS TESTES PASSARAM
+

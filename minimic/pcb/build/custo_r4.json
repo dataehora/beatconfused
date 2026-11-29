@@ -1,0 +1,30 @@
+{
+ "10": {
+  "pecas_jlc": 14.0789,
+  "tipos_extended": 10,
+  "primo": 19.0,
+  "taxas_extra_extended": 0.309,
+  "total_baixo": 47.3879,
+  "total_alto": 52.3879,
+  "v1_pecas_jlc": 9.1104,
+  "v1_tipos_extended": 9,
+  "v1_total_baixo": 23.1104,
+  "v1_total_alto": 28.1104,
+  "sem_preco_r4": [],
+  "sem_preco_v1": []
+ },
+ "100": {
+  "pecas_jlc": 11.1526,
+  "tipos_extended": 10,
+  "primo": 14.52,
+  "taxas_extra_extended": 0.030899999999999997,
+  "total_baixo": 28.103499999999997,
+  "total_alto": 28.903499999999998,
+  "v1_pecas_jlc": 7.850799999999999,
+  "v1_tipos_extended": 9,
+  "v1_total_baixo": 10.2508,
+  "v1_total_alto": 11.050799999999999,
+  "sem_preco_r4": [],
+  "sem_preco_v1": []
+ }
+}

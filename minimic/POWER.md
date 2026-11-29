@@ -1,5 +1,26 @@
 # Liebling (Batschauer) — Orçamento de corrente (R3MIC, E2)
 
+# Liebling (Batschauer) — Orçamento de corrente, **R4MIC (E6, 29 nov 2026)** (prevalece sobre as seções abaixo)
+
+Caso base R4MIC: RP2350A a 153,6 MHz, **TLV320ADC5120** (2 analógicos + 2 PDM), 2 × Primo EM297M1Z1, 2 × IM72D128V01, medidor e barra como na V1 (E1c).
+
+| Bloco | Pior caso (mA) | Origem |
+|---|---|---|
+| Pior caso empilhado da V1 (E1c, brilho médio) | 92,3 | E1c abaixo |
+| TLV320ADC5120: 2 canais analógicos, AVDD 3,3 V (AREG interno), PLL ligada, 48 kHz: **12,3 mA** (ficha); + 2 canais PDM e I2C ≈ 2,7 | +15,0 | ficha + estimativa |
+| 2 × Primo (600 µA máx. cada) | +1,2 | ficha Primo |
+| 2 × IM72D128V01 (0,98 mA típ. cada) no lugar de 2 × VV01 (0,43) | +1,2 | ficha (E1) |
+| leitura PDM por PIO a 3 MHz deixa de existir (agora TDM de 4 slots) | ≈ −0,5 | estimativa |
+| **Total, pior caso empilhado** | **≈ 109 mA** | conta |
+
+Limite declarado 150 mA: sobram ≈ 41 mA. Acima dos 100 mA do USB padrão: o limite de LED do firmware (≤ 55 mA, E1b) continua valendo.
+**LDO XC6206** (3,3 V, só o que não é LED a 5 V): ≈ 62 mA no pior caso, P = (5,25 − 3,3) × 0,062 ≈ 0,12 W < 0,25 W; Tj ≈ 74 °C a 25 °C (θJA ≈ 400 K/W, E1).
+Rail analógico `+3V3A` (conversor, cápsulas, MEMS): R302 10 Ω (queda 0,15 V a 15 mA) + C306 10 µF; o conversor aceita AVDD de 3,0 V ao mínimo.
+Números regeneráveis: `pcb/ganho_r4.py`, `pcb/custo_r4.py`; contexto em `ELETRONICA.md` E6.
+
+---
+
+
 **Atende:** SPEC **R3MIC** (2 × IM72D128 + RP2040, medidor de 12 LEDs diretos + barra de ganho de 15 LEDs em charlieplex), meta **≤ 100 mA** do VBUS.
 **Data:** 28 nov 2026. Números marcados como na `ELETRONICA.md`: **ficha**, **loja**, **conta**, **estimativa**.
 Fontes: datasheet RP2040 (tabela 658, figura 173), W25Q16JV (ICC), IM72D128V01 e VV01 (corrente por clock), XC6206 (Pd, Iq), páginas de LED da loja (Vf).

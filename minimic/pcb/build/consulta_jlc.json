@@ -477,7 +477,7 @@
    "marca": "Infineon Technologies",
    "pacote": "SMD-5P",
    "classe": "Extended",
-   "estoque": 4837,
+   "estoque": 4835,
    "montagem": null,
    "tiers": [
     [
@@ -16260,6 +16260,1146 @@
     [
      1000,
      0.1765
+    ]
+   ]
+  }
+ ],
+ "TLV320ADC3120": [
+  {
+   "codigo": "C2875075",
+   "modelo": "TLV320ADC3120IRTER",
+   "marca": "Texas Instruments",
+   "pacote": "WQFN-20(3x3)",
+   "classe": "Extended",
+   "estoque": 37,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     5.0425
+    ],
+    [
+     10,
+     4.5028
+    ],
+    [
+     30,
+     4.2272
+    ],
+    [
+     100,
+     3.8582
+    ],
+    [
+     500,
+     3.7253
+    ],
+    [
+     1000,
+     3.6695
+    ]
+   ]
+  }
+ ],
+ "TLV320ADC3140": [
+  {
+   "codigo": "C882863",
+   "modelo": "TLV320ADC3140IRTWR",
+   "marca": "Texas Instruments",
+   "pacote": "WQFN-24(4x4)",
+   "classe": "Extended",
+   "estoque": 49,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.909
+    ],
+    [
+     10,
+     3.3546
+    ],
+    [
+     30,
+     3.0249
+    ],
+    [
+     100,
+     2.6919
+    ],
+    [
+     500,
+     2.5377
+    ],
+    [
+     1000,
+     2.4688
+    ]
+   ]
+  },
+  {
+   "codigo": "C1852021",
+   "modelo": "TLV320ADC3140IRTWT",
+   "marca": "Texas Instruments",
+   "pacote": "QFN-24",
+   "classe": "Extended",
+   "estoque": 251,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     4.4815
+    ],
+    [
+     10,
+     3.8434
+    ],
+    [
+     30,
+     3.4645
+    ],
+    [
+     250,
+     3.0806
+    ],
+    [
+     500,
+     2.9035
+    ],
+    [
+     1000,
+     2.8231
+    ]
+   ]
+  }
+ ],
+ "TLV320ADC5120": [
+  {
+   "codigo": "C5183767",
+   "modelo": "TLV320ADC5120IRTER",
+   "marca": "Texas Instruments",
+   "pacote": "WQFN-20(3x3)",
+   "classe": "Extended",
+   "estoque": 581,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     3.4825
+    ],
+    [
+     10,
+     3.0167
+    ],
+    [
+     30,
+     2.7378
+    ],
+    [
+     100,
+     2.4573
+    ],
+    [
+     500,
+     2.3277
+    ],
+    [
+     1000,
+     2.2703
+    ]
+   ]
+  }
+ ],
+ "PCM1861": [
+  {
+   "codigo": "C1520833",
+   "modelo": "PCM1861DBT",
+   "marca": "Texas Instruments",
+   "pacote": "TFSOP-30-175mil",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     8.8219
+    ],
+    [
+     10,
+     8.8219
+    ],
+    [
+     30,
+     8.8219
+    ],
+    [
+     200,
+     3.4153
+    ],
+    [
+     500,
+     3.2955
+    ],
+    [
+     1000,
+     3.2348
+    ]
+   ]
+  },
+  {
+   "codigo": "C2667026",
+   "modelo": "PCM1861DBTR",
+   "marca": "Texas Instruments",
+   "pacote": "TFSOP-30-175mil",
+   "classe": "Extended",
+   "estoque": 300,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     2.8362
+    ],
+    [
+     10,
+     2.4065
+    ],
+    [
+     30,
+     2.1374
+    ],
+    [
+     100,
+     1.8635
+    ],
+    [
+     500,
+     1.7388
+    ],
+    [
+     1000,
+     1.6847
+    ]
+   ]
+  },
+  {
+   "codigo": "C2667047",
+   "modelo": "PCM1861QDBTRQ1",
+   "marca": "Texas Instruments",
+   "pacote": "TFSOP-30-175mil",
+   "classe": "Extended",
+   "estoque": 2,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     6.6435
+    ],
+    [
+     10,
+     5.9349
+    ],
+    [
+     30,
+     5.4805
+    ],
+    [
+     100,
+     5.0425
+    ],
+    [
+     102,
+     5.0425
+    ],
+    [
+     104,
+     5.0425
+    ]
+   ]
+  }
+ ],
+ "C25076": [
+  {
+   "codigo": "C25076",
+   "modelo": "0402WGF1000TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 8908360,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ],
+    [
+     50200,
+     0.0006
+    ]
+   ]
+  }
+ ],
+ "C25879": [
+  {
+   "codigo": "C25879",
+   "modelo": "0402WGF2201TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 3873493,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.001
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  }
+ ],
+ "C25804": [
+  {
+   "codigo": "C25804",
+   "modelo": "0603WAF1002T5E",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0603",
+   "classe": "Basic",
+   "estoque": 38741597,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0017
+    ],
+    [
+     1000,
+     0.0013
+    ],
+    [
+     5000,
+     0.0012
+    ],
+    [
+     10000,
+     0.0011
+    ],
+    [
+     50000,
+     0.001
+    ],
+    [
+     50200,
+     0.001
+    ]
+   ]
+  }
+ ],
+ "C52923": [
+  {
+   "codigo": "C52923",
+   "modelo": "CL05A105KA5NQNC",
+   "marca": "Samsung Electro-Mechanics",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 10744783,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0046
+    ],
+    [
+     1000,
+     0.0035
+    ],
+    [
+     3000,
+     0.003
+    ],
+    [
+     10000,
+     0.0026
+    ],
+    [
+     50000,
+     0.0024
+    ],
+    [
+     100000,
+     0.0023
+    ]
+   ]
+  }
+ ],
+ "C15850": [
+  {
+   "codigo": "C15850",
+   "modelo": "CL21A106KAYNNNE",
+   "marca": "Samsung Electro-Mechanics",
+   "pacote": "0805",
+   "classe": "Basic",
+   "estoque": 9735908,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0306
+    ],
+    [
+     200,
+     0.0229
+    ],
+    [
+     600,
+     0.0194
+    ],
+    [
+     2000,
+     0.0169
+    ],
+    [
+     10000,
+     0.0159
+    ],
+    [
+     20000,
+     0.0152
+    ]
+   ]
+  },
+  {
+   "codigo": "C9900163687",
+   "modelo": "C15850",
+   "marca": "JLCPCB Assembly",
+   "pacote": "0805",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  },
+  {
+   "codigo": "C18096778",
+   "modelo": "EC1585-000",
+   "marca": "TE Connectivity",
+   "pacote": "-",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0489
+    ]
+   ]
+  }
+ ],
+ "FCM1608KF-601T06": [],
+ "BLM18PG601SN1D": [
+  {
+   "codigo": "C9900168231",
+   "modelo": "BLM18PG601SN1D",
+   "marca": "JLCPCB Assembly",
+   "pacote": "FB0603",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0399
+    ],
+    [
+     100,
+     0.0206
+    ]
+   ]
+  }
+ ],
+ "C14663": [
+  {
+   "codigo": "C14663",
+   "modelo": "CC0603KRX7R9BB104",
+   "marca": "YAGEO",
+   "pacote": "0603",
+   "classe": "Basic",
+   "estoque": 47275045,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0048
+    ],
+    [
+     1000,
+     0.0037
+    ],
+    [
+     4000,
+     0.0032
+    ],
+    [
+     8000,
+     0.0028
+    ],
+    [
+     48000,
+     0.0025
+    ],
+    [
+     100000,
+     0.0023
+    ]
+   ]
+  }
+ ],
+ "C1525": [
+  {
+   "codigo": "C1525",
+   "modelo": "CL05B104KO5NNNC",
+   "marca": "Samsung Electro-Mechanics",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 27421433,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0029
+    ],
+    [
+     1000,
+     0.0022
+    ],
+    [
+     3000,
+     0.0019
+    ],
+    [
+     10000,
+     0.0017
+    ],
+    [
+     50000,
+     0.0016
+    ],
+    [
+     50200,
+     0.0016
+    ]
+   ]
+  },
+  {
+   "codigo": "C22427536",
+   "modelo": "UC1525AJ",
+   "marca": "Texas Instruments",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     34.003
+    ],
+    [
+     3,
+     34.003
+    ],
+    [
+     5,
+     34.003
+    ],
+    [
+     25,
+     32.5496
+    ],
+    [
+     27,
+     32.5496
+    ],
+    [
+     29,
+     32.5496
+    ]
+   ]
+  },
+  {
+   "codigo": "C3186512",
+   "modelo": "UC1525BJ",
+   "marca": "Texas Instruments",
+   "pacote": "DIP-16",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     25.2894
+    ],
+    [
+     10,
+     24.4725
+    ],
+    [
+     12,
+     24.4725
+    ],
+    [
+     14,
+     24.4725
+    ],
+    [
+     16,
+     24.4725
+    ],
+    [
+     18,
+     24.4725
+    ]
+   ]
+  },
+  {
+   "codigo": "C35849606",
+   "modelo": "UC1525AL",
+   "marca": "Texas Instruments",
+   "pacote": "LCCC-20",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     34.5623
+    ],
+    [
+     3,
+     34.5623
+    ],
+    [
+     5,
+     34.5623
+    ],
+    [
+     45,
+     33.0467
+    ],
+    [
+     47,
+     33.0467
+    ],
+    [
+     49,
+     33.0467
+    ]
+   ]
+  },
+  {
+   "codigo": "C22451596",
+   "modelo": "UC1525AL883B",
+   "marca": "Texas Instruments",
+   "pacote": "LCCC-20(8.9x8.9)",
+   "classe": "Extended",
+   "estoque": 5,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     55.2702
+    ],
+    [
+     3,
+     55.2702
+    ],
+    [
+     5,
+     55.2702
+    ],
+    [
+     30,
+     53.4592
+    ],
+    [
+     32,
+     53.4592
+    ],
+    [
+     34,
+     53.4592
+    ]
+   ]
+  },
+  {
+   "codigo": "C2949389",
+   "modelo": "CY7C1525V18-200BZC",
+   "marca": "Infineon/Cypress Semicon",
+   "pacote": "LBGA-165",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     11.7565
+    ],
+    [
+     10,
+     11.7565
+    ],
+    [
+     12,
+     11.7565
+    ],
+    [
+     204,
+     4.5504
+    ],
+    [
+     510,
+     4.3913
+    ],
+    [
+     1020,
+     4.3109
+    ]
+   ]
+  },
+  {
+   "codigo": "C2949388",
+   "modelo": "CY7C1525V18-200BZXC",
+   "marca": "Infineon/Cypress Semicon",
+   "pacote": "LBGA-165",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     11.7565
+    ],
+    [
+     10,
+     11.7565
+    ],
+    [
+     30,
+     11.7565
+    ],
+    [
+     200,
+     4.5504
+    ],
+    [
+     500,
+     4.3913
+    ],
+    [
+     1000,
+     4.3109
+    ]
+   ]
+  },
+  {
+   "codigo": "C2949391",
+   "modelo": "CY7C1525KV18-333BZC",
+   "marca": "Infineon/Cypress Semicon",
+   "pacote": "LBGA-165",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     13.5067
+    ],
+    [
+     10,
+     13.5067
+    ],
+    [
+     12,
+     13.5067
+    ],
+    [
+     136,
+     5.2279
+    ],
+    [
+     544,
+     5.0441
+    ],
+    [
+     952,
+     4.9523
+    ]
+   ]
+  },
+  {
+   "codigo": "C2949392",
+   "modelo": "CY7C1525KV18-300BZC",
+   "marca": "Infineon/Cypress Semicon",
+   "pacote": "LBGA-165",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     15.1947
+    ],
+    [
+     10,
+     15.1947
+    ],
+    [
+     12,
+     15.1947
+    ],
+    [
+     200,
+     5.8807
+    ],
+    [
+     680,
+     5.674
+    ],
+    [
+     1360,
+     5.5723
+    ]
+   ]
+  },
+  {
+   "codigo": "C2949395",
+   "modelo": "CY7C1525JV18-250BZC",
+   "marca": "Infineon/Cypress Semicon",
+   "pacote": "LBGA-165",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     13.8168
+    ],
+    [
+     10,
+     13.8168
+    ],
+    [
+     12,
+     13.8168
+    ],
+    [
+     210,
+     5.3476
+    ],
+    [
+     525,
+     5.159
+    ],
+    [
+     1050,
+     5.0671
+    ]
+   ]
+  }
+ ],
+ "C25077": [
+  {
+   "codigo": "C25077",
+   "modelo": "0402WGF100JTCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 3004467,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  },
+  {
+   "codigo": "C2451759",
+   "modelo": "7C25077004",
+   "marca": "TXC Corp",
+   "pacote": "SMD5032-4P",
+   "classe": "Extended",
+   "estoque": 0,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     1.2336
+    ],
+    [
+     10,
+     1.0236
+    ],
+    [
+     30,
+     0.9072
+    ],
+    [
+     100,
+     0.7776
+    ],
+    [
+     500,
+     0.7776
+    ],
+    [
+     1000,
+     0.7776
+    ]
+   ]
+  }
+ ],
+ "C25744": [
+  {
+   "codigo": "C25744",
+   "modelo": "0402WGF1002TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 30594430,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0009
+    ],
+    [
+     1000,
+     0.0007
+    ],
+    [
+     3000,
+     0.0006
+    ],
+    [
+     10000,
+     0.0005
+    ],
+    [
+     50000,
+     0.0005
+    ],
+    [
+     50200,
+     0.0005
+    ]
+   ]
+  }
+ ],
+ "C25905": [
+  {
+   "codigo": "C25905",
+   "modelo": "0402WGF5101TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 4996723,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0008
+    ],
+    [
+     1000,
+     0.0006
+    ],
+    [
+     3000,
+     0.0005
+    ],
+    [
+     10000,
+     0.0005
+    ],
+    [
+     50000,
+     0.0004
+    ],
+    [
+     50200,
+     0.0004
+    ]
+   ]
+  }
+ ],
+ "C25900": [
+  {
+   "codigo": "C25900",
+   "modelo": "0402WGF4701TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 11609695,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0016
+    ],
+    [
+     1000,
+     0.0012
+    ],
+    [
+     3000,
+     0.001
+    ],
+    [
+     10000,
+     0.0009
+    ],
+    [
+     50000,
+     0.0008
+    ],
+    [
+     50200,
+     0.0008
+    ]
+   ]
+  }
+ ],
+ "C23733": [
+  {
+   "codigo": "C23733",
+   "modelo": "CL05A475MP5NRNC",
+   "marca": "Samsung Electro-Mechanics",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 4994930,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0096
+    ],
+    [
+     500,
+     0.0075
+    ],
+    [
+     1500,
+     0.0066
+    ],
+    [
+     10000,
+     0.0059
+    ],
+    [
+     20000,
+     0.0056
+    ],
+    [
+     50000,
+     0.0054
+    ]
+   ]
+  }
+ ],
+ "C17168": [
+  {
+   "codigo": "C17168",
+   "modelo": "0402WGF0000TCE",
+   "marca": "UNI-ROYAL(Uniroyal Elec)",
+   "pacote": "0402",
+   "classe": "Basic",
+   "estoque": 11829102,
+   "montagem": null,
+   "tiers": [
+    [
+     1,
+     0.0012
+    ],
+    [
+     1000,
+     0.0009
+    ],
+    [
+     3000,
+     0.0008
+    ],
+    [
+     10000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ],
+    [
+     50200,
+     0.0006
     ]
    ]
   }
