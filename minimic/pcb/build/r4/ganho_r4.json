@@ -1,0 +1,226 @@
+{
+ "linhas": [
+  {
+   "ganho_db": 0,
+   "primo_94_dbfs": -38.020599913279625,
+   "primo_max_dbfs": -17.020599913279625,
+   "clipa_em_spl": 132.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 8.9,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 68.59716251945251,
+   "spl_ruido_a": 25.40283748054749,
+   "mems_94_dbfs_apos_ganho_digital": -38.0,
+   "ganho_digital_mems": -12.0
+  },
+  {
+   "ganho_db": 6,
+   "primo_94_dbfs": -32.020599913279625,
+   "primo_max_dbfs": -11.020599913279625,
+   "clipa_em_spl": 126.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 6.45,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 71.04993309519371,
+   "spl_ruido_a": 22.95006690480629,
+   "mems_94_dbfs_apos_ganho_digital": -32.0,
+   "ganho_digital_mems": -6.0
+  },
+  {
+   "ganho_db": 12,
+   "primo_94_dbfs": -26.020599913279625,
+   "primo_max_dbfs": -5.020599913279624,
+   "clipa_em_spl": 120.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 4.0,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 74.20816313094996,
+   "spl_ruido_a": 19.791836869050044,
+   "mems_94_dbfs_apos_ganho_digital": -26.0,
+   "ganho_digital_mems": 0.0
+  },
+  {
+   "ganho_db": 18,
+   "primo_94_dbfs": -20.020599913279625,
+   "primo_max_dbfs": 0.9794000867203771,
+   "clipa_em_spl": 114.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 3.5,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 74.94793082273125,
+   "spl_ruido_a": 19.05206917726875,
+   "mems_94_dbfs_apos_ganho_digital": -20.0,
+   "ganho_digital_mems": 6.0
+  },
+  {
+   "ganho_db": 24,
+   "primo_94_dbfs": -14.020599913279629,
+   "primo_max_dbfs": 6.979400086720375,
+   "clipa_em_spl": 108.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 3.0,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 75.7100245190331,
+   "spl_ruido_a": 18.289975480966902,
+   "mems_94_dbfs_apos_ganho_digital": -14.0,
+   "ganho_digital_mems": 12.0
+  },
+  {
+   "ganho_db": 30,
+   "primo_94_dbfs": -8.020599913279625,
+   "primo_max_dbfs": 12.979400086720377,
+   "clipa_em_spl": 102.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 3.0,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 75.7100245190331,
+   "spl_ruido_a": 18.289975480966902,
+   "mems_94_dbfs_apos_ganho_digital": -8.0,
+   "ganho_digital_mems": 18.0
+  },
+  {
+   "ganho_db": 36,
+   "primo_94_dbfs": -2.0205999132796255,
+   "primo_max_dbfs": 18.97940008672038,
+   "clipa_em_spl": 96.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 3.0,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 75.7100245190331,
+   "spl_ruido_a": 18.289975480966902,
+   "mems_94_dbfs_apos_ganho_digital": -2.0,
+   "ganho_digital_mems": 24.0
+  },
+  {
+   "ganho_db": 42,
+   "primo_94_dbfs": 3.9794000867203754,
+   "primo_max_dbfs": 24.979400086720375,
+   "clipa_em_spl": 90.02059991327963,
+   "ruido_capsula_uv": 2.8183829312644524,
+   "ruido_adc_uv": 3.0,
+   "snr_so_capsula": 79.0,
+   "snr_cadeia": 75.7100245190331,
+   "spl_ruido_a": 18.289975480966902,
+   "mems_94_dbfs_apos_ganho_digital": 4.0,
+   "ganho_digital_mems": 30.0
+  }
+ ],
+ "registradores": [
+  [
+   0.0,
+   0
+  ],
+  [
+   1.5,
+   6
+  ],
+  [
+   3.0,
+   12
+  ],
+  [
+   4.5,
+   18
+  ],
+  [
+   6.0,
+   24
+  ],
+  [
+   7.5,
+   30
+  ],
+  [
+   9.0,
+   36
+  ],
+  [
+   10.5,
+   42
+  ],
+  [
+   12.0,
+   48
+  ],
+  [
+   13.5,
+   54
+  ],
+  [
+   15.0,
+   60
+  ],
+  [
+   16.5,
+   66
+  ],
+  [
+   18.0,
+   72
+  ],
+  [
+   19.5,
+   78
+  ],
+  [
+   21.0,
+   84
+  ],
+  [
+   22.5,
+   90
+  ],
+  [
+   24.0,
+   96
+  ],
+  [
+   25.5,
+   102
+  ],
+  [
+   27.0,
+   108
+  ],
+  [
+   28.5,
+   114
+  ],
+  [
+   30.0,
+   120
+  ],
+  [
+   31.5,
+   126
+  ],
+  [
+   33.0,
+   132
+  ],
+  [
+   34.5,
+   138
+  ],
+  [
+   36.0,
+   144
+  ],
+  [
+   37.5,
+   150
+  ],
+  [
+   39.0,
+   156
+  ],
+  [
+   40.5,
+   162
+  ],
+  [
+   42.0,
+   168
+  ]
+ ]
+}

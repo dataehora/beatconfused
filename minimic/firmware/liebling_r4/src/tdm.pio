@@ -1,0 +1,67 @@
+; Liebling (R4MIC) F4: TDM de 4 slots x 32 bits entre o RP2350A (MESTRE do BCLK e do FSYNC) e o TLV320ADC5120 (escravo).
+;
+;   clk_sys = 153,6 MHz; um periodo de BCLK = 25 ciclos de clk_sys = 6,144 MHz (12 em baixo + 13 em cima: ciclo de trabalho 48/52 %);
+;   128 periodos de BCLK por quadro = 48 kHz exatos.  FSYNC sobe junto com a descida do BCLK que comeca o quadro e fica 1 periodo.
+;   GPIO12 = BCLK, GPIO13 = FSYNC (consecutivos: side-set de 2 bits, BCLK = bit 0), GPIO14 = SDOUT do conversor (entrada).
+;
+; SM0 (tdm_clk): gera BCLK e FSYNC a clk_sys / 1.
+; SM1 (tdm_rx):  espera o primeiro FSYNC, depois amostra o SDOUT em CADA descida do BCLK (128 por quadro), MSB primeiro, e empurra
+;                32 bits por palavra (autopush): palavra 0 = slot 0 (ch1 Primo L) ... palavra 3 = slot 3 (ch4 MEMS R).
+;                Com TX_OFFSET = 1 no conversor (ASI_CFG1), o MSB do slot 0 sai na primeira subida do BCLK depois do FSYNC e e
+;                amostrado na descida seguinte.  TDM_BIT_OFFSET (config_pins.h) so e aplicado em C (descarta bits no inicio).
+; Os numeros de GPIO abaixo sao literais (o pioasm nao le config_pins.h); tdm.c confere com _Static_assert.
+
+.program tdm_clk
+.side_set 2
+; side: bit 1 = FSYNC (GPIO13), bit 0 = BCLK (GPIO12)
+.wrap_target
+    mov x, y            side 0b10 [5]     ; periodo 0: FSYNC = 1, BCLK baixo (12 ciclos); y = 126 (carregado em C)
+    nop                 side 0b10 [5]
+    nop                 side 0b11 [6]     ; BCLK alto (13 ciclos)
+    nop                 side 0b11 [5]
+bitloop:
+    nop                 side 0b00 [5]     ; BCLK baixo (12 ciclos)
+    nop                 side 0b00 [5]
+    nop                 side 0b01 [6]     ; BCLK alto (13 ciclos)
+    jmp x-- bitloop     side 0b01 [5]
+.wrap
+
+.program tdm_rx
+    wait 1 gpio 13                        ; comeco do quadro: FSYNC sobe
+    wait 1 gpio 12                        ; primeira subida do BCLK (o conversor comeca a mandar o MSB do slot 0)
+.wrap_target
+    wait 0 gpio 12                        ; descida do BCLK: o dado esta estavel
+    in pins, 1                            ; SDOUT (GPIO14 = in_base)
+    wait 1 gpio 12
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+static inline void tdm_clk_program_init(PIO pio, uint sm, uint offset, uint bclk_pin)
+{
+    pio_sm_config c = tdm_clk_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, bclk_pin);
+    sm_config_set_clkdiv(&c, 1.0f);
+    pio_gpio_init(pio, bclk_pin);
+    pio_gpio_init(pio, bclk_pin + 1);
+    pio_sm_set_consecutive_pindirs(pio, sm, bclk_pin, 2, true);
+    pio_sm_init(pio, sm, offset, &c);
+    /* y = 126: o contador do laco de bits (127 periodos depois do periodo do FSYNC) nao cabe no 'set' de 5 bits */
+    pio_sm_put_blocking(pio, sm, 126);
+    pio_sm_exec(pio, sm, pio_encode_pull(false, false));
+    pio_sm_exec(pio, sm, pio_encode_out(pio_y, 32));
+}
+
+static inline void tdm_rx_program_init(PIO pio, uint sm, uint offset, uint sdout_pin)
+{
+    pio_sm_config c = tdm_rx_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, sdout_pin);
+    sm_config_set_in_shift(&c, false, true, 32);          /* MSB primeiro (desloca para a esquerda), autopush de 32 bits */
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+    sm_config_set_clkdiv(&c, 1.0f);
+    pio_gpio_init(pio, sdout_pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, sdout_pin, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

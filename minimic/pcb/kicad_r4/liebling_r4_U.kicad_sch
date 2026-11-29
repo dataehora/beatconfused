@@ -1,0 +1,1321 @@
+(kicad_sch
+	(version 20250610)
+	(generator "liebling_schematic")
+	(generator_version "10.0")
+	(uuid "701fe829-88a5-5e32-ade3-4c5705176d2a")
+	(paper "A4")
+	(title_block (title "Liebling - U - USB e energia") (date "2026-11-29") (rev "Liebling R4MIC E6") (company "Batschauer") (comment 1 "minimic/pcb/schematic_r4.py escreve este arquivo; nao editar a mao"))
+	(lib_symbols
+		(symbol "liebling:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762)
+					(xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762)
+					(xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "liebling:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "liebling:USB4155-03-C"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB4155-03-C"
+			(at 0 -21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GCT USB4155-03-C USB Type-C plug (A/B rows as the plug's contacts)"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "USB4155-03-C_1_1"
+			(rectangle
+				(start -10.16 17.78)
+				(end 10.16 -17.78)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -12.7 15.24 0)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 12.7 0)
+				(length 2.54)
+				(name "A2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 10.16 0)
+				(length 2.54)
+				(name "A3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 7.62 0)
+				(length 2.54)
+				(name "A4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 5.08 0)
+				(length 2.54)
+				(name "A5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "A6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 0.0 0)
+				(length 2.54)
+				(name "A7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "A8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -5.08 0)
+				(length 2.54)
+				(name "A9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -7.62 0)
+				(length 2.54)
+				(name "A10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -10.16 0)
+				(length 2.54)
+				(name "A11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -12.7 0)
+				(length 2.54)
+				(name "A12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 15.24 180)
+				(length 2.54)
+				(name "B1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 12.7 180)
+				(length 2.54)
+				(name "B2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 10.16 180)
+				(length 2.54)
+				(name "B3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 7.62 180)
+				(length 2.54)
+				(name "B4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 5.08 180)
+				(length 2.54)
+				(name "B5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "B6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 0.0 180)
+				(length 2.54)
+				(name "B7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -2.54 180)
+				(length 2.54)
+				(name "B8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -5.08 180)
+				(length 2.54)
+				(name "B9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -7.62 180)
+				(length 2.54)
+				(name "B10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -10.16 180)
+				(length 2.54)
+				(name "B11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -12.7 180)
+				(length 2.54)
+				(name "B12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -15.24 180)
+				(length 2.54)
+				(name "SHELL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "SH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+		(symbol "liebling:USBLC6-2SC6"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USBLC6-2SC6"
+			(at 0 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ST USBLC6-2SC6 USB ESD protection, SOT-23-6"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "USBLC6-2SC6_1_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "IO1a"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 0.0 0)
+				(length 2.54)
+				(name "IO1b"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "IO2a"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -5.08 0)
+				(length 2.54)
+				(name "IO2b"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 10.16 0.0 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+		(symbol "liebling:XC6206P332MR"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XC6206P332MR"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Torex XC6206 3.3 V 200 mA LDO, SOT-23: 1 VSS, 2 VOUT, 3 VIN"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "XC6206P332MR_1_1"
+			(rectangle
+				(start -7.62 2.54)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin power_in line
+				(at -10.16 0.0 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 10.16 0.0 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	)
+	(text "U - USB e energia: plugue GCT USB4155-03-C (placa de 1,0 mm); Rd 5,1 k no CC A5; ESD USBLC6; 27 ohm em D+/D-; LDO XC6206 3,3 V." (exclude_from_sim no) (at 15 18 0) (effects (font (size 2 2)) (justify left)) (uuid "20d3a170-3cc8-5dee-8d33-5bc89649cc87"))
+	(text "VBUS (5 V) tambem alimenta os LEDs do medidor pelos ULN2003A (nao passa pelo LDO). Rail analogico +3V3A: folha A." (exclude_from_sim no) (at 15 23 0) (effects (font (size 2 2)) (justify left)) (uuid "ff2326d3-e479-5b09-9fa0-e3db385ae308"))
+	(symbol (lib_id "liebling:USB4155-03-C") (at 43.18 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c5d1ca9b-6d24-538a-92d0-e8a75d4f97a8")
+		(property "Reference" "J1" (at 30.48 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "USB4155-03-C" (at 30.48 82.55 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "liebling:USB4155-03-C_Plug_GCT" (at 43.18 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 43.18 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "plugue macho (dispositivo UFP): CC = A5 com Rd 5,1 k; D+/D- nas linhas A6/A7; B5 (VCONN), SBU e SuperSpeed sem ligacao" (at 43.18 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C5183853" (at 55.88 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C5183853" (at 43.18 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 43.18 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "A1" (uuid "99d59369-d237-5041-9146-9d96f54a9a6a"))
+		(pin "A2" (uuid "3a709207-1f2b-5b15-9c13-75ace65272c1"))
+		(pin "A3" (uuid "7c4f1c3e-3c30-5532-ab36-e605df81b93f"))
+		(pin "A4" (uuid "8cff8f93-3d38-58a2-8c88-97c03d205aac"))
+		(pin "A5" (uuid "703bc588-f236-5768-8c2a-827b43030261"))
+		(pin "A6" (uuid "a6f548dd-0a0f-5100-add3-96cb0c4c424c"))
+		(pin "A7" (uuid "150bde52-6bd8-53fd-8476-03a52698ff8d"))
+		(pin "A8" (uuid "e592a197-d759-555a-84cb-1f3338a6a941"))
+		(pin "A9" (uuid "33ebdf39-d52c-50b8-ad08-0d7a06778655"))
+		(pin "A10" (uuid "acfaaa62-e981-5cac-8e0d-2b6a5ffee1ba"))
+		(pin "A11" (uuid "54024867-19ef-5b2a-978a-3792a8ae93ea"))
+		(pin "A12" (uuid "827c0063-ac2d-5455-9846-499ae671a4af"))
+		(pin "B1" (uuid "df4d949a-9ead-59de-ad5f-e6d20c2ceb94"))
+		(pin "B2" (uuid "2b817338-6c95-53a4-93ba-c4b014fdaef4"))
+		(pin "B3" (uuid "d6f33613-5ea7-5a86-a724-9f99521ae2c8"))
+		(pin "B4" (uuid "68976b7f-ce33-5cbb-b5b9-b2f7fb467073"))
+		(pin "B5" (uuid "24f1afe7-0435-505c-91e0-a2a02d7f00b2"))
+		(pin "B6" (uuid "8f296d78-de38-5319-a53e-763f29d69ccc"))
+		(pin "B7" (uuid "4b50f9f5-3502-5d46-b02f-935a50e36eca"))
+		(pin "B8" (uuid "fa211850-b42f-5a1e-a3d3-f0e9f7221cdd"))
+		(pin "B9" (uuid "04008afe-aac4-5dbd-93d5-25bf6938d148"))
+		(pin "B10" (uuid "28a06940-b3d2-5b2c-8bdc-5dc924c26a60"))
+		(pin "B11" (uuid "3295624d-c264-53a5-a84c-cddc4c485ed2"))
+		(pin "B12" (uuid "a7b11fb4-a041-5f76-9c06-14b656953462"))
+		(pin "SH" (uuid "14bb5942-450d-5b5d-89fe-f8d3787adce4"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "J1") (unit 1))))
+	)
+	(wire (pts (xy 30.48 48.26) (xy 27.94 48.26)) (stroke (width 0) (type default)) (uuid "549f3196-4700-5f20-84ab-994894c9f97e"))
+	(global_label "GND" (shape passive) (at 27.94 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "36e45135-8fc8-57f3-8ff1-aa9225895412") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(no_connect (at 30.48 50.8) (uuid "dcdf70e8-8fba-55f0-ad56-39da6ea6b314"))
+	(no_connect (at 30.48 53.34) (uuid "e3a268f3-b868-505d-a33a-40e3f27e5eda"))
+	(wire (pts (xy 30.48 55.88) (xy 27.94 55.88)) (stroke (width 0) (type default)) (uuid "0af15b21-f87d-50e5-9c1c-c3735ec7a4e4"))
+	(global_label "VBUS" (shape passive) (at 27.94 55.88 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "90fe16fd-1ae7-5dcb-8e16-433cebef0e92") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 55.88 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 30.48 58.42) (xy 27.94 58.42)) (stroke (width 0) (type default)) (uuid "d245e0bc-f82e-5476-81c6-2ae2a0907eb6"))
+	(global_label "USB_CC" (shape passive) (at 27.94 58.42 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ef19500a-3e2d-55d1-b8de-6e5f699ade09") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 58.42 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 30.48 60.96) (xy 27.94 60.96)) (stroke (width 0) (type default)) (uuid "266509bb-0799-590a-9317-f853a2e2b2dc"))
+	(global_label "USB_DP_C" (shape passive) (at 27.94 60.96 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "06f08cc5-4e35-54d9-9997-36471fe384b6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 60.96 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 30.48 63.5) (xy 27.94 63.5)) (stroke (width 0) (type default)) (uuid "1a975c4a-4f6c-5400-b452-a91b9c3857f5"))
+	(global_label "USB_DM_C" (shape passive) (at 27.94 63.5 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "18af3ac1-609f-596f-941d-3801f86c8443") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 63.5 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(no_connect (at 30.48 66.04) (uuid "1893618f-fc14-548d-a88e-dc8eec373c7e"))
+	(wire (pts (xy 30.48 68.58) (xy 27.94 68.58)) (stroke (width 0) (type default)) (uuid "beab5804-b3c9-5f93-b165-22b1181285b5"))
+	(global_label "VBUS" (shape passive) (at 27.94 68.58 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "97345408-e534-5bba-9b5c-7e9affbff543") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(no_connect (at 30.48 71.12) (uuid "5f2b5912-7b77-5ee1-b5aa-caf87e4aa600"))
+	(no_connect (at 30.48 73.66) (uuid "d513fe3e-3502-5713-a6bd-859cbba4cb16"))
+	(wire (pts (xy 30.48 76.2) (xy 27.94 76.2)) (stroke (width 0) (type default)) (uuid "c24bee32-4df6-53df-b444-f8e30493cca1"))
+	(global_label "GND" (shape passive) (at 27.94 76.2 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "25a86efa-5504-50c0-92fc-621e61d7e4c9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 27.94 76.2 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 55.88 48.26) (xy 58.42 48.26)) (stroke (width 0) (type default)) (uuid "edd88ff1-ea14-5234-b50d-91a269449e29"))
+	(global_label "GND" (shape passive) (at 58.42 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f216c1ed-299d-5da7-b346-352d3c7f5a4b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(no_connect (at 55.88 50.8) (uuid "0530ea95-5b0f-54e7-8324-55de6cd52b4c"))
+	(no_connect (at 55.88 53.34) (uuid "29956670-4e4d-5b85-bd62-722e3e5ae10b"))
+	(wire (pts (xy 55.88 55.88) (xy 58.42 55.88)) (stroke (width 0) (type default)) (uuid "6eba4426-b052-5f90-8d11-e1f9156340b7"))
+	(global_label "VBUS" (shape passive) (at 58.42 55.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d83ac1f8-8ec2-5450-a983-f0bf9047c639") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 55.88 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(no_connect (at 55.88 58.42) (uuid "d417266f-dc49-5a14-9367-d05f0d0754ac"))
+	(no_connect (at 55.88 60.96) (uuid "0637df26-f1d1-54cc-aafe-0f50d7703918"))
+	(no_connect (at 55.88 63.5) (uuid "66bf6557-88b5-561b-b866-1465842cd7c9"))
+	(no_connect (at 55.88 66.04) (uuid "2576382d-cc4f-51e0-bf44-261fe742e024"))
+	(wire (pts (xy 55.88 68.58) (xy 58.42 68.58)) (stroke (width 0) (type default)) (uuid "dcdf1d21-20f1-5e2c-b8be-87f4a478c8ae"))
+	(global_label "VBUS" (shape passive) (at 58.42 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2dcbc2b1-38db-588f-a2d8-c8aadef8d71a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(no_connect (at 55.88 71.12) (uuid "0758fb0f-fa91-5fcf-abe0-e41befb637fa"))
+	(no_connect (at 55.88 73.66) (uuid "2b882199-507f-57fb-8ee9-bfce9453f742"))
+	(wire (pts (xy 55.88 76.2) (xy 58.42 76.2)) (stroke (width 0) (type default)) (uuid "ecaa58f0-5cf1-57f3-aab5-f7cfc3645014"))
+	(global_label "GND" (shape passive) (at 58.42 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9c06e1a2-0014-586c-8610-4d505f91dc24") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 76.2 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 55.88 78.74) (xy 58.42 78.74)) (stroke (width 0) (type default)) (uuid "3762433d-79b8-535d-b7cb-37df22ed3e4a"))
+	(global_label "GND" (shape passive) (at 58.42 78.74 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b50abec5-6e25-5425-9d1d-f8b552b0c470") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 78.74 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 86.36 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "527031f5-e014-556b-9a9b-034f51ef712a")
+		(property "Reference" "R201" (at 82.55 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "5.1k" (at 82.55 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 86.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 86.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Rd do dispositivo (so no CC A5)" (at 86.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25905" (at 90.17 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25905" (at 86.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 86.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "3d6503cf-b9ad-575a-a230-f1f9fceb67f2"))
+		(pin "2" (uuid "e8287e57-3757-5822-ad8e-bc905a171864"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "R201") (unit 1))))
+	)
+	(wire (pts (xy 82.55 48.26) (xy 80.01 48.26)) (stroke (width 0) (type default)) (uuid "d3361d4e-2688-5a30-8516-129b70fbde79"))
+	(global_label "USB_CC" (shape passive) (at 80.01 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4b8c2a77-adf2-500d-b6cc-2b77a19498b5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 80.01 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 90.17 48.26) (xy 92.71 48.26)) (stroke (width 0) (type default)) (uuid "247d319d-99b5-5d87-a23e-42fc63b43b0b"))
+	(global_label "GND" (shape passive) (at 92.71 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "db1771e2-3639-5a2b-a7ca-89b95b8e6020") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 92.71 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:USBLC6-2SC6") (at 129.54 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6132418b-bb62-55df-9570-e9bf0fc91af1")
+		(property "Reference" "U6" (at 119.38 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "USBLC6-2SC6" (at 119.38 59.69 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 129.54 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 129.54 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "ESD do D+/D-/VBUS (opcional)" (at 129.54 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C2687116" (at 139.7 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C2687116" (at 129.54 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 129.54 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "bad3c2f3-26da-5473-8315-e69e84df16d8"))
+		(pin "6" (uuid "cfcfd76d-ab63-5d80-a723-0ad3d66622f2"))
+		(pin "3" (uuid "c6cf280d-c9a1-5902-8478-1bcacbe5dd6b"))
+		(pin "4" (uuid "8965ee31-2f4b-5695-a548-29f4ce808d37"))
+		(pin "5" (uuid "fe6860ab-04d7-527e-88d2-92f1d8eeb6e0"))
+		(pin "2" (uuid "9c9ce140-c2c2-526a-9bdb-19642b2e1537"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "U6") (unit 1))))
+	)
+	(wire (pts (xy 119.38 48.26) (xy 116.84 48.26)) (stroke (width 0) (type default)) (uuid "6c8dff33-c7fe-5dfb-ba79-f6ebae212863"))
+	(global_label "USB_DP_C" (shape passive) (at 116.84 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b5b6e936-3b79-5888-ae33-6494292102f7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 119.38 50.8) (xy 116.84 50.8)) (stroke (width 0) (type default)) (uuid "55e86d0a-d76f-5154-9fff-9afc6dcd8d0d"))
+	(global_label "USB_DP_C" (shape passive) (at 116.84 50.8 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2701cef4-d4fe-5e5a-bd6c-0cd87de891c5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 50.8 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 119.38 53.34) (xy 116.84 53.34)) (stroke (width 0) (type default)) (uuid "6392fae8-36b0-5fb4-8ec9-ea916cc56255"))
+	(global_label "USB_DM_C" (shape passive) (at 116.84 53.34 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4a1f8130-e4fa-50a5-89dc-7d33935c1e0b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 119.38 55.88) (xy 116.84 55.88)) (stroke (width 0) (type default)) (uuid "ae83e438-cdfd-5903-aae1-27c0498883cc"))
+	(global_label "USB_DM_C" (shape passive) (at 116.84 55.88 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "878abb01-f8c3-58ae-819c-7adefd72bcb8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 55.88 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 139.7 48.26) (xy 142.24 48.26)) (stroke (width 0) (type default)) (uuid "9fb43119-5218-5e55-8342-aeab651a79a3"))
+	(global_label "VBUS" (shape passive) (at 142.24 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15e09de7-0225-50d0-91a7-09e6bcbfdbf9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 139.7 50.8) (xy 142.24 50.8)) (stroke (width 0) (type default)) (uuid "e1c1d92d-e9da-5a0b-9f7f-e9f7af4ac21e"))
+	(global_label "GND" (shape passive) (at 142.24 50.8 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1a0ba692-7b41-52ab-bdd2-6fefc2171437") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 142.24 50.8 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 172.72 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bdc50fde-ffca-5367-8534-3fb17f50ee33")
+		(property "Reference" "R202" (at 168.91 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "27" (at 168.91 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 172.72 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 172.72 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "serie USB (guia: 27 ohm)" (at 172.72 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25100" (at 176.53 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25100" (at 172.72 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 172.72 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "474e9e2e-7b40-5bfb-ac83-a815710b281d"))
+		(pin "2" (uuid "46872253-67a3-5aaa-975e-6ea3af8ce68e"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "R202") (unit 1))))
+	)
+	(wire (pts (xy 168.91 48.26) (xy 166.37 48.26)) (stroke (width 0) (type default)) (uuid "45a522d6-9092-5a9a-a808-4a5f4a9c71eb"))
+	(global_label "USB_DP_C" (shape passive) (at 166.37 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bb7f97f0-a5a3-5c73-ad29-8db51a6daf90") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 166.37 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 176.53 48.26) (xy 179.07 48.26)) (stroke (width 0) (type default)) (uuid "8ff13560-7b16-5aae-838a-4dcf257b9129"))
+	(global_label "USB_DP" (shape passive) (at 179.07 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dc1ad23d-c535-5dd3-9092-f367eb0f4438") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:R") (at 213.36 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "481bef85-76e7-5743-8b2f-84a47399faf0")
+		(property "Reference" "R203" (at 209.55 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "27" (at 209.55 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 213.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 213.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "serie USB (guia: 27 ohm)" (at 213.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C25100" (at 217.17 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C25100" (at 213.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 213.36 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5cda02e7-0983-5e0b-8cfb-45e4a162d754"))
+		(pin "2" (uuid "06b54498-8313-5b31-8d49-afcd0670c592"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "R203") (unit 1))))
+	)
+	(wire (pts (xy 209.55 48.26) (xy 207.01 48.26)) (stroke (width 0) (type default)) (uuid "b301bd62-30e0-5d39-8d75-c7e545d39c14"))
+	(global_label "USB_DM_C" (shape passive) (at 207.01 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2d2e54e7-c904-59c0-8e21-bc693554debc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 217.17 48.26) (xy 219.71 48.26)) (stroke (width 0) (type default)) (uuid "55adc1af-22a1-5857-9e56-13b219664257"))
+	(global_label "USB_DM" (shape passive) (at 219.71 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9e834a57-a225-5e1c-a8b7-3556fc655ffa") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 219.71 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 248.92 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "030de2f8-463b-50e7-8e71-3aceb859c4dc")
+		(property "Reference" "C201" (at 245.11 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 245.11 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 248.92 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 248.92 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "entrada do LDO (limite de partida a quente <= 10 uF)" (at 248.92 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 252.73 44.45 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 248.92 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 248.92 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "951ea2f2-f990-5963-a765-f957eae05cfc"))
+		(pin "2" (uuid "09ab9779-f503-5b21-9ff2-eeb4cf0e2cdd"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "C201") (unit 1))))
+	)
+	(wire (pts (xy 245.11 48.26) (xy 242.57 48.26)) (stroke (width 0) (type default)) (uuid "794213ab-1897-5c32-89d1-9c5a53f41de1"))
+	(global_label "VBUS" (shape passive) (at 242.57 48.26 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4c994db8-cb3f-5588-aec6-35db4016013c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 242.57 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 252.73 48.26) (xy 255.27 48.26)) (stroke (width 0) (type default)) (uuid "6b400089-516c-5b3e-a9b4-c6ab9912e616"))
+	(global_label "GND" (shape passive) (at 255.27 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9633eb1f-1396-5677-8660-1b3868a1aab8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 255.27 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:XC6206P332MR") (at 35.56 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "113727e2-cc32-5222-805e-613818301722")
+		(property "Reference" "U3" (at 25.4 90.17 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "XC6206P332MR-G" (at 25.4 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 35.56 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 35.56 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "pinagem SOT-23: 1 VSS, 2 VOUT, 3 VIN" (at 35.56 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C5446" (at 45.72 90.17 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C5446" (at 35.56 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 35.56 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "3" (uuid "21685ab4-fd39-573f-8efa-9a701470038d"))
+		(pin "1" (uuid "ea4b3e7a-db14-5640-801a-87f131046edd"))
+		(pin "2" (uuid "ecbd19b0-1752-5d39-bd62-5dba5a80a90d"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "U3") (unit 1))))
+	)
+	(wire (pts (xy 25.4 93.98) (xy 22.86 93.98)) (stroke (width 0) (type default)) (uuid "7515b7df-c6b9-531e-8c52-604eacd266d1"))
+	(global_label "VBUS" (shape passive) (at 22.86 93.98 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "132b926d-3b14-5dd8-9775-c5180b68c1ad") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 22.86 93.98 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 25.4 96.52) (xy 22.86 96.52)) (stroke (width 0) (type default)) (uuid "09aa8df5-36fe-509b-af95-4bb5d8d82091"))
+	(global_label "GND" (shape passive) (at 22.86 96.52 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9c30aece-4fb7-5af5-8f9c-18d2b4ffbe6a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 22.86 96.52 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 45.72 93.98) (xy 48.26 93.98)) (stroke (width 0) (type default)) (uuid "bd3b7535-ffb3-5442-b1b8-30efbb804da4"))
+	(global_label "+3V3" (shape passive) (at 48.26 93.98 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "681f3aaa-2780-56ba-a16f-62dbad64c552") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 48.26 93.98 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(symbol (lib_id "liebling:C") (at 76.2 93.98 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b0ee9076-aa8f-5b51-932b-b3119afc3942")
+		(property "Reference" "C202" (at 72.39 90.17 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10uF" (at 72.39 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 76.2 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 76.2 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "saida do LDO" (at 76.2 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Codigo" "C19702" (at 80.01 90.17 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "LCSC" "C19702" (at 76.2 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "JLC" (at 76.2 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "6ba91175-550e-59bc-a17d-25f99a587a0c"))
+		(pin "2" (uuid "adab1880-89d4-5878-add0-0490583c00c1"))
+		(instances (project "liebling_r4" (path "/8fe8d1bd-cb5a-5dc5-a706-b08071b0f9ff/701fe829-88a5-5e32-ade3-4c5705176d2a" (reference "C202") (unit 1))))
+	)
+	(wire (pts (xy 72.39 93.98) (xy 69.85 93.98)) (stroke (width 0) (type default)) (uuid "7e685f97-c50c-50db-8b51-0ae91fc6e8e7"))
+	(global_label "+3V3" (shape passive) (at 69.85 93.98 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3826226e-d4bb-56a2-a23c-053dc83f12ce") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 69.85 93.98 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 80.01 93.98) (xy 82.55 93.98)) (stroke (width 0) (type default)) (uuid "2d7d3c38-2316-5269-ae22-67148147f506"))
+	(global_label "GND" (shape passive) (at 82.55 93.98 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d3f9aec7-1cc4-5c8e-b257-3ee90dc64177") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 82.55 93.98 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(embedded_fonts no)
+)

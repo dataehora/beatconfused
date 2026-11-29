@@ -1,3 +1,11 @@
+# Liebling — Posicionamento R4MIC (portão P, 29 nov 2026)
+
+**O posicionamento do caso base R4MIC está no relatório `FIT_CHECK.md`, seção D7 (no topo), e nos arquivos `pcb/kicad_r4/liebling_r4.kicad_pcb`, `pcb/build/r4/posicionamento_r4.svg` e `design/pcb_envelope_v5.json`.** As seções abaixo são as da V1 (R3MIC), congeladas. **Portão P: aprovação do J pendente; nada foi roteado.**
+
+Resumo: placa 72 × 22 × 1,0 mm com chanfros de 3,5; **MC1/MC2 (Primo)** nos eixos (6,5; 11,5) e (65,5; 11,5), **MK1/MK2 (IM72D128V01)** com porta em (6,5; 3,6) e (65,5; 3,6), recorte Ø6 atrás de cada cápsula; **U7 (TLV320ADC5120)** em (36; 12) na face de baixo; 135 pegadas colocadas (34 em cima, 95 embaixo, 6 pontos de teste), DRC sem violações e paridade 0 (287 ligações por fazer), folga mínima de pátios 0,26 mm.
+
+---
+
 # Liebling (Batschauer) — Posicionamento (E4b, portão P), R3MIC
 
 **Atende:** SPEC **R3MIC** §10 itens 13 a 24; `design/pcb_envelope.json` **v3** e `design/arte_d4.json` (D4: plugue no centro, barra de ganho e botões em y = 7,0, marca no meio, medidor em y = 17,2). **Data:** 28 nov 2026.

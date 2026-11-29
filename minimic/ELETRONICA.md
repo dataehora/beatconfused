@@ -1,4 +1,4 @@
-# Liebling (Batschauer) — Eletrônica, E1 (peças) e E2 (custo e energia)
+# Liebling (Batschauer) — Eletrônica, E1 (peças) e E2 (custo e energia); **E6 (R4MIC) no topo**
 
 **Atende:** SPEC **R3MIC** (versão A: 2 × IM72D128 PDM + RP2040), blocos R3MIC §7 (ajustes às tarefas) e §12 da R2MIC.
 **Data das consultas:** 28 nov 2026. **Nada foi comprado nem encomendado** (Fase 1). **A seção E1c (RP2350A, GCT em 1,0 mm, LEDs médios, fornecimento; SPEC §10-13 a 16) está depois da E1b e prevalece sobre ela.** **A seção E1b (plugue, VV01, calço, LEDs iguais, RP2350A; SPEC §10) está no fim deste arquivo e corrige dois pontos deste texto: o resistor do charlieplex e o clock de 153,6 MHz (o item 6 do resumo vale só até 133 MHz).**
@@ -8,6 +8,123 @@
 da consulta (preço, estoque, Basic/Extended); **conta** = cálculo meu a partir de fichas/lojas; **estimativa** = sem cotação nem ficha.
 Consulta de preço repetível: `python minimic/pcb/consulta_jlc.py "<busca ou código>"` e `python minimic/pcb/custo_e2.py`
 (curl na biblioteca da JLCPCB, 2 s entre pedidos; resultados em `minimic/pcb/build/`).
+
+
+# E6 — R4MIC: esquema com duas vias (Primo + IM72D128V01) e conversor TLV320ADC5120 (29 nov 2026)
+
+**Atende:** SPEC **R4MIC** (bloco de 29 nov), tarefa E6. **Prevalece sobre tudo abaixo** no que trata de captação, conversor, pinos, energia e custo; o resto (plugue, LEDs, RP2350A, flash, cristal, ESD, botões) continua como na E3/E4c. **Nada foi roteado, comprado ou cotado no portal.** A V1 (R3MIC) fica congelada: `pcb/schematic.py`, `pcb/kicad/`, `pcb/PINOS.md` e `pcb/bom_esquema.csv` não foram tocados.
+**Arquivos novos:** `pcb/schematic_r4.py` (gera o esquema, roda o ERC e confere a netlist) → `pcb/kicad_r4/` (raiz + folhas P, U, **A**, L), `pcb/footprints_r4.py` (WQFN-20 do conversor e a cápsula Primo), `pcb/PINOS_R4.md` (contrato com o firmware), `pcb/bom_r4.csv`, `pcb/custo_r4.py`, `pcb/ganho_r4.py` (+ `build/r4/ganho_r4.md`).
+**Resultado do esquema:** ERC **0 erros, 0 avisos**; netlist KiCad = declarada; tabela de GPIO (PINOS_R4.md) = netlist. 135 peças (129 na BOM), 107 redes, **34 tipos (10 Extended, 24 Basic)**; a V1 tinha 9 Extended.
+**Fontes (29 nov):** fichas TI SBASA91A (TLV320ADC3120 e ADC5120, rev. A, jun 2021; li o PDF inteiro: pinos, registradores, elétricas, desenho RTE0020A), ficha Primo EM297M1Z1 (dez 2024; li o desenho em PNG), biblioteca de peças da JLCPCB (`consulta_jlc.py`), DigiKey (preço da Primo, página de busca).
+
+## 6.1 Achados que mudam o projeto (leia primeiro)
+
+| # | Achado | Efeito |
+|---|---|---|
+| 1 | **Com 2 canais analógicos + 2 PDM, o pino MICBIAS do conversor vira a entrada PDM** (ficha 8.3.9: "MICBIAS (configured as GPI2) and GPIO1 can be used as PDMDIN and PDMCLK … along with two-channel AIN recording"). IN2P/IN2M (pinos 3/4, que seriam GPI1/GPO1) ficam analógicos para a Primo R. Logo **o MICBIAS não existe nesta topologia** | As cápsulas se polarizam pelo +3,3 V analógico filtrado (100 Ω + 10 µF) por **RL = 2,2 k** (a ficha da Primo mede com 3 V e 2 kΩ: é o mesmo circuito). A divisão "o ADC lê os 4 sensores" da SPEC **fecha**, mas sem MICBIAS |
+| 2 | **O PGA (0 a 42 dB, 0,5 dB) só atua nos canais analógicos** (ficha: o ganho de canal "não está disponível no caminho do microfone digital") | A barra de ganho do produto passa a ser **PGA da Primo + ganho digital do MEMS no DSP do RP2350A** (`ganho_MEMS = G − 12 dB`, para as duas vias ficarem no mesmo nível acústico na junção; ver 6.5). O MEMS leva o ganho **depois** da decimação, sem custo de ruído |
+| 3 | **ADC5120 em vez do ADC3120:** mesmo WQFN-20 3 × 3, **mesmos pinos e mesmos endereços de registrador** (conferi 23 registradores nas duas fichas), SNR 107 dB (DRE desligado, 0 dB) contra 106, até 119 dB com DRE; **estoque 581 na JLCPCB (C5183767, US$ 2,46 a 100 un.)** contra **37 do ADC3120 (C2875075, US$ 3,86)** | **Escolhido: TLV320ADC5120.** O ADC3120 fica como alternativa pino a pino (o mesmo esquema serve; só muda o código LCSC). O DRE (realce de faixa dinâmica) **não** se usa: ele muda o ganho sozinho e atrapalharia o cruzamento |
+| 4 | **A Primo é single-ended de dois fios; ligo-a em entrada diferencial "com terra sensado":** HOT → 1 µF → IN P; o pad GND da cápsula (`CAPG_x`) → 1 µF → IN M, e esse mesmo fio vai ao plano por **um resistor de 0 Ω ao lado da cápsula** (R332/R342). O conversor mede a diferença e rejeita o ruído de terra entre a cápsula e o chip (fundo de escala 2 Vrms diferencial contra 1 Vrms single-ended, ficha) | Cada cápsula pede 2 trilhas paralelas até o conversor (HOT e CAPG); roteamento: par curto, longe dos LEDs e do plugue |
+| 5 | **O RP2350A é o mestre do TDM:** 153,6 MHz / 25 = **6,144 MHz = 128 × 48 kHz exatos** (o PIO divide o clock do sistema); o conversor é escravo e gera sozinho o PDM de 3,072 MHz (PLL interna). Tudo fica síncrono ao clock do RP2350A | O PDM deixa de ser lido por PIO a 3 MHz (sai o `pdm.pio` da V1); o PIO só recebe 4 slots × 32 bits por quadro. O jitter de FSYNC/BCLK vem do PIO (determinístico) |
+| 6 | A **errata do MEMS**: o V01 (não o VV01) consome 0,98 mA cada | +1,2 mA; os graves do V01 caem −3 dB em 20 Hz, o passa-altas de 25 Hz do DSP já remove abaixo disso |
+| 7 | **A cápsula Primo é entregue sem STEP e com desenho sem cotas** (só Ø10, 4,5 e P.C.D. 4,86). Os pads HOT/GND (cunhas de ~1,3 × 1,6 mm a ~2,1 mm do eixo) foram **lidos da imagem a 20 px/mm**, ± 0,1 mm | **Conferir com a cápsula na mão antes de fabricar** (Pergunta 1). O footprint já traz o recorte Ø6 da placa com lingueta para os pads (Edge.Cuts) |
+
+## 6.2 O circuito (o que está em `kicad_r4/`)
+
+| Bloco | Peças | Notas |
+|---|---|---|
+| Conversor | **U7 TLV320ADC5120IRTER** (C5183767, Extended), AVDD 3,3 V com AREG interno (`SLEEP_CFG` bit 7 = 1), IOVDD 3,3 V | AVDD no rail analógico `+3V3A`: R302 10 Ω + C306 10 µF + C307 100 nF. AREG: 10 µF + 100 nF; DREG: 10 µF + 100 nF; VREF: 1 µF (todos da ficha). IOVDD: 100 nF. SDOUT por R313 33 Ω |
+| Entradas | IN1 = Primo L, IN2 = Primo R | 2 × (RL 2,2 k + 100 Ω + 10 µF de polarização; 2 × 1 µF de acoplamento; 0 Ω de terra). Impedância de entrada 10 kΩ (a 2,5 kΩ padrão carregaria a cápsula de 1,4 kΩ); polo de 16 Hz por canal diferencial (não importa: abaixo de 150 Hz a via grave é o MEMS) |
+| PDM | MK1 (L, SELECT a GND), MK2 (R, SELECT a VDD): **IM72D128V01XTMA1 (C5119248**, estoque 4 835, Extended) | uma linha de dados (`PDM_DATA` = pino 19) e o clock (`PDM_CLK` = pino 11 GPIO1, 3,072 MHz). MIC_VDD = +3V3A por 22 Ω + 10 µF + 1 µF e 100 nF por MEMS (como na V1). ch3 = borda de descida (MK1), ch4 = borda de subida (MK2) |
+| TDM / I2C | RP2350A GPIO12/13/14 (BCLK, FSYNC, SDOUT) e GPIO26/27 (I2C1) | pull-ups 2,2 k ao +3V3. I2C 0x4E |
+| Resto | USB, LDO, flash, cristal, medidor, barra de ganho, botões | **iguais à V1** (folhas P, U, L). O LDO XC6206 alimenta também o conversor (conta em 6.4) |
+
+**Registradores que o firmware usa (verificados nas duas fichas, a configuração real ainda não rodou):** `SW_RESET 0x01`; `SLEEP_CFG 0x02 = 0x81` (AREG interno, sai do sono); `ASI_CFG0 0x07` (TDM, 32 bits); `ASI_CH1..4 0x0B..0x0E` = slots 0..3; `PDMCLK_CFG 0x1F` (DIV 0 = 3,072 MHz); `PDMIN_CFG 0x20`; `GPIO_CFG0 0x21` (GPIO1_CFG = 4: PDMCLK); `GPI_CFG0 0x2B` (GPI2_CFG = 5: PDMDIN2 para canais 3 e 4); `CH1_CFG0 0x3C` / `CH2_CFG0 0x41` (analógico diferencial, microfone, CA, 10 kΩ); `CH1_CFG1 0x3D` / `CH2_CFG1 0x42` (ganho, passos de 0,5 dB nos bits 7-1); `IN_CH_EN 0x73 = 0xF0`; `ASI_OUT_CH_EN 0x74 = 0xF0`; `PWR_CFG 0x75` (ADC e PLL ligados, **MICBIAS desligado**). Detalhe no relatório do firmware (F4, `FIRMWARE.md`).
+
+## 6.3 Pinos do RP2350A (`PINOS_R4.md` é o contrato; 24 de 30 GPIO usados)
+
+| GPIO | Pino QFN | Função | Rede |
+|---|---|---|---|
+| 0-11 | 2-15 | medidor (PWM, 5 V pelos 2 ULN2003A) | `METER_PWM0..11` (igual à V1) |
+| **12** | 16 | **TDM BCLK (saída PIO, 6,144 MHz)** | `I2S_BCLK` |
+| **13** | 17 | **TDM FSYNC (saída PIO, 48 kHz)** | `I2S_FSYNC` |
+| **14** | 18 | **TDM SDOUT do conversor (entrada PIO)** | `I2S_SDOUT` |
+| 16-20 | 27-32 | charlieplex da barra de ganho (igual à V1) | `CP_IO1..5` |
+| 21 / 22 | 33 / 34 | botões − / + | `BTN_DN`, `BTN_UP` |
+| **26 / 27** | 40 / 41 | **I2C1 SDA / SCL** (pull-up 2,2 k) | `I2C_SDA`, `I2C_SCL` |
+| 15, 23-25, 28, 29 | — | livres (E9: saída em baixo ou buffer de entrada desligado) | — |
+
+Os três pinos do TDM são consecutivos (12-13-14), como o PIO prefere; o GPIO12/13 ocupam os mesmos pinos físicos que o CLK/DADO do PDM na V1 (menos mudança no posicionamento).
+
+## 6.4 Energia (conta; o `POWER.md` ganhou a seção R4MIC)
+
+| Bloco | Pior caso (mA) | Origem |
+|---|---|---|
+| Pior caso empilhado da V1 (E1c, RP2350A a 153,6 MHz, medidor todo aceso a brilho médio) | 92,3 | `POWER.md` E1c |
+| + TLV320ADC5120: 2 canais analógicos 12,3 mA (ficha, AVDD 3,3 V, PLL ligada, 48 kHz) + 2 canais PDM e I2C ≈ 2,7 (estimativa) | **+15** | ficha + estimativa |
+| + 2 cápsulas Primo (600 µA máx. cada) | +1,2 | ficha |
+| + 2 × IM72D128V01 no lugar de 2 × VV01 | +1,2 | ficha (0,98 contra 0,43 mA típico) |
+| − leitura PDM por PIO a 3 MHz (agora só TDM 4 slots) | ≈ −0,5 | estimativa |
+| **Pior caso empilhado R4MIC** | **≈ 109 mA** | conta |
+
+Cabe nos **150 mA declarados** (sobram ≈ 41 mA) e **não** cabe nos 100 mA do USB padrão sem limitar o brilho: o firmware já tem o limite de LED (≤ 55 mA, E1b). **LDO:** a corrente do XC6206 (tudo menos os LEDs a 5 V) é ≈ 60-65 mA, dissipação (5,25 − 3,3) × 0,065 ≈ 0,13 W < 0,25 W; Tj ≈ 77 °C a 25 °C de ambiente (θJA ≈ 400 K/W). **Ruído de alimentação:** o conversor e as cápsulas ficam num rail filtrado (10 Ω + 10 µF, polo 1,6 kHz; 100 Ω + 10 µF por cápsula, polo 160 Hz). **O ruído do chaveamento do RP2350A (regulador interno de 1,1 V, 2 MHz) é o risco de roteamento nº 1** (Pergunta 4).
+
+## 6.5 Estrutura de ganho (conta; `ganho_r4.py` → `build/r4/ganho_r4.md`)
+
+Cápsula: −32 dB re 1 V/Pa → **25,1 mV rms a 94 dB SPL**; ruído próprio **2,82 µV(A)** (S/N 79 dB(A)); 115 dB SPL = 0,282 V rms. Conversor: fundo de escala diferencial **2 Vrms a 0 dB**, dividido pelo ganho; ruído de entrada **8,9 µV a 0 dB e 4,0 µV a 12 dB** (da ficha: SNR 107 dB e 102 dB, DRE desligado, 10 kΩ). **Acima de 12 dB a ficha não dá o número; assumi 3,0 µV (estimativa).**
+
+| Ganho PGA | Primo a 94 dB SPL | Primo clipa em | SNR da cadeia da Primo | ruído equivalente | ganho digital do MEMS |
+|---|---|---|---|---|---|
+| 0 dB | −38 dBFS | 132 dB SPL (a cápsula limita em 115) | 68,6 dB(A) | 25,4 dB(A) SPL | −12 dB |
+| **12 dB (padrão)** | −26 dBFS | 120 dB SPL | **74,2 dB(A)** | **19,8 dB(A) SPL** | 0 dB |
+| 18 dB | −20 dBFS | 114 dB SPL (**abaixo** dos 115 da cápsula) | 74,9 | 19,1 | +6 dB |
+| 24 dB | −14 dBFS | 108 dB SPL | 75,7 | 18,3 | +12 dB |
+| 42 dB | +4 dBFS (clipa em 90 dB SPL) | 90 dB SPL | 75,7 | 18,3 | +30 dB |
+
+- O **conversor custa à Primo** de 3 dB (acima de 24 dB de ganho) a 10 dB (0 dB) dos 79 dB(A) da ficha; em 12 dB a cadeia fica em **74,2 dB(A)**, 5 dB melhor que o MEMS (72 dB(A), 22 dB(A) SPL). Ou seja: **o ganho de 12 dB ou mais compensa; a 0 dB o conversor domina o ruído** (a barra de ganho "0 dB" é a pior posição para o SNR, mas é a que serve a fontes muito fortes).
+- **Os dois sensores se igualam em nível acústico quando G = 12 dB** (Primo −26 dBFS contra MEMS −26 dBFS a 94 dB SPL; −32 dB re 1 V/Pa e −26 dBFS são os números das fichas): por isso o ganho digital do MEMS é G − 12 dB e o padrão de fábrica (+12 dB, como na V1) é o ponto de sensibilidade igual.
+- A cápsula (115 dB SPL máx.) **satura antes do conversor** a partir de G ≈ 17 dB; o SAT do medidor deve olhar a cápsula e o MEMS e acender com o primeiro que clipar (F4).
+- O atraso de grupo da via analógica e o da via PDM do conversor **podem diferir** (não li esse número na ficha); a diferença de fase **entre as vias** no cruzamento de 150 Hz é ajustada no DSP (atraso de alinhamento ajustável, F4) e medida na Fase 2.
+
+## 6.6 BOM e custo por placa (conta; `custo_r4.py` → `build/custo_r4.md`)
+
+BOM em `pcb/bom_r4.csv` (129 linhas de peça; muda em relação à V1: **ADC5120, 2 × V01 (no lugar dos VV01), 2 × Primo e os passivos do conversor e das cápsulas**). A Primo **não** é montada pela JLCPCB (peça avulsa, DigiKey, solda manual; SPEC R4MIC 5).
+
+| | **10 placas** | **100 placas** |
+|---|---|---|
+| Peças JLCPCB por placa (preço de tabela da faixa do pedido, ADC5120 + 2 V01 incluídos) | 14,08 | 11,15 |
+| 2 × Primo EM297M1Z1 (DigiKey: US$ 11,52 a 1 un., 7,26 a 100; **9,5 a 10 un. é estimativa**) | 19,00 | 14,52 |
+| Taxas do pedido por placa (modelo da V1: Standard, duas faces, raio-X) + 1 tipo Extended a mais | 13,0-15,0 + 0,31 | 2,0 + 0,03 |
+| PCB, ENIG, preta fosca, 72 × 22 mm (estimativa da E4b) | 1,0-4,0 | 0,4-1,2 |
+| **Total por placa montada (conta)** | **≈ US$ 47 a 52** | **≈ US$ 28 a 29** |
+| …sem a Primo (para o teto de US$ 20 a 100 un. da SPEC) | ≈ 28 a 33 | **≈ 13,6 a 14,4** |
+
+- A estimativa do Chat era 51-57 (10 un.) e 30-33 (100 un.): a conta dá **um pouco menos** (a V1, no mesmo modelo, dá 23-28 e 10-11 contra os 24-29 e 12-13 da E4b, que incluíam GCT, raio-X e a consignação do VV01).
+- **O teto de US$ 20 a 100 un. (sem a Primo) fecha com folga (≈ 14).** O que domina a 100 un. é a Primo (14,5 de 28).
+- **Estoque:** ADC5120 581 (JLCPCB): **cobre 100 placas, não 500**; o ADC3120 (37) só cobre protótipo. IM72D128V01XTMA1 4 835 (2 418 placas). A Primo: prazo de fábrica 15 semanas (DigiKey), **conferir o estoque**.
+- **Ainda não cotei no portal** (nem tenho a cotação da montagem das duas faces com o ADC WQFN-20 e a LGA do MEMS): os números acima são de tabela; as taxas e a PCB são as estimativas da E4b.
+
+## 6.7 Riscos e incertezas
+
+1. **Pads da Primo lidos da imagem** (± 0,1 mm) e o recorte Ø6 com lingueta: sem a peça na mão, o footprint é provisório.
+2. **Land pattern do WQFN-20** transcrito do desenho TI (passo 0,5 mm, cantos em L, pad térmico 1,4 × 1,4); precisão de leitura ≈ 0,03 mm. Conferir contra o STEP/EasyEDA do C5183767 antes de rotear.
+3. **Borda de amostragem do PDM nos canais 3 e 4:** a ficha só descreve `PDMDIN1_EDGE` (canais 1/2); assumi que os canais 3/4 seguem (3 = descida, 4 = subida). Se vier trocado, **trocar os SELECT dos MEMS** resolve (L ↔ R); só se prova em hardware.
+4. **Ruído de roteamento:** o regulador chaveado do RP2350A e os LEDs a 5 V (ULN2003A) ficam a menos de 40 mm das entradas de microfone (placa de 72 × 22 mm): o plano de posicionamento (D7) afasta o conversor e as capsulas do indutor L1 e dos LEDs.
+5. **Ruído do conversor acima de 12 dB:** o valor de 3 µV é estimativa; a medição real pode ser pior (a ficha só mede 0 e 12 dB), o que reduziria o SNR da cadeia de 75,7 para ≈ 72-74 dB(A).
+6. **A fase entre a Primo (cardioide) e o MEMS (omni):** a junção de 150 Hz é do DSP; a medição com os dois sensores é da Fase 2 (SPEC).
+7. **Refusão da Primo:** eletreto em geral não vai ao forno (SPEC R4MIC 5). Pergunta a `eigyo@primocorp.co.jp` **não foi enviada** (precisa do J).
+8. **ADC5120 contra ADC3120:** li as duas fichas (pinos, endereços de registrador, elétricas e a seção de PDM + analógico, que tem o mesmo texto); a diferença é o DRE e o ruído. As tabelas de bits que o firmware usa foram lidas na ficha do ADC3120 e os endereços conferidos na do ADC5120; **nada rodou em hardware**.
+
+## E6 — Perguntas para o design
+
+1. **A Primo na mão (ou o desenho cotado):** os pads HOT/GND e o recorte de Ø6 do `EM297M1Z1_Primo` foram lidos da imagem. Há uma cota na ficha em tamanho real, ou o J mede a cápsula (paquímetro) antes de eu fechar o footprint?
+2. **Altura:** a cápsula tem 4,5 mm, de costas na placa de 1,0 mm: topo a 5,5 mm acima do cobre; compatível com a luva E1 (D7)?
+3. **Zona do recorte Ø6:** o recorte pede **a face de trás livre** em Ø6 atrás de cada cápsula (SPEC 6); a face de baixo da V1 tinha o RP2350A e passivos nas pontas? O D7 precisa liberar essas duas zonas.
+4. **Onde fica o conversor e o regulador do RP2350A em relação às cápsulas?** (risco 4; é do D7/E7 do posicionamento.)
+5. **ADC5120 em vez do ADC3120:** aprovado? (mesma peça, pinos e registradores; mais barata e com 15 × mais estoque; só o DRE é diferente e não será usado.)
+6. **Teto sem a Primo:** US$ 14 a 100 un. cabe nos 20 da SPEC; o J quer usar a folga (≈ US$ 6) para algo (um LED, um conector, um segundo conversor)?
+
+---
 
 ---
 

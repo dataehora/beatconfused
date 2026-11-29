@@ -1,4 +1,65 @@
-# Liebling (Batschauer), FIT_CHECK, R3MIC, versão A (D1, D3 preliminar, nota de D2)
+# Liebling (Batschauer), FIT_CHECK, D7 (R4MIC) no topo; antes R3MIC, versão A
+
+**Seção D7 (R4MIC, 29 nov) logo abaixo: prevalece sobre o resto.**
+
+# D7 — R4MIC: posicionamento das duas vias (portão P), contorno ENIG da zona e luva E1 (29 nov 2026)
+
+**Atende:** SPEC **R4MIC**, tarefa D7. **Prevalece sobre a V1 (R3MIC) abaixo no que trata das pontas, dos microfones e da face de baixo.** **Nada foi roteado, comprado ou cotado. O portão P (aprovação do J do posicionamento) está pendente.**
+**Arquivos:** `pcb/posiciona_r4.py` (KiCad python; deriva de `build_board.py`) → `pcb/kicad_r4/liebling_r4.kicad_pcb` (+ `.kicad_pro`, `.kicad_dru`) e `pcb/build/r4/posicionamento_r4.json/.svg`, `liebling_r4_drc.json`, `r4_top.png`, `r4_bottom.png` (kicad-cli); `design/gerar_d7.py` → `design/arte_d7.json` (arte C do D6 + contorno ENIG da zona) e `design/pcb_envelope_v5.json` (o contrato D7 → E7: poses finais, cápsulas, MEMS, luva, alturas); `design/luva_e1.py` → `design/img/luva_e1.stl/.json` (luva E1 em CAD); `design/render_realista/cena_r4.py` + `mapas_r4.py` + `design/render_r4.sh` (renders Blender); `design/img/r4/*.png`.
+**Modelos 3D usados:** IM72D128: **STEP real da Infineon** (o J o tem em `Área de Trabalho/IM72D128/`; **não está no repositório**, como o resto dos modelos de fabricante); `render_r4.sh` o lê pela variável `IM72_STEP`. **Primo EM297M1Z1: sem STEP oficial**, modelada pelo desenho da ficha (Ø10 × 4,5, roseta frontal de 19 furos, tampa traseira com 11 aberturas no P.C.D. 4,86). **TLV320ADC5120: sem modelo na biblioteca do KiCad e sem STEP baixado**: caixa 3 × 3 × 0,75 (**falta o STEP; a EasyEDA tem o do C5183767, mas as consultas a ela foram deixadas para quando o J autorizar**). Plugue, botões, LEDs, passivos, RP2350A, indutor: modelos da biblioteca do KiCad (`--subst-models`) como na V1.
+
+## 7.1 Resultado em uma tabela
+
+| | |
+|---|---|
+| Placa | 72 × 22 × 1,0 mm, **chanfros de 3,5 mm nos quatro cantos** (acabamento C do D6; a V1 do E4 tinha 1,5/3,0), duas faces |
+| Peças | 129 montadas (34 em cima, 95 embaixo) + 6 pontos de teste embaixo; **135 pegadas, todas colocadas** |
+| DRC (com paridade com o esquema R4) | **0 violações**, paridade 0; 287 ligações por fazer (esperado: nada foi roteado) |
+| Folga mínima entre pátios | **0,26 mm** (a mesma da V1: apertado) |
+| Colocação | a busca da V1 (grade de 0,05 mm, âncoras e metas por rede), com U1/U2/U3/U4/U5/U6 nas âncoras da E4c e **U7 (ADC) no centro da face de baixo (36; 12)**; funcionou na primeira rodada |
+
+## 7.2 As duas vias em cada ponta (o que o J pediu)
+
+| Ponta | Cápsula Primo (face de cima) | MEMS IM72D128V01 (face de cima, porta pela placa) | Recorte traseiro |
+|---|---|---|---|
+| esquerda (L) | MC1, eixo **(6,5; 11,5)**, Ø10 × 4,5, pads **para o lado do plugue** (HOT em x + 1,2, GND em x − 1,1, y − 1,75 do eixo) | MK1, **porta em (6,5; 3,6)**, corpo 4 × 3 virado para x +, na faixa entre a cápsula e a borda do plugue | Edge.Cuts **Ø6** com lingueta de 4,4 mm que carrega os pads; keepout de 3,4 mm de raio na face de baixo |
+| direita (R) | MC2, eixo **(65,5; 11,5)**, mesma orientação | MK2, **porta em (65,5; 3,6)**, corpo virado para x − | idem |
+
+- A cápsula e a porta do MEMS ficam no **mesmo x** (6,5 e 65,5): o par estéreo de 59 mm vale para as duas vias. A cápsula está 1,5 mm da borda da placa e **1,5 mm do contorno ENIG (x = 13)**; o corpo do MEMS fica **0,87 mm do chanfro do contorno** e 0,8 mm do pátio da cápsula.
+- **Faces livres:** na frente, nada sobre a cápsula (a roseta de furos fica a 5,5 mm da face da placa); atrás, a zona das luvas (x < 13,3 e x > 58,7) já é proibida a peças nas duas faces (E4c), e o recorte Ø6 fica a 3,4 mm de qualquer cobre ou peça. A tampa traseira da cápsula e o anel de aberturas são visíveis, de baixo, pelo recorte (render `rear`).
+- A face de baixo: **5 mm de plugue e 44 mm de eletrônica**; o ADC fica a 12 mm do plugue, **entre o RP2350A (x 18) e o ULN2003A**: o indutor L1 do regulador chaveado está a 19 mm dele (risco de ruído, ver E6 6.7-4).
+
+## 7.3 Contorno ENIG da zona (item 7 da SPEC) aplicado à arte
+
+`gerar_d7.py arte` parte do `arte_d6_C.json`: **remove os dois anéis ENIG do MEMS** (dois polígonos de Ø6,4) e **soma duas polilinhas** (`gold_zone_lines`): `(9,5; 0,7) → (13; 4,2) → (13; 17,8) → (9,5; 21,3)` e a espelhada em x → 72 − x, largura 0,4 mm = a do filete da borda. "L" e "R" ficam. A serigrafia do footprint do MEMS antigo sai com o footprint; o footprint da Primo traz só um ponto de pino. O posicionamento marca os trechos retos do contorno como proibidos a peças (0,45 mm de folga).
+
+## 7.4 Luva E1 (reta), modelada
+
+`design/luva_e1.py` (CadQuery): bloco de **x − 1,3 a 13,0, y − 1,3 a 23,3, z − 2,6 a 8,1** (14,3 × 24,6 × 10,7 mm), cantos de ponta R3, arestas R1,2; **fenda da placa** de 0,8 mm (z 0,1 a 0,9, até x − 0,1: parede de ponta de 1,2 mm); **bolsão da cápsula Ø10,5 e canal aberto para o plugue** (a luva entra de x = 13 para a ponta e a cápsula de 4,5 mm passa pelo canal), **canal do MEMS** de 3,6; **2,6 mm de espuma acima da cápsula e 2,6 mm abaixo da placa**. Volume **2 834 mm³** (≈ 0,09 g a 30 kg/m³, estimativa), 1 sólido. A espuma é peça solta (a JLCPCB não monta).
+
+## 7.5 Renders (uma ponta com espuma E1, a outra sem)
+
+`design/img/r4/r4mic_top_espuma_E1.png` (vista de cima, 2400 × 1200), `r4mic_persp_espuma_E1.png` (perspectiva do lado do plugue), `r4mic_close_espuma_E1.png` (a cápsula e o MEMS da ponta direita, sem espuma), `r4mic_rear_espuma_E1.png` (face de baixo, girada em torno do eixo longo: **a ponta com espuma aparece à direita**). Cycles/CPU, Blender 5.3 (Steam). Placa: GLB do KiCad + mapas de ENIG/serigrafia da arte D7. A face de baixo é máscara preta (sem arte).
+
+## 7.6 O que não está resolvido (sem inventar)
+
+1. **Pads da Primo lidos da imagem** (± 0,1 mm): o recorte e a lingueta dependem deles.
+2. **Inserção da luva sobre a cápsula de 4,5 mm** depende do canal e de a espuma real ceder: só se prova com uma amostra de espuma (nada foi comprado).
+3. **Altura da luva (10,7 mm)** contra a folga do celular e de capinha: não conferida (a E1 da V1 tinha 6,5 mm).
+4. A **retenção** da luva (≈ 1,4 N na V1) mudou: a fenda é a mesma, a cápsula no canal só guia; a estimativa refeita fica para o protótipo.
+5. **Cápsula a 1,5 mm da borda**: o anel de furos da roseta frontal fica a 5 mm do eixo; a roseta é central, não há risco acústico, mas a **folga de 0,25 mm no canal** é do CAD, não de peça.
+6. **Os 0,26 mm de folga mínima** entre pátios são os mesmos da V1; com o ADC e 11 passivos a mais a face de baixo continua fechando. Sem mais espaço: **qualquer peça nova obriga a aumentar a placa**.
+7. **STEP do ADC e das passivas 0402** são da biblioteca do KiCad ou caixa; o render de baixo é ilustrativo.
+
+## D7 — Perguntas para o design
+
+1. **Portão P:** o J aprova o posicionamento (as duas vias nas pontas, ADC no centro de baixo, contorno 3,5 mm)? Só depois o agente `roteamento` pode ser chamado, e só se o J pedir.
+2. **Altura da luva E1** (10,7 mm) é aceitável para o uso no celular? Quer uma E1 mais baixa com a cápsula descoberta (a espuma acima da cápsula é 2,6 mm; menos que 1,5 mm perde proteção)?
+3. **Os pads da Primo:** há uma cota na ficha em tamanho real, ou o J mede a cápsula (paquímetro, régua de 0,1 mm) para fecharmos o footprint?
+4. **Placa de 72 × 22 ou maior?** O ADC e os 11 passivos cabem com 0,26 mm entre pátios; um segundo conversor, um LED ou uma proteção ESD a mais **não** cabem.
+5. A cápsula de **Ø10 a 1,5 mm da borda** e a **lingueta de 4,4 mm** (placa de 1,0 mm) são mecanicamente aceitáveis? (o recorte tira ≈ 19 mm² de placa em cada ponta; flexão a revisar no E5).
+
+---
 
 > **Atenção: a seção "D1b" no fim deste arquivo (placa de 1,0 mm, plugue GCT, SPEC §10 itens 13 a 16) vale sobre as seções 0 a 9 abaixo.**
 
