@@ -32,7 +32,7 @@ typedef struct {
     biq_t primo_eq[2];                    /* 1a ordem (como biquad) + peaking */
     biq_t primo_hp[2];                    /* LR4 passa-altas: 2 biquads */
     biq_t mems_lp[2];                     /* LR4 passa-baixas: 2 biquads */
-    biq_t hp25[2];                        /* passa-altas de 25 Hz: Butterworth de 2a ordem + 1a ordem (como biquad) */
+    biq_t hp25[1];                        /* passa-altas de 25 Hz: Butterworth de 2a ordem (R5MIC) */
     float dly[DSP2_DELAY_MAX + 1];
 } dsp2_chan_t;
 

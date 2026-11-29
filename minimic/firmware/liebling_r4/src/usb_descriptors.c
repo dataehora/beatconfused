@@ -26,9 +26,12 @@ static const uint8_t desc_config[CONFIG_TOTAL_LEN] = {
     8, TUSB_DESC_INTERFACE_ASSOCIATION, ITF_NUM_AUDIO_CONTROL, ITF_NUM_TOTAL, TUSB_CLASS_AUDIO, 0x00, 0x00, 0,
     /* AudioControl, interface 0 */
     9, TUSB_DESC_INTERFACE, ITF_NUM_AUDIO_CONTROL, 0, 0, TUSB_CLASS_AUDIO, 0x01, 0x00, 0,
-    9, 0x24, 0x01, U16(0x0100), U16(9 + 12 + 9), 1, ITF_NUM_AUDIO_STREAMING,         /* cabecalho CS: ADC 1.00, total 30, 1 interface de fluxo */
-    12, 0x24, 0x02, 1, U16(0x0201), 0, AUDIO_CHANNELS, U16(0x0003), 0, 0,            /* terminal de entrada 1: microfone, L + R */
-    9, 0x24, 0x03, 2, U16(0x0101), 0, 1, 0,                                          /* terminal de saida 2: USB streaming, fonte 1 */
+    9, 0x24, 0x01, U16(0x0100), U16(UAC1_AC_CS_LEN), 1, ITF_NUM_AUDIO_STREAMING,     /* cabecalho CS: ADC 1.00, total 30 (40 com a unidade), 1 interface de fluxo */
+    12, 0x24, 0x02, UAC1_ID_INPUT, U16(0x0201), 0, AUDIO_CHANNELS, U16(0x0003), 0, 0, /* terminal de entrada 1: microfone, L + R */
+#if LIEBLING_FEATURE_UNIT
+    10, 0x24, 0x06, UAC1_ID_FEATURE, UAC1_ID_INPUT, 1, 0x03, 0x00, 0x00, 0,          /* unidade de funcao 3: fonte 1; controles do MESTRE = mudo (bit 0) + volume (bit 1); canais L e R sem controle */
+#endif
+    9, 0x24, 0x03, UAC1_ID_OUTPUT, U16(0x0101), 0, UAC1_OUT_SOURCE_ID, 0,            /* terminal de saida 2: USB streaming, fonte = unidade (ou o terminal de entrada) */
     /* AudioStreaming, interface 1, alt 0 (sem banda) */
     9, TUSB_DESC_INTERFACE, ITF_NUM_AUDIO_STREAMING, 0, 0, TUSB_CLASS_AUDIO, 0x02, 0x00, 0,
     /* alt 1: 1 endpoint */
@@ -43,7 +46,12 @@ _Static_assert(sizeof desc_config == CONFIG_TOTAL_LEN, "tamanho do descritor de 
 
 const uint8_t *tud_descriptor_configuration_cb(uint8_t index) { (void)index; return desc_config; }
 
-static const char *strings[] = { (const char[]){ 0x09, 0x04 }, USB_MFR, USB_PRODUCT, "LIEBLING-R4", "Liebling mic" };
+#if LIEBLING_TEST_TONE
+#define PRODUCT_NAME (LIEBLING_FEATURE_UNIT ? "Liebling teste FU" : "Liebling teste sem FU")      /* o nome diz a variante: a tabela de teste do J */
+#else
+#define PRODUCT_NAME USB_PRODUCT
+#endif
+static const char *strings[] = { (const char[]){ 0x09, 0x04 }, USB_MFR, PRODUCT_NAME, "LIEBLING-R4", "Liebling mic" };
 static uint16_t str_buf[32];
 
 const uint16_t *tud_descriptor_string_cb(uint8_t index, uint16_t langid)
