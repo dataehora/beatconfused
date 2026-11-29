@@ -83,8 +83,7 @@ void dsp2_init(dsp2_t *d, int gain_idx)
         dsp2_design_hp2(&h->primo_hp[1], DSP2_FC_HZ, 0.70710678f);
         dsp2_design_lp2(&h->mems_lp[0], DSP2_FC_HZ, 0.70710678f);
         dsp2_design_lp2(&h->mems_lp[1], DSP2_FC_HZ, 0.70710678f);
-        dsp2_design_hp2(&h->hp25[0], DSP2_HP_HZ, 0.70710678f);
-        dsp2_design_hp1(&h->hp25[1], DSP2_HP_HZ);
+        dsp2_design_hp2(&h->hp25[0], DSP2_HP_HZ, 0.70710678f);     /* R5MIC: 2a ordem (a de 3a ordem tirava 1,95 dB da E1) */
     }
     d->mems_sign = 1.0f;
     d->delay_mems = 0;
@@ -121,7 +120,7 @@ void dsp2_frame(dsp2_t *d, const int32_t s[4], int32_t *out_l, int32_t *out_r)
             m = h->dly[d->delay_mems];                         /* atraso de N amostras: dly[0] e a atual */
         }
         float y = p + m;
-        y = biq_run(&h->hp25[1], biq_run(&h->hp25[0], y));
+        y = biq_run(&h->hp25[0], y);
         int clipped = 0;
         outv[c] = clamp24(y, &clipped);
         if (clipped) d->clipped_blk = 1;

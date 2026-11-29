@@ -7,6 +7,7 @@
 #include <string.h>
 #include "dsp2.h"
 #include "uac1_flow.h"
+#include "uac1_vol.h"
 #include "adc3120.h"
 #include "usb_descriptors.h"
 #include "config_pins.h"
@@ -75,12 +76,13 @@ static void test_primo_eq(void)
 
 static void test_hp25(void)
 {
-    biq_t h[2];
+    biq_t h[1];
     dsp2_design_hp2(&h[0], DSP2_HP_HZ, 0.70710678f);
-    dsp2_design_hp1(&h[1], DSP2_HP_HZ);
-    const float a25 = dsp2_mag_db(h, 2, 25), a100 = dsp2_mag_db(h, 2, 100), a41 = dsp2_mag_db(h, 2, 41);
-    printf("passa-altas de %.0f Hz (2a + 1a ordem): %.2f dB a 25 Hz, %.2f dB a 41 Hz (E1 do bayan), %.2f dB a 100 Hz\n", DSP2_HP_HZ, a25, a41, a100);
-    CHECK(a41 > -3.0f && a100 > -0.5f, "passa-altas deveria deixar passar a E1 (41 Hz)");
+    const float a25 = dsp2_mag_db(h, 1, 25), a100 = dsp2_mag_db(h, 1, 100), a41 = dsp2_mag_db(h, 1, 41);
+    printf("passa-altas de %.0f Hz (Butterworth de 2a ordem, R5MIC): %.2f dB a 25 Hz, %.2f dB a 41 Hz (E1 do bayan), %.2f dB a 100 Hz\n", DSP2_HP_HZ, a25, a41, a100);
+    CHECK(fabsf(a25 + 3.01f) < 0.1f, "-3 dB em 25 Hz");
+    CHECK(a41 > -0.8f && a41 < -0.4f, "a E1 (41 Hz) perde so ~0,6 dB: %.2f", a41);
+    CHECK(a100 > -0.1f, "100 Hz quase intacto");
 }
 
 /* chama o dsp2 de ponta a ponta.  mask: bit 0 = vias Primo (passam antes pelo modelo da capsula: passa-altas de 1a ordem em 300 Hz),
@@ -177,7 +179,25 @@ static void test_flow_and_regs(void)
         CHECK(lo >= 6 && hi <= 40, "FIFO derivou com %d ppm (residuo depois do pacote)", ppm);
     }
     CHECK(adc_gain_reg(0) == 0x00 && adc_gain_reg(8) == 0x30 && adc_gain_reg(28) == 0xA8, "registrador de ganho: 0 dB, +12 dB (0x30), +42 dB (0xA8)");
-    CHECK(UAC1_FUNCTION_LEN == 91 && CONFIG_TOTAL_LEN == 108, "tamanhos do descritor UAC1");
+#if LIEBLING_FEATURE_UNIT
+    CHECK(UAC1_FUNCTION_LEN == 101 && CONFIG_TOTAL_LEN == 118 && UAC1_AC_CS_LEN == 40, "descritor UAC1 com Unidade de Funcao: 101 / 118 bytes");
+    puts("descritor UAC1 COM Feature Unit: funcao 101 B, configuracao 118 B");
+#else
+    CHECK(UAC1_FUNCTION_LEN == 91 && CONFIG_TOTAL_LEN == 108 && UAC1_AC_CS_LEN == 30, "descritor UAC1 sem Unidade de Funcao: 91 / 108 bytes");
+    puts("descritor UAC1 SEM Feature Unit: funcao 91 B, configuracao 108 B");
+#endif
+}
+
+static void test_vol(void)
+{
+    puts("volume/mudo do host (Unidade de Funcao): ganho digital de saida");
+    CHECK(uac1_vol_gain(0, false) == 1.0f, "0 dB = ganho 1");
+    CHECK(uac1_vol_gain(0, true) == 0.0f, "mudo = 0");
+    CHECK(uac1_vol_gain(UAC1_VOL_MIN, false) == 0.0f, "no minimo, mudo");
+    CHECK(fabsf(uac1_vol_gain(-6 * 256, false) - 0.5012f) < 0.001f, "-6 dB = 0,501");
+    CHECK(fabsf(uac1_vol_gain(-20 * 256, false) - 0.1f) < 0.001f, "-20 dB = 0,1");
+    CHECK(uac1_vol_clamp(-99999) == UAC1_VOL_MIN && uac1_vol_clamp(5000) == UAC1_VOL_MAX && uac1_vol_clamp(-256) == -256, "clamp de -60 a 0 dB");
+    CHECK(UAC1_VOL_RES == 256 && UAC1_VOL_MIN == -15360, "faixa publicada: -60 a 0 dB em passos de 1 dB");
 }
 
 int main(void)
@@ -188,6 +208,7 @@ int main(void)
     test_end_to_end();
     test_meter();
     test_flow_and_regs();
+    test_vol();
     printf(fails ? "\n%d FALHA(S)\n" : "\nTODOS OS TESTES PASSARAM\n", fails);
     return fails ? 1 : 0;
 }

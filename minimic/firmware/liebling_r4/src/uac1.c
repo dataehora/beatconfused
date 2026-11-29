@@ -7,6 +7,8 @@
 #include "usb_descriptors.h"
 #include "uac1.h"
 #include "uac1_flow.h"
+#include "uac1_vol.h"
+#include <math.h>
 
 #define FIFO_BYTES   8192                       /* 1365 quadros = 28 ms (potencia de 2: mascara) */
 #define FIFO_MASK    (FIFO_BYTES - 1)
@@ -19,6 +21,14 @@ static uint8_t as_itf = ITF_NUM_AUDIO_STREAMING;
 static tusb_desc_endpoint_t ep_desc;
 static uint8_t ep_addr = EPNUM_AUDIO_IN;
 static uint8_t txbuf[AUDIO_EP_MAX_BYTES] TU_ATTR_ALIGNED(4);
+/* Unidade de Funcao (R5MIC): mudo e volume do mestre, ganho digital de saida; sem a unidade o ganho fica 1 */
+static volatile bool fu_mute;
+static volatile int16_t fu_vol = UAC1_VOL_MAX;
+static volatile float out_gain = 1.0f;
+#if LIEBLING_FEATURE_UNIT
+static uint8_t ctrl_buf[4] TU_ATTR_ALIGNED(4);
+static uint8_t pending_cs;                      /* seletor do SET_CUR esperando o estagio ACK (0 = nenhum) */
+#endif
 
 uint32_t uac1_fifo_frames(void) { return (wr - rd) / AUDIO_FRAME_BYTES; }
 bool uac1_streaming(void) { return streaming; }
@@ -32,7 +42,12 @@ uint32_t uac1_push(const int32_t *l, const int32_t *r, uint32_t n)
     for (; done < n; done++) {
         if (FIFO_BYTES - (wr - rd) < AUDIO_FRAME_BYTES) { overruns += n - done; break; }
         uint32_t w = wr;
-        const int32_t a = l[done], b = r[done];
+        int32_t a = l[done], b = r[done];
+        const float g = out_gain;
+        if (g != 1.0f) {                         /* mudo / volume do host, depois do DSP */
+            a = (int32_t)lrintf((float)a * g);
+            b = (int32_t)lrintf((float)b * g);
+        }
         fifo[(w++) & FIFO_MASK] = (uint8_t)a;  fifo[(w++) & FIFO_MASK] = (uint8_t)(a >> 8);  fifo[(w++) & FIFO_MASK] = (uint8_t)(a >> 16);
         fifo[(w++) & FIFO_MASK] = (uint8_t)b;  fifo[(w++) & FIFO_MASK] = (uint8_t)(b >> 8);  fifo[(w++) & FIFO_MASK] = (uint8_t)(b >> 16);
         __asm volatile ("dmb" ::: "memory");
@@ -60,7 +75,7 @@ static void set_alt(uint8_t rhport, uint8_t alt)
     }
 }
 
-static void drv_init(void) { streaming = false; wr = rd = 0; }
+static void drv_init(void) { streaming = false; wr = rd = 0; fu_mute = false; fu_vol = UAC1_VOL_MAX; out_gain = 1.0f; }
 static bool drv_deinit(void) { return true; }
 static void drv_reset(uint8_t rhport)
 {
@@ -92,8 +107,51 @@ static uint16_t drv_open(uint8_t rhport, tusb_desc_interface_t const *desc_itf, 
     return UAC1_FUNCTION_LEN;
 }
 
+#if LIEBLING_FEATURE_UNIT
+/* pedidos de classe da Unidade de Funcao (entidade 3, canal mestre 0): mudo (seletor 1, 1 byte) e volume (seletor 2, 2 bytes em 1/256 dB) */
+static bool fu_request(uint8_t rhport, tusb_control_request_t const *req)
+{
+    const uint8_t cs = tu_u16_high(req->wValue);
+    if (tu_u16_low(req->wValue) != 0) return false;                 /* so o canal mestre */
+    const uint8_t r = req->bRequest;                                /* 0x01 SET_CUR, 0x81 GET_CUR, 0x82 GET_MIN, 0x83 GET_MAX, 0x84 GET_RES */
+    if (cs == 0x01) {                                               /* mudo */
+        if (r == 0x81) { ctrl_buf[0] = fu_mute; return tud_control_xfer(rhport, req, ctrl_buf, 1); }
+        if (r == 0x01) { pending_cs = cs; return tud_control_xfer(rhport, req, ctrl_buf, 1); }
+        return false;
+    }
+    if (cs == 0x02) {                                               /* volume */
+        int v;
+        if (r == 0x81) v = fu_vol;
+        else if (r == 0x82) v = UAC1_VOL_MIN;
+        else if (r == 0x83) v = UAC1_VOL_MAX;
+        else if (r == 0x84) v = UAC1_VOL_RES;
+        else if (r == 0x01) { pending_cs = cs; return tud_control_xfer(rhport, req, ctrl_buf, 2); }
+        else return false;
+        ctrl_buf[0] = (uint8_t)v;
+        ctrl_buf[1] = (uint8_t)((uint16_t)v >> 8);
+        return tud_control_xfer(rhport, req, ctrl_buf, 2);
+    }
+    return false;
+}
+
+static void fu_apply(void)
+{
+    if (pending_cs == 0x01) fu_mute = ctrl_buf[0] != 0;
+    else if (pending_cs == 0x02) fu_vol = uac1_vol_clamp((int16_t)(ctrl_buf[0] | (ctrl_buf[1] << 8)));
+    pending_cs = 0;
+    out_gain = uac1_vol_gain(fu_vol, fu_mute);
+}
+#endif
+
 static bool drv_control(uint8_t rhport, uint8_t stage, tusb_control_request_t const *req)
 {
+#if LIEBLING_FEATURE_UNIT
+    if (stage == CONTROL_STAGE_ACK && pending_cs) fu_apply();
+    if (stage == CONTROL_STAGE_SETUP && req->bmRequestType_bit.type == TUSB_REQ_TYPE_CLASS &&
+        req->bmRequestType_bit.recipient == TUSB_REQ_RCPT_INTERFACE &&
+        tu_u16_low(req->wIndex) == ITF_NUM_AUDIO_CONTROL && tu_u16_high(req->wIndex) == UAC1_ID_FEATURE)
+        return fu_request(rhport, req);
+#endif
     if (stage != CONTROL_STAGE_SETUP) return true;
     if (req->bmRequestType_bit.type == TUSB_REQ_TYPE_STANDARD) {
         const uint8_t itf = tu_u16_low(req->wIndex);

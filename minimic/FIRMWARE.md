@@ -1,4 +1,68 @@
-# Liebling — FIRMWARE (programação e som); F4 (R4MIC) no topo
+# Liebling — FIRMWARE (programação e som); F5 e F4 (R5MIC/R4MIC) no topo
+
+**Seção F5 (R5MIC, 29 nov à noite) logo abaixo: prevalece sobre a F4 onde mudou (filtro, Feature Unit, UF2 de teste).**
+
+# F5 — R5MIC: passa-altas de 2ª ordem, Feature Unit opcional e as duas Pico 2 de teste (29 nov 2026, noite)
+
+**Atende:** SPEC **R5MIC**, tarefa F5 (e os itens 5 e 7). **Prevalece sobre a F4 abaixo onde mudou.** Nada rodou em hardware; compilei e testei no PC.
+
+## 5.1 O que mudou
+
+| | F4 | **F5** |
+|---|---|---|
+| Passa-altas de 25 Hz | 2ª + 1ª ordem (3ª ordem): −1,95 dB em 41 Hz | **Butterworth de 2ª ordem**: **−0,57 dB em 41 Hz (E1 do bayan)**, −3,01 dB em 25 Hz, −0,02 dB em 100 Hz |
+| Descritor UAC1 | sem unidade de função (108 B) | **opção de compilação `LIEBLING_FU`**: com a **Unidade de Função** (ID 3, entre o terminal de entrada e o de saída; controles do **canal mestre**: mudo e volume; L e R sem controle) a configuração tem **118 B** (função de áudio 101 B); sem ela, 108 B (91 B) |
+| Mudo e volume do host | não existiam | **ganho digital de SAÍDA**, aplicado às amostras que vão para o USB **depois do DSP** (`uac1_push`): **não mexe no PGA do conversor, nem no ganho digital do MEMS, nem nos botões/LEDs**. Faixa publicada: **−60 dB a 0 dB em passos de 1 dB** (1/256 dB no protocolo); no mínimo (−60 dB) ou com mudo, a saída é zero; o padrão é 0 dB, sem mudo. Pedidos tratados: GET_CUR/MIN/MAX/RES do volume, GET_CUR e SET_CUR do mudo e do volume (aplica no estágio ACK) |
+| Nome do produto | "Liebling" | nas Pico 2 de teste: **"Liebling teste FU"** e **"Liebling teste sem FU"** (o nome diz a variante; na placa continua "Liebling") |
+| Build da placa | sem unidade | **com Feature Unit por padrão** (`LIEBLING_FU=ON`); muda para OFF no CMake se o teste mostrar que atrapalha |
+| UF2 | `dist/liebling_r4_pico2_test.uf2` | **`dist/liebling_r4_pico2_test_fu.uf2`** (43 KB) e **`dist/liebling_r4_pico2_test_sem_fu.uf2`** (35 KB); o antigo saiu do repositório |
+
+`powershell -File tools\build.ps1` compila a placa e as duas Pico 2 e copia os UF2 para `dist/` (**sem avisos**). `powershell -File tools\host_test.ps1` roda os testes **duas vezes, com e sem a unidade**: **os dois passam** (`test/host_test_saida.txt`): cruzamento LR4 plano dentro de 0,001 dB; ganho de ponta a ponta de −0,22 dB em 150 Hz, −0,08 dB em 300 Hz, −0,02 dB em 1 kHz; ganho do MEMS em −12,4 / −0,4 / +29,6 dB nos índices 0 / 8 / 28 (12 e 30 dB de diferença); passa-altas −0,57 dB a 41 Hz; descritor 101/118 B com a unidade e 91/108 B sem; conversão do volume (0 dB → 1, −6 dB → 0,501, −20 dB → 0,1, mínimo e mudo → 0) e limites da faixa.
+
+## 5.2 Teste das duas Pico 2 no celular (o único teste que decide FU ou sem FU)
+
+**Material:** uma Raspberry Pi Pico 2 e um cabo **OTG USB-C macho → micro-USB macho** (SPEC R5MIC item 5). **Não precisa de sensor nem de microfone.**
+
+**Gravar (uma variante por vez):**
+1. Desligue a Pico 2 do USB. Segure o botão **BOOTSEL** e ligue o cabo ao PC; solte. Aparece a unidade **RP2350**.
+2. Copie **`firmware/liebling_r4/dist/liebling_r4_pico2_test_sem_fu.uf2`** (ou o `_fu`) para a unidade. Ela some e a placa reinicia sozinha.
+3. Para trocar de variante: repita 1 e 2 com o outro UF2.
+
+**Testar no celular (cada variante, cada aparelho):**
+1. Ligue a Pico 2 ao celular pelo cabo OTG (celulares com USB-C: o cabo vai no celular; o micro-USB, na Pico 2).
+2. Abra um app de gravação que mostre o **dispositivo de entrada** e o **espectro** (Android: por exemplo "Spectroid" ou o gravador do aparelho; iPhone USB-C: Memos de Voz ou Câmera, ou um app como o "AudioShare"/"Spectrum"). Escolha a entrada **"Liebling teste sem FU"** ou **"Liebling teste FU"** se o app deixar escolher.
+3. Veja se aparece o dispositivo, se grava, se o **LED verde da Pico 2** acende quando a gravação começa, e se o espectro mostra **um pico em 440 Hz só no canal esquerdo e um em 880 Hz só no direito** (se o app só mostra mono, escute com fones: um tom em cada ouvido; **mono mistura os dois**).
+4. Grave **1 minuto** e escute: há **estalos** ou falhas?
+5. **Variante FU:** se o aparelho mostra um controle de volume ou mudo da entrada, mexa nele: o nível das duas senoides deve cair e subir juntos (de 0 a −60 dB) e o mudo zerar. Se o aparelho não mostra o controle, anote "sem controle".
+6. Se **não** reconhecer: ligue a Pico 2 a um **PC** e diga o que o Windows mostra no Gerenciador de Dispositivos (dispositivo desconhecido? erro 10/43?).
+
+**Tabela (o J preenche uma linha por aparelho e variante):**
+
+| Aparelho (modelo) | Sistema (versão) | App | Variante (FU / sem FU) | Reconheceu? | LED acendeu? | 440 Hz em L e 880 Hz em R? | Estalos em 1 min? | Volume/mudo do host funcionou? (só FU) | Observações |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+
+**Como o Chat decide:** (a) se **os dois** funcionam em todos os aparelhos, o padrão é **sem FU** (menos código, menos risco) ou **com FU** se algum aparelho mostrar volume útil; (b) se **só o FU** funciona em algum aparelho, **FU** (a placa já sai assim); (c) se **só o sem FU** funciona, `LIEBLING_FU=OFF` no CMake e a nota fica registrada; (d) se **nenhum** funciona em algum aparelho, o problema é o driver de classe: o próximo relatório abre o descritor e os pedidos de controle.
+
+## 5.3 Riscos novos
+
+1. **Os pedidos de classe da unidade** (GET/SET de mudo e volume) passam pelo `control_xfer_cb` do driver; o estágio ACK aplica o SET_CUR. Como o resto, **não falou com um host real**. O volume **só muda a saída** (sem mexer no PGA): um volume a 0 dB do host com o ganho dos botões em +42 dB continua saturando.
+2. Alguns sistemas **multiplicam** o volume do host pelo da aplicação: o ganho final pode ser menor do que o esperado; a tabela pede para anotar.
+3. **Android**: alguns aparelhos escondem o volume de entrada mesmo com a unidade; **iOS** (iPhone USB-C) pode ignorá-la. Isso **não é erro**; é o que a tabela serve para registrar.
+4. **VID/PID** (0xCAFE/0x4004) provisórios: antes da venda, PID da Raspberry Pi (VID 0x2E8A) (SPEC R5MIC 7).
+
+## F5 — Perguntas para o design
+
+1. A faixa de volume **−60 a 0 dB** (passo de 1 dB) serve? (o padrão de microfones USB é −X a 0 dB; não tenho como saber o que os apps esperam).
+2. Se **nenhum** celular mostrar o controle na variante FU, devo mantê-la na placa mesmo assim (custa 10 bytes de descritor) ou tirar?
+3. O **EQ da Primo em 13 kHz** segue provisório (SPEC R5MIC 7); quando as duas cápsulas chegarem, que medição o J pode fazer (varredura com um alto-falante conhecido, ou só ouvir)? Eu escrevo o roteiro.
+
+---
 
 **Seção F4 (R4MIC, 29 nov) logo abaixo: prevalece sobre F1 a F3.**
 
@@ -51,7 +115,7 @@ Mesmo `uac1.c` e `usb_descriptors.c`, sem sensor: `main.c` com `LIEBLING_TEST_TO
 ## F4 — Perguntas para o design
 
 1. A **Pico 2 de teste** serve como está (440 Hz L, 880 Hz R, −18 dBFS)? Prefere outro sinal (varredura, ruído rosa, pulsos para medir a latência)?
-2. **Passa-altas de 25 Hz de 3ª ordem** (escolha minha; a SPEC não fixa a ordem) tira **1,95 dB da E1 (41 Hz)** do bayan; de 2ª ordem tiraria ≈ 0,6 dB. Manter 3ª ou 2ª?
+2. **Passa-altas de 25 Hz de 3ª ordem** (substituída por 2ª ordem na F5) tira **1,95 dB da E1 (41 Hz)** do bayan; de 2ª ordem tiraria ≈ 0,6 dB. Manter 3ª ou 2ª?
 3. O modelo do EQ da Primo ignora o realce de 10-15 kHz da ficha (+5 dB): o `peaking −4 dB` em 13 kHz é uma tentativa; confirmar com a medição de uma cápsula na mão.
 4. **Feature Unit** (mudo/volume do host): devo acrescentar já na UAC1 para aumentar a compatibilidade, ou só se o teste na Pico 2 mostrar que algum celular a exige?
 5. **VID/PID:** 0xCAFE/0x4004 são provisórios. A SPEC diz que marca e certificação são tratadas fora; quando e com que identificador isso entra?
