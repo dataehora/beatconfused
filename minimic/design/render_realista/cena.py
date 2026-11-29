@@ -100,6 +100,93 @@ for o in bpy.data.objects:
     o.data.materials.clear()
     o.data.materials.append(mm_)
 
+# ---------------- cápsulas cardioides e espuma (variantes R4MIC) ----------------
+import os
+CAPS = os.environ.get("CAPS", "0") == "1"
+FOAM = os.environ.get("FOAM", "")
+CAP_X = (6.5, 65.5)
+CAP_Y = 11.0
+CAP_D, CAP_H = 10.0, 4.5     # Primo EM297M1Z1 (Ø10 × 4,5); sem modelo do fabricante: corpo modelado pelas medidas
+if CAPS:
+    for o in list(bpy.data.objects):
+        if o.parent and o.parent.name.startswith("MK"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    lata = mat("lata_aluminio", (0.80, 0.80, 0.81), rough=0.30, metal=1.0)
+    feltro = mat("feltro_frontal", (0.012, 0.012, 0.012), rough=0.95)
+    for cx in CAP_X:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=CAP_D / 2, depth=CAP_H, location=(cx, -CAP_Y, TOP + CAP_H / 2))
+        c = bpy.context.active_object
+        c.data.materials.append(lata)
+        bv = c.modifiers.new("bisel", "BEVEL"); bv.width = 0.35; bv.segments = 4; bv.limit_method = "ANGLE"
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=CAP_D / 2 - 0.75, depth=0.12, location=(cx, -CAP_Y, TOP + CAP_H - 0.03))
+        f = bpy.context.active_object
+        f.data.materials.append(feltro)
+
+
+def espuma_mat():
+    m = bpy.data.materials.new("espuma")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.014, 0.014, 0.015, 1)
+    b.inputs["Roughness"].default_value = 0.95
+    b.inputs["Specular IOR Level"].default_value = 0.25
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vo = nt.nodes.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = 3.2
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 9.0
+    mix = nt.nodes.new("ShaderNodeMath"); mix.operation = "ADD"
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(vo.outputs["Distance"], mix.inputs[0])
+    nt.links.new(nz.outputs["Fac"], mix.inputs[1])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.9
+    bp.inputs["Distance"].default_value = 0.25
+    nt.links.new(mix.outputs["Value"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].color = (0.004, 0.004, 0.004, 1)
+    cr.color_ramp.elements[1].color = (0.03, 0.03, 0.032, 1)
+    nt.links.new(vo.outputs["Distance"], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def prisma(pts, z0, z1, bisel, segs, nome):
+    bm2 = bmesh.new()
+    vv = [bm2.verts.new((x, -y, z0)) for x, y in pts]
+    f0 = bm2.faces.new(vv)
+    rr = bmesh.ops.extrude_face_region(bm2, geom=[f0])
+    for v in [e for e in rr["geom"] if isinstance(e, bmesh.types.BMVert)]:
+        v.co.z = z1
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces)
+    bmesh.ops.bevel(bm2, geom=list(bm2.edges), offset=bisel, segments=segs, affect="EDGES", profile=0.5)
+    me2 = bpy.data.meshes.new(nome)
+    bm2.to_mesh(me2)
+    ob = bpy.data.objects.new(nome, me2)
+    sc.collection.objects.link(ob)
+    return ob
+
+
+if FOAM:
+    em = espuma_mat()
+    XZ = 13.0
+    if FOAM == "E1":      # luva reta, cantos arredondados
+        ob = prisma([(-1.3, 2.2), (2.2, -1.3), (XZ, -1.3), (XZ, 23.3), (2.2, 23.3), (-1.3, 19.8)], -2.6, TOP + CAP_H + 2.6, 1.4, 5, "luva_E1")
+    elif FOAM == "E3":    # luva chanfrada: segue o contorno ENIG e chanfra as arestas
+        c = XZ - 3.5
+        ob = prisma([(-1.3, 2.2), (2.2, -1.3), (c, -1.3), (XZ, 2.2), (XZ, 19.8), (c, 23.3), (2.2, 23.3), (-1.3, 19.8)], -2.6, TOP + CAP_H + 2.6, 1.9, 1, "luva_E3")
+    elif FOAM == "E2":    # cúpula sobre a cápsula
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=6.6, location=(CAP_X[0], -CAP_Y, TOP))
+        ob = bpy.context.active_object
+        ob.scale = (1, 1, 1.18)
+        bpy.ops.object.shade_smooth()
+    ob.data.materials.append(em)
+
 # ---------------- placa ----------------
 bm = bmesh.new()
 vs = [bm.verts.new((x, -y, BOT)) for x, y in OUTLINE]

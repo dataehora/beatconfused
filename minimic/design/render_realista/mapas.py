@@ -31,7 +31,13 @@ def stroke(dr, pts, w):
 # ouro exposto
 gold = Image.new("L", (PW, PH), 0)
 g = ImageDraw.Draw(gold)
+import os
+ZONA = os.environ.get("ZONA", "0") == "1"
+XZ = 13.0          # início da espuma (borda interna da zona do microfone)
 for poly in L["F.Cu.exposed"]["polygons"]:
+    xs = [q[0] for q in poly["outer"]]
+    if ZONA and max(xs) - min(xs) > 9:      # anel antigo do microfone (sai na versão com cápsula)
+        continue
     g.polygon([P(*p) for p in poly["outer"]], fill=255)
     for h in poly.get("holes", []):
         g.polygon([P(*p) for p in h], fill=0)
@@ -40,6 +46,14 @@ for ln in L["F.Cu.exposed"]["lines"]:
 for c in L["F.Cu.exposed"].get("circles", []):
     pass
 stroke(g, d["gold_contour"], d["gold_contour_width"])
+if ZONA:
+    w0 = d["gold_contour_width"]
+    c = XZ - 3.5
+    for side in (0, 1):
+        pts = [(c, 0.7), (XZ, 0.7 + 3.5), (XZ, 21.3 - 3.5), (c, 21.3)]
+        if side:
+            pts = [(72.0 - x, y) for x, y in pts]
+        stroke(g, pts, w0)
 
 # serigrafia
 silk = Image.new("L", (PW, PH), 0)
@@ -52,6 +66,9 @@ for ln in L["F.Silkscreen"]["lines"]:
     stroke(s, ln["pts"], ln["w"])
 lay = json.load(open(LAYERS))
 for tri in lay["=>[0:1:1:47]"]:
+    cx = sum(p[0] for p in tri) / 3
+    if ZONA and (cx < XZ - 0.3 or cx > 72 - XZ + 0.3):   # serigrafia do footprint do MEMS antigo
+        continue
     s.polygon([P(p[0], p[1]) for p in tri], fill=255)
 
 # contorno da placa (para o alfa)
