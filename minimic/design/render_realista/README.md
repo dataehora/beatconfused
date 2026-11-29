@@ -10,3 +10,10 @@ Blender 5.3 (`pip install bpy`, Cycles em CPU), sem KiCad. Saída: `../img/rende
 
 Rodar fora da pasta do script (o Blender importa `inspect`; nenhum arquivo aqui pode ter esse nome). Modelos 3D simplificados: o
 microfone IM72D128 é uma caixa (o GLB não traz modelo detalhado).
+
+## Modelo real do IM72D128 (29 nov 2026)
+
+O J forneceu o STEP da Infineon (`PG-LLGA-5-3_3D_Model.stp`, com desenhos do encapsulamento, footprint e fita). Ele **não** fica no
+repositório (arquivo do fabricante; mesmo critério dos modelos da EasyEDA). `python3 step_im72.py <stp> <pasta>` (pip `cadquery-ocp-novtk`)
+gera um STL por camada do próprio STEP: `soldermask` (substrato 4 × 3 × 0,25), `pins` (5 pads, porta no pad 5), `lid` (tampa até z 1,30),
+`logo` e `pin1` (marcas na tampa). Porta acústica **por baixo** (furo na placa), confirmada no desenho do encapsulamento.
