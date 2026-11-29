@@ -1,4 +1,60 @@
-# Liebling (Batschauer) — SPEC R3MIC (conceito)
+# Liebling (Batschauer) — SPEC R4MIC (caso base)
+
+## R4MIC — decisões do J (29 nov 2026): valem sobre tudo o que vem abaixo
+
+Concepção revista no Chat depois do fechamento da Fase 1 (`FECHAMENTO.md`). O bloco R3MIC e as seções antigas continuam valendo
+**exceto** onde este bloco manda diferente. Imagens de referência (Chat): `design/img/r4mic_frente_espuma_E1.png`,
+`r4mic_capsula_detalhe.png`, `r4mic_frente_espuma_E2/E3.png` (alternativas descartadas), `render_acabamento_C_cima_leds_realista.png`;
+scripts em `design/render_realista/` (README explica).
+
+### Mudanças desde a R3MIC
+1. **Público e objetivo:** o músico instrumental, sozinho ou com banda pequena, gravando em casa ou em estúdio pequeno, com foco no
+   **bayan com conversor** (baixos livres até ≈ 37-41 Hz). A prioridade é captar o instrumento da melhor forma; qualidade vence custo.
+2. **Captação em duas vias por canal (substitui o par de IM72D128 sozinho):**
+   - **Médios e agudos: cápsula cardioide Primo EM297M1Z1** (eletreto, Ø10 × 4,5 mm, −32 dB ± 2 dB, S/N 79 dB(A), máx. 115 dB SPL,
+     600 µA a 3 V, RL 2 kΩ; desenho e curva na ficha da Primo, dez 2024). **Face da frente**, apontada para o músico (a face dos LEDs).
+     A ficha mostra −11 dB em 100 Hz, −14 dB em 60 Hz e rejeição traseira ≈ 0 dB em 60 Hz: sozinha ela não serve para os graves do bayan.
+   - **Graves: IM72D128V01** (omni, PDM, −3 dB em 20 Hz, AOP 128 dB SPL, estoque na JLCPCB), um ao lado de cada cápsula, dentro da zona
+     da espuma. Os graves fortes do bayan vão para o sensor de 128 dB; a Primo fica com médios e agudos.
+   - **Cruzamento no DSP:** Linkwitz-Riley de 4ª ordem em ≈ 150 Hz (ajuste final por medição na Fase 2), equalização da Primo pela curva
+     da ficha, passa-altas em ≈ 25 Hz (manuseio e fole; abaixo da nota mais grave). Saída USB continua **2 canais (L e R)**.
+   - Par estéreo mantido: as duas vias de cada lado nas pontas, a ≈ 59 mm do outro lado.
+3. **Conversor: TI TLV320ADC3120** (2 entradas analógicas + 2 PDM simultâneas, TDM, MICBIAS para os eletretos, PGA analógico
+   0-42 dB em passos de 0,5 dB). **Recomendação do Chat:** ele lê os 4 sensores (um só domínio de relógio, decimação em hardware) e
+   entrega TDM de 4 canais ao RP2350A; o PGA passa a ser o ganho do Liebling (barra de 0 a +42 dB em 1,5 dB). A eletrônica pode propor
+   outra divisão (ex.: PDM lido pelo RP2350) se justificar. Ele está sem estoque na LCSC (DigiKey tem): comparar com TLV320ADC3140 /
+   ADC5120 da biblioteca da JLCPCB.
+4. **Orçamento:** a **Primo é exceção explícita** ao teto (escolha por qualidade e por ser um componente de referência). Para o resto,
+   o teto é **US$ 20 por placa montada no lote de 100** (era 10). **Cotar sempre dois cenários: protótipo de 10 un. e lote de 100.**
+   Estimativa do Chat (conta, sem cotação): ≈ US$ 51-57 por placa a 10 un. e ≈ 30-33 a 100 un.
+5. **Montagem das cápsulas:** eletreto em geral não vai ao forno. Protótipo: solda manual (exceção ao "pronta da JLCPCB"). Para o lote,
+   perguntar à Primo (eigyo@primocorp.co.jp) se aceita refusão, ou usar solda manual da JLCPCB. Comprar na DigiKey (UK).
+6. **Mecânica das cápsulas:** atrás de cada Primo, a ficha mostra os pads ①HOT/②GND e um anel de aberturas traseiras num círculo de
+   4,86 mm: a placa precisa de **abertura ≈ Ø6 atrás de cada cápsula** (menos os pads) e a **face de trás livre** nesse ponto. O MEMS
+   (porta por baixo, Ø0,6) fica ao lado da cápsula com o furo livre, na zona da espuma.
+7. **Acabamento da zona do microfone:** sai o anel ENIG antigo e a serigrafia do footprint do MEMS; entra um **contorno ENIG chanfrado**
+   (0,4 mm, igual ao filete da borda) que marca o início da espuma: linha em **x = 13 e x = 59**, chanfros de 3,5 mm ligando ao filete
+   de 0,7 mm da borda. "L" e "R" ficam. **Espuma escolhida: E1, luva reta** cobrindo a ponta até o contorno.
+8. **USB: UAC1 definitivo** (2 canais, 24 bits, 48 kHz). **Exceção de compra:** uma Raspberry Pi Pico 2 (RP2350) para testar o firmware
+   USB em celulares antes de qualquer placa.
+9. **Pescoço:** queixo rígido (atual). **Certificação:** só depois do protótipo testado. Marca e logo: tratados fora deste projeto.
+10. **Regras de imagens:** toda nova visualização mostra **uma ponta com espuma e a outra sem**; modelos 3D reais (STEP do IM72D128 dado
+    pelo J, fora do repositório; Primo modelada pelo desenho da ficha, que não tem STEP oficial).
+
+### Tarefas para o Code (R4MIC) — uma sessão, nesta ordem, sem rotear
+- **E6 (Eletrônica):** esquema com TLV320ADC3120 (ou alternativa justificada) + 2 × EM297M1Z1 (MICBIAS, RL, acoplamento) + 2 × IM72D128V01;
+  pinos RP2350A (TDM/I2S + I2C); BOM e custo em **10 e 100 un.** (Primo pela DigiKey, ADC por Global Sourcing ou biblioteca); energia
+  (`POWER.md`); estrutura de ganho (PGA × ruído da Primo × fundo de escala do ADC).
+- **D7 (Design):** novo posicionamento das duas vias nas pontas (cápsula na frente, MEMS ao lado, abertura traseira, faces livres),
+  contorno ENIG da zona (item 7) aplicado à arte, luva E1 modelada; plano de posicionamento para o **portão P** (o J aprova antes de rotear).
+  Renders com uma ponta com espuma e outra sem.
+- **F4 (Firmware):** UAC1; entrada TDM de 4 canais; DSP de duas vias (LR4 ≈ 150 Hz, EQ da Primo, passa-altas 25 Hz); PGA por I2C ligado
+  aos botões; build de teste para a **Pico 2** (tom de teste nos 2 canais, sem sensor) para o J testar em celulares.
+- Relatórios em português, terminando em "Perguntas para o design". Nada é roteado, comprado ou cotado no portal sem o J.
+
+---
+
+# R3MIC (histórico) — SPEC R3MIC (conceito)
 
 ## R3MIC — decisões do J (28 nov, tarde): o que vale sobre o resto do texto
 
