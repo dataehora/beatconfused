@@ -119,9 +119,13 @@ if CAPS:
         c.data.materials.append(lata)
         bv = c.modifiers.new("bisel", "BEVEL"); bv.width = 0.35; bv.segments = 4; bv.limit_method = "ANGLE"
         bpy.ops.object.shade_smooth()
-        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=CAP_D / 2 - 0.75, depth=0.12, location=(cx, -CAP_Y, TOP + CAP_H - 0.03))
-        f = bpy.context.active_object
-        f.data.materials.append(feltro)
+        # frente da EM297M1Z1 (desenho da Primo): roseta de furos no centro, sem tela; o tecido escuro aparece pelos furos
+        import math as _m
+        furos = [(0.0, 0.0)] + [(0.62 * _m.cos(a * _m.pi / 3), 0.62 * _m.sin(a * _m.pi / 3)) for a in range(6)] \
+            + [(1.22 * _m.cos((a + 0.5) * _m.pi / 6), 1.22 * _m.sin((a + 0.5) * _m.pi / 6)) for a in range(12)]
+        for fx, fy in furos:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.19, depth=0.06, location=(cx + fx, -CAP_Y + fy, TOP + CAP_H + 0.005))
+            bpy.context.active_object.data.materials.append(feltro)
 
 
 def espuma_mat():
