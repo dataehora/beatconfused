@@ -1,4 +1,46 @@
-# eTutti Slim — SPEC R14SL
+# eTutti Slim — SPEC R15SL
+
+## Mudanças desde a R14SL (30 nov 2026)
+
+Decisão do J: **os knobs magnéticos saem e entram knobs comerciais**, de eixo, como nos teclados de referência (Nord e afins). Motivos: os magnéticos ficaram grandes (corpo Ø16,4, saia Ø18,4, plataforma Ø26), os cliques e batentes moldados em PA12 nunca foram desenhados e a vida deles era um risco (R13). Com peças comerciais, cliques e batentes vêm prontos da peça.
+
+1. **O que sai:**
+   - TMAG5273A2 / B2 (U401, U402), DRV5032ZE (U403), os ímãs Ø6 × 2,5 e Ø4 × 2;
+   - no case: poços Ø19, mancais, colar, haste com cabeça, tubo de retenção, saia, braços de clique e reentrâncias;
+   - riscos e restrições ligados a eles (R09–R16, R39, R40 no `RESTRICOES_CASE.md`): marcar como superados pela R15SL, sem apagar.
+2. **Volume: potenciômetro Alps RK097 (9 mm) com chave rotativa** no começo do curso, eixo de 6 mm com chato (D), linear (o volume é digital).
+   - A chave é o OFF: no fim anti‑horário ela abre com clique; ao girar no sentido horário ela fecha e liga o instrumento. Os batentes são os da própria peça.
+   - **A chave toma o lugar da saída da chave Hall** no circuito de liga/desliga (nó HALL_X): latch, SET/KILL e lógica com USB ficam como estão. A Eletrônica confere o circuito com contato mecânico (repique, corrente mínima da chave).
+   - PN: a Eletrônica escolhe a versão de **1 unidade com chave** do RK097 e confere estoque. Existe no LCSC a versão dupla com chave **RK0971221Z05 (C336003)**, que serve de reserva (uma unidade fica sem uso).
+3. **Registros: chave rotativa Alps SRBV170701** (7 posições, 30° por posição, 1 polo, sem curto entre posições; LCSC **C470376**).
+   - Lida por **escada de resistores em uma entrada analógica**, como na R1SL.
+   - Posição absoluta, clique em cada posição e batentes no 1 (L) e no 7 (H), da própria peça.
+   - **Marcação nova:** 7 posições a **30°** (180° no total; eram 45°/270°). Ordem e símbolos de L, LM, M, MM, MH, LH, H não mudam.
+   - Se a SRBV não couber (item 5), a Eletrônica e o Design propõem outra peça absoluta de 7 posições, com números.
+4. **Knob: o mesmo modelo nos dois, estilo Nord** (preto, linha branca indicadora, encaixe por pressão em eixo D de 6 mm).
+   - Referência: **Nord 50404** (knob de potenciômetro do Electro 5/6, Stage 2EX/3, Piano 3, Lead 4). O Code confere se ele encaixa em eixo D padrão de 6 mm e quais são as medidas. Se não houver dados confiáveis, escolhe um knob comercial genérico equivalente (Ø 13–16 mm, com linha), com folha de dados e modelo 3D.
+   - Modelos 3D realistas do RK097, da SRBV e do knob; se faltar algum, avisar o J (regra do projeto).
+   - **Nada é comprado.**
+5. **Altura sob o tampo (problema conhecido):**
+   - **volume** (fileira 4): há ~10,4 mm entre o topo da placa (z 8,0) e o tampo; o RK097 tem 6,5 mm de corpo: cabe;
+   - **registros** (fileira 1): há só ~4,3 mm (o tampo por baixo fica em z 12,3); a SRBV tem 7,5 mm de corpo: **faltam ~3,2 mm** mais a folga.
+   - O Design estuda, com cortes cotados:
+     - **(a)** subir só a plataforma dos registros (~3,5 mm; muda o lado de fora);
+     - **(b)** levar os registros para trás, onde o tampo é mais alto, **sem invadir a zona de escape do BGA** nem encostar no knob de volume;
+     - **(c)** uma peça mais baixa (≤ 4 mm de corpo), se existir.
+   - O J decide. Mudança externa só vale com aprovação dele.
+6. **Montagem:**
+   - RK097 e SRBV são de furo passante, na **face de cima** da principal, soldados em casa. Os pinos atravessam a placa: a Eletrônica revê o posicionamento na região (peças da face de baixo, zona do BGA, largura da faixa de 22,2 mm contra o corpo de 18,5 × 22,5 da SRBV).
+   - Tampo **só com furo** para a bucha ou o eixo, **sem porca**: a peça fica presa na placa e o tampo sai sem tirar a peça. O Design confere a folga do furo com a tolerância do MJF e o alinhamento placa → tampo.
+   - O knob entra por último, por cima.
+7. **LED do anel:** continua em volta do volume (bicolor 0805, face de cima, anel leitoso). O Design confere se o corpo do RK097 não bloqueia a luz até o anel e, se preciso, reposiciona o LED ou o anel.
+8. **Firmware (Programação e som):** sai a leitura I²C dos TMAG5273; entram o volume pelo ADC (linear, com histerese) e os registros pela escada de resistores (7 faixas com histerese, guarda a última). Mapa de pinos atualizado no `PINOS.md`.
+9. **Sequência das sessões (regra do J: uma de cada vez):**
+   - a sessão B em curso **termina a arrumação do repositório e as correções do J301 e do R259** (R14SL itens 3 e 4), faz commit/PR/merge e **para antes do B2**;
+   - depois, a **sessão A6** (§8.7) troca os knobs;
+   - o **B2 só começa depois do portão da A6**, porque as peças de furo passante mudam a região do RT1062.
+
+---
 
 ## Mudanças desde a R13SL (26 nov 2026)
 
@@ -387,6 +429,8 @@ Regra: **qualquer item que mude o lado de fora do case** (contorno, altura, pare
 
 ## 4. Interface e energia
 
+> **R15SL:** os knobs magnéticos abaixo foram substituídos por knobs comerciais (RK097 com chave no volume, SRBV de 7 posições nos registros). Vale o item "Mudanças desde a R14SL"; o texto abaixo fica como histórico até a A6 reescrever esta seção.
+
 - **Knobs magnéticos, sem eixo (opção C, R2SL)**, em poços (Ø17,6, 1,2 mm de fundo) nas plataformas: **registros** em (−46, 0) na fileira 1, **volume** em (−46, 48,06) na fileira 4. Corte de referência: `conceito/img/knobs_opcoes.png` (coluna C).
   - **Knob:** peça impressa, topo ≈ +4,8 mm sobre o tampo (≈ altura do botão da fileira), **haste** que atravessa um furo‑mancal no fundo do poço e desce até ≈0,5 mm acima da placa principal. Retenção pela cabeça da haste (R3SL): knob por cima, haste por baixo, montado com o tampo virado e o knob por último; o knob não sai puxando.
   - **Ímã diametral** (**Ø6 × 2,5** NdFeB, R3SL; a plataforma dos registros sobe 1,0 mm para caber) na ponta da haste, sobre um **sensor de ângulo** na **face de baixo** da placa (montado pela JLCPCB), lendo através da placa: ímã → sensor ≈ 0,5 + 1,2 + chip. Sensor: TMAG5273 ou equivalente (AS5600, MT6701…), **o Code escolhe e justifica** pelo campo no sensor, resolução, consumo e endereço I²C (dois sensores no mesmo barramento do SGTL5000). Se a placa subir pela regra de alturas, só a haste muda de comprimento.
@@ -579,3 +623,21 @@ Curta. Não muda a geometria.
    - corrigir em `ELETRONICA.md` e `RESTRICOES_CASE.md` qualquer resto das faixas de 18,4 e 20,7 mm.
 4. `FIT_CHECK.md` com as perguntas já com contexto e a lista de **todas** as imagens geradas.
 5. Commit → PR → merge. Parar.
+
+### 8.7 Sessão A6 — knobs comerciais [Eletrônica + Design + Programação e som]
+
+Começa depois que a sessão B terminar os itens 3 e 4 da R14SL e parar antes do B2. Uma sessão por vez.
+
+1. **Eletrônica:**
+   - esquema: tirar U401–U403 e o que só servia a eles; pôr RK097 com chave (volume, ADC + chave no nó HALL_X) e SRBV170701 com a escada de resistores (ADC); ERC 0/0; netlist;
+   - PN exato do RK097 de 1 unidade com chave, com estoque; footprints conferidos pelas folhas de dados;
+   - reposicionar a região dos knobs na principal (peças de cima, furos passantes, zona do BGA, faixa de 22,2 mm); DRC 0/0 e **paridade contra o esquema** (dizer qual arquivo de esquema);
+   - `PINOS.md`, BOM, consumo em OFF recalculado (sem a chave Hall).
+2. **Design:**
+   - estudo de altura dos registros (opções a/b/c do item 5), com cortes cotados pelos dois knobs e a proposta recomendada;
+   - furos do tampo, folgas, LED e anel; marcação dos registros a 30°;
+   - modelos 3D reais do RK097, da SRBV e do knob na cena; o que faltar, listado ao J;
+   - `RESTRICOES_CASE.md` (itens superados marcados) e fit check; o modelo oficial segue a opção recomendada até o J decidir, sem mudar o lado de fora sem aprovação.
+3. **Programação e som:** leitura dos dois knobs pelo ADC, testada no Teensy 4.0 do J com um potenciômetro e uma escada de bancada, se houver; senão, só compilação.
+4. `FIT_CHECK.md` com as perguntas com contexto (problema, números, opções) e a lista de **todas** as imagens geradas, com caminho e uma linha de legenda.
+5. Regra de verificação da R13SL em tudo. Commit → PR → merge. Parar.
