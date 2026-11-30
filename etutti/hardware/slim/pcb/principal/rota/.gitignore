@@ -1,0 +1,5 @@
+build/
+kicad/base/*
+!kicad/base/*.kicad_dru
+!kicad/base/*.kicad_pro
+__pycache__/

@@ -1,0 +1,51 @@
+(version 1)
+# eTutti Slim main board -- routing rules of session B (R13SL 8.2), step B1. Written by pcb/principal/rota/prepara_b1.py: do not edit by hand.
+# 4 layers JLC04121H-7628 (1.2 mm): B.Cu parts + escape / In2 GND plane / In1 +3V3, VDD_SOC and inner escape / F.Cu free signal layer.
+
+# Tracks: 0.2 preferred, 0.127 (JLCPCB 4-layer limit is 0.09) only where the BGA channel asks for it.
+(rule "Trilhas: minimo 0,127; preferida 0,2"
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.127mm) (opt 0.2mm)))
+(rule "Potencia: trilha >= 0,3"
+    (condition "A.Type == 'track' && A.NetClass == 'Potencia'")
+    (constraint track_width (min 0.3mm) (opt 0.3mm)))
+# USB pair: 0.24 / 0.15 on B.Cu over the In2 ground plane = 91.2 ohm (viaggio/pcb/impedance.py, same symmetric stack-up).
+(rule "USB: trilha 0,24"
+    (condition "A.Type == 'track' && A.NetClass == 'USB'")
+    (constraint track_width (min 0.24mm) (max 0.24mm)))
+(rule "USB: vao do par 0,15"
+    (condition "A.NetClass == 'USB' && A.inDiffPair('USB_D')")
+    (constraint diff_pair_gap (min 0.15mm) (max 0.15mm)))
+(rule "USB: so na B.Cu"
+    (condition "A.Type == 'track' && A.NetClass == 'USB' && A.Layer != 'B.Cu'")
+    (constraint disallow track))
+(rule "USB: desvio entre D+ e D- <= 0,15 mm"
+    (condition "A.NetClass == 'USB'")
+    (constraint skew (max 0.15mm)))
+
+# Clearance: 0.127 for every net pair (the DRC floor of the board stays 0.1 because the footprints' own pad gaps are smaller).
+(rule "Folga de roteamento 0,127"
+    (condition "A.Type == 'track' || A.Type == 'via'")
+    (constraint clearance (min 0.127mm)))
+
+# Vias: 0.45 / 0.20 (inside JLCPCB's 0.25 / 0.15 minimum for 4 layers); power class 0.5 / 0.3. Through vias only.
+(rule "Vias 0,45 / furo 0,20"
+    (condition "A.Type == 'via' && A.NetClass != 'Potencia'")
+    (constraint via_diameter (min 0.45mm))
+    (constraint hole_size (min 0.2mm)))
+(rule "Vias de potencia 0,5 / furo 0,3"
+    (condition "A.Type == 'via' && A.NetClass == 'Potencia'")
+    (constraint via_diameter (min 0.5mm))
+    (constraint hole_size (min 0.3mm)))
+(rule "Anel da via >= 0,1"
+    (condition "A.Type == 'via'")
+    (constraint annular_width (min 0.1mm)))
+
+# Inside the BGA shadow: one track of 0.127 between two ball pads (gap 0.45 = 0.127 + 2 x 0.127 + 0.069), no wider.
+(rule "Sombra do BGA: trilha <= 0,127"
+    (condition "A.Type == 'track' && A.insideArea('Sombra BGA')")
+    (constraint track_width (min 0.127mm) (max 0.127mm)))
+
+# Holes and edges (as the placed board)
+(rule "Furo a furo >= 0,25"
+    (constraint hole_to_hole (min 0.25mm)))

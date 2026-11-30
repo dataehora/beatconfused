@@ -208,6 +208,8 @@ def main():
         fp.SetPath(pcbnew.KIID_PATH(c["path"]))
         for k in ("Codigo", "LCSC", "Montagem", "Datasheet", "Description"):
             fp.SetField(k, c["fields"].get(k, "") or "")
+        if c["fields"].get("Montagem") == "nao montar":          # the schematic's DNP (R259): the board's "Do not populate" must match (parity)
+            fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_DNP)
         for f_ in fp.GetFields():
             f_.SetVisible(False)
         for pad in fp.Pads():
@@ -341,8 +343,8 @@ def main():
         set_pose(fp, -90.0, jy, rot)
         c = rect_i(fp)
         if (c[2] - c[0]) > (c[3] - c[1]):    # long axis along x
-            p1, p5 = pad_xy(fp, "1"), pad_xy(fp, "5")
-            if p1[0] < p5[0]:                # pad 1 sits at the mouth end (STEP: bore entrance at the footprint's y-min end): mouth towards -x
+            p1, p5 = pad_xy(fp, "2"), pad_xy(fp, "3")      # the same two physical pads as the old 1 / 5 (R13SL/B1: XUNPU numbering)
+            if p1[0] < p5[0]:                # pad 2 (old 1) sits at the mouth end (STEP: bore entrance at the footprint's y-min end): mouth towards -x
                 okj = rot
                 break
     if okj is None:
@@ -472,6 +474,13 @@ def main():
     import shutil
     shutil.copy(os.path.join(HERE, 'kicad', 'fp-lib-table'), os.path.join(KD, 'fp-lib-table'))
     shutil.copytree(SLIM_FP, os.path.join(KD, 'slim.pretty'), dirs_exist_ok=True)
+    # the schematic next to the board, so kicad-cli's --schematic-parity compares with the REAL schematic (it looks for <board name>.kicad_sch):
+    # the root sheet slim.kicad_sch is copied under the board's name, with its sheets and symbol library
+    SCH = os.path.join(HERE, 'kicad')
+    for f_ in os.listdir(SCH):
+        if f_.endswith(('.kicad_sch', '.kicad_sym')) or f_ == 'sym-lib-table':
+            shutil.copy(os.path.join(SCH, f_), os.path.join(KD, f_))
+    shutil.copy(os.path.join(SCH, 'slim.kicad_sch'), os.path.join(KD, 'slim_principal.kicad_sch'))
     out_pcb = os.path.join(KD, "slim_principal.kicad_pcb")
     pcbnew.SaveBoard(out_pcb, b)
 
