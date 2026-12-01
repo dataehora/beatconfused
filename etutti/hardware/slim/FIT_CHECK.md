@@ -1,4 +1,72 @@
-# eTutti Slim · FIT_CHECK (SPEC R17SL, sessão A8, etapa Design: par de knobs no pé da placa)
+# eTutti Slim · FIT_CHECK (SPEC R18SL, sessão A9, etapa Design: linha dos knobs, knob novo, marcações)
+
+Atende a **SPEC R18SL, "Mudanças" itens 3, 4, 6, 7 e §8.10 item 2**. Nada comprado ou cotado; o B2 não foi começado. **O modelo oficial da base e do tampo (`case/case.py`) NÃO foi mudado nesta sessão:** a linha dos knobs depende de uma decisão do J sobre a tomada de fone (Pergunta 2 abaixo e `ELETRONICA.md` A9.5); por isso **ficam "não feitos"**: tampo sem o anel, furos do tampo na linha nova, pilares H6/H7 aplicados, fit check, `vistas.py` e montagem. As seções A8 e anteriores abaixo são histórico.
+
+**Arquivos verificados (regra R13SL, saída inteira lida, código de saída 0):** `case/knobs_a9.json` (`case/knobs_a9.py`, 1 dez 19:27:36); `case/out/knob_a9_{volume,registros,linha}.{step,stl}` e `knob_a9.json` (`case/knob_a9.py`, 19:51:13–14; `case/out` é ignorado pelo git); `case/renders/a9_corte_volume.svg`, `a9_corte_registros.svg`, `a9_marcacoes.svg` (+ `.png`) (`case/desenhos_a9.py`, 19:52:05).
+
+## A9.1 Faixa mais alta do tampo e área de interface (item 4, com a conta)
+
+| Grandeza | Definição | Número |
+|---|---|---|
+| **Faixa mais alta do tampo** | y onde o topo do tampo `S(y)` fica a até 0,3 mm do máximo (22,001, em y = 62,0) | **y = 54,45 … 67,75; centro y = 61,10** (`S ≥ 21,701`) |
+| **Área de interface** | em x, da face interna da parede esquerda (−96,0) até o ponto mais à esquerda dos discos D20 sob as teclas (primeiro centro de tecla das fileiras 2 e 4, −7,75, menos 10,0 = −17,75) | **x = −96,0 … −17,75; centro x = (−96,0 + (−17,75)) / 2 = −56,875** |
+
+O conjunto (volume, registros, LED) está centrado quando o ponto médio dos dois eixos extremos é o centro da área; a linha, quando seu y é o centro da faixa.
+
+**O que a placa deixa chegar perto (estudo, ver `ELETRONICA.md` A9.5, nada aplicado):** o SRBV só vale com y ≤ 57,2 (o corpo se estende 10,6 mm para +y e a placa acaba em 68,1) e as abas da USB‑C ocupam y 61…65, então **o centro da faixa (61,1) é inalcançável**. Linha achada **y = 55,5** (5,6 mm abaixo do centro, mas dentro da faixa, que começa em 54,45; o tampo ali está a 21,78, 0,22 mm abaixo do máximo). Com a tomada de fone fora do pé da placa: **volume (−80,0; 55,5), registros (−51,5; 55,5), LED (−38,5; 55,5)**; centro do conjunto (−80,0 + (−38,5)) / 2 = **−59,25**, 2,4 mm à esquerda do centro da área (−56,875); espaçamento volume–registros 28,5 mm (borda a borda dos knobs Ø16: 12,5 mm), registros–LED 13,0 mm.
+
+## A9.2 Pilha do volume (RK117 de linha) e dos registros: cortes cotados
+
+Cortes: `case/renders/a9_corte_volume.svg` e `a9_corte_registros.svg`. Alturas no quadro do instrumento (topo da placa z 8,0):
+
+| | Volume (RK117111400C, L1 = 20) | Registros (SRBV170501) |
+|---|---|---|
+| Corpo (topo) | z 14,5 (6,5 sobre a placa) | z 15,5 (7,5) |
+| Bucha (topo) | **z 21,5** (D7 × 7) | z 22,5 (M9 × 7) |
+| Tampo no ponto mais alto (por cima) | 22,0 (a bucha fica 0,5 **abaixo** do tampo) | 22,0 (a bucha passa 0,5 acima) |
+| Furo no tampo | **Ø8,6** (bucha D7 + 0,8 de MJF e alinhamento por lado) | Ø10,4 (como na A8) |
+| Eixo inteiro (ponta) | z 34,5 (flat de 10 mm: **a partir de z 24,5**) | z 35,5 (flat a partir de z 23,5) |
+| **Corte do eixo (ponta cortada em z 30,1)** | **4,4 mm** | **5,4 mm** |
+| Knob (fundo → topo) | 23,0 → **31,0** | 23,0 → 31,0 |
+| Folga knob–tampo em repouso / com a chave apertada | **1,00 / 0,50 mm** (curso da chave 0,5) | 1,00 mm (sem chave) |
+| **Encaixe do chato no knob** | **5,6 mm** (< 6) | **6,6 mm** (≥ 6) |
+
+**O chato do volume fica em 5,6 mm, abaixo da meta de 6 mm**, porque o chato do RK117 começa em z 24,5 (10 mm abaixo da ponta, que está a 26,5 da placa) e o furo cego do knob para em z 30,2 (teto de 0,8 mm sob o topo z 31,0). Com a variante de **L1 = 15 (encomenda especial `RK1171114‑F15‑C0‑B103`)** a ponta fica em z 29,5 sem cortar nada e o encaixe vai a **6,0 mm**. Subir o topo do knob para z 31,7 daria 6,3 mm com a peça de linha (Pergunta 1).
+
+## A9.3 Knob (item 6): estilo Keychron Q0 Max (só a aparência)
+
+`case/knob_a9.py`: cilindro baixo **Ø16,0 × 8,0**, **36 estrias** serrilhadas (D0,9, 0,3 mm de fundo), topo com filete de R0,8, chanfro de 0,4 embaixo, **linha indicadora branca** (inlay) no topo, furo cego em D para o eixo D6 (chato a 1,55 do eixo) com contrabore redondo Ø6,3 sob o chato (**1,5 mm no volume, 0,5 no registros**, porque o chato do RK117 começa mais alto), teto de 0,8 mm. Mesma aparência nos dois; PA12 MJF como os botões. **Modelo 3D: sim** (`case/out/knob_a9_volume.step`, `knob_a9_registros.step`, `knob_a9_linha.step`). **Topo z 31,0** (= botão mais alto, 0,0 mm de folga), fundo z 23,0.
+
+## A9.4 LED simples (item 3 da R18SL)
+
+Peça: o mesmo **D401 (XL‑2012SURUGC, 0805 bicolor, anodo comum, face de cima)**, mesmas cores e estados. Janela/tubo de luz **Ø3,0 no tampo** acima do LED (tubo cortado na altura do tampo); o LED fica a ≥ 11,5 mm do eixo de cada knob (raio do knob 8 + 2 de folga + 1,5 do raio da janela). **Anel removido: não feito no modelo** (`case.py` ainda tem o anel da A8 até a posição ser decidida).
+
+## A9.5 Marcações (item 7)
+
+`case/renders/a9_marcacoes.svg`: **volume** = 11 marcas a cada 30°, de −150° a +150°, as de 0, 5 e 10 mais longas (2,0 contra 1,2 mm), o "0" e o "10" nas pontas; **registros** = 7 marcas a cada 30° (180°) com as letras L, LM, M, MM, MH, LH, H (2,0 mm de altura; a ordem física vem da peça, conferir). **Processo proposto: rebaixo de 0,3 mm de fundo e 0,5 mm de largura (o que o MJF faz, como o pontilhado de 0,18 mm do C/F dos botões) preenchido com tinta**; a letra de 2 mm em rebaixo de 0,5 mm é o ponto de risco (o Michroma já saiu fino na V2). O ângulo do começo do giro do RK117 (os 60° de folga) depende da peça e do giro dado na placa.
+
+## A9.6 Pilares e flecha a 10 N (item 9)
+
+**Não aplicados** (dependem da posição). Estudo com a tomada de fone fora do pé da placa: **H6 (−62,5; 52,5), H7 (−69,0; 50,5)**; flecha a 10 N (modelo de grelha do `pilares_a8.py`, o mesmo da A8) **registros 0,063 mm, volume 0,038 mm** (≤ 0,1). Furos H6/H7 **não abertos** na placa (a placa não foi reposicionada).
+
+## A9.7 Perguntas ao J (com contexto)
+
+1. **Peça do volume e encaixe do chato (5,6 mm < 6 mm).** Problema: o RK117111400C de linha tem o chato começando em z 24,5; com o topo do knob em z 31,0 o encaixe é 5,6 mm. Opções: **(a)** aceitar 5,6 mm (o registros tem 6,6) e usar um parafuso M2 de pressão no knob se sobrar folga; **(b)** subir o topo do knob para z 31,7 (encaixe 6,3), 0,7 mm acima do botão mais alto; **(c)** encomenda especial L1 = 15 (encaixe 6,0, sem cortar o eixo, mas sem estoque de linha e sem LCSC). **Recomendo (a)**; se o J achar curto, (b).
+2. **Não há lugar para o par de knobs no pé da placa com a tomada de fone onde está.** Números em `ELETRONICA.md` A9.5: RK117 tem 14,5 × 12,1 mm de furos e o pé da placa tem 38 × 21 mm com a USB‑C (x −71,5…−60,5), a tomada de fone (x −95,9…−80,7) e dois pilares; dá 0 pares. **Sem a tomada de fone no pé da placa a linha comum existe** (y 55,5; volume −80,0; registros −51,5; LED −38,5; pilares H6 (−62,5; 52,5) e H7 (−69,0; 50,5), flecha 0,063 / 0,038 mm). Opções: **(a)** tirar a tomada de fone do pé da placa (ela é uma peça de baixo no pátio x −95,9…−80,7, y 54,2…64,8; para onde, o Design ainda não achou: a faixa à direita da USB‑C está tomada pelo registros) — **muda o lado de fora**; **(b)** trocar a tomada de fone por uma menor ou de entrada pelo fundo da parede; **(c)** usar o RK09L da A8 (pequeno, cabe) e dar o clique de liga por **outra** chave (muda o item 5 da R18SL). **Recomendo (b)/(a) estudados juntos; não decidi.**
+3. **Linha em y 55,5, não no centro da faixa (61,1):** o corpo do SRBV (10,6 mm para +y) e as abas da USB‑C impedem. Aceita a linha em 55,5 e o conjunto 2,4 mm à esquerda do centro?
+4. **Força de acionamento de 6,3 N** (lida; a de 1,5 mm é 5,2 N) e contato molhado de 10 mA mínimo (R286): aceita uma chave dura para o liga/desliga?
+
+## A9.8 Lista de imagens geradas
+
+- `etutti/hardware/slim/case/renders/a9_corte_volume.svg` (e `.png`): corte cotado do volume, z do quadro do instrumento, folga 1,0 / 0,5, chato engatado 5,6.
+- `etutti/hardware/slim/case/renders/a9_corte_registros.svg` (e `.png`): corte cotado dos registros, encaixe 6,6.
+- `etutti/hardware/slim/case/renders/a9_marcacoes.svg` (e `.png`): marcações de volume (11 marcas) e registros (7 posições com letras).
+- `etutti/hardware/slim/fornecimento/datasheets/alps/Alps_RK117_p31_desenhos.png`: o desenho cotado do RK117 (p. 31 do catálogo Alps) lido para a pegada.
+- **Não geradas:** vistas (planta e isométrica) e montagem de `case/vistas.py` / `case/montagem.py` (dependem da Pergunta 2).
+
+---
+
+## (histórico) eTutti Slim · FIT_CHECK (SPEC R17SL, sessão A8, etapa Design: par de knobs no pé da placa)
 
 Atende a **SPEC R17SL, "Mudanças" itens 1, 2 (corte dos eixos), 4, 5, 6 e §8.9 item 2**. Nada comprado ou cotado; o B2 não foi começado; firmware não tocado. As seções A7 e anteriores abaixo são histórico (a A7 errou o comprimento da bucha do RK09L: é de 7 mm e não de 5).
 

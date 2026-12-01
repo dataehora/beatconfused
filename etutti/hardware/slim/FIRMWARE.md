@@ -1,4 +1,22 @@
-# eTutti Slim · Firmware (SPEC R17SL, sessão A8: OFF no firmware, volume sem chave; as seções abaixo são histórico)
+# eTutti Slim · Firmware (SPEC R18SL, sessão A9: liga com um clique, desliga segurando 3 s; as seções abaixo são histórico)
+
+## A9 · Firmware para o hardware A9 (R18SL item 5 e §8.10 item 4)
+
+Sketch `etutti/firmware/slim/slim.ino` + `power_logic.h` (lógica pura, sem Arduino, a mesma no sketch e nos testes do PC).
+
+- **Liga:** um clique no knob de volume arma o latch **por hardware** (a borda da chave, C260 + Q205); o firmware não participa.
+- **Desliga:** `PushLogic` lê **PUSH_N (pino 25, `INPUT_PULLUP`; Q212 puxa a 0 apertado)**, debounce de 20 ms; **segurar 3 000 ms = `PUSH_HOLD` uma vez**: fade do codec, grava o que precisa, pulso de **KILL** (pino 10, 50 ms). Com USB a placa continua viva em soft off (silenciosa) e **um clique a acorda** (pulsa SET). O toque que ligou o instrumento, ainda apertado no boot, é **ignorado até soltar** (ligar nunca desliga); soltar depois do HOLD não gera clique.
+- **Volume:** `volumeFromCounts` (40…4 055 contagens = 1 %…99 % do curso; o topo do pot é o +3V3); sem zona de OFF, histerese de OFF, `autoOff`, nem `VOL_OFF_*`.
+- **Registros:** a decodificação da escada foi para `RegDecoder` (power_logic.h), mesma lógica da A8.
+- O watchdog de 2 s continua; o desligamento por 15 min parado ou bateria vazia por 5 s continua (só sem USB).
+
+**Compilação (1 dez 2026):** `teensy:avr:teensy41:usb=midi,speed=396` **compilou**: FLASH code 79 232 + data 1 208 648 + headers 8 500 B (= 1 296 380 B; livres para arquivos 6 830 084), **RAM1 variáveis 61 984 B**, RAM2 variáveis 22 400 B. Não rodou em placa (a placa A9 não existe; o `PUSH_N` só se testa com a peça).
+
+**Testes no PC:** `etutti/firmware/slim/test/run_host_tests.py` (g++ do MinGW da toolchain do Pico): **23 318 verificações, 0 falhas** (detalhes em `ELETRONICA.md` A9.4).
+
+---
+
+## (histórico) eTutti Slim · Firmware (SPEC R17SL, sessão A8: OFF no firmware, volume sem chave; as seções abaixo são histórico)
 
 ## A8 · Firmware para o hardware A8 (R17SL item 3 e §8.9 item 3, 1 dez 2026)
 

@@ -1,0 +1,205 @@
+{
+ "revisao": "R18SL/A9",
+ "quando": "2026-12-01 19:53:07",
+ "todos_ok": true,
+ "casos": [
+  {
+   "caso": "clique com repique, 3,8 V, Vth 0.7 V",
+   "vbat": 3.8,
+   "vth": 0.7,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "SYSOFF baixo (ligado) durante o clique, t = 0,2 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "continua ligado depois de soltar a chave, t = 1,5 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "PUSH_N (pino 25) < 0,5 V com a chave apertada, t = 0,3 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "clique com repique, 3,8 V, Vth 1.4 V",
+   "vbat": 3.8,
+   "vth": 1.4,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "SYSOFF baixo (ligado) durante o clique, t = 0,2 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "continua ligado depois de soltar a chave, t = 1,5 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "PUSH_N (pino 25) < 0,5 V com a chave apertada, t = 0,3 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "toque de 1 ms (so a borda), 3,8 V, Vth 1,4 V",
+   "vbat": 3.8,
+   "vth": 1.4,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "liga mesmo com toque curtissimo, t = 1,0 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "clique, bateria 3.0 V, Vth 1,4 V",
+   "vbat": 3.0,
+   "vth": 1.4,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "liga, t = 1,5 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "clique, bateria 2.8 V, Vth 1,4 V",
+   "vbat": 2.8,
+   "vth": 1.4,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "liga, t = 1,5 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "clique, bateria 4.2 V, Vth 1,4 V",
+   "vbat": 4.2,
+   "vth": 1.4,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "liga, t = 1,5 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "ligado, segurar 3 s, KILL do firmware com a chave ainda apertada",
+   "vbat": 3.8,
+   "vth": 1.0,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "ligou no primeiro clique, t = 0,6 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "desligou depois do KILL (SYSOFF alto), t = 3,6 s",
+     "valor": 3.8,
+     "ok": true
+    },
+    {
+     "verifica": "NAO religou com a chave ainda apertada, t = 4,0 s",
+     "valor": 3.8,
+     "ok": true
+    },
+    {
+     "verifica": "continua desligado depois de soltar, t = 5,5 s",
+     "valor": 3.8,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "USB presente: clique e KILL",
+   "vbat": 3.8,
+   "vth": 1.0,
+   "usb": true,
+   "resultados": [
+    {
+     "verifica": "ligado pela USB antes do clique, t = 0,05 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "o clique arma o latch: ARM alto, t = 1,5 s",
+     "valor": 3.8,
+     "ok": true
+    },
+    {
+     "verifica": "depois do KILL (t = 2,5 s) o latch cai e a USB mantem o SYSOFF baixo",
+     "valor": [
+      0.0,
+      0.0
+     ],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "desligado, sem clique: corrente da bateria",
+   "vbat": 3.8,
+   "vth": 1.0,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "SYSOFF alto (desligado), t = 1,5 s",
+     "valor": 3.8,
+     "ok": true
+    },
+    {
+     "verifica": "corrente da bateria < 5 uA (so o pull-up de 1 M do latch), uA",
+     "valor": 3.8,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "caso": "ligado, segundo clique (nao desliga)",
+   "vbat": 3.8,
+   "vth": 1.0,
+   "usb": false,
+   "resultados": [
+    {
+     "verifica": "ligado antes, t = 0,9 s",
+     "valor": 0.0,
+     "ok": true
+    },
+    {
+     "verifica": "ainda ligado depois de soltar e repicar, t = 1,8 s",
+     "valor": 0.0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

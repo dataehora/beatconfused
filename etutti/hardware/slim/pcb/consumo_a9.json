@@ -1,0 +1,75 @@
+{
+ "revisao": "R18SL/A9",
+ "desligado_uA": {
+  "3.0 V": {
+   "tipico": 3.06,
+   "pior_caso": 3.66,
+   "so_o_latch": 3.0
+  },
+  "3.7 V": {
+   "tipico": 3.76,
+   "pior_caso": 4.37,
+   "so_o_latch": 3.7
+  },
+  "3.8 V": {
+   "tipico": 3.86,
+   "pior_caso": 4.48,
+   "so_o_latch": 3.8
+  },
+  "4.2 V": {
+   "tipico": 4.26,
+   "pior_caso": 4.88,
+   "so_o_latch": 4.2
+  }
+ },
+ "ligado_lado_do_knob_uA": {
+  "pot_10k_tipico": 330.0,
+  "pot_10k_mais_20pct": 412.5,
+  "pot_10k_menos_20pct": 275.0,
+  "latch": 3.7,
+  "total_tipico": 333.7
+ },
+ "apertado_mA": {
+  "3.0 V": 11.11,
+  "3.7 V": 13.7,
+  "4.2 V": 15.55
+ },
+ "a8_para_comparar": {
+  "desligado_uA_tipico": 5.1,
+  "ligado_lado_do_knob_uA": 310.0,
+  "nota": "A8: TPL5111 + MCP6542 + divisor + memoria (consumo_a8.py); o A9 tira tudo isso"
+ },
+ "pecas": {
+  "sairam": [
+   "U501 TPL5111",
+   "U502 MCP6542",
+   "D210",
+   "D211",
+   "D212",
+   "D213",
+   "Q210",
+   "Q211",
+   "R280",
+   "R281",
+   "R282",
+   "R283",
+   "R284",
+   "R285",
+   "C255",
+   "C256",
+   "C257",
+   "C258",
+   "C259"
+  ],
+  "entraram": [
+   "R286 270 ohm",
+   "R287 1 M",
+   "Q212 AO3400A"
+  ],
+  "mudaram": [
+   "RV401: RK09L1140A2U -> Alps RK117 com chave de empurrar",
+   "C260: ponto de ligacao (PUSH_G -> SETG)",
+   "R253: SETG"
+  ]
+ }
+}

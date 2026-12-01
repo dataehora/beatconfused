@@ -18,3 +18,4 @@ etutti/hardware/slim/modelos/baixados/
 __pycache__/
 etutti/hardware/slim/case/out/
 etutti/hardware/slim/pcb/regua/build/drc_*_raw.json
+etutti/firmware/slim/test/*.exe

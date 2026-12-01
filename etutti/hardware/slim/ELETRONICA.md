@@ -1,4 +1,92 @@
-# eTutti Slim · Eletrônica (SPEC R17SL, sessão A8: par de knobs no pé da placa, OFF por amostrador)
+# eTutti Slim · Eletrônica (SPEC R18SL, sessão A9: volume com clique de empurrar)
+
+Atende a **SPEC R18SL, "Mudanças" itens 5, 8 e 9 (lado da placa), §8.10 itens 1, 3 e 4**. Nada comprado, cotado ou roteado; o B2 não foi começado. As seções A8 e anteriores abaixo são histórico (a A8 está superada em: RK09L sem chave, OFF por amostrador TPL5111 + MCP6542, anel de LED).
+
+**O que ficou pronto e o que NÃO ficou (leia primeiro):** esquema, SPICE do latch, testes do firmware no PC, tolerâncias, consumo, PINOS, BOM e firmware estão feitos. **A placa NÃO foi reposicionada:** com a peça de volume que tem chave de empurrar (Alps RK117, desenho cotado lido) **não existe nenhuma posição válida para o par de knobs no pé da placa** com a tomada de fone e a USB‑C onde estão (A9.5). O arquivo da placa continua o da A8 (16:52:03) e **não casa mais com o esquema**: DRC e paridade ficam **não feitos** até o J decidir a Pergunta 2.
+
+**Arquivos verificados (regra R13SL, saída inteira lida, sem pipe):**
+
+| Arquivo | Gravado (1 dez 2026) | Resultado |
+|---|---|---|
+| `pcb/kicad/slim.kicad_sch` + `slim_E/I/P.kicad_sch` (`pcb/schematic.py`) | 19:26:09 | gerado; **ERC 0 erros / 0 avisos** (`pcb/build/slim_erc.json`, 19:26:28) |
+| `pcb/build/slim_netlist.net` | 19:26:28 | netlist conferida contra a declarada: OK (126 peças, 97 redes) |
+| `pcb/bom_esquema.csv` | 19:26:09 | 81 linhas |
+| `pcb/PINOS.md` (`pcb/pinos.py`) | 19:48:46 | regenerado; `firmware/slim/check_pins.py`: 17 pinos conferidos, 0 errados |
+| `pcb/spice/latch_push.{json,md}` (`pcb/spice/latch_push.py`) | 19:53:07 | **10 casos, todos OK** (A9.4) |
+| `pcb/consumo_a9.json` (`pcb/consumo_a9.py`) | 19:52:38 | A9.3 |
+| `pcb/kicad_principal/slim_principal.kicad_pcb` | **16:52:03 (A8)** | **desatualizado**: ainda tem o RK09L e o U501/U502; não foi regenerado |
+
+## A9.1 Pesquisa: potenciômetro de eixo para cima com chave de empurrar (§8.10 item 1)
+
+Fonte: **catálogo Alps "RK117 Series", p. 28–31** (PDF baixado do Meditronik, em `fornecimento/datasheets/alps/Alps_RK117_catalogo_p28-31.pdf`; o desenho cotado da p. 31 foi lido a 330 dpi, imagem em `Alps_RK117_p31_desenhos.png`).
+
+**Recomendada: Alps RK117111400C** (11 mm de largura, "low profile", eixo metálico, **eixo para cima conferido no desenho nº 3**: o eixo sai perpendicular à face de montagem).
+
+| Item | Valor lido |
+|---|---|
+| Corpo sobre a placa | **6,5 mm** (desenho 3: 6,5 do plano de montagem até a bucha); largura 11,7, profundidade 13 |
+| Bucha | D7 × 7 (z 6,5…13,5 sobre a placa) |
+| Eixo | D6 com chato de **4,5 e 10 mm de comprimento**; L1 = 20 (ponta a **26,5** da placa); opções L1 15 / 20 / 25 |
+| Furos (5 × D1,0) | pot 1‑2‑3 a 2,5 mm de passo, a 7,5 mm do eixo; chave S1/S2 a ±2,5, a 7,0 mm do outro lado; 2 orelhas em ranhuras 1,8 × 2,6 a ±4,65 mm |
+| Chave | **momentânea, SPST, "push‑on", curso 0,5 mm**; 3 A 16 V DC; **corrente mínima de operação 10 mA**; resistência de contato 100 mΩ máx.; vida 10 000 ciclos; **força de acionamento lida como 6,3 N** (o texto extraído do PDF perdeu a vírgula: "63N"; a de 1,5 mm de curso, 5,2 N) |
+| Giro | **300° ± 5° entre batentes** (da peça); torque 2 a 25 mN·m |
+| Pot | 10 kΩ, curva 1B (linear), sem detente ("C0") |
+| LCSC / JLCPCB | **nenhuma listagem** (busca na biblioteca da JLCPCB de 1 dez 2026, por PN e por "RK117"): peça comprada em distribuidor e **soldada em casa** (como o SRBV). Estoque em distribuidor **não verificado** |
+
+| Candidato | Eixo para cima | Chave | Veredito |
+|---|---|---|---|
+| **Alps RK117111400C** (10 k, L1 20, 0,5 mm) | sim (desenho lido) | empurrar 0,5 mm | **recomendada** |
+| Alps RK1171114D01 (mesma, com detente central) | sim | empurrar 0,5 mm | descartada: o detente atrapalha o volume |
+| Alps RK1171114V02 (50 k, L1 15, 41 detentes, curso 1,5 mm) | sim (desenho 4) | empurrar 1,5 mm | descartada: 50 k, 41 detentes, corpo 7,55 |
+| Variante `RK1171114‑F15‑C0‑B103` (L1 = 15) | sim | empurrar 0,5 mm | **encomenda especial** (código de montagem da p. 30): dá chato de 6,0 mm no knob (A9.5), mas sem estoque de linha |
+| Alps RK119 (5 mm de altura, curso 1,5 mm) | sim (página da série) | empurrar | desenho cotado não público (A7): fora |
+| Alps RK09K / RK09L / RK11K | sim | **sem chave** | fora (não têm chave de empurrar) |
+| Alps RK097 (inclui as ___U/___2 com chave) | não (horizontais) | — | fora (A6) |
+
+**Riscos da peça:** (1) a chave pede **≥ 10 mA**: o R286 de 270 Ω faz o contato molhado (11 mA a 3,0 V); (2) a força de **6,3 N** é alta para um knob, o Design deve dar um knob que se aperte bem; (3) a direção 1/3 e as orelhas só se confirmam com a peça; (4) sem LCSC.
+
+## A9.2 Esquema (§8.10 item 3)
+
+- **RV401 = Alps RK117** (símbolo `RK117_POT`, pegada `slim:Pot_Alps_RK117_Push_Vertical` lida do desenho cotado, `pcb/footprints.py`): 1 → GND, 2 → VOL_W, 3 → **+3V3** (o pot só é alimentado com o instrumento ligado), S1 = PUSH_V, S2 = PUSH_G, orelhas no GND.
+- **Chave de empurrar → SET do latch, como a tecla de liga de um Casio:** VBAT → **R286 270 Ω** → chave → **PUSH_G**; R287 1 MΩ segura PUSH_G em 0; a **borda de subida** passa pelo **C260 10 nF** até a porta do **Q205** (SETG, com R253 1 MΩ), que puxa ARMB a GND: o latch arma. Só a borda: segurar o knob 3 s não mantém o SET, então o KILL do firmware não religa o instrumento (SPICE, caso 7).
+- **Leitura pelo firmware:** **Q212 (AO3400A)**: porta em PUSH_G, dreno em **PUSH_N = pino 25** (pull‑up interno 3,3 V), fonte no GND. Apertada, o pino cai a 0; o pino nunca passa de 3,3 V.
+- **Saíram (19):** U501 TPL5111, U502 MCP6542, D210–D213, Q210, Q211, R280–R285, C255–C259. **Entraram (3):** R286, R287, Q212. Mudaram: RV401, C260 (agora PUSH_G → SETG), R253 (agora em SETG).
+- Nenhum pino do RT1062 saiu; **entrou o pino 25 (PUSH_N)**.
+
+## A9.3 Consumo (`pcb/consumo_a9.py`; nada medido)
+
+| Estado | Valor |
+|---|---|
+| **Desligado** (3,8 V) | **3,8 µA** (só o pull‑up de 1 MΩ do latch; SPICE 3,80 µA); 3,0 µA a 3,0 V, 4,2 µA a 4,2 V; pior caso com fugas de porta ≈ 4,5 µA. A8: 5,1 µA |
+| Chave **aberta** | 0 A |
+| **Ligado**, lado do knob | pot 10 k de 3,3 V a GND = **0,33 mA** (0,275 a 0,41 mA com ±20 %) + 3,7 µA do latch; A8: 0,31 mA |
+| Chave **apertada** | 11 mA (3,0 V) a 15 mA (4,2 V), só enquanto apertada |
+
+## A9.4 Verificação sem bancada (§8.10 item 4 e R18SL item 8)
+
+**SPICE** (`pcb/spice/latch_push.py`, ngspice 46 pela `ngspice.dll` do KiCad; AO3400A como MOSFET nível 1 com Vth 0,7 e 1,4 V da folha, Ciss 0,6 nF; chave com 100 mΩ e 3 repiques de 5 ms em cada borda; latch e SYSOFF com o pull‑up de 5 MΩ do BQ24075). Resultado em `pcb/spice/latch_push.md`: **10 casos, todos OK:** clique com repique (Vth 0,7 e 1,4 V); toque de 1 ms; bateria 3,0 / 2,8 / 4,2 V; **ligado, segurar 3 s, KILL com a chave ainda apertada: desliga e NÃO religa nem apertada nem solta**; USB presente (o clique arma o latch; depois do KILL a USB mantém o SYSOFF baixo); desligado: **3,8 µA**; segundo clique com o instrumento ligado não desliga. Correção de método achada no caminho: o `.tran` precisa de `uic` (sem ele o ponto de operação do latch simétrico saía ligado) e o `roda_ngspice.py` agora **falha** se o ngspice acusar erro de sintaxe (antes um deck rejeitado devolvia o resultado do deck anterior).
+
+**Testes do firmware no PC** (`etutti/firmware/slim/test/host_test_power.cpp`, rodados por `test/run_host_tests.py`, g++ do MinGW da toolchain do Pico; 1 dez 19:48:15): **23 318 verificações, 0 falhas.** Cobrem: clique com repique nas duas bordas; toque de 10 ms ignorado; 2,99 s ainda é clique; HOLD em 3 000 ms exatos, uma vez só, e solto depois do HOLD não gera clique; glitch de 10 ms durante o HOLD não reinicia; soltar de verdade (30 ms) reinicia; **toque ainda apertado ao ligar (5 s) é ignorado e a soltura também**; passagem do `millis()` pelo zero; volume monotônico, batentes exatos com 30 contagens de erro; escada dos registros em **256 cantos** (8 resistores a ±1 %), erro do ADC ±12 contagens, ruído ±6, contato de 2 Ω, todas as 42 transições i → j passando pelo contato aberto (3,3 V), sem tremer parado.
+
+**Tolerâncias (números):** escada dos registros: **margem mínima ao limite de decisão 0,154 V (191 contagens)** no pior canto; folga mínima dentro da zona depois da histerese de 0,10 V: **0,054 V (67 contagens)**. Volume: erro do ADC de ±12 contagens = **±0,30 % do curso**; o fundo de escala agora é ~4 095 (o topo do pot é o próprio +3V3; a A8 tinha 86 % por causa do D212).
+
+## A9.5 Placa: por que NÃO foi reposicionada (Pergunta 2)
+
+`pcb/posiciona_principal.py` foi adaptado à regra nova (os dois knobs e o LED **num mesmo y**, o conjunto centrado nos números do Design em `case/knobs_a9.json`; pegada RK117; o LED procurado ao longo da linha; falha com código ≠ 0 **sem gravar** se não houver posição). Resultado com a placa como está:
+
+- **SRBV170501: 6 poses válidas** (x −50,5…−52, y 55,5…57,0), como na A8.
+- **RK117: 618 poses, todas em x −60…−44** (a faixa à direita da USB‑C). **À esquerda não há nenhuma:** os 5 furos + 2 orelhas do RK117 ocupam 14,5 × 12,1 mm de furos, contra os 2,5 × 7,5 do RK09L; os furos não podem ficar sob o pátio da tomada de fone **J301** (x −95,9…−80,7; y 54,2…64,8) nem da USB‑C **J201** (x −71,5…−60,5; y 58,8…68,5), nem a menos de 3,4 mm de um pilar, e o corpo (11,7 × 13) não pode cobrir as abas de blindagem da USB‑C que saem na face de cima. Dá **0 pares com os eixos a ≥ 20 mm**.
+- **Estudo (nada gravado; ganchos `SLIM_DROP_FIXED` / `SLIM_DROP_POSTS`):** sem a J301 no pé da placa a linha comum **existe** (46 pares): **y = 55,5; volume em (−80,0; 55,5) giro 270°, registros em (−51,5; 55,5), LED D401 em (−38,5; 55,5)**; pilares novos (−62,5; 52,5) e (−69,0; 50,5) dão flecha a 10 N de **0,063 mm (registros) e 0,038 mm (volume)**. Sem a J201 há 12 pares; sem as duas, 1 287. Tirar só os pilares H3/H5 não resolve (0 pares).
+
+**Mudar a tomada de fone (ou a USB‑C) de lugar muda o lado de fora: parei e pergunto (Pergunta 2).**
+
+## A9.6 Lista de imagens
+
+`pcb/spice/latch_push.md` (tabela do SPICE). Imagens do Design em `case/renders/`: ver `FIT_CHECK.md` A9.
+
+---
+
+## (histórico) eTutti Slim · Eletrônica (SPEC R17SL, sessão A8: par de knobs no pé da placa, OFF por amostrador)
 
 Atende a **SPEC R17SL, "Mudanças" itens 2, 3, 5 (lado da placa), 6, e §8.9 item 1**. Nada comprado, cotado ou roteado (o roteamento da principal é o B, parado; o B2 não foi começado). Independente da V4. As seções A7 e anteriores abaixo são histórico (a A7 errou em: pot RK09L de 100 kΩ, que é de **10 kΩ**).
 
