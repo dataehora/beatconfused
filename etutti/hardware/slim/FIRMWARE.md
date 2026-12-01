@@ -1,4 +1,12 @@
-# eTutti Slim · Firmware (SPEC R18SL, sessão A9: liga com um clique, desliga segurando 3 s; as seções abaixo são histórico)
+# eTutti Slim · Firmware (SPEC R20SL, sessão A11: sem mudança de firmware)
+
+## A11 · Firmware
+
+Nenhuma linha do sketch mudou: a bateria de 2 fios sem NTC e a tomada noutro lugar não tocam os pinos (PINOS.md inalterado, `check_pins.py`: 17 pinos, 0 errados). Reconferido nesta sessão: **compilou `teensy41:usb=midi,speed=396`** (FLASH code 79 232 + data 1 208 648 + headers 8 500 B; RAM1 variáveis 61 984 B; RAM2 22 400 B) e a de bancada **`teensy40`** (code 73 088, data 1 207 528; RAM1 60 128 B); **testes no PC: 23 318 verificações, 0 falhas** (1 dez 23:12:44). Nada lê o NTC. Mudança de hardware que o firmware vê: o R286 (contato molhado da chave) passou a 220 Ω, o que só afeta a corrente apertada (13,6 a 19 mA).
+
+---
+
+## (histórico) eTutti Slim · Firmware (SPEC R18SL, sessão A9: liga com um clique, desliga segurando 3 s; as seções abaixo são histórico)
 
 ## A9 · Firmware para o hardware A9 (R18SL item 5 e §8.10 item 4)
 

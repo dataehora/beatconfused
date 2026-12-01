@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-01T19:26:28")
+		(date "2026-12-01T23:10:11")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -2462,14 +2462,14 @@
 		)
 		(comp
 			(ref "R102")
-			(value "2.2M")
+			(value "1M")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "Teensy R5")
+			(description "A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
 			(fields
 				(field
 					(name "Codigo") "P5")
 				(field
-					(name "LCSC") "C11490")
+					(name "LCSC") "C26083")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -2478,7 +2478,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Teensy R5")
+					(name "Description") "A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
 			)
 			(libsource
 				(lib "slim")
@@ -2491,7 +2491,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C11490")
+				(value "C26083")
 			)
 			(property
 				(name "Montagem")
@@ -2518,6 +2518,78 @@
 				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
 			)
 			(tstamps "d6e21ce8-e04c-5e5a-9e1d-814edf2d3065")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R103")
+			(value "1M")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "A11/S4: segunda metade da polarizacao do cristal (ver R102)")
+			(fields
+				(field
+					(name "Codigo") "P5")
+				(field
+					(name "LCSC") "C26083")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "A11/S4: segunda metade da polarizacao do cristal (ver R102)")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "P5")
+			)
+			(property
+				(name "LCSC")
+				(value "C26083")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "P · Processador")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_P.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/P · Processador/")
+				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
+			)
+			(tstamps "e144d9f0-5770-57c0-b203-de6dcefedc94")
 			(units
 				(unit
 					(name "A")
@@ -4573,150 +4645,6 @@
 			)
 		)
 		(comp
-			(ref "D201")
-			(value "SMF5.0A")
-			(footprint "Diode_SMD:D_SOD-123F")
-			(description "TVS do VBUS")
-			(fields
-				(field
-					(name "Codigo") "E2")
-				(field
-					(name "LCSC") "C151296")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Diode_SMD:D_SOD-123F")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "TVS do VBUS")
-			)
-			(libsource
-				(lib "slim")
-				(part "SMF5.0A")
-				(description "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
-			)
-			(property
-				(name "Codigo")
-				(value "E2")
-			)
-			(property
-				(name "LCSC")
-				(value "C151296")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "E · Energia")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_E.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "unidirectional diode TVS voltage suppressor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "D*SMA*")
-			)
-			(sheetpath
-				(names "/E · Energia/")
-				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
-			)
-			(tstamps "ad86c702-230d-52b7-884c-289c439e46d8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "F201")
-			(value "500mA 6V PTC")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "PTC do VBUS (SPEC 5.2); mais um tipo Extended (+US$ 3,09 na JLCPCB): pode sair, o BQ24075 ja limita a corrente")
-			(fields
-				(field
-					(name "Codigo") "E2")
-				(field
-					(name "LCSC") "C69679")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "PTC do VBUS (SPEC 5.2); mais um tipo Extended (+US$ 3,09 na JLCPCB): pode sair, o BQ24075 ja limita a corrente")
-			)
-			(libsource
-				(lib "slim")
-				(part "Polyfuse")
-				(description "Resettable fuse, polymeric positive temperature coefficient")
-			)
-			(property
-				(name "Codigo")
-				(value "E2")
-			)
-			(property
-				(name "LCSC")
-				(value "C69679")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "E · Energia")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_E.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "resettable fuse PTC PPTC polyfuse polyswitch")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "*polyfuse* *PTC*")
-			)
-			(sheetpath
-				(names "/E · Energia/")
-				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
-			)
-			(tstamps "56fd586c-5dec-508a-bb21-1ca5fad0b34a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "J201")
 			(value "TYPE-C-31-M-12")
 			(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
@@ -4835,28 +4763,29 @@
 		)
 		(comp
 			(ref "J202")
-			(value "SM03B-SRSS-TB")
-			(footprint "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
-			(description "bateria: 1 +, 2 NTC, 3 - (cabo com plugue JST SH de 3 vias soldado/crimpado pelo J: nenhuma das 3 baterias vem com SH). JST SH de lado, 2,9 mm de altura, face de baixo, montado pela JLCPCB (regra de alturas a: o PH de 5,5 mm nao cabe sob a placa)")
+			(value "BAT_PADS")
+			(footprint "slim:Bat_Solder_Pads_2")
+			(description "A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
 			(fields
 				(field
 					(name "Codigo") "E6")
 				(field
-					(name "LCSC") "C160403")
+					(name "LCSC")
+				)
 				(field
-					(name "Montagem") "JLC")
+					(name "Montagem") "casa (fios da bateria soldados nos pads)")
 				(field
-					(name "Footprint") "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
+					(name "Footprint") "slim:Bat_Solder_Pads_2")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "bateria: 1 +, 2 NTC, 3 - (cabo com plugue JST SH de 3 vias soldado/crimpado pelo J: nenhuma das 3 baterias vem com SH). JST SH de lado, 2,9 mm de altura, face de baixo, montado pela JLCPCB (regra de alturas a: o PH de 5,5 mm nao cabe sob a placa)")
+					(name "Description") "A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
 			)
 			(libsource
 				(lib "slim")
-				(part "Conn_01x03_MountingPin")
-				(description "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			)
 			(property
 				(name "Codigo")
@@ -4864,11 +4793,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C160403")
+				(value "")
 			)
 			(property
 				(name "Montagem")
-				(value "JLC")
+				(value "casa (fios da bateria soldados nos pads)")
 			)
 			(property
 				(name "Sheetname")
@@ -4884,7 +4813,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??-1MP*")
+				(value "Connector*:*_1x??_*")
 			)
 			(sheetpath
 				(names "/E · Energia/")
@@ -4900,12 +4829,6 @@
 						)
 						(pin
 							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "MP")
 						)
 					)
 				)
@@ -6592,21 +6515,21 @@
 			(ref "R259")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar")
+			(description "A11: a bateria e de 2 fios e SEM NTC: o TS do BQ24075 recebe 10 k fixo ao VSS (TI SLUS810N p. 9, 29 e 35), o que da um nivel valido e mantem a carga; perde-se o corte por temperatura (a PCM da bateria continua)")
 			(fields
 				(field
 					(name "Codigo") "E3")
 				(field
 					(name "LCSC") "C25744")
 				(field
-					(name "Montagem") "nao montar")
+					(name "Montagem") "JLC")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar")
+					(name "Description") "A11: a bateria e de 2 fios e SEM NTC: o TS do BQ24075 recebe 10 k fixo ao VSS (TI SLUS810N p. 9, 29 e 35), o que da um nivel valido e mantem a carga; perde-se o corte por temperatura (a PCM da bateria continua)")
 			)
 			(libsource
 				(lib "slim")
@@ -6623,7 +6546,7 @@
 			)
 			(property
 				(name "Montagem")
-				(value "nao montar")
+				(value "JLC")
 			)
 			(property
 				(name "Sheetname")
@@ -6632,9 +6555,6 @@
 			(property
 				(name "Sheetfile")
 				(value "slim_E.kicad_sch")
-			)
-			(property
-				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -7469,14 +7389,14 @@
 		)
 		(comp
 			(ref "FB301")
-			(value "600R@100MHz")
+			(value "600R@100MHz 200mA GZ1608D601TF")
 			(footprint "Inductor_SMD:L_0603_1608Metric")
-			(description "Audio Board: ferrite 600 no VDDA")
+			(description "A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA")
 			(fields
 				(field
 					(name "Codigo") "F1")
 				(field
-					(name "LCSC") "C19330")
+					(name "LCSC") "C1002")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -7485,7 +7405,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Audio Board: ferrite 600 no VDDA")
+					(name "Description") "A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA")
 			)
 			(libsource
 				(lib "slim")
@@ -7498,7 +7418,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C19330")
+				(value "C1002")
 			)
 			(property
 				(name "Montagem")
@@ -8907,14 +8827,14 @@
 		)
 		(comp
 			(ref "R286")
-			(value "270")
+			(value "220")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "contato molhado: a chave da Alps pede >= 10 mA; 270 ohm = 11 mA a 3,0 V, 15 mA a 4,2 V, so enquanto apertada")
+			(description "contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada")
 			(fields
 				(field
 					(name "Codigo") "I5")
 				(field
-					(name "LCSC") "C25190")
+					(name "LCSC") "C25091")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -8923,7 +8843,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "contato molhado: a chave da Alps pede >= 10 mA; 270 ohm = 11 mA a 3,0 V, 15 mA a 4,2 V, so enquanto apertada")
+					(name "Description") "contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada")
 			)
 			(libsource
 				(lib "slim")
@@ -8936,7 +8856,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25190")
+				(value "C25091")
 			)
 			(property
 				(name "Montagem")
@@ -9123,13 +9043,14 @@
 		)
 		(comp
 			(ref "R410")
-			(value "47")
+			(value "33")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C25118")
+					(name "LCSC") "C25105")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -9138,8 +9059,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
 			)
 			(libsource
 				(lib "slim")
@@ -9152,7 +9072,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25118")
+				(value "C25105")
 			)
 			(property
 				(name "Montagem")
@@ -10601,16 +10521,16 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "Conn_01x03_MountingPin")
-			(description "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(footprints
-				(fp "Connector*:*_1x??-1MP*")
+				(fp "Connector*:*_1x??_*")
 			)
 			(fields
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "Conn_01x03_MountingPin")
+					(name "Value") "Conn_01x02")
 				(field
 					(name "Footprint")
 				)
@@ -10618,7 +10538,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			)
 			(pins
 				(pin
@@ -10629,16 +10549,6 @@
 				(pin
 					(num "2")
 					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
-				)
-				(pin
-					(num "MP")
-					(name "MountPin")
 					(type "passive")
 				)
 			)
@@ -12070,41 +11980,6 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "Polyfuse")
-			(description "Resettable fuse, polymeric positive temperature coefficient")
-			(footprints
-				(fp "*polyfuse*")
-				(fp "*PTC*")
-			)
-			(fields
-				(field
-					(name "Reference") "F")
-				(field
-					(name "Value") "Polyfuse")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resettable fuse, polymeric positive temperature coefficient")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
 			(part "R")
 			(description "Resistor")
 			(footprints
@@ -12313,39 +12188,6 @@
 					(num "21")
 					(name "GND")
 					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
-			(part "SMF5.0A")
-			(description "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
-			(docs "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet")
-			(footprints
-				(fp "D*SMA*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "SMAJ5.0A")
-				(field
-					(name "Footprint") "Diode_SMD:D_SMA")
-				(field
-					(name "Datasheet") "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet")
-				(field
-					(name "Description") "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A2")
-					(type "passive")
 				)
 			)
 		)
@@ -13163,12 +13005,6 @@
 			(name "BAT_NTC")
 			(class "Default")
 			(node
-				(ref "J202")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R259")
 				(pin "1")
 				(pintype "passive")
@@ -13860,12 +13696,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D201")
-				(pin "2")
-				(pinfunction "A2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "J201")
 				(pin "A1")
 				(pinfunction "GND_A1")
@@ -13897,14 +13727,8 @@
 			)
 			(node
 				(ref "J202")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J202")
-				(pin "MP")
-				(pinfunction "MountPin_MP")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -14057,7 +13881,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R102")
+				(ref "R103")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -15560,13 +15384,7 @@
 			(name "VBUS")
 			(class "Default")
 			(node
-				(ref "D201")
-				(pin "1")
-				(pinfunction "A1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "F201")
+				(ref "C201")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -15595,6 +15413,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R205")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R256")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U101")
 				(pin "N6")
 				(pinfunction "USB_OTG1_VBUS_N6")
@@ -15612,31 +15440,6 @@
 				(pinfunction "VBUS_5")
 				(pintype "passive")
 			)
-		)
-		(net
-			(code "86")
-			(name "VBUS_F")
-			(class "Default")
-			(node
-				(ref "C201")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "F201")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R205")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R256")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "U202")
 				(pin "13")
@@ -15645,7 +15448,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "86")
 			(name "VBUS_G")
 			(class "Default")
 			(node
@@ -15666,7 +15469,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "87")
 			(name "VDD_HIGH_CAP")
 			(class "Default")
 			(node
@@ -15687,7 +15490,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "88")
 			(name "VDD_SNVS_CAP")
 			(class "Default")
 			(node
@@ -15703,7 +15506,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "89")
 			(name "VDD_SNVS_IN")
 			(class "Default")
 			(node
@@ -15729,7 +15532,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "90")
 			(name "VDD_SOC")
 			(class "Default")
 			(node
@@ -15820,7 +15623,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "91")
 			(name "VDD_USB_CAP")
 			(class "Default")
 			(node
@@ -15846,7 +15649,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "92")
 			(name "VOL_ADC")
 			(class "Default")
 			(node
@@ -15867,7 +15670,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "93")
 			(name "VOL_W")
 			(class "Default")
 			(node
@@ -15883,7 +15686,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "94")
 			(name "VSYS")
 			(class "Default")
 			(node
@@ -15927,7 +15730,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "95")
 			(name "XTALI")
 			(class "Default")
 			(node
@@ -15954,7 +15757,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "96")
 			(name "XTALO")
 			(class "Default")
 			(node
@@ -15972,6 +15775,21 @@
 				(ref "Y101")
 				(pin "3")
 				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "97")
+			(name "XTAL_B")
+			(class "Default")
+			(node
+				(ref "R102")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R103")
+				(pin "1")
 				(pintype "passive")
 			)
 		)

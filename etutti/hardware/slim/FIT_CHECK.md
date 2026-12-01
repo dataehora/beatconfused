@@ -1,4 +1,18 @@
-# eTutti Slim · FIT_CHECK (SPEC R18SL, sessão A9, etapa Design: linha dos knobs, knob novo, marcações)
+# eTutti Slim · FIT_CHECK (SPEC R20SL, sessão A11: opção (d), tomada na parede esquerda)
+
+Detalhes e tabela de arquivos verificados em `ELETRONICA.md` A11 (mesmo PR). Resumo do Design:
+
+- **Fit check: 0 interferências em 363 pares** (`case/out/fit_check.json`, 1 dez 23:16:38). A 1ª rodada achou 1 (o eixo do RK117, modelado redondo, dentro do chato do knob do volume, 1,3 mm); o modelo ganhou o chato do eixo e passou.
+- **Bateria na baia:** Cellevia/Akyga LP803040, 42,5 × 31,0 × 8,5 mm, topo em z 10,1; o tampo por baixo sobre a baia fica a ≥ 10,7 (mínimo de `case.S(y) − 1,5` em y −14,5…36,2): **0,6 mm de folga** (conta, não malha).
+- **Tampo:** sem o anel; janela do LED Ø3,0 em (−38,5; 55,5) com tubo de luz Ø2,9; furo do volume Ø8,6 em (−80,0; 55,5), do registros Ø10,4 em (−51,5; 55,5); 18 marcações em rebaixo de 0,3 × 0,5 mm (11 + 7).
+- **Lado de fora:** só o furo da tomada (Ø6,2, z 4,0) sobe de y 59,5 para y 42,0 na parede esquerda (−17,5 mm). Planta 247,0 × 89,1 e alturas iguais.
+- **Pendente:** `case/montagem.py` (passos de montagem) **não regenerado**; `RESTRICOES_CASE.md` **não atualizado** (itens da A8/A9 sobre o anel e a bateria VARTA estão superados: o anel saiu, a bateria é a LP803040).
+
+**Imagens (todas em `etutti/hardware/slim/case/renders/`):** `a11_planta_pe.svg/.png` (pé da placa: orelha, J301 em y 42, J201, pads J202, knobs, LED, H6/H7, baia); `vista_planta_montada.png`, `vista_planta_sem_tampa.png`, `vista_iso_montada.png`, `vista_iso_sem_tampa.png` (vistas do instrumento, geradas pelo `vistas.py` em 23:17).
+
+---
+
+## (histórico) eTutti Slim · FIT_CHECK (SPEC R18SL, sessão A9, etapa Design: linha dos knobs, knob novo, marcações)
 
 Atende a **SPEC R18SL, "Mudanças" itens 3, 4, 6, 7 e §8.10 item 2**. Nada comprado ou cotado; o B2 não foi começado. **O modelo oficial da base e do tampo (`case/case.py`) NÃO foi mudado nesta sessão:** a linha dos knobs depende de uma decisão do J sobre a tomada de fone (Pergunta 2 abaixo e `ELETRONICA.md` A9.5); por isso **ficam "não feitos"**: tampo sem o anel, furos do tampo na linha nova, pilares H6/H7 aplicados, fit check, `vistas.py` e montagem. As seções A8 e anteriores abaixo são histórico.
 

@@ -1,4 +1,67 @@
-# eTutti Slim · Eletrônica e Design (SPEC R19SL, sessão A10: bateria de 2 fios e tomada de fone) — PARADA depois dos itens 1 e 2
+# eTutti Slim · Eletrônica e Design (SPEC R20SL, sessão A11: simplificações, bateria curta e tomada na parede esquerda)
+
+**Opção (d) aplicada.** Nada comprado nem cotado; B2 não iniciado.
+
+**Arquivos verificados (regra R13SL, via `rodar_verificado.py`, saída inteira lida):**
+
+| Arquivo | Gravado (1 dez 2026) | Resultado |
+|---|---|---|
+| `pcb/kicad/slim.kicad_sch` + `slim_E/I/P` (`pcb/schematic.py`), `pcb/bom_esquema.csv` | 23:08:42 / 23:12 (R286, R410) | **ERC 0 / 0** (`pcb/build/slim_erc.json`), netlist OK, 125 peças |
+| `pcb/kicad_principal/slim_principal.kicad_pcb` + `.kicad_sch` (`pcb/posiciona_principal.py`) | **23:11:02** | placa posicionada |
+| `pcb/principal/build/drc_principal.json` | 23:11:04 | **DRC 0 erros / 0 avisos, paridade 0** contra o `slim_principal.kicad_sch` de 23:11:02 (385 ligações abertas = ratsnest, nada roteado) |
+| `pcb/principal/posicao_principal.json` | 23:11:02 | posições, pilares, flecha |
+| `case/out/{base,tampo,luz_led}.step/stl`, `numeros.json` (`case/case.py`) | 23:12:10 | sólidos válidos, tampo em 1 sólido |
+| `case/out/fit_check.json` (`case/fit_check.py`) | **23:16:38** | **0 interferências em 363 pares** (a 1ª rodada achou o eixo do RK117 sem o chato dentro do knob; corrigido no modelo) |
+| `fornecimento/bom_conferido.{csv,json}` (`conferir_bom_slim.py`, LCSC + JLCPCB) | 23:14 | 46 códigos, **todos com estoque** |
+| `pcb/spice/latch_push.{json,md}` | 23:10:29 | 10 casos, 21 verificações OK (com o R286 de 220 Ω) |
+| `firmware/slim/test/run_host_tests.py` | 23:12:44 | **23 318 verificações, 0 falhas** |
+
+## A11.1 Simplificações (R20SL itens 1 e 2)
+
+| | Resultado |
+|---|---|
+| **S1** PTC F201 | **aplicada:** saiu o F201 (C69679, Extended); VBUS_F virou VBUS. O BQ24075 limita a entrada |
+| **S2** TVS D201 | **aplicada:** saiu o D201 (C151296, Extended); o USBLC6 fica |
+| **S3** ferrite FB301 | **aplicada:** C19330 (Extended) → **GZ1608D601TF, C1002, Basic**, 600 Ω a 100 MHz, 200 mA, 450 mΩ (o VDDA do SGTL5000 puxa poucos mA); estoque JLCPCB 1 180 171 |
+| **S4** R102 2,2 MΩ | **aplicada de outro jeito:** **não existe 2,2 MΩ Basic** (as 12 variantes 0402 e as 12 0603 da busca são Extended). R102 = 1 MΩ **C26083 (Basic)** + R103 1 MΩ em série = 2,0 MΩ (−9 %) na polarização do XTALI (R5 do Teensy). Perde: 9 % de valor; não a função |
+| **S5** cristal Y101 24 MHz | **não aplicada:** **nenhum cristal de 24 MHz é Basic** (todos os 24 candidatos de 3225 são Extended); fica o C524739 (8 pF, 24 MHz) |
+| **S6** bateria soldada em pads | **aplicada:** saiu o J202 (SM03B, C160403, Extended); entra a pegada `Bat_Solder_Pads_2` (2 pads de 3 × 4 mm a 4 mm; pad 1 = +, pad 2 = −; **sem furo**: um furo de alívio ia para baixo do pátio do SRBV, o DRC acusou); `mount = casa`. Trocar a bateria pede solda |
+| **U302** (1,8 V do VDDD) | **fica:** o **erratum ER1 do SGTL5000** diz que o regulador interno do VDDD pode não partir e recomenda VDDD externo (1,1 a 2,0 V, ≥ 11 mA, 0,1 µF); a folha confirma o contrário do que a R20SL pedia. A folha da NXP deu 404; li o texto do erratum pelas citações da comunidade NXP e do `SGTL5000ER.pdf` (não baixei o PDF) |
+| **TS** | **R259 10 kΩ ao GND montado** (TI SLUS810N p. 9, 29 e 35); BAT_NTC só tem esse resistor |
+
+**Achados da conferência da BOM (erro meu da A9 e anterior):** o **R286 de 270 Ω (C25190) é um 0603 Extended** e o **R410 de 47 Ω (C25118) é Extended** (a tabela dizia Basic). Trocados por **R286 = 220 Ω C25091 (Basic, contato molhado 13,6 mA a 3,0 V, 19 mA a 4,2 V)** e **R410 = 33 Ω C25105 (Basic; o LED verde passa de ~6 para ~9 mA)**. SPICE e consumo refeitos com o 220 Ω.
+
+**Tipos Extended da placa principal: 20 → 15** (a régua mantém TMAG5253 e 74HC595: 2 tipos próprios): saíram F201, D201, FB301→Basic, R102→Basic, J202; os 15 que ficam: U101, U103, L102, Y101, J201, U201, U202, L201, U204, U301, U302, J301, J601–J604 (1 código), SW401/D401 (de casa). **Economia: 5 tipos × ~US$ 3,09 = ~US$ 15,5 por pedido** (estimativa; o U102 e as peças de casa não pagam a taxa).
+
+## A11.2 Bateria curta (item 2)
+
+**Recomendada: Cellevia Batteries LP803040** (a mesma folha vale para a **Akyga AKY0571**): folha lida (`ormix.lv/files/item_uploads/…pdf`, 9 páginas; o desenho da p. 5 é cotado): **42,5 × 31,0 × 8,5 mm máx.** (comprimento com a PCM, sem os fios), 1000 mAh a 0,2 C (corte 2,75 V), PCM, 2 fios AWG26 UL1007 de 150 mm, conector JST SYP‑02T‑1 (2,54 mm; será cortado: os fios vão aos pads). **Distribuidor: Ormix (Riga, Letônia, UE), em estoque: 4 peças, €9,00 (1+), €8,25 (3+)** (página lida em 1 dez). Cabe: comprimento 42,5 ≤ 50,7; largura 31,0 ≤ 34,5; espessura 8,5 ≤ 8,5 (topo em z 10,1; o tampo por baixo sobre a baia fica a ≥ 10,7: **0,6 mm de folga**, conta feita sobre `case.S(y)`).
+
+| Candidata | Medidas | mAh | Folha | Onde / estoque / preço | Veredito |
+|---|---|---|---|---|---|
+| **Cellevia LP803040** | 42,5 × 31,0 × 8,5 | 1000 | **lida, desenho p. 5** | **Ormix (LV): 4 em estoque, €9,00** | **recomendada** |
+| Akyga AKY0571 (LP803040) | 42,5 × 31,0 × 8,5 | 1000 | **lida** (mesma folha, p. 3/5) | fabricante na Polônia; **Rapid (UK): £9,49 sem IVA, encomenda de 9 semanas, "discontinued"**; TME (PL): listada (AKY‑LP803040), preço e estoque só com login; Digitec (CH, fora da UE): CHF 7,90, mínimo 4 | alternativa (sem estoque confirmado) |
+| TinyCircuits ASR00012 (803040) | — | 1000 | datasheet no Mouser (acesso negado ao robô: não li) | EUA | não avaliada |
+| Kitronik 4652 (603450) | 6,2 × 34,5 × 52,0 | 1050 | lida (A10) | UK £4,30 | **não cabe** na baia curta (52 mm) |
+
+**PCM:** a folha da Cellevia/Akyga não dá os limiares reais, só o que o projeto da PCM deve respeitar (sobrecarga ≤ 4,30 V, descarga ≥ 2,5 V); o BQ24075 carrega a 4,2 V (±0,5 %), dentro. Risco: capacidade a 2,75 V; o instrumento desliga a 3,3 V (5 s) antes da PCM.
+
+## A11.3 Opção (d): o que mudou por fora (aprovado na R20SL item 3)
+
+- **Furo da tomada (Ø6,2, z 4,0) na parede esquerda: y 59,5 → 42,0** (o mais perto de 42 que funcionou; −17,5 mm). **Baia: y −14,5…36,2** (era …45,5; 60 → 50,7 mm). **Pé da placa cresce para baixo até y 36,2 em x −95,8…−80,2** (orelha que leva a J301, pátio x −95,8…−80,8, y 36,8…47,2).
+- **Linha dos knobs y 55,5** (aceita na R19SL): volume RK117 em **(−80,0; 55,5)** giro 270°, registros SRBV em **(−51,5; 55,5)**, LED D401 em **(−38,5; 55,5)**; centro do conjunto (−80,0 + (−38,5)) / 2 = **−59,25** contra o centro da área **−56,875** (2,4 mm à esquerda; o SRBV só cabe com x ≥ −52 e o LED à direita dele). Faixa mais alta do tampo y 54,45…67,75 (centro 61,10): a linha fica 5,6 mm abaixo do centro e 1,05 mm dentro da faixa.
+- **Pilares:** H3 (−93,0; 52,0) e H5 (−75,0; 64,0) ficam (o H5 **não** atrapalha os pinos do RK117 na pose achada: 6,5 mm); **H6 (−62,5; 52,5)** (registros) e **H7 (−69,0; 50,5)** (volume) novos; furos na placa: sim (a placa os reserva; DRC 0/0). **Flecha a 10 N: registros 0,063 mm, volume 0,037 mm** (modelo de grelha do `pilares_a8.py`).
+- **Pads da bateria J202 em (−54,0; 52,0)** (face de baixo, sob o SRBV): os fios (100–150 mm, cortados em ~45 mm) saem da fenda da parede de trás da baia (x −82…−74, y 36,2), atravessam o vão sem placa entre a baia e o pé e sobem aos pads **por baixo da placa**; caminho de ~35 mm (risco de montagem a conferir com a bateria).
+- **Tampo:** sem o anel de LED; LED simples com janela **Ø3,0** e tubo de luz Ø2,9 (`case/out/luz_led.*`); furo do volume **Ø8,6**, registros Ø10,4; **marcações em rebaixo de 0,3 × 0,5 mm no modelo** (11 marcas do volume, 7 dos registros; as letras ficam só no desenho `a9_marcacoes.svg`); knobs do `knob_a9.py` (Ø16 × 8,0, topo z 31,0).
+- **Lado de fora mudado:** só o furo da tomada (y 59,5 → 42,0), mais nada no exterior; as paredes não mudam, a baia e a orelha são internas.
+
+## A11.4 Pendências desta sessão
+
+Montagem (`case/montagem.py`) **não regenerada** e `RESTRICOES_CASE.md` **não atualizado** (ver FIT_CHECK.md A11). O firmware **não mudou** (PINOS e lógica da A9 valem): compilou nas duas placas.
+
+---
+
+## (histórico) eTutti Slim · Eletrônica e Design (SPEC R19SL, sessão A10: bateria de 2 fios e tomada de fone) — PARADA depois dos itens 1 e 2
 
 Refeita aqui (a sessão A10 anterior não conseguiu enviar a branch). Nada comprado, cotado ou aplicado; esquema, placa, firmware e modelo do case **não foram mudados** (a recomendação muda o lado de fora, §8.11 item 3). B2 não iniciado.
 

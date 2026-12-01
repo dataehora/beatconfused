@@ -97,7 +97,7 @@ def main():
     bad = []
     n_tests = 0
     for nm, m, own in comps:
-        pts = dens(m) if nm != "anel_led" else np.array(m.points)       # A8: a long triangle diagonal across the C-shaped ring's opening has its midpoint in the lid's bridge (not on the part)
+        pts = dens(m) if nm != "luz_led" else np.array(m.points)       # A8: a long triangle diagonal across the C-shaped ring's opening has its midpoint in the lid's bridge (not on the part)
         bb = np.array(m.bounds)
         for sn, sol in solids.items():
             if sn in own or sn == nm:
@@ -110,7 +110,7 @@ def main():
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R17SL/A8", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump({"revisao": "R20SL/A11", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     V.exige([os.path.join(M.OUT, "fit_check%s.json" % VAR)], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:

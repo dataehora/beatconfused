@@ -267,8 +267,8 @@ PASSIVES = {
     ("C", "12pF", "0402"): ("C1547", "basica", 0.001, "conferir"),
     ("C", "20pF", "0402"): ("C1554", "basica", 0.001, "conferir"),
     ("R", "100", "0402"): ("C25076", "basica", 0.001, "final"),
-    ("R", "47", "0402"): ("C25118", "basica", 0.001, "final"),
-    ("R", "270", "0402"): ("C25190", "basica", 0.001, "conferir"),
+    ("R", "33", "0402"): ("C25105", "basica", 0.001, "final"),                 # A11: the 47 ohm C25118 is EXTENDED on the JLCPCB (conferir_bom_slim.py, 1 dez 2026)
+    ("R", "220", "0402"): ("C25091", "basica", 0.001, "final"),                # A11: the 270 ohm C25190 is a 0603 EXTENDED part; 220 ohm 0402 is Basic
     ("R", "330", "0402"): ("C25104", "basica", 0.001, "conferir"),
     ("R", "470", "0402"): ("C25117", "basica", 0.001, "conferir"),
     ("R", "1k", "0402"): ("C11702", "basica", 0.001, "final"),
@@ -483,7 +483,8 @@ part("Y101", sym("Crystal_GND24", "Device"), "24MHz 8pF", {"1": "XTALI", "2": "G
      note="7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)")
 C("C120", "12pF", "XTALO", "GND", "P5", note="Teensy C1")
 C("C121", "12pF", "XTALI", "GND", "P5", note="Teensy C2")
-R("R102", "2.2M", "XTALI", "GND", "P5", note="Teensy R5")
+R("R102", "1M", "XTALI", "XTAL_B", "P5", note="A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
+R("R103", "1M", "XTAL_B", "GND", "P5", note="A11/S4: segunda metade da polarizacao do cristal (ver R102)")
 part("Y102", sym("Crystal", "Device"), "32.768kHz", {"1": "RTC_XTALI", "2": "RTC_XTALO"}, "P5",
      fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm", lcsc="C32346", cls="basica", price=0.15, status="conferir",
      note="Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)", rot=90)
@@ -518,29 +519,24 @@ part("J201", sym("USB_C_Receptacle_USB2.0_16P", "Connector"), "TYPE-C-31-M-12",
      note="HRO TYPE-C-31-M-12 (a mesma da V4), face de baixo, borda da placa, montada pela JLCPCB; STEP: 8,94 x 7,9 x 4,1 mm, z -0,85...3,25")
 R("R201", "5.1k", "CC1", "GND", "E1")
 R("R202", "5.1k", "CC2", "GND", "E1")
-part("F201", sym("Polyfuse", "Device"), "500mA 6V PTC", {"1": "VBUS", "2": "VBUS_F"}, "E2",
-     fp="Resistor_SMD:R_0603_1608Metric", lcsc="C69679", cls="estendida", price=0.03, status="conferir",
-     note="PTC do VBUS (SPEC 5.2); mais um tipo Extended (+US$ 3,09 na JLCPCB): pode sair, o BQ24075 ja limita a corrente", rot=90)
 part("U201", sym("USBLC6-2SC6", "Power_Protection"), "USBLC6-2SC6",
      {"1": "USB_DP", "6": "USB_DP", "3": "USB_DN", "4": "USB_DN", "5": "VBUS", "2": "GND"}, "E2",
      fp=FP["SOT236"], lcsc="C7519", cls="estendida", price=0.05, status="conferir",
      datasheet="https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
-part("D201", sym("SMF5.0A", "Diode", "SMAJ5.0A"), "SMF5.0A", {"1": "VBUS", "2": "GND"}, "E2",
-     fp="Diode_SMD:D_SOD-123F", lcsc="C151296", cls="estendida", price=0.05, status="final", note="TVS do VBUS", rot=90)
 part("U202", sym("BQ24075RGT", "Battery_Management"), "BQ24075RGTR",
      {"1": "BAT_NTC", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GND", "6": "CHG_EN1", "7": "PGOOD_N", "8": "GND",
-      "9": "CHG_STAT", "10": "VSYS", "11": "VSYS", "12": "CHG_ILIM", "13": "VBUS_F", "14": "NC", "15": "SYSOFF",
+      "9": "CHG_STAT", "10": "VSYS", "11": "VSYS", "12": "CHG_ILIM", "13": "VBUS", "14": "NC", "15": "SYSOFF",
       "16": "CHG_ISET", "17": "GND"}, "E3", fp="Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
      lcsc="C15464", cls="estendida", price=0.9, status="final",
      note="USB500 (EN2=0, EN1=1), ICHG 0,4 A, TS = NTC da bateria, TMR aberto (timers de fabrica 0,5 h / 5 h); OUT regulado a 5,5 V com USB; "
           "SYSOFF tem pull-up interno de ~5 Mohm no VBAT: sem acionamento externo a bateria fica DESLIGADA do OUT (e nao carrega com adaptador)",
      datasheet="https://www.ti.com/lit/ds/symlink/bq24075.pdf")
-C("C201", "10uF", "VBUS_F", "GND", "E3", "0805")
+C("C201", "10uF", "VBUS", "GND", "E3", "0805")
 C("C202", "10uF", "VSYS", "GND", "E3", "0805")
 C("C203", "10uF", "VBAT", "GND", "E3", "0805")
 R("R203", "2.2k", "CHG_ISET", "GND", "E3", note="ICHG = 890/2200 = 0,405 A (0,4 C da bateria de 1000 mAh)")
 R("R204", "1.5k", "CHG_ILIM", "GND", "E3", note="obrigatorio (teste de curto no start-up); so vale com EN2=1")
-R("R205", "10k", "VBUS_F", "CHG_EN1", "E3", note="EN1 = 1 quando ha USB (USB500)")
+R("R205", "10k", "VBUS", "CHG_EN1", "E3", note="EN1 = 1 quando ha USB (USB500)")
 R("R208", "1M", "VBAT", "VBAT_S", "E3", note="medida da bateria: V(pino 16) = VBAT/2")
 R("R209", "1M", "VBAT_S", "GND", "E3")
 C("C204", "100nF", "VBAT_S", "GND", "E3")
@@ -559,9 +555,9 @@ R("R254", "100k", "SET", "GND", "E4")
 nmos("Q207", "KILL", "GND", "ARM", "E4", note="KILL pelo firmware (pino 10): desarma o latch no desligamento automatico e quando o firmware ve o knob em OFF; so religa com o knob passando por OFF e saindo (MEM)")
 R("R255", "100k", "KILL", "GND", "E4")
 nmos("Q208", "VBUS_G", "GND", "SYSOFF", "E4", note="com USB o SYSOFF fica baixo sempre (senao o BQ24075 nao carrega)")
-R("R256", "100k", "VBUS_F", "VBUS_G", "E4")
+R("R256", "100k", "VBUS", "VBUS_G", "E4")
 R("R257", "100k", "VBUS_G", "GND", "E4")
-R("R259", "10k", "BAT_NTC", "GND", "E3", dnp=True, note="SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar")
+R("R259", "10k", "BAT_NTC", "GND", "E3", note="A11: a bateria e de 2 fios e SEM NTC: o TS do BQ24075 recebe 10 k fixo ao VSS (TI SLUS810N p. 9, 29 e 35), o que da um nivel valido e mantem a carga; perde-se o corte por temperatura (a PCM da bateria continua)")
 part("U204", sym("TPS63001", "Regulator_Switching"), "TPS63001DRCR",
      {"1": "+3V3", "2": "BB_L2", "3": "GND", "4": "BB_L1", "5": "VSYS", "6": "VSYS", "7": "GND",
       "8": "BB_VINA", "9": "GND", "10": "+3V3", "11": "GND"}, "E5", fp="Package_SON:Texas_DRC0010J",
@@ -575,12 +571,11 @@ C("C209", "10uF", "+3V3", "GND", "E5", "0805")
 R("R217", "100", "VSYS", "BB_VINA", "E5")
 C("C210", "100nF", "BB_VINA", "GND", "E5")
 C("C211", "100nF", "+3V3", "GND", "E5")
-part("J202", sym("Conn_01x03_MountingPin", "Connector_Generic_MountingPin"), "SM03B-SRSS-TB",
-     {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "E6",
-     fp="Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal", lcsc="C160403", cls="estendida",
-     price=0.30, status="conferir",
-     note="bateria: 1 +, 2 NTC, 3 - (cabo com plugue JST SH de 3 vias soldado/crimpado pelo J: nenhuma das 3 baterias vem com SH). JST SH de lado, 2,9 mm de altura, "
-          "face de baixo, montado pela JLCPCB (regra de alturas a: o PH de 5,5 mm nao cabe sob a placa)")
+sym("Conn_01x02", "Connector_Generic")
+part("J202", sym("Conn_01x02", "Connector_Generic"), "BAT_PADS",
+     {"1": "VBAT", "2": "GND"}, "E6", fp="slim:Bat_Solder_Pads_2", lcsc="", cls="sem peca", price=0.0, status="conferir", mount="casa (fios da bateria soldados nos pads)",
+     note="A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; "
+          "pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
 
 # ---------------------------------------------------------------- F: headphone codec
 CUR[0] = "F"
@@ -592,8 +587,9 @@ part("U301", sym("SGTL5000XNLA3", "Audio"), "SGTL5000XNLA3R2",
      cls="estendida", price=9.35, status="final",
      note="QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A",
      datasheet="https://www.pjrc.com/teensy/SGTL5000.pdf")
-part("FB301", sym("FerriteBead_Small", "Device"), "600R@100MHz", {"1": "+3V3", "2": "SGTL_VDDA"}, "F1",
-     fp=FP["0603L"], lcsc="C19330", cls="estendida", price=0.02, status="conferir", note="Audio Board: ferrite 600 no VDDA", rot=90)
+part("FB301", sym("FerriteBead_Small", "Device"), "600R@100MHz 200mA GZ1608D601TF", {"1": "+3V3", "2": "SGTL_VDDA"}, "F1",
+     fp=FP["0603L"], lcsc="C1002", cls="basica", price=0.005, status="final",
+     note="A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA", rot=90)
 C("C301", "2.2uF", "SGTL_VDDA", "GND", "F1")
 C("C302", "100nF", "SGTL_VDDA", "GND", "F1")
 C("C303", "2.2uF", "+3V3", "GND", "F1", note="VDDIO")
@@ -648,11 +644,11 @@ part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-20
      note="R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume",
      datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
 R("R409", "330", "LED_R", "LED_R_K", "I3")
-R("R410", "47", "LED_G", "LED_G_K", "I3")
+R("R410", "33", "LED_G", "LED_G_K", "I3", note="A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
 # --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 270 ohm (wetting current >= 10 mA) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
 # (a) its EDGE through C260 sets the power latch (Q205, sheet E4); (b) its LEVEL turns Q212 on, which pulls PUSH_N (RT1062 pin 25, internal pull-up to 3V3) LOW so the firmware sees the press and
 # the 3 s hold -> KILL.  Open = 0 uA through the switch; the MCU pin never sees more than 3V3.
-R("R286", "270", "VBAT", "PUSH_V", "I5", note="contato molhado: a chave da Alps pede >= 10 mA; 270 ohm = 11 mA a 3,0 V, 15 mA a 4,2 V, so enquanto apertada")
+R("R286", "220", "VBAT", "PUSH_V", "I5", note="contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada")
 R("R287", "1M", "PUSH_G", "GND", "I5", note="mantem PUSH_G em 0 com a chave aberta (0 uA: nada conduz)")
 nmos("Q212", "PUSH_G", "GND", "PUSH_N", "I5", note="leitura da chave pelo firmware: apertada, PUSH_G ~ VBAT liga o Q212 e o PUSH_N (pull-up interno do pino 25, 3V3) cai a 0; o pino nunca passa de 3V3")
 part("SW403", sym("SW_Push", "Switch"), "Program", {"1": "PROG", "2": "GND"}, "I4",

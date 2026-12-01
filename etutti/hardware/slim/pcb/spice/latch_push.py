@@ -4,7 +4,7 @@
 
 Circuit = sheet E4 + I5 of pcb/schematic.py, part by part (AO3400A as a level-1 MOSFET with the datasheet's Vth range, Ciss ~ 0.63 nF):
   latch Q203/Q204 (cross-coupled, pull-ups R251/R252 1 M), Q201 (ARM -> SYSOFF; the BQ24075's SYSOFF has an internal ~5 M pull-up to VBAT), Q208 (USB present -> SYSOFF low),
-  Q206 SET (firmware), Q207 KILL (firmware), R254/R255 100 k, Q205 (gate SETG, drain ARMB), C260 10 nF PUSH_G -> SETG, R253 1 M SETG -> GND, R286 270 ohm VBAT -> switch,
+  Q206 SET (firmware), Q207 KILL (firmware), R254/R255 100 k, Q205 (gate SETG, drain ARMB), C260 10 nF PUSH_G -> SETG, R253 1 M SETG -> GND, R286 220 ohm VBAT -> switch,
   R287 1 M PUSH_G -> GND, Q212 (PUSH_G -> PUSH_N).  The switch = Alps RK117: 100 mohm closed (datasheet), open = 1e12; bounce 5 ms on press and release (3 bounces).
   "ON" = SYSOFF below 0.5 V (battery connected to OUT).  The firmware's KILL is a behavioural source: 3.3 V for 50 ms at the time given, only while the instrument is ON.
 The KILL pulse is time-gated only (the firmware is alive then: battery cases are ON, the USB case runs from the cable).  Cases: click with bounce (Vth 0.7 and 1.4 V), 1 ms tap, hold 3 s then KILL with the switch still held (must NOT come back), battery 3.0 / 2.8 / 4.2 V, USB present, OFF leakage.
@@ -66,7 +66,7 @@ M206 armb set 0 0 AO3400
 R255 kill 0 100k
 %s
 M207 arm kill 0 0 AO3400
-R286 vbat pushv 270
+R286 vbat pushv 220
 S1 pushv pushg swcn 0 SWM
 .model SWM SW (RON=0.1 ROFF=1e12 VT=0.5 VH=0.1)
 V_SWCTL swcn 0 PWL(%s)
