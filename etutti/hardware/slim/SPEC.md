@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R18SL
+# eTutti Slim — SPEC R19SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -9,6 +9,26 @@ O J cola no Chat **só um bloco**. Por isso:
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
 
+## Mudanças desde a R18SL (1 dez 2026)
+
+Revisão da sessão A9 (PR #251). Decisões do J e uma diretriz nova:
+
+1. **Diretriz: o Slim passa a ser um modelo mais econômico.** Como na troca do anel de LED e do liga por clique, cada sessão procura simplificações que tirem peças, tipos Extended ou passos de montagem **sem perder função pedida**, e as lista com números. Nada é tirado sem o J aprovar.
+2. **Encaixe do knob no volume: 5,6 mm aceito** (opção a), com parafuso M2 de pressão no knob como reserva.
+3. **Linha dos knobs em y 55,5: aceita.** O centro em x se refaz depois da decisão da tomada (item 6).
+4. **Chave do volume firme: aceita** (é até desejável). Confirmar o valor da força na folha (o PDF perdeu a vírgula) e o PN de linha exato do RK117 com chave de 0,5 mm (o catálogo mostra RK1171114‑5R4411).
+5. **Bateria de 2 fios, sem NTC.**
+   - Procurar uma LiPo 1S **com PCM (proteção de sobrecarga, descarga e curto) e 2 fios**, formato que caiba no case de hoje (baia 36 × 60 × ~6 mm; pode girar, ver item 6), **≥ 1000 mAh**, com folha e desenho, à venda em quantidade unitária e com estoque. Pode-se ler o **preço de lista** nas páginas para comparar com a VARTA; nada é cotado nem comprado.
+   - Eletrônica: entrada TS do BQ24075 com a ligação que a folha da TI indica para uso sem termistor; conector da bateria de 2 vias; tirar o que só servia ao NTC. Dizer com números o que sai (peças, tipos Extended, custo) e o que se perde (sem proteção de temperatura na carga: o carregador não para com a bateria fria ou quente; a PCM da bateria continua).
+   - Firmware: conferir se algo dependia do NTC (a princípio não: o NTC é lido pelo carregador, não pelo RT1062).
+6. **Tomada de fone (o bloqueio da A9).** Com a bateria nova, estudar juntas:
+   - **(b)** tomada menor ou com outra entrada, no mesmo lugar ou perto;
+   - **(d)** bateria girada (lado comprido ao longo da frente) ou de outro formato, para a tomada descer pela parede esquerda e liberar o pé da placa para a linha dos knobs;
+   - **(a)** tomada noutra parede, como reserva.
+   - Se a melhor opção **não mudar o lado de fora**, aplicar. Se mudar (furo da tomada noutro lugar, por exemplo), **parar com números e figuras** e perguntar ao J.
+7. **Sequência:** só a sessão A10 (§8.11). O B2 continua parado.
+
+---
 ## Mudanças desde a R17SL (1 dez 2026)
 
 Revisão da sessão A8 (PR #249). Decisões do J:
@@ -752,5 +772,17 @@ Uma sessão, uma etapa por vez, sem nada em paralelo.
 2. **Design:** faixa mais alta do tampo e área de interface com números; linha dos dois knobs e do LED (item 4); knob estilo Keychron Q0 Max com topo ≤ z 31,0 e encaixe do chato ≥ 6 mm; LED simples; marcações de volume e registros; tampo sem o anel; pilares e flecha; cortes cotados; fit check; `case/vistas.py` (planta e isométrica, com e sem tampa) e montagem.
 3. **Eletrônica, placa:** esquema (chave de empurrar no SET; leitura da chave pelo firmware; sai o amostrador T), posicionamento na linha nova, furos H6/H7 abertos, DRC 0/0 e paridade contra o esquema, PINOS, BOM, consumo.
 4. **Verificação sem bancada (item 8):** SPICE do latch, testes do firmware no PC, tolerâncias; compilar.
+5. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.11 Sessão A10 — bateria de 2 fios, tomada de fone e a linha dos knobs [Eletrônica + Design + Programação e som]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo.
+
+1. **Eletrônica, pesquisa:** tabela de baterias LiPo 1S de 2 fios com PCM (fabricante, PN, medidas, mAh, folha/desenho, distribuidor, estoque, preço de lista visto), recomendação; tomadas de fone menores (item 6b) com desenho lido.
+2. **Design:** estudo das opções b/d/a do item 6 com a bateria recomendada; plantas e cortes cotados; dizer qual muda o lado de fora.
+3. **Se a recomendação não mudar o lado de fora:** Eletrônica (esquema sem NTC, TS do BQ24075 pela folha, conector de 2 vias, tomada, RK117 e a linha dos knobs no pé da placa, pilares H6/H7, DRC 0/0 e paridade contra o esquema, PINOS, BOM, consumo); Design (linha dos knobs e do LED centrada, knobs, marcações, tampo sem o anel, fit check, vistas e montagem); Programação e som (ajustes e compilação; testes no PC). **Se mudar:** parar depois dos itens 1 e 2 e perguntar.
+4. Lista das simplificações possíveis (item 1), com números.
 5. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
