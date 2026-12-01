@@ -58,6 +58,8 @@ P2 = (42.0, 4.0, 6.2)                                       # y, z, diameter (le
 P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
 BAY = (-96.0, -14.5, -60.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
+RECESS = (-94.0, -14.25, -62.0, 29.25, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
+TIE = (-66.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
 WIRE_SLOT = (-82.0, -74.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
 POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-93.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
 NEW_POSTS = [(-62.5, 52.5), (-69.0, 50.5)]                   # R17SL item 5 / A8: one more post beside each knob (H6 registers side, H7 volume side), screwed like the others
@@ -157,6 +159,12 @@ def build_base():
     # main-board supports: D6 posts from the floor to the board's bottom face (z 6.8), pilot D1.75 for a thread-forming M2
     for px, py in POSTS + NEW_POSTS:
         base = base.union(cyl(px, py, L.FLOOR_T - 0.05, BOARD_BOT, 6.0)).cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))
+    # A12: recess under the battery (floor 1.0 there) and the tie boss for its wires
+    x0r, y0r, x1r, y1r, dr = RECESS
+    base = base.cut(box(x0r, y0r, L.FLOOR_T - dr, x1r, y1r, L.FLOOR_T + 0.1))
+    tx, ty, td, tz = TIE
+    boss = cyl(tx, ty, L.FLOOR_T - 0.05, tz, td).cut(box(tx - 1.35, ty - td, 2.4, tx + 1.35, ty + td, 3.8))
+    base = base.union(boss)
     # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
     x0, y0, x1, y1, dp = P2_POCKET
     base = base.cut(box(x0, y0, L.FLOOR_T - dp, x1, y1, L.FLOOR_T + 0.1))
@@ -246,7 +254,7 @@ def main():
             "tampo_z_centro_fileira": [round(S(y), 3) for y in L.ROW_Y], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
-            "bateria": {"modelo": "VARTA 56457 201 016", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
+            "recesso_piso": list(RECESS), "grampo_fios": list(TIE), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
             "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
             "tampo_solidos": n_lid, "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
