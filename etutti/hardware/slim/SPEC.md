@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R20SL
+# eTutti Slim — SPEC R21SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -9,6 +9,19 @@ O J cola no Chat **só um bloco**. Por isso:
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
 
+## Mudanças desde a R20SL (1 dez 2026)
+
+Revisão da sessão A11 (PR #256). O J aceitou todas as recomendações:
+
+1. **Pads da bateria (J202) ficam onde estão**, em (−54,0; 52,0) na face de baixo. Os fios saem da fenda da baia, cruzam o vão e sobem por baixo da placa (~35 mm). O Design confere o caminho dos fios no modelo (folga a H7, às peças de baixo e ao piso) e propõe onde amarrá-los, se for preciso. Conferência final na montagem.
+2. **Bateria aprovada: Cellevia LP803040** (Ormix, Letônia; máx. 31,0 × 42,5 × 8,5; 1000 mAh; PCM; 2 fios). Na fase de compra, cotar também a **Akyga AKY0571** (mesma folha; Rapid UK, TME) e **pedir ao fornecedor os limiares reais da PCM**. Nada é cotado nem comprado agora.
+3. **R102 = 2 × 1 MΩ em série (2,0 MΩ, Basic): aceito.**
+4. **Rebaixo de 0,6 mm no piso sob a bateria** (interno, não muda o lado de fora): o piso fica com 1,0 mm sob a baia e a folga entre o topo da bateria e o tampo vai de 0,6 a **1,2 mm**, para absorver o inchaço da LiPo com o uso (~10 % da espessura). Se o MJF exigir piso maior que 1,0 mm, o Design diz quanto sobra.
+5. **Pendentes da A11 a fechar:** `case/montagem.py` regenerada (passos com a placa, a tomada e a bateria novas, fios soldados nos pads) e `RESTRICOES_CASE.md` + "Resumo dos limitantes" atualizados (tomada em y 42, baia curta, pé da placa, bateria 8,5 mm, rebaixo do piso, pads).
+6. **Regra da R20SL mantida:** troca que tira tipo Extended sem perder função está aprovada de antemão.
+7. **Sequência:** só a sessão A12 (§8.13). O B2 continua parado.
+
+---
 ## Mudanças desde a R19SL (1 dez 2026)
 
 Revisão da sessão A10 (PR #253; plantas do Chat no PR #254, `conceito/img/a10_tomada_plantas_chat.png` e `a10_tomada_b_corte_chat.png`). Decisões do J:
@@ -825,3 +838,13 @@ Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_veri
 4. **Se a bateria não existir — opção (c):** estudo da chave de empurrar separada (peça com desenho lido, onde fica no tampo, cortes), RK09L de volta no esquema só como estudo; **parar sem aplicar** e perguntar ao J.
 5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.13 Sessão A12 — fechamento da opção (d): fios, piso, montagem e restrições [Design + Eletrônica]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_verificado.py` (regra da R13SL).
+
+1. **Design:** rebaixo de 0,6 mm no piso sob a bateria (folga final ao tampo com números); caminho dos fios da bateria da fenda da baia aos pads J202 no modelo, com folgas a H7, às peças de baixo e ao piso, e o ponto de amarração se for preciso; fit check; `vistas.py`; `montagem.py` regenerada com todos os passos; `RESTRICOES_CASE.md` e "Resumo dos limitantes" atualizados.
+2. **Eletrônica:** só se o caminho dos fios pedir mudança interna (por exemplo, girar os pads ou mudar a fenda): aplicar, DRC 0/0 e paridade contra o esquema. Registrar no `ELETRONICA.md` os itens de compra da R21SL item 2 (cotar a Akyga, pedir os limiares da PCM).
+3. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+4. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
