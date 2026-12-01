@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R17SL
+# eTutti Slim — SPEC R18SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -9,6 +9,31 @@ O J cola no Chat **só um bloco**. Por isso:
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
 
+## Mudanças desde a R17SL (1 dez 2026)
+
+Revisão da sessão A8 (PR #249). Decisões do J:
+
+1. **Knob mais alto (A8, pergunta 1, opção b):** topo em **z 31,0** (igual ao botão mais alto), para encaixar mais chato do eixo (meta ≥ 6 mm).
+2. **Flecha dos registros 0,094–0,100 mm a 10 N: aceita.** Folga da aba da USB‑C de 0,125 mm: aceita. Desligar pelo firmware com o watchdog de 2 s: aceito.
+3. **Anel de LED: sai por completo** (anel, tubo de luz em arco, ponte). Entra **um LED simples, ao lado dos knobs**, por exemplo um ponto de luz com tubo Ø2–3 no tampo. Mesmas cores e estados de antes.
+4. **Alinhamento:** os **dois knobs e o LED ficam numa linha horizontal** (mesmo y), com a linha **centrada em y na faixa mais alta do tampo** e o conjunto **centrado em x na área de interface** (entre a parede esquerda e o teclado). Hoje estão perto disso, mas sem precisão. O Design define as duas faixas com números (onde começa e termina a área mais alta e a área de interface) e mostra a conta do centro.
+5. **Volume: liga com um clique e desliga segurando o knob.**
+   - **Apertar o knob (clique de empurrar) liga** o instrumento e acende o LED.
+   - **Segurar apertado 3 s desliga.**
+   - **O giro tem começo e fim de curso** (batentes), sem clique no início; o volume é a posição.
+   - **Marcações em volta do knob de volume, como nos registros** (escala de nível), no tampo.
+   - **Peça:** potenciômetro de **eixo para cima, com chave de empurrar momentânea** e batentes, corpo baixo (meta ≤ 7,5 mm sobre a placa). Peça só com desenho cotado lido; procurar nas Alps (RK09K/RK09L/RK11K), Bourns, Alpha e nos fabricantes chineses que anunciam 9 mm com "push switch". Se não existir com desenho, apresentar alternativas com números ao J antes de decidir.
+   - **Circuito:** a chave de empurrar dispara o **SET do latch** (como a tecla de liga dos teclados Casio): 0 µA desligado. Segurar 3 s: o firmware lê a chave e dá **KILL**. Saem o timer TPL5111, o comparador MCP6542 e o que só servia ao amostrador da opção T.
+6. **Knob no estilo do Keychron Q0 Max** (referência do J: o knob de alumínio do teclado numérico Keychron Q0 Max, cilindro baixo serrilhado), **o mesmo visual nos dois knobs**, com linha indicadora. Modelo 3D nosso; topo ≤ z 31,0.
+7. **Marcações dos registros** (7 posições, 30°) e **do volume** (escala do começo ao fim do curso) no tampo, em rebaixo com tinta ou gravadas; o Design propõe o desenho e o processo.
+8. **Sem bancada: o projeto tem de garantir que funciona sem teste em hardware.** Para cada função nova, uma verificação que não dependa da peça:
+   - **simulação SPICE** (ngspice ou equivalente) do latch com a chave de empurrar: liga com um clique, repique, KILL depois de 3 s, USB presente, bateria baixa;
+   - **testes do firmware no PC** (lógica de clique, 3 s para desligar, leitura do volume e das 7 faixas dos registros com as tolerâncias dos resistores e do ADC no pior caso);
+   - **análise de tolerâncias** da escada e do volume com números.
+9. **Pilares H6/H7:** abrir os furos na placa (autorizado), nas posições que a nova linha dos knobs exigir, com a flecha a 10 N ≤ 0,1 mm (registros) refeita.
+10. **Sequência:** só a sessão A9 (§8.10). O B2 continua parado até o J aprovar a A9 (a placa muda de novo).
+
+---
 ## Mudanças desde a R16SL (1 dez 2026)
 
 Revisão da sessão A7 (PR #247). Decisões do J:
@@ -718,3 +743,14 @@ Uma sessão, uma etapa por vez, sem nada em paralelo.
 3. **Programação e som:** firmware do volume, dos registros e do OFF (opção T); compilar.
 4. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
 5. **Resposta ao Chat pela regra permanente do topo desta SPEC** (um único bloco `PARA COLAR NO CHAT`, modelo do prompt preenchido, nada depois).
+
+### 8.10 Sessão A9 — volume com clique de empurrar, LED simples, knobs alinhados [Eletrônica + Design + Programação e som]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo.
+
+1. **Eletrônica, pesquisa:** potenciômetro de eixo para cima com chave de empurrar e batentes (R18SL item 5), com desenho lido; tabela de candidatos; recomendação. Se não houver peça com desenho, parar e perguntar ao J com alternativas e números.
+2. **Design:** faixa mais alta do tampo e área de interface com números; linha dos dois knobs e do LED (item 4); knob estilo Keychron Q0 Max com topo ≤ z 31,0 e encaixe do chato ≥ 6 mm; LED simples; marcações de volume e registros; tampo sem o anel; pilares e flecha; cortes cotados; fit check; `case/vistas.py` (planta e isométrica, com e sem tampa) e montagem.
+3. **Eletrônica, placa:** esquema (chave de empurrar no SET; leitura da chave pelo firmware; sai o amostrador T), posicionamento na linha nova, furos H6/H7 abertos, DRC 0/0 e paridade contra o esquema, PINOS, BOM, consumo.
+4. **Verificação sem bancada (item 8):** SPICE do latch, testes do firmware no PC, tolerâncias; compilar.
+5. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
