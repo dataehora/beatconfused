@@ -1,3 +1,94 @@
+# eTutti Slim · FIT_CHECK (SPEC R16SL, sessão A7: par volume + registros de perfil baixo)
+
+Atende a **SPEC R16SL §8.8, itens 1 (pesquisa, em [ELETRONICA.md](ELETRONICA.md) A7) e 2 (Design)**. **Parei depois da pesquisa e dos cortes**, como a SPEC manda quando o lado de fora pode mudar: esquema, placa, PINOS, BOM e firmware **não foram tocados**. Nada comprado ou cotado. As seções A6 e anteriores abaixo são histórico.
+
+## A7.0 Resumo para o J
+
+1. **Volume: o corpo baixo existe, a chave de liga não.** O Alps **RK09L1140** (vertical, eixo para cima, desenho cotado lido) tem corpo de **7,45 mm** sobre a placa; sob o tampo da fileira 4 sobram **2,9 mm**. Cabe **sem mudar o lado de fora**. Mas **não achei potenciômetro de eixo para cima com chave rotativa de liga**: todo RK097 é horizontal (confirmado na página de série da Alps), o RK119 vertical só tem chave de empurrar e não tem desenho público, e os clones (série P09x da TT, P09xS da AB) são de ajuste lateral. Como a SPEC manda, **não decido o OFF sozinho** (opções com números em [ELETRONICA.md](ELETRONICA.md) A7.4).
+2. **Registros: nenhuma chave de 7 posições com batentes é mais baixa que a SRBV (7,5 mm).** O platô de **+2,6 mm no eixo** (A6) continua necessário **no lugar de hoje**, e isso é **EXTERNO**.
+3. **Saída sem platô, também EXTERNA (muda a posição do knob, não o formato do tampo):** levar os registros para o **pé da placa** (y ≈ 48…67), onde o tampo é mais alto. Em planta o par **cabe** (2 714 posições válidas numa busca de 0,5 mm com folga de 1,5 mm entre corpos; a melhor está em `estudo_a7_pe_planta.png`), e o corpo da SRBV fica com **12 mm** sob o tampo contra 7,8 necessários. Falta a Eletrônica confirmar com as peças de baixo, o LED do anel e o H3/H5.
+4. **Knob: não achei um comercial com medidas e modelo 3D que sirva** (item abaixo). A geometria dos eixos manda: o chato D só começa em **z 23,5** (SRBV e RK09L com L1 = 12,5), e o topo tem de ficar **abaixo de z 31,0**. Logo o knob útil tem **no máximo ~7,5 mm** de altura com furo D de ≤ 7 mm, ou é um knob com saia (furo redondo Ø6,3 embaixo, D em cima).
+5. **Flecha da placa com 10 N: é grande.** Registros 0,67 mm, volume 0,36 mm (modelo conservador). Um pilar a mais por knob baixa para **0,083 / 0,069 mm** (cumpre os 0,1 mm), em lugares que a Eletrônica precisa validar (A7.4).
+
+## A7.1 Volume: RK09L1140 sob o tampo
+
+Desenho lido: catálogo Alps RK09L (p. 283, "Single-shaft, single-unit **Vertical** RK09L1140", baixado do chipdip; saída de dimensão a 300 dpi), com **o eixo para cima confirmado no desenho** (a superfície de montagem está do lado dos pinos, a bucha e o eixo saem para o lado oposto), não só pelo nome:
+
+| Cota (acima da face de cima da placa) | mm |
+|---|---|
+| corpo (lata) | **7,45** |
+| topo da bucha M9 × 0,75 | **10,0** |
+| ponta do eixo, L1 = 12,5 / 15 / 20 | 22,5 / 25 / 30 |
+| chato D no ponta (ℓ1) | 7 (L1 12,5 e 15) / 12 (L1 20) |
+| pinos abaixo da placa | 3,5 |
+| vista de frente | 12,1 (com orelhas) × 11,35 (4,85 + 6,5 em torno do eixo) |
+
+No eixo do projeto (−46; 48,06), com z da placa em 8,0: topo do corpo z 15,45, bucha z 18,0 (**abaixo** do tampo, que está a z 19,5 por baixo e 21,0 por cima), ponta z 30,5 (L1 12,5) / 33,0 (15) / 38,0 (20). Sobra sob o tampo: **2,94 mm** (pinos para −y) e **3,15 mm** (pinos para +y). A bucha nem chega ao tampo: o furo só precisa passar o eixo (Ø6 + 2 × 0,7 = Ø7,4).
+
+**Atenção ao eixo:** o chato começa em **z 26** com L1 = 15 (ponta em 33: passa dos 31 do botão mais alto, teria de ser cortado 2,5 mm, sobrando 4,5 de chato) e em **z 23,5** com L1 = 12,5 (ponta 30,5), que existe no código de pedido (código "12") mas **não vi em estoque**. L1 = 20 (RK09L1140A2U, C470448, 7 131 em estoque) exigiria cortar o eixo 7,5 mm.
+
+## A7.2 Registros
+
+SRBV170701: as cotas da A6 valem (corpo 7,5, bucha até 14,5, ponta 22,5, chato 7). Tampo no lugar de hoje: faixa 11,5…14,0 por baixo no corpo, falta **1,3 / 2,6 / 3,8 mm** (fundo / eixo / frente); platô de topo z 16,8. No **pé da placa** o tampo está 12 mm acima da placa e sobram 4,2 mm. Não existe peça mais baixa com batentes (pesquisa em A7.2 da Eletrônica).
+
+## A7.3 Knob
+
+| Candidato | Medidas publicadas | Serve? |
+|---|---|---|
+| Cliff K87MBR (CL170844BR e irmãos) | Ø16,8 × 14,5, furo D de 12,8 de profundidade (Rapid) | **Não**: a profundidade do furo é maior que o chato (7 mm) |
+| RS PRO 777-7312 | Ø15 × 15, eixo redondo | **Não**: altura, e o eixo é redondo (não li se aceita D) |
+| Sifam 3/03/DR110-006/237/224 | Ø11,5 × 14,4, eixo D de 6 mm | **Não**: altura |
+| Sifam S150006-BLK | Ø15,5 × 14,3, collet | **Não**: altura, collet |
+
+Nenhum tem folha com desenho cotado e modelo 3D que eu tenha lido. **Preciso do J:** um knob de teclado de referência para medir (Nord, Roland, Yamaha) ou aceitar que se desenhe um knob próprio (impresso/usinado) de Ø15 × ~7,5 com furo D de 7 mm. **Topo do knob:** com base em z 23,5 e altura 7,5, topo z 31,0, igual ao botão mais alto.
+
+## A7.4 Placa com 10 N em cada eixo
+
+Modelo: grelha de vigas (a de `mechanics.py`), malha de 2 mm, 1,2 mm de FR-4 com E = 18 000 N/mm², sem rigidez de torção, contorno real, apoio pontual nos 5 pilares (H1…H5, com o H2 aprovado em (−44,0; 14,25)); as FFC **não** seguram a placa. É conservador (os parafusos também seguram a rotação).
+
+| Carga de 10 N | Flecha sem pilar novo | Com 1 pilar novo (melhor ponto, 9,5…16,5 mm do eixo) |
+|---|---|---|
+| registros (−45,25; 1,5) | **0,665 mm** | **0,083 mm** em (−33,25; −2,5) (na aba da FFC da fileira 1) |
+| volume (−46; 48,06) | **0,362 mm** | **0,069 mm** em (−46,0; 36,06) |
+| registros no pé (−62; 58) | 0,307 mm | — |
+| volume no pé (−46; 52,5) | 0,256 mm | — |
+
+Com o H2 antigo (−40,5; 8,5) o registro daria 0,29 e o volume 0,46 mm: o H2 novo (aprovado) **piora os registros** (0,29 → 0,67 mm, ele fica mais longe do eixo) e melhora o volume (0,46 → 0,36 mm): mais um motivo para um pilar perto dos registros. **Os pilares novos são propostas de matemática**: a Eletrônica diz se há lugar (peças de baixo, 3,4 mm de raio livre, a aba da FFC).
+
+## A7.5 O que mudaria por fora (aguardando o J)
+
+| Opção | Platô | Knob de registros | Placa/pilares |
+|---|---|---|---|
+| **P (pé da placa)** | nenhum | atrás à esquerda, junto do volume | repor LED/anel, H3/H5 |
+| **A (platô, como A6)** | +2,6 mm no eixo | no lugar de hoje | nada |
+
+Volume: igual nas duas.
+
+## A7.6 Verificação (regra da R13SL)
+
+`estudo_a7.py` rodado por `rodar_verificado.py`: **exit 0**; gravados em **2026-12-01 13:38** (`case/out/estudo_a7.json`, `case/renders/estudo_a7_cortes.png`, `estudo_a7_pe_planta.png`), conferi as duas imagens depois do último ajuste. **Não refiz `case/vistas.py`** (planta e isométrica): o modelo oficial **não mudou** e a SPEC só pede isso se o par for adotado; o J aprova primeiro. Não rodei `fit_check.py` (nada no modelo mudou).
+
+## A7.7 Imagens geradas
+
+| Arquivo | Legenda |
+|---|---|
+| `case/renders/estudo_a7_cortes.png` | três cortes: volume RK09L no eixo (sobra 2,94 mm), registros SRBV onde estão (platô +2,6), registros no pé da placa |
+| `case/renders/estudo_a7_pe_planta.png` | planta do pé da placa com SRBV e RK09L, pilares, P2 e escape do BGA |
+
+## A7.8 Arrumação do repositório (R14SL item 4)
+
+Confirmada: o `main` do PC do J está **limpo** (0 alterações). As alterações antigas da `slim-r1sl` estão fora do repositório em `C:\Users\julia\beatconfused-backups\arquivo-slim-r1sl-2026-11-30.zip` (50,7 MB, 30 nov 23:49): o `stash@{0}` (base `6d47cb1`, 393 arquivos, em patch de 122 MB, mantido também no repositório) e 5 arquivos de projeto do KiCad do Liebling (`minimic/pcb/**/*.kicad_prl|.kicad_pro`), que **não eram trabalho novo, só estado do KiCad**.
+
+## Perguntas ao J
+
+1. **Registros: platô (A) ou pé da placa (P)?** *Problema:* a SRBV tem corpo de 7,5 e o tampo na frente só dá 4,7. *Números:* A = +2,6 mm no eixo; P = sem platô e corpo com 4,2 mm de folga. As duas mudam o lado de fora.
+2. **Volume sem chave:** aceita o RK09L sem chave e o OFF por outro meio (opções em ELETRONICA A7.4)?
+3. **Knob:** pode emprestar/dizer um knob de referência, ou desenhamos um próprio Ø15 × 7,5?
+4. **Pilares:** a Eletrônica pode propor um pilar novo perto de cada knob (flecha 0,67 → 0,08 mm)?
+5. **L1 do eixo do volume:** pedir L1 = 12,5 (código especial, estoque não visto) ou cortar o L1 = 15?
+
+---
+
 # eTutti Slim · FIT_CHECK (SPEC R15SL, sessão A6: knobs comerciais)
 
 Atende a **SPEC R15SL, item 5 e §8.7 item 2 (Design)**. Nada é comprado, cotado ou roteado. **O lado de fora do case NÃO foi mudado no modelo oficial**: tudo o que muda o exterior está marcado EXTERNO e fica numa variante à parte (`case/out/tampo_A6.step`), aguardando o J. As seções antigas abaixo (A5 e anteriores) ficam como histórico.
