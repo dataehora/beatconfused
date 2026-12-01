@@ -1,4 +1,33 @@
-# eTutti Slim — SPEC R15SL
+# eTutti Slim — SPEC R16SL
+
+## Mudanças desde a R15SL (1 dez 2026)
+
+Revisão da sessão A6 (PRs #244 e #245). A A6 mostrou dois problemas da R15SL: **o RK097 tem eixo paralelo à placa** (não sai knob pelo tampo) e **a SRBV pede um platô de +2,6 mm** com um knob alto (Ø15 × 15, topo z 32,3, acima do botão mais alto). O J quer um **par volume + registros de perfil baixo**, como nos teclados comerciais, com os knobs saindo pelo tampo. Esta revisão manda **pesquisar e escolher as peças antes de mexer de novo na placa**.
+
+1. **Volume: potenciômetro de eixo PERPENDICULAR à placa (para cima), com chave de liga no começo do curso.**
+   - Atenção ao vocabulário: alguns catálogos chamam de "vertical" a peça deitada. Só vale peça com **desenho cotado** que mostre o eixo saindo para cima, a altura do corpo acima da placa e o comprimento do eixo.
+   - Procurar referências em teclados e equipamentos Casio, Yamaha, Roland, Korg, Nord, Boss (manuais de serviço e listas de peças dizem o PN do potenciômetro) e nos fabricantes Alps (RK09K/RK09D, RK09L, RK119, RK11K), Bourns (PTV09), Alpha, CTS (série 450), Soundwell e Sanni.
+   - Critérios, nesta ordem: eixo para cima; chave de liga no fim anti‑horário; corpo baixo (meta ≤ 7 mm sobre a placa, para caber sob o tampo na plataforma da fileira 4 sem mudar o lado de fora); eixo D ou estriado de 6 mm; folha e modelo 3D disponíveis; estoque.
+   - Se não existir peça com chave nesse formato, apresentar ao J as alternativas com números (por exemplo: pot de eixo para cima sem chave + OFF por outro meio, como a chave Hall DRV5032 de antes com um ímã preso ao knob, ou uma chave separada). Não decidir sozinho.
+2. **Registros: chave de 7 posições absoluta, de perfil baixo, que forme par com o volume.**
+   - Mesmos critérios: eixo para cima, clique em cada posição, batentes nas pontas, corpo baixo (a meta é caber na plataforma da fileira 1 com o menor platô possível; hoje há ~4,3 mm sob o tampo), mesmo eixo e mesmo knob do volume.
+   - A SRBV170701/170501 fica como referência (corpo 7,5, platô +2,6). Avaliar outras chaves rotativas baixas e também potenciômetros com detentes lidos em 7 faixas, desde que tenham clique por posição e batentes.
+   - Estoque: a SRBV170701 tem só 2 peças; a SRBV170501 (eixo 20, 315 peças) com o eixo cortado em 5 mm fica com os mesmos 7 mm de chato. Se a SRBV ficar, usar a 170501 cortada.
+3. **Knob: comercial, baixo, igual nos dois.**
+   - Referência: qualquer knob de Nord, Yamaha, Roland, Boss ou Korg com **medidas publicadas** (ou de fabricante de knobs com folha), no estilo preto com linha indicadora.
+   - Altura total de ~10–12 mm, para o topo ficar **abaixo do botão mais alto (z 31,0)**; o furo do knob casa com o eixo escolhido.
+   - Modelo 3D realista; se não houver, avisar o J.
+4. **Pilar H2 em (−44,0; 14,25): aprovado.** Como o tampo não tem porca, a força de apertar e girar o knob vai para a placa. Conferir a placa com **10 N no eixo de cada knob**; se a flecha passar de 0,1 mm, acrescentar um pilar perto do knob.
+5. **Chave do volume sem desperdício de energia.** A solução da A6 (R260 = 1 kΩ, ~4 mA permanentes com a chave fechada, abaixo dos 10 mA mínimos da folha) **não é aceita**. A Eletrônica faz uma análise detalhada e recomenda uma solução que atenda a folha da peça escolhida e gaste perto de zero com o instrumento ligado ou desligado. Avaliar, com números:
+   - chave com contatos para sinal fraco (ouro, mínimo em µA);
+   - corrente de limpeza só no fechamento (capacitor que descarrega pelo contato ao fechar, depois só µA);
+   - corrente de limpeza em pulsos comandados pelo firmware;
+   - OFF sem contato (Hall), se o item 1 levar a isso.
+   - O latch, SET/KILL e a lógica com USB ficam como estão.
+6. **Arrumação do repositório (R14SL item 4):** não foi relatada na A6. A sessão A7 confirma no relatório: nome do zip, quantas alterações e o que eram, pasta no `main` limpo.
+7. **Sequência:** só a sessão A7 (§8.8). O B2 continua parado até o J aprovar a A7.
+
+---
 
 ## Mudanças desde a R14SL (30 nov 2026)
 
@@ -641,3 +670,13 @@ Começa depois que a sessão B terminar os itens 3 e 4 da R14SL e parar antes do
 3. **Programação e som:** leitura dos dois knobs pelo ADC, testada no Teensy 4.0 do J com um potenciômetro e uma escada de bancada, se houver; senão, só compilação.
 4. `FIT_CHECK.md` com as perguntas com contexto (problema, números, opções) e a lista de **todas** as imagens geradas, com caminho e uma linha de legenda.
 5. Regra de verificação da R13SL em tudo. Commit → PR → merge. Parar.
+
+### 8.8 Sessão A7 — par volume + registros de perfil baixo [Eletrônica + Design + Programação e som]
+
+Uma sessão, sem nada em paralelo. Primeiro a pesquisa; a placa só muda depois que as peças estiverem escolhidas com folha.
+
+1. **Eletrônica, pesquisa (R16SL itens 1, 2 e 5):** tabela de candidatos com fabricante, PN, desenho lido (eixo para cima?, altura do corpo, bucha, eixo, pinos), chave (tipo, correntes mínima e máxima), detentes e batentes, LCSC/estoque, modelo 3D, e em quais teclados aparece. Recomendar um par volume + registros. Análise da chave sem desperdício (item 5) com números e recomendação.
+2. **Design:** cortes cotados do par recomendado nas plataformas das fileiras 1 e 4, com o knob comercial escolhido (item 3): quanto sobra ou falta sob o tampo, topo do knob contra o botão mais alto, platô necessário (zero é a meta). Flecha da placa com 10 N em cada eixo (item 4). Refazer `case/vistas.py` (planta e isométrica, com e sem tampa).
+3. **Se o par recomendado couber sem mudar o lado de fora:** a Eletrônica atualiza esquema, posicionamento (DRC 0/0, paridade contra o esquema), PINOS, BOM e consumo; a Programação ajusta e compila. **Se precisar mudar o lado de fora:** parar depois dos itens 1 e 2 e perguntar ao J.
+4. Relatar a arrumação do repositório (R16SL item 6).
+5. `FIT_CHECK.md` e `ELETRONICA.md` com as perguntas com contexto e a lista de **todas** as imagens geradas. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
