@@ -1,4 +1,41 @@
-# eTutti Slim · Firmware (SPEC R15SL, sessão A6: knobs comerciais; as seções abaixo são histórico)
+# eTutti Slim · Firmware (SPEC R17SL, sessão A8: OFF no firmware, volume sem chave; as seções abaixo são histórico)
+
+## A8 · Firmware para o hardware A8 (R17SL item 3 e §8.9 item 3, 1 dez 2026)
+
+Contrato: `pcb/PINOS.md` (regenerado pela Eletrônica na A8; seção "OFF do volume (A8)") e `ELETRONICA.md` A8.2/A8.4. Só `slim.ino`, `check_pins.py` e `check_placa.py` mudaram.
+
+**O que mudou em `etutti/firmware/slim/slim.ino`**
+1. **Pino 25 (`KNOB_N`) removido** do sketch, do `check_pins.py` e do `check_placa.py` (o `check_pins.py` agora falha se `KNOB_N` reaparecer). O pino 25 fica livre.
+2. **Volume pelo ADC** (pino 17): RK09L, média de 4 leituras, filtro de 1 polo, **histerese de 10 contagens**, mapa **linear** `VOL_ADC_LO` = 15 → `VOL_ADC_HI` = **3500** contagens (topo do pot em ~3,05 V = ~86 % de 4095 = ~3520; fundo de escala fixo, `-DVOL_ADC_HI=` muda sem editar). `codec.volume(v × 0,8)` e CC 7 como antes. Sentido: horário = mais alto (pino 1 anti-horário = GND); se a peça vier ao contrário, `-DVOL_INVERT=1`.
+3. **OFF no firmware (opção T):** `knobOff` = volume < **3 %** do curso; sai só acima de **6 %**.
+   - Entrar em OFF (`powerDown`): fade do codec em 10 passos de 15 ms, `allSoundOff`, grava os fundos de tecla se houver pendência, **pulso KILL de 50 ms**. Sem USB a placa morre; com USB ela segue viva pelo cabo, em OFF suave (silêncio, sem varredura de teclas, MIDI e carga vivos, LED verde quando cheia).
+   - Sem USB e ainda vivo em OFF: repete o KILL a cada 2 s.
+   - Sair de OFF com o instrumento vivo (cabo): pulso **SET** de 10 ms, recalibra o repouso das teclas, tique.
+   - **Partida por USB com o knob fora de OFF:** pulso SET no `setup()`, depois de assentar o filtro do volume (12 leituras). Partida com o knob em OFF e sem cabo (por exemplo depois de um reset do watchdog): KILL de novo.
+   - **Desligamento automático** (15 min sem uso sem USB, ou bateria < 3,3 V por 5 s): o mesmo `powerDown`; marca `autoOff`, e o instrumento só volta se o knob passar abaixo de 3 % (o hardware tem a mesma regra por MEM).
+4. **Watchdog obrigatório:** WDOG1, **2 s** (`WT = 3`), alimentado no início de cada volta do `loop()` e em cada passo do fade. Um travamento reinicia, o boot lê o volume e, com o knob em OFF e sem USB, pulsa KILL. Também ativo no build de bancada.
+5. **Registros:** o código da A6 já era a escada de 7 faixas com histerese (0,10 V), debounce de 2 leituras, guarda a última posição na EEPROM e manda CC 26; **sem mudança** (a SRBV170501 tem a mesma escada). Não é lido em OFF. SET/KILL iguais.
+6. **Tique de confirmação e LED laranja ao ligar:** senoide de 1 kHz, ~45 ms (novo `tickOsc` → `tickEnv` → entrada 2 do `master`), tocada no fim do `setup()` e ao sair de OFF, no nível do volume; o LED laranja de 0,6 s ao ligar já existia.
+
+**Verificação (1 dez 2026)**
+- **Compila, sem avisos:** `arduino-cli compile --fqbn teensy:avr:teensy41:usb=midi,speed=396 etutti/firmware/slim` (produção; **o FQBN é teensy41, não teensyMM**: o MicroMod é da Student V01): flash código 79 232 B + dados 1 208 648 B, **RAM1 variáveis 61 984 B** (código 75 800), RAM2 22 400 B. Bancada `teensy40` (também `usb=midi,speed=396`): código 73 088 B + dados 1 207 528 B, **RAM1 60 128 B**, RAM2 22 400 B. Com as amostras licenciadas locais (fora do Git, intactas).
+- `check_pins.py`: 16 conferidos, 0 errados (17:22). `check_teclas.py`: 32/32 (17:22). `check_placa.py` (via `rodar_verificado.py`, saída inteira lida, código de saída 0, 17:22; leu `pcb/principal/posicao_principal.json` gravado 16:52): **22 pinos conferidos, 0 errados**, sketch x placa 0 erros (17 → J12, 22 → H13, SET → D9, KILL → D7, VBAT_S → K10); par USB 46,7 / 45,4 mm (Manhattan).
+
+**Só compilação.** Nenhuma Teensy conectada (`arduino-cli board list`: só COM1 desconhecida), então **não gravei e nada rodou em hardware**. Não testados: as faixas do volume e do OFF (3 %/6 %) com o pot real, o sentido do giro, a leitura máxima real (~3520?), o fade e o KILL com o latch, o SET na partida por USB, o watchdog (reinício em 2 s e o religamento depois dele), o tique e a escada dos registros. O build de bancada não exercita nada disso (sem knob).
+
+**Riscos que conheço**
+- O fundo de escala 3500 é conta; se a leitura máxima real for outra, o volume satura antes do fim do curso (ou nunca chega a 1). Medir e ajustar `VOL_ADC_HI`.
+- O OFF a 3 % depende de a ponta do pot chegar perto de 0 pelo ADC; se o contato ficar acima de ~120 contagens (3 % de 3500 ≈ 105) o OFF nunca dispara. A medida na peça decide `VOL_ADC_LO`.
+- O `KILL` com o knob em OFF e o instrumento ligado só tem efeito sem USB; o watchdog usa o `WDOG1` do RT1062 (o `WDOG_B` não é afirmado; o reset é interno).
+- Fade e gravação de EEPROM bloqueiam o `loop()` por ~150 ms mais a gravação (o watchdog é alimentado no fade, não dentro da gravação, que leva bem menos que 2 s).
+
+### Perguntas para o design/gestão
+1. Para o Design: a lingueta/degrau do knob a ~12° do batente (ELETRONICA A8.2) existe? É o que dá o "clique" de OFF; o tique do firmware só confirma depois.
+2. O J aceita que o OFF com o instrumento ligado dependa do firmware (watchdog de 2 s como rede de segurança)? O hardware só decide a partida.
+3. A Eletrônica mede o fundo de escala real do pino 17 (e o mínimo perto de OFF) no protótipo para eu fixar `VOL_ADC_LO/HI`?
+4. Há uma bancada (Teensy 4.0 + pot de 10 k + a escada) para testar o ADC e o fade antes da B2? Sem ela, tudo acima segue só como compilação.
+
+---
 
 ## A6 · Knobs pelo ADC (R15SL §8.7 item 3, 1 dez 2026)
 

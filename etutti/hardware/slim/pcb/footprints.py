@@ -176,6 +176,28 @@ def rk097():
     return name
 
 
+def rk09l():
+    """Alps RK09L1140A2U (LCSC C470448): 9 mm single-unit VERTICAL pot, shaft up, 10 kohm, curve 1B (linear), no switch, no detent, L1 = 20 (R17SL / A8).
+    Sources: Alps catalogue p.306-307 (RK09L; dimension drawing no. 2 'RK09L1140', mounting-hole drawing '3-d1 holes', seen from the insertion side) and EasyEDA C470448
+    (same numbers: pins 2.5 mm pitch, lugs at +-4.75). Origin = shaft axis; the drawing is seen from ABOVE (the shaft towards the viewer): body 12.1 wide (10.7 without the lugs),
+    4.85 mm behind the axis and 6.5 mm in front of it; the 3 terminals sit 7.5 mm in front of the axis (pin 1 left, 3 right, viewed from above, as Alps' 'seen from the insertion
+    side'); the 2 mounting lugs go through 1.8 x 1.1 slots on the axis line, 11.3 mm over the outer edges = +-4.75 mm centre to centre (EasyEDA: plated 1.8 x 1.2).
+    Pad 1.7 / drill 1.0 (drawing: 3-D1 +0.1 holes); the lugs are plated slots tied to GND (metal frame: the wiper is shielded from the hand) - to confirm with the part.
+    KiCad footprint frame: y DOWN, so the pins are at y = +7.5 and the body goes from y -4.85 to +6.5. Mounting face -> body top 7.45, bushing top 10.0, shaft L1 = 20 (tip 30.0); flat 12 at the tip."""
+    name = "Pot_Alps_RK09L_Vertical"
+    L = head(name, "Alps RK09L1140A2U 9 mm vertical pot (shaft up), 3 pins + 2 lugs, shaft axis at the origin; A8, from the Alps catalogue p.306-307",
+             "pot RK09L vertical", attr="through_hole", ref_y=-8.5, val_y=10.5)
+    L += [rect(-6.05, -4.85, 6.05, 6.5, "F.Fab", 0.1), '\t(fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
+          rect(-6.35, -5.15, 6.35, 8.7, "F.CrtYd", 0.05),
+          line(-6.05, -4.85, 6.05, -4.85, "F.SilkS", 0.12), line(-6.05, 6.5, -4.0, 6.5, "F.SilkS", 0.12), line(4.0, 6.5, 6.05, 6.5, "F.SilkS", 0.12)]
+    for num, x in (("1", -2.5), ("2", 0.0), ("3", 2.5)):
+        L.append('\t(pad "%s" thru_hole circle (at %s 7.5) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))' % (num, f(x)))
+    for x in (-4.75, 4.75):
+        L.append('\t(pad "MP" thru_hole oval (at %s 0) (size 2.8 2.0) (drill oval 1.8 1.2) (layers "*.Cu" "*.Mask"))' % f(x))
+    write(name, L)
+    return name
+
+
 def _courtyard(x0, y0, x1, y1):
     return rect(x0, y0, x1, y1, "F.CrtYd", 0.05)
 
@@ -245,7 +267,7 @@ def check_bga():
 
 
 def write_all():
-    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk097()]
+    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l()]
     n = check_bga()
     return names, n
 

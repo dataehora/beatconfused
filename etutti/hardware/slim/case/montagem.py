@@ -109,7 +109,7 @@ def build_groups():
     # step 2: battery + main board (everything from the main-board scene that belongs to it)
     allm = CP.build()
     ruler_refs = set(CR.POS["pecas"].keys())
-    drop = ruler_refs | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume"} | {"regua%d" % r for r in range(4)} | {"grade%d" % r for r in range(4)}
+    drop = ruler_refs | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume", "anel_led"} | {"regua%d" % r for r in range(4)} | {"grade%d" % r for r in range(4)}
     G[2] = [m for m in allm if m[3] not in drop]
     # steps 3..6: one ruler with its grade, hardware (screws + spacers), parts and FFC cable
     cables = {}
@@ -153,6 +153,8 @@ def build_groups():
             m.translate((k["x"] - CR.SW_AXIS[0], k["y"] - CR.SW_AXIS[1], ri["z_top"] - CR.SW_SEAT), inplace=True)
             sws.append((m, COL["ks"], 1.0, "ks_%s_%d" % (k["note"], r)))
     G[7] = sws
+    # step 8 (A8): the lid goes on (the keys come through its holes, the bushings through D10.4), then the LED ring and, LAST, the two knobs pressed on from above
+    G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + CP.led_ring() + CP.knobs()
     return G, cables
 
 
@@ -187,6 +189,9 @@ def details(n):
         return (r["x_left"] + L.M2_ENDS[0], r["y"], 3.0), (r["x_left"] + L.M2_ENDS[1], r["y"], 3.0), 14
     if n == 2:
         return (-33.0, 24.0, 7.0), (-78.0, 14.0, 5.0), 34
+    if n == 8:
+        p = (-64.0, 54.0, 24.0)
+        return p, p, 22
     r = ENV["fileiras"][n - 3] if n <= 6 else ENV["fileiras"][0]
     zt = r["z_top"] + 1.5
     return (r["x_left"] + 12.0, r["y"], zt), (r["x_left"] + L.M2_ENDS[1] - 4.0, r["y"], zt), 17
@@ -221,20 +226,22 @@ def main():
         for k in ri["keys"]:
             notes.append(((k["x"], k["y"], ri["z_top"] + 6.5), k["note"]))
     iso = [(-175, -150, 165), (30, 28, 8), (0, 0, 1)]
-    for n in range(1, 8):
+    for n in range(1, 9):
         ms = scene_upto(G, n)
         lab = notes if n == 7 else None
         shot(ms, "montagem_p%d_iso" % n, iso, labels=lab)
         a, b, sc = details(n)
         for tag, p in (("esq", a), ("dir", b)):
+            if n == 8 and tag == "dir":
+                continue
             cam = [(p[0] - 38, p[1] - 52, p[2] + 40), p, (0, 0, 1)]
             shot(ms, "montagem_p%d_%s" % (n, tag), cam, size=(1400, 900), scale=sc, labels=([q for q in notes if abs(q[0][0] - p[0]) < 30 and abs(q[0][1] - p[1]) < 14] if n == 7 else None))
-    allm = scene_upto(G, 7)
+    allm = scene_upto(G, 8)
     ok = export_glb(allm, os.path.join(MONT, "conjunto.glb"))
     shutil.copy(os.path.join(OUT, "base.step"), os.path.join(MONT, "base.step"))
-    json.dump({"passos": 7, "glb": ok, "cabos": cables}, open(os.path.join(MONT, "montagem.json"), "w", encoding="utf-8"), indent=1)
+    json.dump({"passos": 8, "glb": ok, "cabos": cables}, open(os.path.join(MONT, "montagem.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(cables))
-    V.exige([os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 8) for t in ("iso", "esq", "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
+    V.exige([os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 9) for t in ("iso", "esq", "dir") if not (n == 8 and t == "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
     if not ok:
         V.falha("o GLB nao foi exportado")
 

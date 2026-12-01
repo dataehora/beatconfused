@@ -12,30 +12,29 @@ Contrato entre a eletronica e a programacao. Numeracao da Teensy 4.1 (`teensy:av
 | 3 | SCAN_CLK_P | GPIO_EMC_05 | G5 | out | CLOCK (SRCLK) das reguas |
 | 4 | SCAN_LATCH_P | GPIO_EMC_06 | H5 | out | LATCH (RCLK) das reguas |
 | 5 | LED_G | GPIO_EMC_08 | H3 | out PWM | LED verde |
-| 6 | SET | GPIO_B0_10 | D9 | out | arma o latch de energia (Q206): partida por USB com o knob ligado |
+| 6 | SET | GPIO_B0_10 | D9 | out | arma o latch de energia (Q206): partida por USB com o knob fora de OFF |
 | 7 | I2S_TX | GPIO_B1_01 | B11 | I2S | SAI1 TX_DATA0 -> SGTL5000 DIN |
-| 10 | KILL | GPIO_B0_00 | D7 | out | desarma o latch de energia (Q207): desligamento automatico |
+| 10 | KILL | GPIO_B0_00 | D7 | out | desarma o latch de energia (Q207): desligamento automatico e knob de volume em OFF |
 | 13 | LED_R | GPIO_B0_03 | D8 | out PWM | LED vermelho |
 | 14 | OUT_R1 | GPIO_AD_B1_02 | L11 | ADC | saida analogica da fileira 1 (a mais baixa) |
 | 15 | OUT_R2 | GPIO_AD_B1_03 | M12 | ADC | fileira 2 |
 | 16 | VBAT_S | GPIO_AD_B1_07 | K10 | ADC | VBAT/2 (1M/1M) |
-| 17 | VOL_ADC | GPIO_AD_B1_06 | J12 | ADC | cursor do potenciometro de volume RK097 (10 k entre 3V3 e GND; 1 k + 100 nF); o sentido do giro se acerta no firmware |
+| 17 | VOL_ADC | GPIO_AD_B1_06 | J12 | ADC | cursor do potenciometro de volume RK09L1140A2U (10 k linear, sem chave; topo em +3V3 menos 0,25 V pelo D212; 10 k + 100 nF); OFF = comeco do curso (abaixo de ~3 %), ver 'OFF do volume' |
 | 18 | I2C_SDA | GPIO_AD_B1_01 | K11 | I2C | Wire SDA (SGTL5000 0x0A) |
 | 19 | I2C_SCL | GPIO_AD_B1_00 | J11 | I2C | Wire SCL |
 | 20 | I2S_LRCLK | GPIO_AD_B1_10 | L13 | I2S | LRCLK |
 | 21 | I2S_BCLK | GPIO_AD_B1_11 | J13 | I2S | BCLK |
 | 22 | REG_ADC | GPIO_AD_B1_08 | H13 | ADC | chave de 7 posicoes SRBV por escada de resistores (pull-up 4,7 k no 3V3; 100 nF); sem contato = 3,3 V; tabela abaixo |
 | 23 | AUD_MCLK_P | GPIO_AD_B1_09 | M13 | I2S | MCLK 11,3 MHz (100 ohm em serie) |
-| 25 | KNOB_N | GPIO_AD_B0_13 | L14 | in | 0 = chave do volume (RV401) fechada = knob fora de OFF (inversor Q209, pull-up 100k no 3V3); so existe com o 3,3 V ligado |
 | 26 | OUT_R3 | GPIO_AD_B1_14 | G12 | ADC | fileira 3 |
 | 27 | OUT_R4 | GPIO_AD_B1_15 | J14 | ADC | fileira 4 (a mais alta) |
 
 Pinos de ADC das 4 linhas OUT: 14, 15, 26, 27 (cada um pertence aos dois conversores, ADC1 e ADC2: leitura em paralelo de duas fileiras de cada vez).
-Livres: 8, 9, 11, 12, 24 (A10) e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.
+Livres: 8, 9, 11, 12, 24 (A10), **25 (o KNOB_N da R15SL saiu na A8: nao ha mais contato de chave no volume)** e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.
 
 ## Registros: escada de resistores no pino 22 (R15SL)
 
-Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170701 nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.
+Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170501 (R17SL; a 170701 tem a mesma pegada) nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.
 
 | Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |
 |---:|---:|---:|---:|---|---:|
@@ -48,6 +47,19 @@ Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170701 nos degraus (GND - 330 -
 | 7 | 8 | 20730 | 2.690 V | 2.49 - 3.00 V | 0.20 V |
 
 Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.
+
+## OFF do volume (R17SL / A8, opcao T): amostrador de nano-ampere
+
+O RK09L1140A2U nao tem chave. Em OFF (sem USB, RT1062 desligado) um TPL5111 (U501, 35 nA) pulsa o pot por ~1,3 ms a cada 300 ms (+-100 ms) e um comparador (U502, MCP6542) le o cursor: cursor abaixo do limiar (~5,6 % do curso, 3,5 a 8,5 % no pior caso) = knob em OFF; ao sair de OFF o amostrador arma o latch (Q205 + Q210) e a bateria liga. Nao ha pino do RT1062 nesse caminho.
+
+**O que a programacao precisa fazer (nao ha o pino 25 / KNOB_N):**
+
+- Ler o volume em `VOL_ADC` (pino 17). Com o 3,3 V ligado o topo do pot fica em 3,3 V menos a queda do D212 (~0,25 V): a leitura maxima e ~2,85 V (~86 % de 4095); normalizar pelo maximo medido (ou fixar ~3500 como fundo de escala) e o sentido do giro pelo pino 1 (anti-horario) = GND = 0.
+- **OFF no firmware:** com o instrumento ligado, volume < ~3 % do curso (histerese: sair de OFF so acima de ~6 %) = desligar: fade, gravar o que for preciso e `KILL` (pino 10, pulso de 50 ms) -> o latch cai e a bateria e desconectada (sem USB). O hardware nao corta mais sozinho com o knob em OFF: um firmware travado so desliga por watchdog ou pelo botao PROG/USB.
+- Partida por USB com o knob fora de OFF: pulsar `SET` (pino 6) como antes, depois de ler o volume. Com o knob em OFF e USB presente o instrumento fica ligado pela USB e o latch nao arma.
+- Religar so por hardware: o knob tem de PASSAR por OFF e sair (memoria MEM). Depois de um desligamento automatico (15 min / bateria vazia) com o knob fora de OFF o instrumento NAO volta sozinho.
+- Ao ligar pelo knob o instrumento demora de 0 a ~0,4 s (intervalo do timer) mais o boot do RT1062: sugestao de um 'tique' curto de confirmacao no fone/alto-falante e o LED (laranja) ao ligar.
+- Fim de curso de OFF: o RK09L tem so o batente mecanico do pot (300 graus). O 'clique' de OFF e feito pelo knob/tampo (Design) e pelo firmware (tique + LED), nao pela peca.
 
 ## Bolas que mandam no posicionamento do BGA (12 x 12, 14 x 14, passo 0,8; colunas 1-14, linhas A-P sem I e O)
 

@@ -254,6 +254,7 @@ FP = {
 PASSIVES = {
     ("C", "100nF", "0402"): ("C1525", "basica", 0.001, "final"),
     ("C", "10nF", "0402"): ("C15195", "basica", 0.001, "final"),
+    ("C", "4.7nF", "0402"): ("C1538", "basica", 0.001, "final"),
     ("C", "220nF", "0402"): ("C16772", "basica", 0.002, "conferir"),
     ("C", "150nF", "0402"): ("", "estendida", 0.003, "conferir"),
     ("C", "1uF", "0402"): ("C52923", "basica", 0.002, "final"),
@@ -358,11 +359,34 @@ def bav70(ref, a1, a2, k, code, note=""):
          datasheet="https://www.lcsc.com/product-detail/C68978.html")
 
 
-def pot_switch_symbol():
-    """Alps RK097 single-unit pot with rotary (push-off) switch, THT: 1 / 3 track ends, 2 wiper, S1 / S2 the switch (open at full CCW)."""
-    return box_symbol("RK097_SW", "RV", [([("1", "END1", "passive"), ("2", "WIPER", "passive"), ("3", "END3", "passive")],
-                                          [("S1", "SW_A", "passive"), ("S2", "SW_B", "passive")])],
-                      "Alps RK097 9 mm pot with rotary switch (RK09711110EL): 1-3 track, 2 wiper, S1-S2 switch (open at full counter-clockwise)")
+def diode(ref, kind, anode, cathode, code, note=""):
+    """Single SOD-123 diode (KiCad Device:D / D_Schottky: pin 1 = K, 2 = A; Diode_SMD:D_SOD-123 pad 1 = K, 2 = A). kind 'S' = B5819W SL (Basic, Schottky), 'D' = 1N4148W (Basic, silicon)."""
+    if kind == "S":
+        part(ref, sym("D_Schottky", "Device"), "B5819W SL", {"1": cathode, "2": anode}, code, fp="Diode_SMD:D_SOD-123", lcsc="C8598", cls="basica", price=0.01, status="final", note=note,
+             datasheet="https://www.lcsc.com/product-detail/C8598.html")
+    else:
+        part(ref, sym("D", "Device"), "1N4148W", {"1": cathode, "2": anode}, code, fp="Diode_SMD:D_SOD-123", lcsc="C81598", cls="basica", price=0.005, status="final", note=note,
+             datasheet="https://www.lcsc.com/product-detail/C81598.html")
+
+
+def pot_symbol():
+    """Alps RK09L1140A2U: 9 mm vertical 10 k pot, no switch: 1 / 3 track ends, 2 wiper, MP = the 2 metal lugs (R17SL)."""
+    return box_symbol("RK09L_POT", "RV", [([("1", "END1", "passive"), ("2", "WIPER", "passive"), ("3", "END3", "passive")], [("MP", "MP", "passive")])],
+                      "Alps RK09L1140A2U 9 mm vertical pot, 10 k linear (1B), no switch: 1-3 track, 2 wiper, MP lugs")
+
+
+def tpl5111_symbol():
+    """TI TPL5111 nano-power timer, SOT-23-6 (TSOT-23-6 DDC): 1 VDD, 2 GND, 3 DELAY/M_DRV, 4 DONE, 5 DRVn, 6 EN/ONE_SHOT (datasheet SNAS659B, figure 'Pin Configuration')."""
+    return box_symbol("TPL5111", "U", [([("1", "VDD", "passive"), ("6", "EN/ONE_SHOT", "passive"), ("3", "DELAY/M_DRV", "passive")],
+                                       [("5", "DRVn", "passive"), ("4", "DONE", "passive"), ("2", "GND", "passive")])],
+                      "TI TPL5111 nano-power system timer (35 nA): DRVn pulse every tIP, shortened by DONE")
+
+
+def mcp6542_symbol():
+    """Microchip MCP6542 dual push-pull nano-power comparator with hysteresis, SOIC-8 (DS21696): 1 OUTA, 2 VINA-, 3 VINA+, 4 VSS, 5 VINB+, 6 VINB-, 7 OUTB, 8 VDD."""
+    return box_symbol("MCP6542", "U", [([("2", "INA-", "passive"), ("3", "INA+", "passive"), ("6", "INB-", "passive"), ("5", "INB+", "passive"), ("8", "VDD", "passive")],
+                                       [("1", "OUTA", "passive"), ("7", "OUTB", "passive"), ("4", "VSS", "passive")])],
+                      "Microchip MCP6542 dual comparator, push-pull, 0.6 uA per comparator, 3.3 mV hysteresis, 1.6-5.5 V")
 
 
 def rotary7_symbol():
@@ -396,7 +420,6 @@ P1_NETS = {
     "GPIO_AD_B1_10": "I2S_LRCLK",       # 20
     "GPIO_AD_B1_11": "I2S_BCLK",        # 21
     "GPIO_AD_B1_09": "AUD_MCLK_P",      # 23
-    "GPIO_AD_B0_13": "KNOB_N",          # 25 (0 = volume knob out of OFF, i.e. the pot's switch closed)
     "GPIO_AD_B1_06": "VOL_ADC",         # 17 / A3 (volume pot wiper, RC filter)
     "GPIO_AD_B1_08": "REG_ADC",         # 22 / A8 (register switch: resistor ladder)
     "GPIO_AD_B1_14": "OUT_R3",          # 26 / A12
@@ -520,29 +543,25 @@ R("R205", "10k", "VBUS_F", "CHG_EN1", "E3", note="EN1 = 1 quando ha USB (USB500)
 R("R208", "1M", "VBAT", "VBAT_S", "E3", note="medida da bateria: V(pino 16) = VBAT/2")
 R("R209", "1M", "VBAT_S", "GND", "E3")
 C("C204", "100nF", "VBAT_S", "GND", "E3")
-# --- energy logic (R2SL; R15SL: the mechanical switch of the volume pot RV401 replaces the Hall switch U403 at node HALL_X). SYSOFF low = battery connected to OUT.
-# Switch chain: VBAT -> RV401 S1..S2 -> SW_N (R260 1k to GND = wetting current) -> R261 10k -> HALL_X (C252 1uF to GND = debounce / chatter filter).
-R("R260", "1k", "SW_N", "GND", "E4", note="corrente de molhamento do contato da chave do RV401: 3,3 a 4,2 mA com a chave fechada (a folha da Alps da 10 mA min. a 16 V; abaixo disso so por ensaio); zero com a chave aberta")
-R("R261", "10k", "SW_N", "HALL_X", "E4", note="filtro RC do contato com C252: tau = 10 ms; repique e trepidacao menores que ~5 ms nao derrubam o 3,3 V; HALL_X sobe em ~3 ms e cai em ~17 ms")
-C("C252", "1uF", "HALL_X", "GND", "E4", note="com R261: debounce do contato; HALL_X = 0 em OFF (chave aberta, nada conduz), VBAT com a chave fechada")
-nmos("Q201", "ARM", "ONX", "SYSOFF", "E4", note="liga o OUT quando o latch ARM esta alto E a chave do volume fechada (em serie com Q202)")
-nmos("Q202", "HALL_X", "GND", "ONX", "E4", note="chave do volume aberta = OFF (HALL_X baixo): aberto, bateria desconectada em hardware, mesmo com o latch armado")
+# --- energy logic (R2SL; R17SL / A8: the OFF of the volume knob is read by a NANO-POWER SAMPLER (sheet I, code I5): a timer pulses the pot and a comparator reads its wiper; the sampler
+# sets the latch ARM through Q205 + Q210 (SET) ; there is no switch contact and no HALL_X any more). SYSOFF low = battery connected to OUT.
+nmos("Q201", "ARM", "GND", "SYSOFF", "E4", note="liga o OUT (SYSOFF baixo) quando o latch ARM esta alto; A8: sai o Q202 em serie (a chave/Hall do volume nao existe mais: o OFF do knob agora so arma ou deixa de armar o latch)")
 nmos("Q203", "ARMB", "GND", "ARM", "E4", note="latch ARM/ARMB (par cruzado Q203/Q204)")
 R("R251", "1M", "VBAT", "ARM", "E4", note="pull-up do latch (uma das duas conduz sempre: ~3,7 uA)")
 nmos("Q204", "ARM", "GND", "ARMB", "E4")
 R("R252", "1M", "VBAT", "ARMB", "E4")
-nmos("Q205", "SETG", "GND", "ARMB", "E4", note="SET pela borda: a chave do volume fechando arma o latch")
-C("C251", "100nF", "HALL_X", "SETG", "E4", note="a subida de HALL_X vira um pulso de ~0,1 s (R253 1 M)")
-R("R253", "1M", "SETG", "GND", "E4")
+nmos("Q205", "OFF_B", "SETX", "ARMB", "I5", note="SET pelo amostrador do knob: OFF_B (comparador B: cursor acima do limiar = knob fora de OFF) puxa ARMB para GND atraves do Q210 (so se a memoria MEM diz que o knob estava em OFF na amostra anterior)")
+nmos("Q210", "MEM", "GND", "SETX", "I5", note="A8, porta de borda: so deixa o SET do amostrador passar se MEM esta carregada (a amostra anterior viu o knob em OFF). Sem isto o desligamento automatico com o knob fora de OFF religava o instrumento a cada ~0,3 s")
+R("R253", "1M", "OFF_B", "GND", "I5", note="mantem OFF_B (e a porta do Q205) em 0 entre os pulsos, com o comparador desligado (saida flutuante)")
+C("C260", "10nF", "OFF_B", "GND", "I5", note="estica o pulso de SET: a porta do Q205 (Ciss ~0,6 nF) + R253 1 M descarregam em 0,6 ms; com 10 nF sao ~10 ms, folga larga para o latch (R251 1 M x gates ~1,3 nF = 0,4 ms ate virar). Carga so com o knob fora de OFF: 10 nF x 3,6 V / 0,3 s = 0,12 uA")
 nmos("Q206", "SET", "GND", "ARMB", "E4", note="SET pelo firmware (pino 6): arma o latch depois de uma partida por USB com o knob ligado")
 R("R254", "100k", "SET", "GND", "E4")
-nmos("Q207", "KILL", "GND", "ARM", "E4", note="KILL pelo firmware (pino 10): desarma o latch no desligamento automatico; so voltando a ligar o knob (nova borda)")
+nmos("Q207", "KILL", "GND", "ARM", "E4", note="KILL pelo firmware (pino 10): desarma o latch no desligamento automatico e quando o firmware ve o knob em OFF; so religa com o knob passando por OFF e saindo (MEM)")
 R("R255", "100k", "KILL", "GND", "E4")
 nmos("Q208", "VBUS_G", "GND", "SYSOFF", "E4", note="com USB o SYSOFF fica baixo sempre (senao o BQ24075 nao carrega)")
 R("R256", "100k", "VBUS_F", "VBUS_G", "E4")
 R("R257", "100k", "VBUS_G", "GND", "E4")
-nmos("Q209", "HALL_X", "GND", "KNOB_N", "E4", note="estado da chave do volume para o firmware: KNOB_N = 0 com a chave fechada (pino 25); so existe com o 3,3 V ligado")
-R("R258", "100k", "+3V3", "KNOB_N", "E4")
+nmos("Q211", "MEMG", "GND", "MEM", "I5", note="A8: apaga a memoria MEM logo depois de um pulso que viu o knob FORA de OFF (porta atrasada ~0,5 ms por R285/C259, para o SET passar antes): a memoria e de 'estava em OFF na amostra anterior', nao um temporizador")
 R("R259", "10k", "BAT_NTC", "GND", "E3", dnp=True, note="SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar")
 part("U204", sym("TPS63001", "Regulator_Switching"), "TPS63001DRCR",
      {"1": "+3V3", "2": "BB_L2", "3": "GND", "4": "BB_L1", "5": "VSYS", "6": "VSYS", "7": "GND",
@@ -597,23 +616,23 @@ part("J301", "PJ-327A", "PJ-327A (XUNPU)",
 
 # ---------------------------------------------------------------- I: interface
 CUR[0] = "I"
-sym("RK097_SW", "custom", pot_switch_symbol)
-part("RV401", "RK097_SW", "RK09711110EL", {"1": "GND", "2": "VOL_W", "3": "+3V3", "S1": "VBAT", "S2": "SW_N"}, "I2",
-     fp="slim:Pot_Alps_RK097_Switch_TH", lcsc="C470572", cls="estendida", price=2.72, status="conferir", mount="casa (face de cima, furo passante)",
-     note="R15SL: volume = Alps RK097 de 1 unidade com chave rotativa (10 kohm, curva 1B, eixo chato D de 6 mm, L = 20 mm, SPST aberta em CCW total, 3 A 16 V DC, 10 mA 16 V min.). "
-          "Pot: 3 no +3V3, 1 no GND, cursor 2 -> VOL_W (o sentido do giro se inverte no firmware); chave S1 no VBAT, S2 no no SW_N (OFF). Soldado em casa. "
-          "ATENCAO: a folha e o STEP mostram um potenciometro HORIZONTAL (eixo paralelo a placa, altura do eixo 6,5 mm)",
-     datasheet="https://tech.alpsalpine.com/e/products/detail/RK09711110EL/")
-R("R262", "1k", "VOL_W", "VOL_ADC", "I2", note="filtro RC do cursor do volume (com C253: fc = 1,6 kHz); limita a corrente no pino")
+sym("RK09L_POT", "custom", pot_symbol)
+part("RV401", "RK09L_POT", "RK09L1140A2U", {"1": "GND", "2": "VOL_W", "3": "POT_T", "MP": "GND"}, "I2",
+     fp="slim:Pot_Alps_RK09L_Vertical", lcsc="C470448", cls="estendida", price=1.80, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R17SL: volume = Alps RK09L1140A2U (eixo para cima, corpo 7,45 mm, bucha M9 ate 10, eixo chato D L1 = 20 a cortar, 10 kohm LINEAR 1B, sem chave, sem detente, 300 graus, 15 000 ciclos). "
+          "Pino 1 (extremo anti-horario) no GND, pino 3 no POT_T (alimentacao do pot: 3V3 via D212 ligado, pulso do timer via R282 desligado), cursor 2 -> VOL_W. As 2 orelhas (MP) no GND. "
+          "ATENCAO: a LCSC e a pagina da Alps dizem 10 kohm (a A7 escreveu 100 kohm por engano). Direcao 1/3 e orelhas: conferir com a peca. Soldado em casa.",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/3ba58ccd8a09b3e6dced60d4b50a944c.pdf?productCode=C470448")
+R("R262", "10k", "VOL_W", "VOL_ADC", "I2", note="A8: 1 k -> 10 k: filtro do cursor (com C253: fc = 160 Hz, de sobra para volume) e protecao do pino 17 contra os pulsos do amostrador quando o RT1062 esta sem energia")
 C("C253", "100nF", "VOL_ADC", "GND", "I2", note="filtro do ADC do volume, junto do pino 17")
 sym("SRBV_7P", "custom", rotary7_symbol)
-part("SW401", "SRBV_7P", "SRBV170701",
+part("SW401", "SRBV_7P", "SRBV170501",
      {"1": "REG_ADC", "10": "REG_ADC", "2": "REG_L1", "3": "REG_L2", "4": "REG_L3", "5": "REG_L4", "6": "REG_L5", "7": "REG_L6", "8": "REG_L7", "9": "NC", "MP": "GND"}, "I1",
-     fp="slim:Rotary_Alps_SRBV_Vertical", lcsc="C470376", cls="estendida", price=4.71, status="conferir", mount="casa (face de cima, furo passante)",
-     note="R15SL: registros = Alps SRBV170701 (7 posicoes, 30 graus, 1 polo, sem curto entre posicoes, eixo chato D de 6 mm, L = 15 mm, altura do corpo 7,5 mm, 0,3 A 16 V DC / 50 uA 3 V DC minimo). "
+     fp="slim:Rotary_Alps_SRBV_Vertical", lcsc="C470375", cls="estendida", price=4.71, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R17SL: registros = Alps SRBV170501 (7 posicoes, 30 graus, 1 polo, sem curto entre posicoes, eixo chato D de 6 mm, L = 20 mm a cortar em 5 mm de chato, altura do corpo 7,5 mm, 0,3 A 16 V DC / 50 uA 3 V DC minimo; a 170701 (L = 15) tem so 2 em estoque). "
           "Comuns 1 e 10 no REG_ADC; contatos 2..8 nos degraus da escada (a ordem fisica das posicoes vem da peca: conferir; se for invertida o firmware inverte a tabela); 9 = terminal virtual (sem ligacao); "
-          "as 2 orelhas metalicas (MP) no GND. Estoque da C470376: 2 pecas; a SRBV170501 (L = 20 mm, C470375) tem 315",
-     datasheet="https://datasheet.lcsc.com/datasheet/pdf/190b925bc48073e99305ed7b719b3b35.pdf?productCode=C470376")
+          "as 2 orelhas metalicas (MP) no GND. Estoque da C470375: 310 pecas (1 dez 2026)",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/190b925bc48073e99305ed7b719b3b35.pdf?productCode=C470375")
 R("R277", "4.7k", "+3V3", "REG_ADC", "I1", note="pull-up da escada: sem contato (entre posicoes) REG_ADC = 3,3 V; corrente na chave 130 a 650 uA (minimo da peca 50 uA a 3 V)")
 R("R270", "330", "REG_L1", "GND", "I1", note="degrau 1 (posicao 1 = L): REG_ADC = 0,217 V")
 R("R271", "1k", "REG_L2", "REG_L1", "I1", note="degrau 2: 0,728 V")
@@ -630,6 +649,37 @@ part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-20
      datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
 R("R409", "330", "LED_R", "LED_R_K", "I3")
 R("R410", "47", "LED_G", "LED_G_K", "I3")
+# --- I5: the OFF sampler of the volume knob (R17SL option T). A TPL5111 pulses DRVn for ~1.2 ms every 300 ms (DONE comes back through R281/C255). During the pulse VSNS = DRVn - 0.25 V feeds the pot
+# (through R282 47 k: the wiper tops at 0.175 VSNS), the threshold divider (R283/R284) and the comparator pair U502; with +3V3 present VSNS and POT_T are held by +3V3 (D211/D212: the timer's pulses
+# then add < 10 uA to a stiff node, nothing the ADC can see). OFF_A = wiper under the threshold (knob in OFF), OFF_B = above it (knob out). Memory MEM: charged by OFF_A, tested by Q210 and
+# cleared by Q211 after an OFF_B pulse (sheet E4: Q205, Q210, Q211).
+sym("TPL5111", "custom", tpl5111_symbol)
+part("U501", "TPL5111", "TPL5111DDCR", {"1": "VBAT", "2": "GND", "3": "TMR_DLY", "4": "TMR_DONE", "5": "TMR_DRV", "6": "VBAT"}, "I5",
+     fp=FP["SOT236"], lcsc="C2870554", cls="estendida", price=0.60, status="final", mount="JLC",
+     note="A8, folha lida (SNAS659B): timer de 35 nA (50 nA max), 1,8-5,5 V; EN/ONE_SHOT em VDD = modo timer; R_EXT 1,5 k = 300 ms (tabela 2; precisao de +-100 ms abaixo de 1 s); DRVn sobe, "
+          "e cai quando DONE sobe (R281/C255 dao ~1,2 ms): pulso curto; VOH = VDD - 0,3 V a 100 uA",
+     datasheet="https://www.ti.com/lit/ds/symlink/tpl5111.pdf")
+R("R280", "1.5k", "TMR_DLY", "GND", "I5", note="R_EXT do TPL5111: 1,5 kohm = intervalo de 300 ms (tabela 2 da folha)")
+R("R281", "100k", "TMR_DRV", "TMR_DONE", "I5", note="com C255: DONE sobe 1,2 ms depois do DRVn (0,7 VDD em 1,2 tau): o pulso do amostrador dura ~1,3 ms em vez de 250 ms")
+C("C255", "10nF", "TMR_DONE", "GND", "I5")
+C("C256", "100nF", "VBAT", "GND", "I5", note="desacoplamento do TPL5111 (VDD = VBAT, sempre presente)")
+diode("D210", "S", "TMR_DRV", "VSNS", "I5", note="DRVn -> VSNS; bloqueia a volta quando o DRVn esta baixo e o +3V3 segura o VSNS (instrumento ligado)")
+diode("D211", "S", "+3V3", "VSNS", "I5", note="com o instrumento ligado o VSNS fica em +3V3 - 0,25 V: os comparadores ficam alimentados e leem o cursor o tempo todo")
+diode("D212", "S", "+3V3", "POT_T", "I5", note="com o instrumento ligado o topo do pot fica em +3V3 - 0,25 V (2,85 V): leitura do volume pelo ADC (sem R_s no caminho)")
+C("C257", "4.7nF", "VSNS", "GND", "I5", note="alimentacao dos comparadores nos pulsos: carga a cada pulso = 4,7 nF x 3,6 V / 0,3 s = 0,06 uA")
+R("R282", "47k", "VSNS", "POT_T", "I5", note="R_s: no pulso o pot (10 k) fica em serie com 47 k: 66 uA em vez de 360 uA; o cursor vai ate 0,175 VSNS. Ligado, o D212 mantem o POT_T e esta resistencia nao conduz")
+R("R283", "1M", "VSNS", "THR", "I5", note="divisor do limiar (com R284): 1,0 % de VSNS = 5,6 % do curso do pot com R_s = 47 k (cursor = x . 0,175 VSNS)")
+R("R284", "10k", "THR", "GND", "I5")
+sym("MCP6542", "custom", mcp6542_symbol)
+part("U502", "MCP6542", "MCP6542-I/SN", {"1": "OFF_A", "2": "VOL_W", "3": "THR", "4": "GND", "5": "VOL_W", "6": "THR", "7": "OFF_B", "8": "VSNS"}, "I5",
+     fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", lcsc="C69031", cls="estendida", price=0.45, status="final", mount="JLC",
+     note="A8, folha lida (DS21696F): comparador duplo push-pull, 0,6 uA tipico (1 uA max) por comparador, 1,6-5,5 V, entradas de VSS-0,3 a VDD+0,3 V, offset +-7 mV max, histerese 3,3 mV tip. (6,5 max), "
+          "tPHL 4 us. A (OFF_A) = THR > VOL_W: cursor abaixo do limiar = knob em OFF; B (OFF_B) = VOL_W > THR: knob fora de OFF",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/769b8853852648f69d6427be95cfaf28.pdf?productCode=C69031")
+diode("D213", "D", "OFF_A", "MEM", "I5", note="carrega a memoria MEM (silicio: fuga de pA; Schottky vazaria nA e descarregaria a memoria)")
+C("C258", "100nF", "MEM", "GND", "I5", note="memoria MEM: segura a carga ate o proximo pulso que veja o knob fora de OFF (so fugas de nA a descarregam)")
+R("R285", "100k", "OFF_B", "MEMG", "I5", note="com C259: atrasa a porta do Q211 em ~0,4 ms, para o SET (Q205) passar antes de a memoria ser apagada")
+C("C259", "4.7nF", "MEMG", "GND", "I5")
 part("SW403", sym("SW_Push", "Switch"), "Program", {"1": "PROG", "2": "GND"}, "I4",
      fp="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", lcsc="C318884", cls="basica", price=0.02,
      status="conferir", note="PROG: dentro do case, so abrindo a base (SPEC 4)", rot=0)
@@ -754,10 +804,10 @@ NOTES = {
           "3,3 V sobe sozinho quando o OUT do BQ24075 existe; SNVS pelo 3V3 (sem pilha). Nunca ativar o modo seguro.",
           "Pinos do Teensy 4.1 nas bolas: ver pcb/PINOS.md."],
     "E": ["E · Energia: USB-C -> PTC -> BQ24075 (USB500, 0,4 A, NTC) -> VSYS -> TPS63001 (3,3 V).",
-          "SYSOFF (pull-up interno ~5 Mohm no VBAT) fica ALTO = bateria desligada. Puxado a GND por Q201+Q202 (latch ARM E chave do volume fechada, RV401) ou por USB (Q208).",
-          "O latch ARM (Q203/Q204) e armado pela borda do knob (Q205) ou pelo firmware (SET) e desarmado pelo firmware (KILL): desligamento automatico sem reiniciar."],
+          "SYSOFF (pull-up interno ~5 Mohm no VBAT) fica ALTO = bateria desligada. Puxado a GND por Q201 (latch ARM) ou por USB (Q208).",
+          "O latch ARM (Q203/Q204) e armado pelo amostrador do knob (Q205 + Q210: knob saindo de OFF, I5) ou pelo firmware (SET) e desarmado pelo firmware (KILL): desligamento automatico sem reiniciar."],
     "F": ["F · Fone: SGTL5000 como a Audio Board Rev D2, so saida de fone. HP_VGND e terra virtual: NUNCA no GND."],
-    "I": ["I · Interface (R15SL): volume = RK097 com chave (cursor no ADC 17, chave no no HALL_X), registros = SRBV170701 por escada de resistores (ADC 22), LED bicolor, PROG."],
+    "I": ["I · Interface (R17SL / A8): volume = RK09L1140A2U sem chave (cursor no ADC 17), OFF por amostrador de nano-ampere (TPL5111 + MCP6542, codigo I5), registros = SRBV170501 por escada de resistores (ADC 22), LED bicolor, PROG."],
     "R": ["R · Reguas: 4 conectores FFC de 8 vias (GND 3V3 OUT DADO CLOCK LATCH GND GND); DADO, CLOCK e LATCH comuns com 100 ohm de serie."],
 }
 

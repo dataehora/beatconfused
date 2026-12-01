@@ -1,3 +1,103 @@
+# eTutti Slim · FIT_CHECK (SPEC R17SL, sessão A8, etapa Design: par de knobs no pé da placa)
+
+Atende a **SPEC R17SL, "Mudanças" itens 1, 2 (corte dos eixos), 4, 5, 6 e §8.9 item 2**. Nada comprado ou cotado; o B2 não foi começado; firmware não tocado. As seções A7 e anteriores abaixo são histórico (a A7 errou o comprimento da bucha do RK09L: é de 7 mm e não de 5).
+
+**Arquivos verificados (regra R13SL, saída inteira lida, sem pipe, código de saída 0 salvo o dito):** `case/out/{base,tampo,anel_led}.step/stl` e `numeros.json` (`case.py`, 1 dez 17:11); `case/out/knob_corpo|knob_linha.step/stl`, `knob.json` (`knob.py`, 17:04); `case/envelope_principal.json` (17:06); `case/out/flecha_a8.json` e `flecha_busca_a8.json` (17:05); `case/out/fit_check.json` (**17:13:48**); `case/montagem/{conjunto.glb,base.step,montagem.json}` (17:14:30); imagens (A8.8) 17:11–17:15. O fit check falhou duas vezes antes do ajuste (A8.5).
+
+## A8.0 Resumo
+
+1. **Tampo plano: sim**; sem platô, sem poço, sem plataforma antiga; **frente-esquerda lisa: sim** (saem o furo e o anel antigos). Por fora só mudam os dois furos **Ø10,4** do par e o anel de LED (item 6 da SPEC).
+2. **Fit check: 0 interferências em 379 pares** (`case/out/fit_check.json`, 17:13:48).
+3. **Knob próprio Ø15,0 × 7,5, z 23,0…30,5** (0,5 abaixo do botão mais alto, z 31,0), furo D, o mesmo nos dois.
+4. **Eixos cortados na ponta z 29,1**: SRBV170501 corta **6,4 mm**, RK09L1140A2U **6,35 mm**; sobram **5,6 mm de chato** (5,3 encaixados no knob). É **menos** que os 7 mm da SPEC (Pergunta 1).
+5. **Pilares H6 (−62,0; 52,5) e H7 (−87,0; 50,5) servem:** flecha a 10 N com malha refinada, registros **0,094…0,100 mm**, volume **0,055…0,056 mm**.
+
+## A8.1 Fatos corrigidos pela leitura dos desenhos e do STEP
+
+- **Bucha de 7 mm nas duas peças.** SRBV (catálogo p. 141): LB = 7 sobre o corpo de 7,5. RK09L (p. 307): LB = 7 para L1 = 20; o STEP baixado confirma (base do corpo a −4,95, topo a +2,5 = 7,45, bucha até 9,5, ponta do modelo L1 = 25 em 27,5, isto é, **L é medido do topo do corpo**). Com a placa em z 8,0: corpo z 15,5 / 15,45, **bucha até z 22,5 / 22,45**, ponta do eixo L = 20 inteiro em z 35,5, chato de 12 mm (z 23,5…35,5). A A7 usava bucha até z 18,0 no RK09L: errado.
+- **A bucha passa do tampo.** Tampo por cima z 21,78 (registros) e 21,63 (volume): a bucha sobra **0,72 / 0,87 mm** acima dele. O furo do tampo é para a bucha (Ø9), não para o eixo.
+
+## A8.2 Tampo, furos e anel
+
+| Item | Valor |
+|---|---|
+| Tampo nos eixos (por cima / por baixo) | registros 21,78 / 20,28; volume 21,63 / 20,13 |
+| Furo no tampo | **Ø10,4** nos dois = bucha M9 × 0,75 (Ø9,0) + 0,70 radial. Justificativa: MJF ±0,3 no furo + desalinhamento placa → tampo ±0,4 (pilares da base e furos Ø2,2 da placa), soma quadrática 0,57 < 0,70. Sem porca: o tampo sai pela bucha, a peça fica na placa |
+| Altura livre sob o tampo, sobre o corpo | 4,78 (registros) / 4,67 (volume) |
+| Anel de LED | arco de **300°** (r 10,4…11,6; ponte de 60° no lado −x), raio central **11,0 do eixo: serve ao knob Ø15** (do raio do knob, 7,5, ao anel, 10,4: 2,9 mm); D401 em (−66,0; 53,5) no lado +x; **tubo de luz** (na peça `anel_led`) D2,8 cortado à largura do rasgo, do LED (0,3 acima) até o anel, 11,1 mm. O anel cheio (360°) deixaria uma ilha de tampo solta: a ponte a evita (tampo = 1 sólido, conferido por `case.py`) |
+| Entre eixos | 26,08; borda a borda dos knobs 11,08 |
+
+## A8.3 Knob, eixos cortados e cortes cotados
+
+**Knob** (`case/knob.py`; STEP/STL em `case/out/knob_corpo.*` e `knob_linha.*`): Ø15,0 × 7,5, fundo em z 23,0 (0,5 sobre a bucha; **1,00 sobre o ponto mais alto do tampo sob ele**), topo z 30,5; filete R1,0 em cima, chanfro 0,4 embaixo (sem quina viva); linha branca 0,9 × 0,4 (inlay, peça separada); furo: rebaixo redondo Ø6,3 × 0,8 (o eixo é redondo até z 23,5), depois D (Ø6,1, chato a 1,55 do eixo, para o chato de 4,5 de largura do eixo Ø6) até z 29,3, **teto 1,2**. Impresso como os botões (PA12).
+
+**Corte dos eixos (ponta em z 29,1; folga da ponta ao fundo do furo 0,2):**
+
+| Peça | Eixo inteiro | Corte | Chato restante (z 23,5…29,1) | Encaixado no knob (z 23,8…29,1) |
+|---|---|---:|---:|---:|
+| SRBV170501 (L = 20, chato 12) | ponta z 35,5 | **6,4 mm** | **5,6 mm** | 5,3 mm |
+| RK09L1140A2U (L1 = 20, chato 12) | ponta z 35,45 | **6,35 mm** | **5,65 mm** | 5,3 mm |
+
+Cortes cotados (bucha, tampo, folga, topo em z, chato): `a8_corte_registros.png` e `a8_corte_volume.png`. **Aba da USB-C:** pad SH (−70,32; 61,075; 1,0 × 2,1) a **0,475 mm da lata do RK09L** (y 59,55) e 0,125 do pátio; lata e casco da USB-C são ambos GND, logo o risco é só de montagem à mão (solda do pot depois da JLCPCB), não elétrico; o volume só poderia ir para a esquerda/baixo e a borda do pé é y 47,0: **não há para onde**. Aceito (R79). Planta: `a8_planta_pe.png`.
+
+## A8.4 Pilares e flecha da placa com 10 N
+
+Modelo: grelha de vigas sobre o contorno real, FR-4 1,2 mm, E = 18 000 MPa, sem torção, apoio articulado nos pilares, FFC não seguram; **carga espalhada em 4 nós** (não depende da origem da malha); solução esparsa; malhas de 2,0 / 1,0 / 0,5 mm e duas origens cada (`case/flecha_a8.py` → `out/flecha_a8.json`). Sem pilar novo dá 0,27…0,28 (registros) e 0,37…0,42 (volume); a Eletrônica tinha 0,296 e 0,386.
+
+| Knob | sem pilar novo | só H6 | só H7 | **H6 + H7**, malha 0,5 | malha 1,0 | malha 2,0 |
+|---|---:|---:|---:|---:|---:|---:|
+| registros (−51,0; 55,5) | 0,28 | 0,097…0,100 | 0,207…0,210 | **0,094…0,097** | 0,093…0,095 | 0,084…0,103 |
+| volume (−77,0; 53,5) | 0,40…0,42 | 0,115…0,116 | 0,095…0,101 | **0,055…0,056** | 0,050…0,057 | 0,042…0,054 |
+
+Sensibilidade: carga deslocada ±1 mm em torno do eixo (malha 0,5): registros **0,085…0,109**, volume 0,050…0,061. **Conclusão:** volume folgado; **registros no limite** (0,094…0,100 convergido; 0,103 no pior caso de malha de 2 mm; ±1 mm de carga passa de 0,1). A carga real se espalha pelos 10 pinos e orelhas soldados, que o modelo não credita (conservador). Busca (`case/flecha_busca_a8.py`; pontos livres de peça de baixo, pino passante, escape do BGA e outros pilares): sobram 5 pontos para os registros e 9 para o volume; **os da Eletrônica são os melhores** (registros 0,093 na malha de 1 mm; volume 0,057, igual a (−87,0; 50,0)). Os pilares entram na base (`case.py`: D6 até z 6,8, piloto Ø1,75) e em `envelope_principal.json > pilares.novos`; **não caem sob peça de baixo**: borda do pilar a ≥ 0,75 mm do pátio mais próximo (H6: U502 0,75; H7: J301 0,80) e a ≥ 0,58 de furo passante; o fit check (base × peças) deu 0. Parafuso M2 nos novos, como nos outros (cabeça D3,8): **a Eletrônica precisa dos furos H6/H7 na placa**. A altura do pilar tem ±0,3 (MJF): sem parafuso ele pode não tocar ou levantar a placa; com parafuso, 0,3 mm se fecham com ~10 N (rigidez local ~34 N/mm).
+
+## A8.5 Fit check, vistas e montagem
+
+- `case/fit_check.py`: **379 pares, 0 interferências** (17:13:48). Os dois knobs agora são sólidos testados contra eixos e buchas, e o anel de LED contra o tampo. Falhou antes por (i) tubo de luz D2,8 largo demais para o rasgo (ajustado: cortado à largura do rasgo) e (ii) o ponto médio de uma diagonal de triângulo do anel em C cair na ponte (artefato de malha: o anel só testa vértices).
+- `case/montagem.py` com **8 passos** (o 8: tampo, anel e, por último, os dois knobs); `conjunto.glb` e `base.step` regravados.
+- `case/vistas.py planta` e `iso` regeradas (com e sem tampa).
+- `case/cena_principal.py`: pot e SRBV com os STEP (o eixo cortado é desenhado por nós, pois o STEP traz outro comprimento) e o knob próprio. Corrigido o encaixe do RK09L (3 pinos alinhados davam rotação/espelho ambíguos e o pot saía 15 mm do lugar).
+
+## A8.6 Respostas às perguntas da Eletrônica
+
+1. **Pilares:** servem. H6 0,094…0,100 (no limite) e H7 0,055…0,056 mm; os da Eletrônica são os melhores pontos livres. Pedido: **furos H6/H7** (Ø2,2) na placa.
+2. **Furos:** eixos confirmados, Ø10,4 nos dois; `envelope_principal.json` atualizado (eixos, H2 em (−40,5; 8,5), pilares novos, anel, sem corpo/plataforma antigos).
+3. **Anel:** o raio 11,0 serve ao knob Ø15; o LED no lado +x está bem (arco de 300°, ponte no lado −x).
+4. **Aba da USB-C:** 0,475 mm da lata (0,125 do pátio) basta; ambos GND.
+5. **Fim de curso do OFF (lingueta a ~12°):** o knob sozinho **não pode** (está 1,0 mm acima do tampo e a lingueta precisa de um contraponto fixo). Possível: dente de 0,5 mm no tampo em volta da bucha e rebaixo/aba no fundo do knob (saia de 1,0 mm, o fundo iria para z 22,0). **Não modelado**: o torque do batente do pot (2–25 mN·m) é incerto e o PA12 não dá um degrau previsível; recomendo ensaiar no protótipo. Para clique de verdade: opção R (Eletrônica).
+6. **Corte do eixo:** feito (A8.3). O RK09L L1 = 20 tem o chato de 12 mm de z 23,45 a 35,45; cortado em 29,1 sobram 5,65 (≥ 5 mm pedidos).
+
+## A8.7 Riscos e o que não foi verificado
+
+- **Orientação do D do eixo contra o batente** (de que lado da linha do knob fica o OFF / posição 1): não vem nos desenhos; no modelo a linha aponta para +y no meio do curso. Conferir com a peça.
+- Ajuste por pressão do knob (folga 0,05 no chato contra MJF ±0,3; plano B: parafuso de pressão M2), anel de 300° com luz só por difusão no lado −x e a flecha dos registros no limite: ensaiar no protótipo.
+- **Modelos que faltam:** o STEP do SRBV baixado é o da SRBV141404 (4 posições, mesmo corpo); o do RK09L é o de 5 kΩ com L1 = 25 (eixo refeito por nós); TPL5111 (TSOT-23-6) e MCP6542 (SOIC-8) da Eletrônica estão como caixas; o knob é o nosso (não há STEP de fabricante).
+- O fio da bateria sai da baia em x −82…−74, y 46,7 e o J202 da Eletrônica foi para (−52,5; 21,0): **não verifiquei o caminho do fio no modelo**.
+
+## A8.8 Imagens geradas (todas em `etutti/hardware/slim/case/renders/`)
+
+| Arquivo | Legenda |
+|---|---|
+| `a8_corte_registros.png` | corte cotado dos registros (SRBV170501): bucha, furo Ø10,4, folgas, chato, topo z 30,5 |
+| `a8_corte_volume.png` | corte cotado do volume (RK09L) com o anel de LED |
+| `a8_planta_pe.png` | planta do pé: pot, SRBV, pilares (H6/H7 tracejados), furos, anel, aba da USB-C a 0,48 mm |
+| `vista_planta_montada.png`, `vista_planta_sem_tampa.png` | planta do instrumento com e sem tampa |
+| `vista_iso_montada.png`, `vista_iso_sem_tampa.png` | isométrica com e sem tampa |
+| `montagem_p1…p7_{iso,esq,dir}.png` | passos 1–7 re-renderizados |
+| `montagem_p8_iso.png`, `montagem_p8_esq.png` | passo 8: tampo, anel e knobs (detalhe do par) |
+| `corte_principal_registros.png`, `corte_principal_volume.png`, `corte_principal_longitudinal.png` | cortes 3D nos eixos do par e no eixo dos registros |
+| `cena_principal_baixo.png`, `cena_principal_iso.png` | principal vista de baixo e isométrica |
+
+## Perguntas para o design
+
+1. **Chato do eixo menor que os 7 mm da SPEC.** *Problema:* a bucha de 7 mm leva a ponta do eixo L = 20 a z 35,5; o knob (z 23,0…30,5) com teto de 1,2 e fundo redondo de 0,8 só encaixa 5,3 mm do chato (5,6 restantes, corte de 6,4). *Opções:* (a) como está (5,3 mm); (b) knob até z 31,0 (8,0 de altura, topo = botão mais alto): chato 6,1; (c) furo vazado: 7,0, mas o eixo aparece em cima. *Recomendo (a)* e ensaiar.
+2. **Flecha dos registros no limite (0,094…0,100 mm).** *Problema:* H6 é o melhor ponto livre e a conta passa de 0,1 com a carga deslocada 1 mm. *Opções:* aceitar (a conta ignora os 10 pinos soldados) ou a Eletrônica reorganizar peças de baixo para outro pilar. *Recomendo aceitar.*
+3. **Anel de LED em arco de 300° e tubo de luz.** *Problema:* o lado −x só recebe luz por difusão. *Opções:* aceitar; segundo LED; ponte menor. *Recomendo aceitar e ver no protótipo.*
+4. **Lingueta de fim de curso do OFF:** ensaiar no protótipo (A8.6 item 5) ou partir já para a opção R?
+5. **Pilar H4 contra o pátio do J301** (já era assim): o pilar D6 entra 0,7 mm no pátio; o fit check 3D deu 0 (nada colide), mas confirmar com a peça.
+
+---
+
 # eTutti Slim · FIT_CHECK (SPEC R16SL, sessão A7: par volume + registros de perfil baixo)
 
 Atende a **SPEC R16SL §8.8, itens 1 (pesquisa, em [ELETRONICA.md](ELETRONICA.md) A7) e 2 (Design)**. **Parei depois da pesquisa e dos cortes**, como a SPEC manda quando o lado de fora pode mudar: esquema, placa, PINOS, BOM e firmware **não foram tocados**. Nada comprado ou cotado. As seções A6 e anteriores abaixo são histórico.

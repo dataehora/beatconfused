@@ -1,3 +1,154 @@
+# eTutti Slim · Eletrônica (SPEC R17SL, sessão A8: par de knobs no pé da placa, OFF por amostrador)
+
+Atende a **SPEC R17SL, "Mudanças" itens 2, 3, 5 (lado da placa), 6, e §8.9 item 1**. Nada comprado, cotado ou roteado (o roteamento da principal é o B, parado; o B2 não foi começado). Independente da V4. As seções A7 e anteriores abaixo são histórico (a A7 errou em: pot RK09L de 100 kΩ, que é de **10 kΩ**).
+
+**Arquivos verificados (regra R13SL, saída inteira lida, código de saída 0 salvo o que está dito):**
+
+| Arquivo | Gravado (1 dez 2026) | Resultado |
+|---|---|---|
+| `pcb/kicad/slim.kicad_sch` + `slim_E/I/P.kicad_sch` (esquema, `pcb/schematic.py`) | 16:51:11 | gerado nesta execução |
+| `pcb/build/slim_erc.json` | 16:51:13 | **ERC 0 erros / 0 avisos** |
+| `pcb/build/slim_netlist.net` | 16:51:14 | netlist conferida contra a declarada: OK (142 peças, 104 redes) |
+| `pcb/kicad_principal/slim_principal.kicad_pcb` (`pcb/posiciona_principal.py`) | 16:52:03 | placa posicionada, sem trilhas |
+| `pcb/kicad_principal/slim_principal.kicad_sch` (cópia byte a byte do esquema acima, usada na paridade) | 16:52:03 | — |
+| `pcb/principal/build/drc_principal_raw.json` / `drc_principal.json` | 16:52:12 | **DRC 0 erros / 0 avisos, paridade 0**; 423 ligações abertas = ratsnest (nada roteado) |
+| `pcb/principal/posicao_principal.json`, `pcb/principal/img/planta_principal.png` | 16:52:03 / 16:52:10 | posições, pads, pilares |
+| `pcb/PINOS.md`, `pcb/bom_esquema.csv`, `fornecimento/bom_conferido.{csv,json}` | 16:54:28 / 16:51:11 / 16:53:46 | PINOS regenerado do esquema final; BOM conferido no LCSC e na JLCPCB (56 códigos) |
+
+## A8.0 Resumo
+
+1. **Esquema refeito, ERC 0/0, netlist OK.** Volume = **Alps RK09L1140A2U** (C470448, eixo para cima, 10 kΩ linear, sem chave); registros = **Alps SRBV170501** (C470375, escada de resistores no pino 22 como antes); **OFF no volume pela opção T da A7.4** (TPL5111 + MCP6542, folhas lidas). Saem a chave do RK097, R260, R261, C251, C252, Q202, Q209, R258 e o pino 25 (KNOB_N); entram 20 peças e saem 7 (A8.1).
+2. **OFF:** extra de **0,43 µA típico, ≤ 0,55 µA no pior caso** (4,2 V, intervalo 300 ms) com o knob em OFF e sem USB; **0,31 mA ligado** (o próprio pot de 10 kΩ); **latência de 0 a ~0,4 s** (média 0,15 s) mais o boot. Perda real: o **hardware já não corta com o knob em OFF e o instrumento ligado** (o firmware desliga; A8.2 item 6).
+3. **Placa:** o par cabe no pé da placa, **sem invadir o escape do BGA**, DRC 0/0, paridade 0. **Eixos:** registros **(−51,00; 55,50)**, volume **(−77,00; 53,50)**, **26,08 mm** entre eixos; LED do anel **(−66,00; 53,50)**. Dois pilares novos candidatos: **(−62,0; 52,5)** e **(−87,0; 50,5)**, com 3,4 mm de raio reservado. **Custo:** o pé fica cheio: o comprimento de fio estimado (HPWL, redes sem alimentação) subiu de 2 095 para 2 948 mm (+41 %) e o BQ24075 ficou a 42 mm da USB-C (A8.3).
+4. Tipos **Extended** montados pela JLCPCB: **17 → 19** (+TPL5111, +MCP6542). Soldadas em casa (furo passante ou face de cima): **RV401, SW401, D401**.
+
+## A8.1 Peças que saíram e entraram
+
+| Saiu (A6/A7) | Entrou (A8) | LCSC | Estoque LCSC / JLCPCB (1 dez) | Classe |
+|---|---|---|---|---|
+| Alps RK09711110EL (RK097 com chave, horizontal) | **Alps RK09L1140A2U** (volume, RV401) | C470448 | 7 131 / 8 345 | Extended, **casa** |
+| Alps SRBV170701 (L = 15; 2 em estoque) | **Alps SRBV170501** (registros, SW401, L = 20 a cortar) | C470375 | 310 / 310 | Extended, **casa** |
+| R260 (1 kΩ), R261, C251, C252, Q202, Q209, R258 e as redes HALL_X, SW_N, ONX, KNOB_N | — | — | — | — |
+| — | **TPL5111DDCR** (TI, timer de 35 nA, U501) | C2870554 | 526 / 1 160 | Extended |
+| — | **MCP6542-I/SN** (Microchip, comparador duplo, U502) | C69031 | 1 695 / 1 695 | Extended |
+| — | B5819W SL ×3 (D210–D212), 1N4148W (D213) | C8598 / C81598 | 1,39 M / 2,4 M | Basic |
+| — | Q210, Q211 (AO3400A, já no BOM); R280 1,5 k, R281 100 k, R282 47 k, R283 1 M, R284 10 k, R285 100 k; C255 10 nF, C256 100 nF, C258 100 nF, C260 10 nF; **C257 e C259 4,7 nF** (C1538, Basic, novo valor) | — | — | Basic |
+| R262 1 kΩ | R262 **10 kΩ** (filtro do cursor, fc 160 Hz; protege o pino 17 do RT1062 desligado) | C25744 | — | Basic |
+
+SW401 mudou só de valor e de código LCSC (a pegada `Rotary_Alps_SRBV_Vertical` é a mesma: 10 pinos, fileiras a 18,3 mm, orelhas D2 a ±8; conferida contra o desenho da p. 141 do catálogo Alps em `fornecimento/datasheets/alps/`). RV401 tem pegada nova **`Pot_Alps_RK09L_Vertical`** (`pcb/footprints.py`, `rk09l()`), lida no desenho cotado da p. 306–307 do catálogo Alps (`fornecimento/datasheets/alps/Alps_RK09L_catalogo_p306-309_LCSC_C470448.pdf`) e conferida contra a pegada do EasyEDA do C470448: 3 furos Ø1,0 a 2,5 mm de passo, a **7,5 mm do eixo**; 2 orelhas em furos oblongos 1,8 × 1,2 a ±4,75 mm do eixo (o desenho dá 11,3 mm sobre as bordas externas); corpo 12,1 × 11,35 mm (4,85 atrás do eixo e 6,5 à frente); corpo 7,45 mm sobre a placa, bucha até 10, eixo L1 = 20 (ponta a 30,0). Orelhas ligadas ao GND (chassi metálico: blinda o cursor da mão); **direção 1/3 e as orelhas: conferir com a peça.**
+
+## A8.2 O OFF no volume: amostrador de nano-ampere (opção T da A7.4)
+
+**Folhas lidas: TPL5111 (TI SNAS659B): sim. MCP6542 (Microchip DS21696F, PDF do LCSC C69031): sim.** Ambos baixados para fora do Git. Números das folhas usados abaixo:
+- **TPL5111:** IDD 35 nA típico / 50 nA máx (modo de operação); 1,8–5,5 V; intervalo de 100 ms a 7 200 s por resistor (tabela 2: **1,5 kΩ = 300 ms**; precisão de ±100 ms abaixo de 1 s); o pulso do DRVn dura o intervalo menos 50 ms, mas **cai quando DONE sobe** (DONE reconhece a subida; atraso mínimo 100 ns); VOH do DRVn = VDD − 0,3 V a 100 µA; com EN/ONE_SHOT em VDD ele é um timer periódico.
+- **MCP6542:** IQ 0,3 / 0,6 / 1,0 µA (mín/típ/máx) por comparador; 1,6–5,5 V; entradas de VSS − 0,3 a VDD + 0,3 V; offset ±7 mV máx (1,5 mV típico); histerese interna 3,3 mV típica (6,5 máx); saída push-pull (VOH = VDD − 0,2 V a 2 mA); tPHL 4 µs.
+
+**Circuito** (esquema `pcb/kicad/slim_I.kicad_sch`, folha I, código I5, e `slim_E.kicad_sch`; figura `pcb/principal/img/esquema_a8/slim_I.svg`, gerada com `kicad-cli sch export svg`, gravada 16:51):
+
+1. O TPL5111 (U501) é alimentado direto pela bateria (VBAT, sempre presente) com R_EXT R280 = 1,5 kΩ (**300 ms**). O DRVn sobe a cada 300 ms e **volta a cair quando o DONE sobe**, o que o RC R281 (100 kΩ) × C255 (10 nF) faz **1,2 ms depois** (0,7 VDD em 1,204 τ): o pulso do amostrador dura **~1,2 ms** em vez de 250 ms.
+2. No pulso, VSNS = DRVn − 0,3 V (VOH) − 0,2 V (D210) ≈ VBAT − 0,5 V alimenta: (a) o topo do pot **através de R282 = 47 kΩ** (o pot de 10 kΩ puxaria 360 µA; assim 56 µA; o cursor vai até 0,175 · VSNS), (b) o divisor do limiar R283/R284 (1 MΩ / 10 kΩ, THR = 0,99 % de VSNS) e (c) o comparador duplo U502 (C257 4,7 nF).
+3. Comparador A (OFF_A): THR > cursor = **knob em OFF**. Comparador B (OFF_B): cursor > THR = **knob fora de OFF**. Limiar nominal = **5,6 % do curso (17° de 300°); 3,2 % a 9,1 % no pior caso** (pot ±20 %, resistores ±1 %, offset ±7 mV, histerese de até 6,5 mV; `pcb/consumo_a8.py`). Tudo é **ratiométrico** (cursor e limiar saem do mesmo VSNS): a tensão da bateria não muda o limiar.
+4. **Memória MEM** (D213 + C258 100 nF, Q210, Q211): OFF_A carrega MEM por D213 (silício, fuga de pA); Q210 (porta em MEM) fica em série com o Q205 no caminho do SET. Quando um pulso vê **OFF_B** alto (knob fora de OFF) **e** MEM carregada (a amostra anterior viu o knob em OFF), Q205 + Q210 puxam ARMB a GND e o **latch ARM arma**: Q201 desce o SYSOFF e a bateria alimenta o instrumento. C260 (10 nF) estica o pulso de SET para ~10 ms (o latch precisa de ~0,4 ms: R251 1 MΩ × gates ~1,3 nF). Logo depois (R285/C259 atrasam ~0,4 ms) o Q211 apaga a MEM: ela guarda "a amostra anterior viu OFF", não é um temporizador. **Sem a MEM, o desligamento automático (15 min, bateria vazia) com o knob fora de OFF religava o instrumento no pulso seguinte, a cada ~0,3 s.** Com ela o instrumento só religa se o knob passar por OFF e sair.
+5. **Instrumento ligado:** D211/D212 seguram VSNS e o topo do pot em +3V3 − 0,25 V (~3,05 V): o ADC (pino 17) lê o volume com ~86 % da escala e os comparadores ficam alimentados o tempo todo; os pulsos do TPL5111 (por R282, 47 kΩ) injetam < 10 µA num nó mantido por um diodo, nada que o ADC veja. R262 subiu de 1 kΩ para 10 kΩ (fc = 160 Hz com o C253).
+6. **Perda de função, dita claramente:** o circuito Hall/chave da A6 abria o SYSOFF **por hardware** com o knob em OFF mesmo com o firmware travado. Agora o OFF com o instrumento ligado é do **firmware** (volume < ~3 % do curso: fade + `KILL`); um firmware travado só desliga por watchdog, pelo PROG ou tirando a bateria. O hardware só decide a **partida** (sair de OFF).
+
+**Conta de corrente** (`pcb/consumo_a8.py`; tudo conta, nada medido; modelo no cabeçalho do script):
+
+| Extra do amostrador | 3,0 V | 3,7 V | 4,2 V |
+|---|---:|---:|---:|
+| **OFF, knob em OFF, intervalo 300 ms, típico** | 0,35 µA | **0,43 µA** | 0,49 µA |
+| idem, pior caso (IDD 50 nA, IQ 1 µA, pot −20 %, pulso +10 %) | 0,40 | 0,48 | **0,55 µA** |
+| OFF, knob **fora** de OFF (desligou sozinho; os C do cursor e do SET carregam a cada pulso) | 0,63 | 0,79 | 0,90 µA |
+| intervalo de 200 ms (a precisão de ±100 ms pode dar 200 ms), knob em OFF | 0,50 | 0,62 | 0,71 µA |
+| intervalo de 200 ms, knob fora de OFF | 0,92 | 1,16 | **1,33 µA** |
+| **LIGADO** (pot em 3,05 V: 305 µA; divisor 3 µA; comparadores 1,2 µA; timer 0,1 µA) | — | **0,31 mA** | — |
+
+- **OFF total:** o orçamento da A6.6 (latch 4,2 µA + divisor da bateria 2,1 µA + BQ24075 + fugas) **não muda** (a chave mecânica não conduzia em OFF), e com o amostrador fica **≈ 14,4 µA típico, ≤ 15 µA no pior caso**. **O IBAT(PDWN) do BQ24075 = 6,5 µA máx a TJ = 85 °C, sem carga no OUT, foi conferido agora na folha** (`fornecimento/datasheets/BQ24075_C15464.pdf`; a A6 tinha deixado "não reconferido"). Extra do amostrador **dentro da meta de ≤ 1 µA** no caso normal (0,55 µA no pior caso); a meta passa de 1 µA só no caso raro de intervalo de 200 ms **e** knob fora de OFF com o instrumento desligado (1,16–1,33 µA).
+- **Ligado: 0,31 mA** (0,3 % dos ~105 mA); é a corrente do próprio pot de 10 kΩ (a A6 tinha 0,33 mA). Nenhum miliampère desperdiçado (a R260 de 4 mA saiu).
+- **Latência para ligar:** média **150 ms**, pior caso **~400 ms** (300 ms ± 100 ms), mais o boot do RT1062 (não medido). Com R_EXT = 1 kΩ (200 ms) a média cai a 100 ms e o consumo sobe +0,2 µA.
+
+**Bateria baixa:**
+- TPL5111 e MCP6542 funcionam a partir de 1,8 V e 1,6 V; com VBAT = 3,0 V o VSNS é 2,5 V (folga ≥ 0,9 V). O limiar é ratiométrico: continua em 3,2–9,1 %.
+- MEM chega a ≈ VSNS − 0,5 V (D213 em µA): 2,0 V com VBAT = 3,0 V, 3,2 V com 4,2 V. O Q210 (AO3400A, Vth ≤ 1,45 V) conduz até VBAT ≈ 2,4 V; abaixo de ~2,6 V a proteção PCM da bateria já cortou.
+- Bateria vazia, firmware faz `KILL` com o knob fora de OFF: MEM não está carregada, **não religa** até o knob passar por OFF. Com USB o BQ24075 carrega e o instrumento fica ligado pela USB.
+- Bateria recém-ligada (plugue J202) com o knob fora de OFF: MEM começa em 0, **não liga sozinho**: passa-se o knob por OFF e sai (o que o Hall fazia pela borda).
+
+**Sensação de fim de curso do OFF (o RK09L não tem clique no começo):** a peça tem só o **batente mecânico do pot** (300° ± 5°, torque 2–25 mN·m, resistência do batente 0,5 N·m) no começo do curso. Sugestões em ordem de custo: **(1)** o batente é o OFF: o knob do Design marca OFF no batente e o instrumento liga ao passar ~5,6 % (17°, 3,2–9,1 % no pior caso), a "folga morta" de ~17° é a sensação de sair de OFF; **(2)** firmware: "tique" curto no fone/alto-falante e LED laranja ao ligar; **(3)** Design: lingueta/mola impressa sob o knob ou no tampo que dê um degrau de torque a ~12° (sem peça de eletrônica); **(4)** se o J quiser clique de verdade, a opção R.
+
+**Opção R (alternativa documentada, não implementada):** a 8ª posição da **SRBV181004** (8 posições) como OFF dos registros. 0 µA extra (contato aberto), contato dentro da folha (as outras posições conduzem 130–650 µA ≥ 50 µA), clique e batentes da própria peça. Custo: **o OFF passa para o knob dos registros, não o volume**; a SRBV181004 não foi consultada (estoque, STEP) nesta sessão. Se o J preferir, troca-se o SW401 (mesma pegada de 10 pinos), a escada ganha a posição OFF e saem U501, U502, D210–D213, Q210/Q211 e o resto do I5 (**−2 Extended**).
+
+## A8.3 Placa principal: o par no pé da placa
+
+`pcb/posiciona_principal.py` (KiCad python), saída inteira lida, código de saída 0; placa gravada **1 dez 16:52:03**. Quadro do instrumento: x para a direita, y para trás. Contorno inalterado (faixa de 22,2 mm; pé de 59,5 × 21,1 mm).
+
+| Peça | Posição (eixo / origem) e giro | Face | Observações |
+|---|---|---|---|
+| **SW401** registros (SRBV170501) | **(−51,00; 55,50)**, giro 0° | cima, furo passante | corpo x −59,10…−42,90, y 47,50…66,00 (16,2 × 18,5); 2 fileiras de pinos em y 46,35 e 64,65; orelhas em (−59,0; 56,6) e (−43,0; 56,6) |
+| **RV401** volume (RK09L1140A2U) | **(−77,00; 53,50)**, giro 90° | cima, furo passante | 3 pinos em x −69,5 (y 51,0 / 53,5 / 56,0: os pinos para o lado +x); orelhas em (−77,0; 48,75) e (−77,0; 58,25); corpo x −81,85…−68,65, y 47,45…59,55 |
+| **D401** LED do anel (0805 bicolor) | **(−66,00; 53,50)**, 0° | cima, soldado em casa | a **11,0 mm do eixo do volume** (o raio do anel da A6; o Design reconfere com o knob Ø15), no lado +x, entre os dois knobs |
+
+- **Distância entre eixos: 26,08 mm** (mínimo pedido ao algoritmo: 24 mm = dois knobs Ø15 + 9 mm para os dedos). Corpos a 1,5 mm um do outro no mínimo; ambos dentro da placa; nenhum sobre cabeça de parafuso (D3,8 + 0,3: ≥ 2,2 mm do centro do pilar).
+- **Como achei o lugar:** busca em grade de 0,5 mm contra as peças de baixo **reais** (USB-C, jack P2, 4 FFC, RT1062 com a zona de escape), os 5 pilares do Design (pinos a ≥ 3,4 mm dos pilares: as pontas saem ~2,3 mm abaixo da placa e batem no topo do pilar D6), o contorno e os furos passantes. Poses válidas: **6 para o SRBV, 1 313 para o RK09L**, **51 pares** com ≥ 24 mm entre eixos. **O A7 achou 2 714 posições só com os corpos; com os furos passantes e as peças de baixo sobram 6 para o SRBV**: ele precisa ficar em x ≈ −51…−52 (à direita da USB-C), e o volume só cabe à esquerda da USB-C.
+- **Achado novo (que a A7 não via):** as **abas de blindagem da USB-C (J201) são furos passantes que saem na face de CIMA** (pads SH em x −70,3 e −61,7; y 61,1 e 65,3). Nenhum corpo ou pátio de knob pode cobri-las (o DRC acusou `pth_inside_courtyard` na primeira tentativa). O pátio do RK09L ficou a **0,13 mm** da aba, o corpo a 0,48 mm: **folga pequena, confirmar com a peça e o Design**.
+- **Escape do BGA invadido: não.** Nenhum pátio de peça de baixo nem pad passante cai no retângulo x −55,75…−38,75, y 24,5…41,5 (verificado no JSON).
+- **Pilares do Design (5): iguais ao contrato, nenhum se mexeu.** O H2 volta de (−44,0; 14,25) (A6) para **(−40,5; 8,5)**, porque a SRBV saiu da frente. **Atenção:** o pilar H4 (−93; 52) já tinha o pátio do jack J301 a 2,3 mm (era assim na A6).
+- **Dois pilares novos** (A7.4 do FIT_CHECK: 9,5–16,5 mm do eixo), escolhidos entre os pontos livres de peça de baixo (disco de 3,4 mm), de pino de knob (≥ 3,4 mm), de corpo (≥ 2,2 mm), de LED, do escape do BGA e de outro pilar (≥ 6 mm), pela flecha a 10 N no modelo da A7 (grelha de vigas, malha de 2 mm, 1,2 mm de FR-4 E = 18 000 N/mm², sem torção; reproduz os 0,665 / 0,362 mm da A7, `pcb/pilares_a8.py`):
+
+| Knob | Flecha a 10 N sem pilar novo | **Pilar reservado** | Com ele | Alternativas livres (flecha) |
+|---|---:|---|---:|---|
+| registros (−51,0; 55,5) | 0,296 mm | **(−62,0; 52,5)**, a 11,4 mm do eixo | **0,078 mm** | (−62,0; 50,5) 0,092; (−62,0; 51,5) 0,092; (−63,0; 50,5) 0,108 (esta passa de 0,1) |
+| volume (−77,0; 53,5) | 0,386 mm | **(−87,0; 50,5)**, a 10,4 mm do eixo | **0,044 mm** | **nenhuma**: é o único ponto livre |
+
+  A região de 3,4 mm de raio em volta de cada um fica **livre de peça de baixo e de cobre** (reservada no posicionador e conferida no JSON: nenhuma peça de baixo dentro dos discos). A flecha é **do modelo da A7** e **sensível à malha** (a mesma peça muda ±30 % com a origem da malha); **o Design recalcula** com o dele. Os pilares novos não são furos na placa ainda: `posicao_principal.json` > `pilares.novos_reservados`; a placa só ganha os furos (H6, H7) quando o Design confirmar.
+- **Peças de baixo (JLCPCB):** o pé não comporta mais o que a A6 tinha ali. O BQ24075 (U202) foi para (−36,0; 34,5), o TPS63001 (U204) para (−43,5; 22,0), o JST da bateria (J202) para (−52,5; 21,0), a L201 para (−56,0; 6,0), a flash/PROG e outras para a faixa da frente, onde estava a SRBV. O SGTL5000 (U301) ficou **sob o RK09L** (−77,0; 53,0), a 17,7 mm do jack. O comparador (U502) ficou em (−54,5; 51,5), a 22,6 mm do pot; o timer (U501) em (−58,5; 61,0), a 20,0 mm.
+- **Qualidade do posicionamento (sem roteamento):** comprimento de fio estimado (HPWL, redes que não são de alimentação): **A6 2 095 mm, A8 2 948 mm (+41 %)**; 98 redes contra 92. Piores redes: MEMG, VBUS_G (70), ARMB (75), SYSOFF (55), VSNS (50). O **BQ24075 a 42 mm da USB-C** (era 16 mm) é o ponto fraco: o B2 terá de rotear VBUS por 42 mm (≥ 0,5 mm de largura). O posicionador mudou nesta sessão (varredura da placa inteira em vez de anéis de 49 mm; halo de 1,6 mm nos ICs/conectores enquanto são colocados; amostrador e U301 antes dos demais): ele ainda é guloso, **não é otimização**.
+
+## A8.4 PINOS.md e o que a programação precisa ajustar
+
+`pcb/PINOS.md` regenerado por `pcb/pinos.py` (22 pinos). **Mudou:**
+- **Pino 25 (KNOB_N) sai.** O RT1062 não vê mais nenhum contato de chave do volume; o pino fica livre. **`etutti/firmware/slim/check_pins.py` já acusa `PIN_KNOB_N ... PINOS None ERRO` (17 conferidos, 1 errado)** e o `check_placa.py` vai acusar o mesmo: a Programação remove `PIN_KNOB_N` do sketch e dos dois checadores.
+- **Pino 17 (VOL_ADC)** continua: cursor do RK09L; topo do pot em ~3,05 V (3,3 V menos a queda do D212): leitura máxima ≈ 86 % de 4 095. A seção "OFF do volume (A8)" do PINOS.md diz o que o firmware faz: volume < ~3 % do curso = OFF (histerese: sair só acima de ~6 %), com `KILL` depois do fade; partida por USB com o knob fora de OFF = pulsar `SET`; **não religar com o knob fora de OFF depois de desligamento automático** é do hardware (MEM).
+- **Pino 22 (REG_ADC)**: igual (escada R270–R277, pull-up 4,7 kΩ no 3V3); só a peça mudou para a SRBV170501 (mesma tabela de 7 faixas e histerese de 0,10 V).
+- **SET (6) e KILL (10):** iguais; KILL agora também é o "knob em OFF".
+
+## A8.5 BOM, Extended e peças soldadas em casa
+
+- `pcb/bom_esquema.csv` (gravado 16:51:11): **142 peças** (A6: 129; entram 20, saem 7). **Tipos Extended montados pela JLCPCB: 19** (eram 17; +TPL5111 C2870554 e +MCP6542-I/SN C69031; a US$ 3,09 por tipo, +US$ 6,18). Os demais novos são Basic.
+- **Soldadas em casa:** **RV401** (RK09L1140A2U, 3 pinos + 2 orelhas, furo passante), **SW401** (SRBV170501, 10 pinos + 2 orelhas, furo passante), **D401** (LED 0805, face de cima). Custo das duas peças de knob (1 un.): US$ 1,80 + 3,51 = **US$ 5,31** (A6: 7,43). O TPL5111 custa US$ 0,79 e o MCP6542 US$ 1,29 (1 un.).
+- Estoque conferido em 1 dez pela API do LCSC e pela biblioteca da JLCPCB (`fornecimento/busca_jlc.py -c`, 2 s entre consultas). `fornecimento/bom_conferido.{csv,json}` refeito por `conferir_bom_slim.py` (gravado 16:53:46, 56 códigos): os sete códigos novos estão com estoque; só aparecem com estoque 0 **dois códigos antigos, não desta sessão**: C16772 (220 nF: 0 no LCSC, 405 551 na JLCPCB, Basic) e o RT1062 C3216699 (0 no LCSC, 1 na JLCPCB, a peça já era problema de fornecimento).
+
+## A8.6 Modelos 3D
+
+- **RK09L (C470448):** baixei o STEP do EasyEDA em `modelos/baixados/rk09l_vertical_RV401_C470448.step` (fora do Git). **É o modelo "RES-ADJ-TH_RK09L1140A65" (a versão de 5 kΩ com eixo L1 = 25)**: mesmo corpo (x ±6,05, pinos em y −7,5 como o desenho; z de −11,0 a 27,5), eixo 5 mm mais longo que o L1 = 20 pedido. Serve para a cena depois de cortar o eixo.
+- **SRBV170501 (C470375):** o STEP do EasyEDA é o da **SRBV141404 (4 posições)**, o mesmo que já está em `modelos/baixados/rotativa_SRBV170501_C470375.step`: corpo igual (18,2 × 19,85, z −4,6…21,9), não há modelo exato de 7 posições / L = 20.
+- **Não achei / faltam:** o **knob** (desenho próprio do Design, Ø15 × ~7,5); os modelos do TPL5111 (TSOT-23-6) e do MCP6542 (SOIC-8) não foram baixados: a biblioteca 3D do KiCad tem SOT-23-6 e SOIC-8 que servem de caixa.
+
+## A8.7 O que falta, riscos e o que não foi verificado
+
+- **Nada medido:** a conta de corrente, o limiar de 3,2–9,1 %, a latência e o comportamento da MEM são **conta e folha**. Pontos que só a bancada confirma: a fuga de porta do Q210 / C258 (a MEM tem de aguentar ≥ 1 intervalo = 0,4 s), o DONE por RC (1,2 ms) e se o pulso de SET basta, o offset real do MCP6542 (3 a 6 mV na faixa de 20–40 mV do limiar), a direção do giro do pot (pino 1 = anti-horário = GND) e a posição do batente.
+- **A folga de 0,13 mm entre o pátio do RK09L e a aba da USB-C** e o pilar H4 a 2,3 mm do pátio do J301 (já na A6) são do Design/peça.
+- **Pilar novo do volume: só 1 ponto livre.** Se o Design não puder usá-lo, o volume fica em 0,386 mm a 10 N.
+- A placa ficou **mais apertada** (HPWL +41 %); o B2 deve começar sabendo disso. Posso refazer o posicionamento do resto da placa com mais cuidado (otimização, não gulosa) numa sessão própria.
+- Pegadas: RK09L e SRBV conferidas pelos desenhos (p. 306–307 e 140–141 do catálogo Alps); **a ordem física das posições da SRBV e a direção 1/3 do RK09L só se confirmam com a peça.**
+
+### Imagens geradas nesta sessão
+
+| Arquivo | Legenda |
+|---|---|
+| `etutti/hardware/slim/pcb/principal/img/planta_principal.png` (e `.svg`) | planta da principal (vista de cima): par de knobs no pé da placa, LED do anel, pilares do Design (marrom) e os 2 novos reservados (laranja), zona de escape do BGA |
+| `etutti/hardware/slim/pcb/principal/img/esquema_a8/slim_I.svg` | folha I do esquema: volume (RK09L), registros (SRBV170501 + escada), amostrador de OFF (TPL5111 + MCP6542) |
+
+### Perguntas para o design
+
+1. **Pilares novos e o disco de 3,4 mm:** a Eletrônica reservou **(−62,0; 52,5)** (registros, 0,078 mm no meu modelo) e **(−87,0; 50,5)** (volume, 0,044 mm, o único ponto livre). Você recalcula a flecha a 10 N com o seu modelo? Se algum não servir, diga qual ponto livre da lista da A8.3 usar; para o volume não há alternativa sem mexer em peça de baixo.
+2. **Furos do tampo:** eixo dos registros **(−51,00; 55,50)** e do volume **(−77,00; 53,50)**, 26,08 mm entre eles; o volume com os pinos para o lado +x (giro 90°): o batente de OFF fica então no lado do jack. O `envelope_principal.json` ainda tem os pontos antigos dos knobs, do H2 movido e da plataforma de Ø26: atualize.
+3. **LED do anel:** está em **(−66,00; 53,50)**, a 11,0 mm do eixo do volume (no lado dos registros). O raio do anel para o knob Ø15 é o mesmo 11,0? Se o anel precisar de outro raio ou outro ângulo, diga: o LED só cabe no lado +x (o outro lado fica sob as abas da USB-C).
+4. **Aba da USB-C a 0,13 mm do pátio do RK09L (0,48 mm do corpo):** é suficiente, ou o corpo do pot deve subir/afastar? Se precisar de mais folga o volume só pode deslocar-se para a esquerda ou para baixo (a borda inferior do pé está a 47,0 mm).
+5. **Fim de curso do OFF:** o RK09L só tem o batente do pot. O knob do Design pode levar a lingueta/degrau a ~12° do batente (A8.2)? Se o J quiser clique de verdade, a opção R (SRBV181004, OFF nos registros) troca de lugar o OFF.
+6. **Knob:** o furo D do knob de Ø15 × ~7,5 deve usar o chato de **7 mm** da SRBV170501 cortada em 5 mm de eixo; para o RK09L (L1 = 20) o chato é de 12 mm e o corte (que fica a cargo do Design) tem de deixar ≥ 5–7 mm de chato.
+
+---
+
 # eTutti Slim · Eletrônica (SPEC R16SL, sessão A7: pesquisa do par volume + registros)
 
 Atende a **SPEC R16SL, itens 1, 2 e 5, e §8.8 item 1**. **Só pesquisa**: esquema, placa, PINOS, BOM e firmware da A6 ficam como estão até o J decidir (o par recomendado muda o lado de fora, ver [FIT_CHECK.md](FIT_CHECK.md) A7). Nada comprado, cotado ou roteado. As seções A6 e anteriores abaixo são histórico (a A6 está superada em: RK097 horizontal, R260).

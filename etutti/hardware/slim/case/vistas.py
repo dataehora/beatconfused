@@ -30,8 +30,9 @@ knobs = [m for m in allm if m[3] in ("knob_registros", "knob_volume")]
 lid = [m for m in allm if m[3] == "tampo"]
 if not lid or not knobs:
     V.falha("tampo ou knobs nao encontrados na cena principal")
+ring = [m for m in allm if m[3] == "anel_led"]
 sem_tampa = MO.scene_upto(G, 7) + knobs
-montada = [G[1][0]] + lid + G[7] + knobs          # base (first of step 1), lid, key switches through the lid, knobs
+montada = [G[1][0]] + lid + ring + G[7] + knobs          # base (first of step 1), lid, key switches through the lid, knobs
 b = G[1][0][0].bounds
 cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
 larg, prof = b[1] - b[0], b[3] - b[2]

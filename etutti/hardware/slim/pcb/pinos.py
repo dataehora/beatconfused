@@ -28,11 +28,10 @@ FUNC = {
     "CHG_STAT": ("in", "~CHG do BQ24075 (0 = carregando), pull-up 100k"), "PGOOD_N": ("in", "~PGOOD do BQ24075 (0 = USB presente)"),
     "SCAN_DATA_P": ("out", "DADO do 74HC595 das 4 reguas (100 ohm em serie)"), "SCAN_CLK_P": ("out", "CLOCK (SRCLK) das reguas"),
     "SCAN_LATCH_P": ("out", "LATCH (RCLK) das reguas"), "LED_G": ("out PWM", "LED verde"), "LED_R": ("out PWM", "LED vermelho"),
-    "I2S_TX": ("I2S", "SAI1 TX_DATA0 -> SGTL5000 DIN"), "KILL": ("out", "desarma o latch de energia (Q207): desligamento automatico"), "SET": ("out", "arma o latch de energia (Q206): partida por USB com o knob ligado"),
+    "I2S_TX": ("I2S", "SAI1 TX_DATA0 -> SGTL5000 DIN"), "KILL": ("out", "desarma o latch de energia (Q207): desligamento automatico e knob de volume em OFF"), "SET": ("out", "arma o latch de energia (Q206): partida por USB com o knob fora de OFF"),
     "OUT_R1": ("ADC", "saida analogica da fileira 1 (a mais baixa)"), "OUT_R2": ("ADC", "fileira 2"),
     "OUT_R3": ("ADC", "fileira 3"), "OUT_R4": ("ADC", "fileira 4 (a mais alta)"),
-    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "KNOB_N": ("in", "0 = chave do volume (RV401) fechada = knob fora de OFF (inversor Q209, pull-up 100k no 3V3); so existe com o 3,3 V ligado"),
-    "VOL_ADC": ("ADC", "cursor do potenciometro de volume RK097 (10 k entre 3V3 e GND; 1 k + 100 nF); o sentido do giro se acerta no firmware"),
+    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "VOL_ADC": ("ADC", "cursor do potenciometro de volume RK09L1140A2U (10 k linear, sem chave; topo em +3V3 menos 0,25 V pelo D212; 10 k + 100 nF); OFF = comeco do curso (abaixo de ~3 %), ver 'OFF do volume'"),
     "REG_ADC": ("ADC", "chave de 7 posicoes SRBV por escada de resistores (pull-up 4,7 k no 3V3; 100 nF); sem contato = 3,3 V; tabela abaixo"),
     "I2C_SDA": ("I2C", "Wire SDA (SGTL5000 0x0A)"), "I2C_SCL": ("I2C", "Wire SCL"), "I2S_LRCLK": ("I2S", "LRCLK"),
     "I2S_BCLK": ("I2S", "BCLK"), "AUD_MCLK_P": ("I2S", "MCLK 11,3 MHz (100 ohm em serie)"),
@@ -72,10 +71,20 @@ def main():
     for pin, net, pad, ball, (kind, what) in rows:
         L.append("| %d | %s | %s | %s | %s | %s |" % (pin, net, pad, ball, kind, what))
     L += ["", "Pinos de ADC das 4 linhas OUT: 14, 15, 26, 27 (cada um pertence aos dois conversores, ADC1 e ADC2: leitura em paralelo de duas fileiras de cada vez).",
-          "Livres: 8, 9, 11, 12, 24 (A10) e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.", "",
+          "Livres: 8, 9, 11, 12, 24 (A10), **25 (o KNOB_N da R15SL saiu na A8: nao ha mais contato de chave no volume)** e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.", "",
           "## Registros: escada de resistores no pino 22 (R15SL)", "",
-          "Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170701 nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.", "",
+          "Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170501 (R17SL; a 170701 tem a mesma pegada) nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.", "",
           "| Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |", "|---:|---:|---:|---:|---|---:|"] + LADDER_ROWS + ["", "Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.", "",
+          "## OFF do volume (R17SL / A8, opcao T): amostrador de nano-ampere", "",
+          "O RK09L1140A2U nao tem chave. Em OFF (sem USB, RT1062 desligado) um TPL5111 (U501, 35 nA) pulsa o pot por ~1,3 ms a cada 300 ms (+-100 ms) e um comparador (U502, MCP6542) le o cursor: "
+          "cursor abaixo do limiar (~5,6 % do curso, 3,5 a 8,5 % no pior caso) = knob em OFF; ao sair de OFF o amostrador arma o latch (Q205 + Q210) e a bateria liga. Nao ha pino do RT1062 nesse caminho.", "",
+          "**O que a programacao precisa fazer (nao ha o pino 25 / KNOB_N):**", "",
+          "- Ler o volume em `VOL_ADC` (pino 17). Com o 3,3 V ligado o topo do pot fica em 3,3 V menos a queda do D212 (~0,25 V): a leitura maxima e ~2,85 V (~86 % de 4095); normalizar pelo maximo medido (ou fixar ~3500 como fundo de escala) e o sentido do giro pelo pino 1 (anti-horario) = GND = 0.",
+          "- **OFF no firmware:** com o instrumento ligado, volume < ~3 % do curso (histerese: sair de OFF so acima de ~6 %) = desligar: fade, gravar o que for preciso e `KILL` (pino 10, pulso de 50 ms) -> o latch cai e a bateria e desconectada (sem USB). O hardware nao corta mais sozinho com o knob em OFF: um firmware travado so desliga por watchdog ou pelo botao PROG/USB.",
+          "- Partida por USB com o knob fora de OFF: pulsar `SET` (pino 6) como antes, depois de ler o volume. Com o knob em OFF e USB presente o instrumento fica ligado pela USB e o latch nao arma.",
+          "- Religar so por hardware: o knob tem de PASSAR por OFF e sair (memoria MEM). Depois de um desligamento automatico (15 min / bateria vazia) com o knob fora de OFF o instrumento NAO volta sozinho.",
+          "- Ao ligar pelo knob o instrumento demora de 0 a ~0,4 s (intervalo do timer) mais o boot do RT1062: sugestao de um 'tique' curto de confirmacao no fone/alto-falante e o LED (laranja) ao ligar.",
+          "- Fim de curso de OFF: o RK09L tem so o batente mecanico do pot (300 graus). O 'clique' de OFF e feito pelo knob/tampo (Design) e pelo firmware (tique + LED), nao pela peca.", "",
           "## Bolas que mandam no posicionamento do BGA (12 x 12, 14 x 14, passo 0,8; colunas 1-14, linhas A-P sem I e O)", ""]
     groups = {
         "USB (D+, D-)": ["USB_OTG1_DP", "USB_OTG1_DN"], "Flash QSPI": [n for n in BALLS.values() if n.startswith("GPIO_SD_B1_") and M.P1_NETS.get(n, "").startswith("FLASH")],
