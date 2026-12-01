@@ -358,15 +358,18 @@ def bav70(ref, a1, a2, k, code, note=""):
          datasheet="https://www.lcsc.com/product-detail/C68978.html")
 
 
-def tmag5273_symbol():
-    left = [("1", "SCL", "input"), ("6", "SDA", "bidirectional"), ("5", "INT", "passive")]
-    right = [("4", "VCC", "power_in"), ("2", "GND", "power_in"), ("3", "GND_T", "power_in")]
-    return box_symbol("TMAG5273", "U", [(left, right)], "TI TMAG5273 3-axis Hall sensor with angle CORDIC, I2C, SOT-23-6 (DBV)")
+def pot_switch_symbol():
+    """Alps RK097 single-unit pot with rotary (push-off) switch, THT: 1 / 3 track ends, 2 wiper, S1 / S2 the switch (open at full CCW)."""
+    return box_symbol("RK097_SW", "RV", [([("1", "END1", "passive"), ("2", "WIPER", "passive"), ("3", "END3", "passive")],
+                                          [("S1", "SW_A", "passive"), ("S2", "SW_B", "passive")])],
+                      "Alps RK097 9 mm pot with rotary switch (RK09711110EL): 1-3 track, 2 wiper, S1-S2 switch (open at full counter-clockwise)")
 
 
-def drv5032_symbol():
-    return box_symbol("DRV5032", "U", [([("1", "VCC", "power_in"), ("2", "OUT", "open_collector")], [("3", "GND", "power_in")])],
-                      "TI DRV5032 ultra-low-power Hall switch, SOT-23 (DBZ): 1 VCC, 2 OUT, 3 GND")
+def rotary7_symbol():
+    """Alps SRBV170701: 7 positions (contacts 2..8, 9 virtual), 1 and 10 common, MP = the 2 metal lugs."""
+    left = [("1", "C1", "passive"), ("10", "C2", "passive")] + [(str(i), "P%d" % (i - 1), "passive") for i in range(2, 9)]
+    right = [("9", "NC9", "passive"), ("MP", "MP", "passive")]
+    return box_symbol("SRBV_7P", "SW", [(left, right)], "Alps SRBV170701 7-position non-shorting rotary switch, 30 deg, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual)")
 
 
 # ---------------------------------------------------------------- P: processor (chip-down RT1062)
@@ -393,7 +396,9 @@ P1_NETS = {
     "GPIO_AD_B1_10": "I2S_LRCLK",       # 20
     "GPIO_AD_B1_11": "I2S_BCLK",        # 21
     "GPIO_AD_B1_09": "AUD_MCLK_P",      # 23
-    "GPIO_AD_B0_13": "KNOB_N",          # 25 (0 = knob out of OFF)
+    "GPIO_AD_B0_13": "KNOB_N",          # 25 (0 = volume knob out of OFF, i.e. the pot's switch closed)
+    "GPIO_AD_B1_06": "VOL_ADC",         # 17 / A3 (volume pot wiper, RC filter)
+    "GPIO_AD_B1_08": "REG_ADC",         # 22 / A8 (register switch: resistor ladder)
     "GPIO_AD_B1_14": "OUT_R3",          # 26 / A12
     "GPIO_AD_B1_15": "OUT_R4",          # 27 / A13
     # bootloader (MKL02) and boot mode
@@ -515,22 +520,18 @@ R("R205", "10k", "VBUS_F", "CHG_EN1", "E3", note="EN1 = 1 quando ha USB (USB500)
 R("R208", "1M", "VBAT", "VBAT_S", "E3", note="medida da bateria: V(pino 16) = VBAT/2")
 R("R209", "1M", "VBAT_S", "GND", "E3")
 C("C204", "100nF", "VBAT_S", "GND", "E3")
-# --- energy logic (R2SL): Hall switch of the volume knob (OFF magnet) + latch + USB. SYSOFF low = battery connected to OUT.
-sym("DRV5032", "custom", drv5032_symbol)
-part("U403", "DRV5032", "DRV5032ZEDBZR", {"1": "VBAT", "2": "HALL_X", "3": "GND"}, "E4", fp=FP["SOT23"], lcsc="C266118",
-     cls="estendida", price=0.20, status="conferir",
-     note="chave Hall omnipolar de microcorrente (2,3 uA a 20 Hz), saida em dreno aberto, BOP 33-63 mT (versao ZE, a mais insensivel: o ima central do knob "
-          "da 5-13 mT na posicao da chave); alimentada direto pela bateria; sob o knob de volume; baixa (campo presente) = knob em OFF",
-     datasheet="https://www.ti.com/lit/ds/symlink/drv5032.pdf")
-C("C250", "100nF", "VBAT", "GND", "E4", note="desacoplamento da chave Hall")
-R("R250", "1M", "VBAT", "HALL_X", "E4", note="pull-up da chave Hall: HALL_X alto = knob fora de OFF (so conduz, 3,7 uA, com o knob em OFF)")
-nmos("Q201", "ARM", "ONX", "SYSOFF", "E4", note="liga o OUT quando o latch ARM esta alto E o knob fora de OFF (em serie com Q202)")
-nmos("Q202", "HALL_X", "GND", "ONX", "E4", note="knob em OFF (HALL_X baixo) = aberto: bateria desconectada em hardware, mesmo com o latch armado")
+# --- energy logic (R2SL; R15SL: the mechanical switch of the volume pot RV401 replaces the Hall switch U403 at node HALL_X). SYSOFF low = battery connected to OUT.
+# Switch chain: VBAT -> RV401 S1..S2 -> SW_N (R260 1k to GND = wetting current) -> R261 10k -> HALL_X (C252 1uF to GND = debounce / chatter filter).
+R("R260", "1k", "SW_N", "GND", "E4", note="corrente de molhamento do contato da chave do RV401: 3,3 a 4,2 mA com a chave fechada (a folha da Alps da 10 mA min. a 16 V; abaixo disso so por ensaio); zero com a chave aberta")
+R("R261", "10k", "SW_N", "HALL_X", "E4", note="filtro RC do contato com C252: tau = 10 ms; repique e trepidacao menores que ~5 ms nao derrubam o 3,3 V; HALL_X sobe em ~3 ms e cai em ~17 ms")
+C("C252", "1uF", "HALL_X", "GND", "E4", note="com R261: debounce do contato; HALL_X = 0 em OFF (chave aberta, nada conduz), VBAT com a chave fechada")
+nmos("Q201", "ARM", "ONX", "SYSOFF", "E4", note="liga o OUT quando o latch ARM esta alto E a chave do volume fechada (em serie com Q202)")
+nmos("Q202", "HALL_X", "GND", "ONX", "E4", note="chave do volume aberta = OFF (HALL_X baixo): aberto, bateria desconectada em hardware, mesmo com o latch armado")
 nmos("Q203", "ARMB", "GND", "ARM", "E4", note="latch ARM/ARMB (par cruzado Q203/Q204)")
 R("R251", "1M", "VBAT", "ARM", "E4", note="pull-up do latch (uma das duas conduz sempre: ~3,7 uA)")
 nmos("Q204", "ARM", "GND", "ARMB", "E4")
 R("R252", "1M", "VBAT", "ARMB", "E4")
-nmos("Q205", "SETG", "GND", "ARMB", "E4", note="SET pela borda: knob saindo de OFF arma o latch")
+nmos("Q205", "SETG", "GND", "ARMB", "E4", note="SET pela borda: a chave do volume fechando arma o latch")
 C("C251", "100nF", "HALL_X", "SETG", "E4", note="a subida de HALL_X vira um pulso de ~0,1 s (R253 1 M)")
 R("R253", "1M", "SETG", "GND", "E4")
 nmos("Q206", "SET", "GND", "ARMB", "E4", note="SET pelo firmware (pino 6): arma o latch depois de uma partida por USB com o knob ligado")
@@ -540,7 +541,7 @@ R("R255", "100k", "KILL", "GND", "E4")
 nmos("Q208", "VBUS_G", "GND", "SYSOFF", "E4", note="com USB o SYSOFF fica baixo sempre (senao o BQ24075 nao carrega)")
 R("R256", "100k", "VBUS_F", "VBUS_G", "E4")
 R("R257", "100k", "VBUS_G", "GND", "E4")
-nmos("Q209", "HALL_X", "GND", "KNOB_N", "E4", note="estado do knob para o firmware sem divisor: KNOB_N = 0 com o knob fora de OFF (pino 25); so existe com o 3,3 V ligado")
+nmos("Q209", "HALL_X", "GND", "KNOB_N", "E4", note="estado da chave do volume para o firmware: KNOB_N = 0 com a chave fechada (pino 25); so existe com o 3,3 V ligado")
 R("R258", "100k", "+3V3", "KNOB_N", "E4")
 R("R259", "10k", "BAT_NTC", "GND", "E3", dnp=True, note="SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar")
 part("U204", sym("TPS63001", "Regulator_Switching"), "TPS63001DRCR",
@@ -596,16 +597,32 @@ part("J301", "PJ-327A", "PJ-327A (XUNPU)",
 
 # ---------------------------------------------------------------- I: interface
 CUR[0] = "I"
-sym("TMAG5273", "custom", tmag5273_symbol)
-for ref, var, lc, addr, role, pk in (("U401", "A2", "C3020565", "0x35", "registros (7 posicoes)", "I1"), ("U402", "B2", "C41935525", "0x22", "volume (continuo)", "I2")):
-    part(ref, "TMAG5273", "TMAG5273%sQDBV%s" % (var, "T" if var == "A2" else "R"),
-         {"1": "I2C_SCL", "6": "I2C_SDA", "5": "NC", "4": "+3V3", "2": "GND", "3": "GND"}, pk, fp="Package_TO_SOT_SMD:SOT-23-6", lcsc=lc,
-         cls="estendida", price=1.6, status="conferir",
-         note="sensor de angulo (CORDIC XY) do knob de %s: face de baixo, sob o eixo do knob, le o ima diametral atraves da placa; versao %s: "
-              "+-133/+-266 mT, endereco I2C %s de fabrica (o outro sensor usa o outro endereco; SGTL5000 = 0x0A); 1,7-3,6 V, 2,3 mA em modo continuo, "
-              "~0,2 mA em wake-and-sleep de 10 ms" % (role, var, addr),
-         datasheet="https://www.ti.com/lit/ds/symlink/tmag5273.pdf")
-    C("C40%d" % (1 if ref == "U401" else 2), "100nF", "+3V3", "GND", pk, note="desacoplamento do %s, junto do pino 4" % ref)
+sym("RK097_SW", "custom", pot_switch_symbol)
+part("RV401", "RK097_SW", "RK09711110EL", {"1": "GND", "2": "VOL_W", "3": "+3V3", "S1": "VBAT", "S2": "SW_N"}, "I2",
+     fp="slim:Pot_Alps_RK097_Switch_TH", lcsc="C470572", cls="estendida", price=2.72, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R15SL: volume = Alps RK097 de 1 unidade com chave rotativa (10 kohm, curva 1B, eixo chato D de 6 mm, L = 20 mm, SPST aberta em CCW total, 3 A 16 V DC, 10 mA 16 V min.). "
+          "Pot: 3 no +3V3, 1 no GND, cursor 2 -> VOL_W (o sentido do giro se inverte no firmware); chave S1 no VBAT, S2 no no SW_N (OFF). Soldado em casa. "
+          "ATENCAO: a folha e o STEP mostram um potenciometro HORIZONTAL (eixo paralelo a placa, altura do eixo 6,5 mm)",
+     datasheet="https://tech.alpsalpine.com/e/products/detail/RK09711110EL/")
+R("R262", "1k", "VOL_W", "VOL_ADC", "I2", note="filtro RC do cursor do volume (com C253: fc = 1,6 kHz); limita a corrente no pino")
+C("C253", "100nF", "VOL_ADC", "GND", "I2", note="filtro do ADC do volume, junto do pino 17")
+sym("SRBV_7P", "custom", rotary7_symbol)
+part("SW401", "SRBV_7P", "SRBV170701",
+     {"1": "REG_ADC", "10": "REG_ADC", "2": "REG_L1", "3": "REG_L2", "4": "REG_L3", "5": "REG_L4", "6": "REG_L5", "7": "REG_L6", "8": "REG_L7", "9": "NC", "MP": "GND"}, "I1",
+     fp="slim:Rotary_Alps_SRBV_Vertical", lcsc="C470376", cls="estendida", price=4.71, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R15SL: registros = Alps SRBV170701 (7 posicoes, 30 graus, 1 polo, sem curto entre posicoes, eixo chato D de 6 mm, L = 15 mm, altura do corpo 7,5 mm, 0,3 A 16 V DC / 50 uA 3 V DC minimo). "
+          "Comuns 1 e 10 no REG_ADC; contatos 2..8 nos degraus da escada (a ordem fisica das posicoes vem da peca: conferir; se for invertida o firmware inverte a tabela); 9 = terminal virtual (sem ligacao); "
+          "as 2 orelhas metalicas (MP) no GND. Estoque da C470376: 2 pecas; a SRBV170501 (L = 20 mm, C470375) tem 315",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/190b925bc48073e99305ed7b719b3b35.pdf?productCode=C470376")
+R("R277", "4.7k", "+3V3", "REG_ADC", "I1", note="pull-up da escada: sem contato (entre posicoes) REG_ADC = 3,3 V; corrente na chave 130 a 650 uA (minimo da peca 50 uA a 3 V)")
+R("R270", "330", "REG_L1", "GND", "I1", note="degrau 1 (posicao 1 = L): REG_ADC = 0,217 V")
+R("R271", "1k", "REG_L2", "REG_L1", "I1", note="degrau 2: 0,728 V")
+R("R272", "1k", "REG_L3", "REG_L2", "I1", note="degrau 3: 1,094 V")
+R("R273", "1.5k", "REG_L4", "REG_L3", "I1", note="degrau 4: 1,482 V")
+R("R274", "2.2k", "REG_L5", "REG_L4", "I1", note="degrau 5: 1,855 V")
+R("R275", "4.7k", "REG_L6", "REG_L5", "I1", note="degrau 6: 2,295 V")
+R("R276", "10k", "REG_L7", "REG_L6", "I1", note="degrau 7: 2,690 V")
+C("C254", "100nF", "REG_ADC", "GND", "I1", note="filtro do ADC dos registros, junto do pino 22 (fonte de ate 4,7 k)")
 part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-2012SURUGC",
      {"1": "LED_R_K", "2": "+3V3", "3": "LED_G_K", "4": "+3V3"}, "I3", fp="slim:LED_0805_RG_4pad", lcsc="C965845",
      cls="estendida", price=0.05, status="final", mount="casa (face de cima)",
@@ -737,10 +754,10 @@ NOTES = {
           "3,3 V sobe sozinho quando o OUT do BQ24075 existe; SNVS pelo 3V3 (sem pilha). Nunca ativar o modo seguro.",
           "Pinos do Teensy 4.1 nas bolas: ver pcb/PINOS.md."],
     "E": ["E · Energia: USB-C -> PTC -> BQ24075 (USB500, 0,4 A, NTC) -> VSYS -> TPS63001 (3,3 V).",
-          "SYSOFF (pull-up interno ~5 Mohm no VBAT) fica ALTO = bateria desligada. Puxado a GND por Q201+Q202 (latch ARM E knob fora de OFF, chave Hall U403) ou por USB (Q208).",
+          "SYSOFF (pull-up interno ~5 Mohm no VBAT) fica ALTO = bateria desligada. Puxado a GND por Q201+Q202 (latch ARM E chave do volume fechada, RV401) ou por USB (Q208).",
           "O latch ARM (Q203/Q204) e armado pela borda do knob (Q205) ou pelo firmware (SET) e desarmado pelo firmware (KILL): desligamento automatico sem reiniciar."],
     "F": ["F · Fone: SGTL5000 como a Audio Board Rev D2, so saida de fone. HP_VGND e terra virtual: NUNCA no GND."],
-    "I": ["I · Interface: 2 sensores de angulo TMAG5273 (registros 0x35, volume 0x22) sob os knobs magneticos, LED bicolor, PROG."],
+    "I": ["I · Interface (R15SL): volume = RK097 com chave (cursor no ADC 17, chave no no HALL_X), registros = SRBV170701 por escada de resistores (ADC 22), LED bicolor, PROG."],
     "R": ["R · Reguas: 4 conectores FFC de 8 vias (GND 3V3 OUT DADO CLOCK LATCH GND GND); DADO, CLOCK e LATCH comuns com 100 ohm de serie."],
 }
 

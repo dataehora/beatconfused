@@ -1,6 +1,105 @@
-# eTutti Slim · Eletrônica (SPEC R4SL: bateria escolhida e etapa 2b, placa principal posicionada; base da R2SL abaixo)
+# eTutti Slim · Eletrônica (SPEC R15SL, sessão A6: knobs comerciais; as seções antigas abaixo são histórico)
 
-Atende a **SPEC R2SL §8, item 1** (refaz só o que mudou desde a R1SL / PR #210). Nada é colocado, roteado, cotado ou comprado. Independente da V4.
+Atende a **SPEC R15SL, item "Mudanças" 2, 3, 6, 8 e §8.7 item 1**. Nada é roteado, cotado ou comprado. Independente da V4. Tudo o que os knobs magnéticos (TMAG5273, DRV5032ZE, ímãs) diziam nas seções R2SL/R4SL abaixo está **superado**.
+
+## A6 · Knobs comerciais (R15SL, 1 dez 2026)
+
+### A6.1 Resumo e dois fatos que o J precisa saber
+
+1. **Esquema refeito, ERC 0/0, netlist conferida** (`pcb/schematic.py` → `pcb/kicad/slim_*.kicad_sch`, gravados 1 dez 00:02). Saem U401, U402, U403, C401, C402, C250, R250. Entram RV401 (volume + chave), SW401 (registros), a rede da chave (R260, R261, C252), o filtro do volume (R262, C253) e a escada (R270–R277, C254). 129 peças.
+2. **O RK097 é uma peça HORIZONTAL (eixo paralelo à placa), não vertical.** A folha da Alps (desenho "Dimensions", Alps RK097, página do RK09711110EL) e o STEP do EasyEDA (C336003) mostram o eixo a **6,5 mm acima da placa**, saindo pelo lado do corpo, pinos para baixo, corpo de **9,5 × 13,3 mm e 11,35 mm de altura** (4,85 acima do eixo). A SPEC (R15SL, item 5) tratou os "6,5 mm" como altura do corpo e o eixo como vertical. **Não existe RK097 com eixo para cima** (todas as versões da série têm "Control part orientation: Horizontal"; as séries RK097***2 e ***U têm chave push, não rotativa). Consequências: (a) o knob de volume **não sai pelo tampo** com essa peça; (b) o corpo (11,35 mm) **não cabe** nos ~10,4 mm entre o topo da placa e o tampo, falta ~1 mm. A SRBV, ao contrário, é **vertical** (eixo para cima, corpo de 7,5 mm), como a SPEC supôs. Peço ao Design/J: **(i)** aceitar o potenciômetro deitado e o knob de volume na lateral/borda (muda o lado de fora), ou **(ii)** outra peça: potenciômetro **vertical com chave** (não achei na série RK097; procurar noutra série da Alps, a pedido).
+3. **Faixa de 22,2 mm: a SRBV cabe, mas os pilares não.** Corpo 16,2 × 18,5 mm; o pilar H2 teve de sair do lugar (A6.5).
+
+### A6.2 Volume: RK097 com chave (RV401) e o circuito de liga/desliga
+
+**Peça:** **Alps RK09711110EL = LCSC C470572** (1 unidade, com chave rotativa, 10 kΩ ±20 %, curva "1B", eixo chato D de 6 mm, **L = 20 mm**, bucha M7×0,75, 9,5 mm de largura, 15 000 ciclos; chave SPST **aberta no fim anti-horário**, 3 A 16 V DC, **mínimo 10 mA 16 V DC**, 100 mΩ inicial, 50 mN·m, 50° de comutação). Estoque conferido em 1 dez: **LCSC 956, JLCPCB 1926 (Extended)**, US$ 2,72 (1 un.). Fonte: página do produto na Alps (`tech.alpsalpine.com/e/products/detail/RK09711110EL/`, que lista "Specifications switches"); a lista de peças da série (`.../series/rk097/`) mostra esta como a **única de 1 unidade com chave rotativa** (a outra com chave rotativa, RK0971221Z0X, é dupla). Reserva: **RK0971221Z05 (C336003, dupla, 39 em estoque, folha baixada do LCSC)**: a unidade extra fica sem uso e o corpo é o mesmo (STEP do EasyEDA).
+
+**Pot:** extremo 3 no +3V3, extremo 1 no GND, **cursor 2 → R262 1 kΩ → pino 17 (A3, `VOL_ADC`)**, **C253 100 nF** no pino (fc = 1,6 kHz). O pot fica sempre entre 3V3 e GND: **0,33 mA** com o 3,3 V ligado (zero em OFF). O sentido do giro (qual extremo é o mínimo) é do firmware: a vista da folha do pino 1/3 está marcada "conferir".
+
+**Chave no nó HALL_X** (o resto do circuito, Q201–Q209, latch, SET/KILL, USB, fica como está; só o texto das notas mudou):
+
+```
+VBAT ── RV401 S1 ┐ (chave: fechada = knob fora de OFF)
+                 └ S2 ── SW_N ──┬── R260 1 kΩ ── GND   (corrente de molhamento)
+                                └── R261 10 kΩ ── HALL_X ──┬── C252 1 µF ── GND
+                                                           ├── gate de Q202 (liga o OUT)
+                                                           ├── gate de Q209 (KNOB_N, pino 25)
+                                                           └── C251 → SET (armar o latch pela borda)
+```
+
+Antes: o DRV5032ZE puxava HALL_X a GND (ímã = OFF) e R250 (1 MΩ) o subia. Agora: **chave aberta = HALL_X = 0 = OFF; chave fechada = HALL_X ≈ VBAT = ligado**. A polaridade é a mesma de antes (HALL_X alto = fora de OFF), por isso **nada mais muda** no latch.
+
+Conferência com contato mecânico:
+- **Repique:** ao fechar, HALL_X sobe com τ ≈ R261·(C252 + C251) ≈ 11 ms: chega a 1 V (limiar do Q202/Q209) em ~3,5 ms; repiques mais curtos que isso são absorvidos. Ao abrir, cai com τ ≈ 12 ms (para 1 V em ~17 ms): trepidação de abertura menor que ~5 ms não derruba o OUT (o 3,3 V cairia em ~0,2 ms se o OUT abrisse de verdade). O pulso de SET (C251 → R253) tem 0,1 s e um repique só o repete; SET é idempotente.
+- **Corrente mínima do contato:** a folha dá **10 mA / 16 V** como mínimo. Com R260 = 1 kΩ passam **3,7 mA (VBAT 3,7 V) a 4,2 mA** com a chave fechada: **abaixo do mínimo**, acima do que um pull-up de 1 MΩ (3,7 µA) daria. É um compromisso: 10 mA custariam R260 ≈ 330 Ω e **~11 mA permanentes** (~10 % dos ~105 mA de média). Os 4 mA custam ~4 %. O contato é de varredura (rotativo) e a chave faz parte de um pot comum; mas **só o ensaio no protótipo diz** se 4 mA bastam (item de bancada, sem número da Alps abaixo de 10 mA). Troca possível sem mexer em nada mais: R260 de 1 kΩ para 330 Ω.
+- **Chave aberta:** nada conduz (SW_N cai a GND por R260, HALL_X por R261): **zero corrente na chave em OFF**.
+- Os dois pinos da chave são equivalentes (SPST); a posição aberta é a do fim anti-horário (desenho: "Switch shown in full CCW position").
+
+### A6.3 Registros: SRBV170701 (SW401) + escada em um ADC
+
+**Peça:** **Alps SRBV170701 = LCSC C470376** (7 posições, 30° ±3°, 1 polo, **sem curto entre posições**, eixo chato D de 6 mm, L = 15 mm, bucha M9×0,75, corpo **16,2 × 18,5 × 7,5 mm** acima da placa, 0,3 A 16 V DC / **mínimo 50 µA 3 V DC**, 50 mΩ). **Estoque: 2 peças (LCSC e JLCPCB, Extended).** A irmã de eixo longo (L = 20 mm), **SRBV170501 = C470375**, tem **315** em estoque e a mesma pegada: serve se faltar a de L = 15 (a SPEC não pediu L). Fonte: catálogo Alps, p. 140–141 (PDF do LCSC, baixado, em `fornecimento/datasheets/alps/`; o texto da folha vem em japonês/chinês, li os desenhos).
+
+**Pinos (vista de cima):** 10 pinos em duas fileiras de 5, passo 2,5 mm, fileiras a 18,3 mm; **comuns 1 e 10**; contatos **2…8 = posições 1…7**; **9 = terminal virtual** (sem ligação); 2 orelhas metálicas (furo D2) a ±8,0 mm do eixo. **Ordem física das posições (qual batente é a posição 1): vem da peça, conferir.**
+
+**Escada (pino 22 = A8, `REG_ADC`):** pull-up **R277 4,7 kΩ** no +3V3; contatos nos degraus de uma cadeia a GND: **330 Ω, 1 kΩ, 1 kΩ, 1,5 kΩ, 2,2 kΩ, 4,7 kΩ, 10 kΩ** (R270…R276, todas **Basic** 0402, nenhuma peça nova no BOM); comuns no pino 22 com **C254 100 nF**. Tensões (3,3 V, ratiométrico com o ADC):
+
+| Posição | Contato | R ao GND | V ideal | Faixa (pontos médios) | Margem |
+|---:|---:|---:|---:|---|---:|
+| 1 (L) | 2 | 330 Ω | 0,217 V | 0,00–0,47 V | 0,22 V |
+| 2 | 3 | 1,33 kΩ | 0,728 V | 0,47–0,91 V | 0,18 V |
+| 3 | 4 | 2,33 kΩ | 1,094 V | 0,91–1,29 V | 0,18 V |
+| 4 | 5 | 3,83 kΩ | 1,482 V | 1,29–1,67 V | 0,19 V |
+| 5 | 6 | 6,03 kΩ | 1,855 V | 1,67–2,07 V | 0,19 V |
+| 6 | 7 | 10,73 kΩ | 2,295 V | 2,07–2,49 V | 0,20 V |
+| 7 (H) | 8 | 20,73 kΩ | 2,690 V | 2,49–3,00 V | 0,20 V |
+| entre posições (sem curto) | — | aberto | **3,30 V** | > 3,00 V = inválido | 0,31 V |
+
+Margem mínima **0,18 V ≈ 223 contagens** (12 bits); resistores 1 % mexem < 0,03 V. **Histerese sugerida: 0,10 V** além do ponto médio para trocar de posição (metade da margem mínima), e guardar a última posição válida entre posições. A busca de valores (7 degraus, só valores Basic) deu esta cadeia como a de maior margem mínima. **Corrente na chave:** 3,3/(4,7 k + R) = **130 µA (pos. 7) a 650 µA (pos. 1)**, sempre acima dos 50 µA de mínimo da folha; consumo permanente da escada com o 3,3 V ligado: ≤ 0,65 mA.
+
+### A6.4 Footprints (folhas e desenhos; J301 contra o EasyEDA)
+
+Como obtive: **catálogo Alps SRBV (PDF do LCSC C470376)** baixado, desenho da p. 141 lido imagem a imagem; **desenho do RK09711110EL** (GIF do site da Alps) e **folha do RK0971221Z05** baixados; **STEPs e pegadas do EasyEDA** (C470376, C336003, C49284723; o do C470572 só a pegada) por curl simples, ~8 consultas, sem recusa. Folhas em `fornecimento/datasheets/alps/`; STEPs em `modelos/baixados/` (fora do Git).
+
+- **`Rotary_Alps_SRBV_Vertical`** (a antiga era uma estimativa errada: fileiras a 16,2 e furos de posição a 8,1; a folha diz **fileiras a 18,3, 2 furos D2 a ±8,0, 1,1 mm em direção à fileira 6–10**): origem = centro do eixo; 10 × furo 0,9 / pad 1,6 a 2,5 mm de passo, fileiras a **±9,15** (EasyEDA e STEP concordam: y −9,35…+10,5); **MP** = 2 pads D3,0 / furo 2,0 chapeados (como o EasyEDA), ligados ao GND (conferir: a folha só diz "2-ø2 holes"). Diferenças com o EasyEDA: passo 2,54 (EasyEDA) × **2,5** (Alps) e furo 1,2 × **0,9**; segui a Alps. O **modelo 3D do EasyEDA para C470376 é de 4 posições (SRBV141404)**: o corpo é o mesmo, serve para a cena.
+- **`Pot_Alps_RK097_Switch_TH`:** 5 furos D1,05 (desenho: D1 +0,1/0): coluna do pot (1-2-3) a **5,0 mm** da face da bucha, passo 2,5; coluna da chave a **6,25 mm** depois, ±2,5 mm; pad 1,6. O EasyEDA (C470572) concorda (colunas a 6,24, ±2,5) mas numera 2-3-4 / 1-5; segui a numeração Alps (1-2-3 + S1/S2). Origem = pino 2 (cursor); eixo para −x no arquivo. Direção 1/3 e a coluna da chave "à frente ou atrás da bucha": **conferir com a peça**.
+- **J301 (PJ-327A, XUNPU C49284723), nossa pegada × EasyEDA:** numeração **igual** (2 e 5 manga, 6 anel, 4 ponta, 3 chave da ponta) e a mesma função dos pads. Posições (ajuste por rotação de 90° + translação, mínimos quadrados): **desvio máximo de centro de pad 0,22 mm** (pads 2: −0,08/−0,22; 3: −0,08/+0,18; 4 e 5: +0,12/+0,08; 6: −0,08/−0,12). **Tamanho:** EasyEDA 3,0 × **1,6** mm, nosso 3 × **2,0** (2,0 ao longo do eixo; o pad 2 e o 5 ficam a 1,0 mm de centro a centro, em lados opostos, sem conflito). **Furos de posição:** EasyEDA 2 × D1,2 a 6,0 mm de distância no eixo (nosso: D1,2 a 6,0 mm, mesmo lugar, deslocados 0,22 mm no eixo, igual ao deslocamento dos pads). Ou seja, **a pegada é a do EasyEDA deslocada ~0,1–0,2 mm e com pads 0,4 mm mais largos**; DRC e o encaixe (as lâminas do jack caem dentro dos pads) não pioram. **STEP (C49284723):** corpo **14,2 × 6,0 × 5,4 mm** (x −2,15…12,05, y ±3,0, z −2,9…+2,5), 4 terminais pequenos (2,55 × 3,1) + 1 longo (6,7 × 8,6); a correspondência terminal ↔ pad **não** pôde ser fechada por script (o quadro do STEP tem rotação de 90° e deslocamento de 1,4 mm que a cena já trata com `PRE_ROT`/`Z_OFF`). **Não mudei a pegada do J301** (o centro dos pads dentro de 0,22 mm); se o J quiser os pads do EasyEDA exatos (o que a JLCPCB posiciona), é trocar `JACK_PADS` (tabela com os números acima) e refazer a placa.
+
+### A6.5 Placa principal reposicionada (sem trilhas)
+
+`pcb/posiciona_principal.py` (KiCad python), saída lida inteira, exit 0; arquivos gravados **1 dez 00:43:36** (`pcb/kicad_principal/slim_principal.kicad_pcb`, `.kicad_sch`, `pcb/principal/posicao_principal.json`).
+
+- **Face de baixo (JLCPCB):** todas as peças como antes; **cima, soldadas em casa:** D401 (LED do anel), **SW401**, **RV401**. Os pinos dos dois knobs atravessam a placa: cada pad/furo ganha uma zona proibida de **0,5 mm de raio de cobre/peça** para as peças de baixo, e nenhum pad cai na zona de escape do BGA, sobre peça já colocada, ou a menos de **3,4 mm** de um pilar (as pontas dos pinos saem ~2,3 mm abaixo da placa: pegariam o topo do pilar D6).
+- **SW401 (registros):** eixo em **(−45,25; +1,50)**, giro 0°: **0,75 mm à direita e 1,50 mm à frente do ponto do Design (−46; 0)** (1,68 mm). Corpo x −53,35…−37,15, y −6,50…+12,00; fileiras de pinos em y −7,65 e +10,65 (a fileira da frente fica a 1,35 do corte −9,0). **Cabe na faixa de 22,2 mm (x −58,5…−36,3):** sobram 5,15 mm à esquerda e 0,85 mm à direita do corpo; o pad da orelha direita (MP, em y +2,6) cai na aba do FFC da fileira 1, onde a placa vai até x −26,75. A escada (R270–R277, C254) ficou **sob o corpo**, entre as fileiras de pinos, na face de baixo.
+- **RV401 (volume):** pot deitado, giro 90°, **eixo do pot para −y** (o eixo e a bucha apontam para a frente, a 6,5 mm de altura), origem (pino 2) em **(−46,00; 48,06)**; pinos do pot em y 48,06 (x −48,5/−46/−43,5) e da chave em y 54,31 (x −48,5 e −43,5); corpo x −50,75…−41,25, y 43,06…56,36; fica a 1,6 mm do LED D401 (que continua em (−46; 59,06), a 11 mm do ponto-eixo). R260, R261, R262 ficaram a ~2 mm dos pads; C252 e C253 a 11–12 mm (a roteadora pode precisar de ajuda). **A zona de escape do BGA (x −55,75…−38,75, y 24,5…41,5) não foi invadida.**
+- **Pilar H2 do Design movido:** de **(−40,5; 8,5) para (−44,0; 14,25)** (6,73 mm), porque o corpo da SRBV (16,2 × 18,5) o cobriria (cabeça do parafuso D3,8 sobre a peça). O H1 (−55,5; −7) fica, a 2,2 mm do corpo. **Pedido ao Design:** aceitar o H2 em (−44,0; 14,25) (e reconferir a rigidez da placa, que não recalculei) **ou** dar outro lugar. Sem essa mudança a SRBV não cabe: gira 90° (corpo 18,5 ao longo de x) e então é o H1 que não tem lugar a menos de 10 mm.
+- **Também pedir ao Design:** (1) o ponto do eixo da SRBV do tampo passa de (−46; 0) para **(−45,25; +1,5)**; (2) o RK097 horizontal (A6.1 item 2); (3) as pontas dos pinos (~2,3 mm abaixo da placa; a SRBV tem 3,5 mm de pino abaixo do corpo) contra o fundo/piso sob a faixa; (4) o contorno **não mudou**.
+- **DRC (`pcb/principal/drc_principal.py`, kicad-cli, placa lida 1 dez 00:43:36): 0 erros / 0 avisos; paridade 0 contra `pcb/kicad_principal/slim_principal.kicad_sch` (o mesmo texto de `pcb/kicad/slim.kicad_sch`, gravado 1 dez 00:43:36 por este `posiciona_principal.py`; esquema gerado por `schematic.py` 1 dez 00:02); 394 ligações abertas = a ratsnest (nada roteado).** Antes de ajustar o posicionador o DRC acusava 8 erros (pads do RV401 sobre o FFC da fileira 4, furos H1/H2 dentro do pátio da SRBV): corrigidos pelo posicionador, não por exceção.
+- A falha antiga `no free spot` continua sendo erro: ela apareceu 3 vezes nesta sessão (âncora errada da escada; corrigida).
+
+### A6.6 PINOS.md, BOM, consumo
+
+- **`pcb/PINOS.md`** (gerado por `pinos.py`): **novos pinos:** **17 = `VOL_ADC`** (A3, GPIO_AD_B1_06, bola J12; cursor do volume) e **22 = `REG_ADC`** (A8, GPIO_AD_B1_08, bola H13; escada dos registros); **25 `KNOB_N`** (0 = chave do volume fechada) **continua**, agora vindo da chave mecânica; **SET (6) e KILL (10)** continuam; **o I2C (18/19) fica só com o SGTL5000 (0x0A)**: os TMAG5273 (0x35, 0x22) saíram. **O que a Programação precisa ajustar:** tirar a leitura I²C dos TMAG5273; ler os pinos 17 e 22 com `analogRead` (12 bits; filtros RC no hardware); o volume é linear e a direção do giro se acerta no firmware; registros = 7 faixas da tabela de A6.3 com histerese e guardar a última; `KNOB_N`/SET/KILL como estavam. `check_placa.py` (da Programação) compara o PINOS com a placa: precisa dos pinos novos.
+- **`pcb/bom_esquema.csv`:** 129 peças; saíram TMAG5273 ×2 (C3020565, C41935525), DRV5032ZE (C266118), 3 passivos; entraram **C470572, C470376** (soldados em casa, Extended) e passivos Basic de valores já existentes (330 Ω, 1 kΩ, 1,5 kΩ, 2,2 kΩ, 4,7 kΩ, 10 kΩ, 1 µF, 100 nF): **tipos Extended montados pela JLCPCB: 17** (−2 TMAG5273, −1 DRV5032), nenhum Basic novo. `fornecimento/bom_conferido.{csv,json}` refeitos (LCSC + JLCPCB, estoque de 1 dez, `conferir_bom_slim.py`). Custo dos dois knobs: **US$ 2,72 + 4,71 = 7,43** (1 un.) contra ~3,4 dos três sensores, mas **sem montagem pela JLCPCB** (soldagem em casa).
+- **Consumo em OFF (chave do volume aberta, sem USB), pior caso 4,2 V, 85 °C:** latch (R251/R252, uma conduz) **4,2 µA** + divisor da bateria R208/R209 **2,1 µA** + BQ24075 em sleep **≤ 6,5 µA** (valor herdado da conta antiga, **não reconferi a folha da TI**) + fugas dos AO3400A/AO3401A **~1 µA (estimativa)** ≈ **14 µA** (típico ~9 µA a 3,7 V). Antes: 18 µA contados (DRV5032ZE ~3 µA + R250 4,2 µA + latch 4,2 + BQ 6,5), **sem** o divisor (que pesa 2,1 µA); com ele a conta antiga daria ~21 µA. **Sai** a chave Hall (3 µA) e o pull-up R250 (4,2 µA): a chave mecânica aberta não conduz nada. **Vida em prateleira só pela eletrônica: 1000 mAh × 0,9 / 14 µA ≈ 64 000 h ≈ 88 meses** (era ~70 meses); a autodescarga da célula (2–3 %/mês) manda, como antes.
+- **Consumo ligado:** saem os dois TMAG5273 (**−4,6 mA**, 2,3 mA cada em modo contínuo) e o DRV5032ZE (−2 µA); entram a chave **+3,7 a 4,2 mA** (R260 1 kΩ, direto da bateria), o pot **+0,33 mA** e a escada **+0,13 a 0,65 mA**: saldo **≈ 0 mA** (−0,1 a +0,7 mA). A média de ~105 mA e a autonomia de **~8,1 h** não mudam de forma mensurável.
+
+### A6.7 O que falta ou não foi verificado
+
+- Nada medido: tudo é conta e leitura de folha/STEP. Direção 1/3 do pot, ordem física das posições da SRBV, plating das orelhas (MP), terminais de 0,6 mm em furo 0,9 mm e a corrente mínima de contato (R260) **só se confirmam com a peça**.
+- **Modelos 3D:** RK097 (STEP do EasyEDA é o da versão dupla, C336003), SRBV (STEP é o da SRBV141404, 4 posições, mesmo corpo) e **o knob estilo Nord 50404 não consegui** (não baixei nada de lá): **J precisa fornecer** o modelo/medidas do knob; também não conferi se o 50404 encaixa em eixo D de 6 mm.
+- A rigidez da placa com o pilar H2 movido não foi recalculada; as pontas dos pinos (~2,3 mm abaixo da placa) e o piso/base sob a faixa não foram conferidos (são do Design).
+- Estoque da SRBV170701: **2 peças** (risco de fornecimento; reserva C470375).
+- Arquivos de verificação lidos nesta sessão: `pcb/build/slim_erc.json` (ERC), `pcb/build/slim_netlist.net` (netlist), `pcb/principal/build/drc_principal.json` (DRC), todos gravados nesta execução.
+
+### Perguntas para o design
+
+1. **O RK097 é horizontal** (eixo paralelo à placa, 6,5 mm acima, corpo de 11,35 mm). Para o knob de volume sair pelo tampo precisa de um pot vertical com chave (não achei na série RK097). Aceita o pot deitado com o knob na lateral/borda (muda o lado de fora) ou pedimos outra série da Alps? Nesse caso, o volume e o anel de LED (que a SPEC pôs em volta do knob) precisam ser repensados.
+2. **O pilar H2 de (−40,5; 8,5) para (−44,0; 14,25)** é aceitável (e a rigidez)? Sem isso a SRBV não cabe na faixa de 22,2 mm.
+3. **O eixo dos registros** vai de (−46; 0) para **(−45,25; +1,5)** (corpo 16,2 × 18,5, mesma faixa). O ponto do tampo acompanha?
+4. As **pontas dos pinos** saem ~2,3 mm abaixo da placa (SRBV: pino de 3,5 mm). Há espaço sob a faixa (piso z, régua da fileira 1) ou aparamos a ponta depois de soldar?
+5. **Knob:** preciso do STEP/medidas do **Nord 50404** (ou do genérico equivalente) para o furo do tampo e para o 3D; não os tenho.
+6. **R260 (corrente de molhamento da chave do volume):** 1 kΩ (3,7–4,2 mA, ~4 % da média) ou 330 Ω (~11 mA, atende os 10 mA da folha, ~10 %)? A decisão é do J; recomendo começar com 1 kΩ e ensaiar.
+7. **SRBV170701 tem 2 peças em estoque.** Para o protótipo basta; para mais de uma placa, uso a SRBV170501 (L = 20 mm, 315 em estoque): serve o eixo mais longo?
 
 ## 0. R4SL — bateria escolhida (item 9) e Etapa 2b
 

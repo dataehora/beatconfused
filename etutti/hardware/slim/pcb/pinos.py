@@ -31,10 +31,31 @@ FUNC = {
     "I2S_TX": ("I2S", "SAI1 TX_DATA0 -> SGTL5000 DIN"), "KILL": ("out", "desarma o latch de energia (Q207): desligamento automatico"), "SET": ("out", "arma o latch de energia (Q206): partida por USB com o knob ligado"),
     "OUT_R1": ("ADC", "saida analogica da fileira 1 (a mais baixa)"), "OUT_R2": ("ADC", "fileira 2"),
     "OUT_R3": ("ADC", "fileira 3"), "OUT_R4": ("ADC", "fileira 4 (a mais alta)"),
-    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "KNOB_N": ("in", "0 = knob de volume fora de OFF (inversor Q209, pull-up 100k no 3V3)"),
+    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "KNOB_N": ("in", "0 = chave do volume (RV401) fechada = knob fora de OFF (inversor Q209, pull-up 100k no 3V3); so existe com o 3,3 V ligado"),
+    "VOL_ADC": ("ADC", "cursor do potenciometro de volume RK097 (10 k entre 3V3 e GND; 1 k + 100 nF); o sentido do giro se acerta no firmware"),
+    "REG_ADC": ("ADC", "chave de 7 posicoes SRBV por escada de resistores (pull-up 4,7 k no 3V3; 100 nF); sem contato = 3,3 V; tabela abaixo"),
     "I2C_SDA": ("I2C", "Wire SDA (SGTL5000 0x0A)"), "I2C_SCL": ("I2C", "Wire SCL"), "I2S_LRCLK": ("I2S", "LRCLK"),
     "I2S_BCLK": ("I2S", "BCLK"), "AUD_MCLK_P": ("I2S", "MCLK 11,3 MHz (100 ohm em serie)"),
 }
+
+
+LADDER = [330, 1000, 1000, 1500, 2200, 4700, 10000]
+
+
+def ladder_rows():
+    rows, tot, volts = [], 0, []
+    for r in LADDER:
+        tot += r
+        volts.append((3.3 * tot / (tot + 4700.0), tot))
+    cuts = [0.0] + [(volts[i][0] + volts[i + 1][0]) / 2 for i in range(6)] + [3.0]
+    for i, (v, t) in enumerate(volts):
+        lo, hi = cuts[i], cuts[i + 1]
+        m = min(v - lo if i else v, hi - v)
+        rows.append("| %d | %d | %d | %.3f V | %.2f - %.2f V | %.2f V |" % (i + 1, i + 2, t, v, lo, hi, m))
+    return rows
+
+
+LADDER_ROWS = ladder_rows()
 
 
 def main():
@@ -51,14 +72,17 @@ def main():
     for pin, net, pad, ball, (kind, what) in rows:
         L.append("| %d | %s | %s | %s | %s | %s |" % (pin, net, pad, ball, kind, what))
     L += ["", "Pinos de ADC das 4 linhas OUT: 14, 15, 26, 27 (cada um pertence aos dois conversores, ADC1 e ADC2: leitura em paralelo de duas fileiras de cada vez).",
-          "Livres: 8, 9, 11, 12, 17, 22 (A8), 24 (A10) e os demais pads do RT1062 (os dois sensores de angulo estao no I2C: 18/19, enderecos 0x35 e 0x22; SGTL5000 0x0A).", "",
+          "Livres: 8, 9, 11, 12, 24 (A10) e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.", "",
+          "## Registros: escada de resistores no pino 22 (R15SL)", "",
+          "Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170701 nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.", "",
+          "| Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |", "|---:|---:|---:|---:|---|---:|"] + LADDER_ROWS + ["", "Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.", "",
           "## Bolas que mandam no posicionamento do BGA (12 x 12, 14 x 14, passo 0,8; colunas 1-14, linhas A-P sem I e O)", ""]
     groups = {
         "USB (D+, D-)": ["USB_OTG1_DP", "USB_OTG1_DN"], "Flash QSPI": [n for n in BALLS.values() if n.startswith("GPIO_SD_B1_") and M.P1_NETS.get(n, "").startswith("FLASH")],
         "Cristal 24 MHz e 32 kHz": ["XTALI", "XTALO", "RTC_XTALI", "RTC_XTALO"],
         "I2S e I2C": [n for n, net in M.P1_NETS.items() if net in ("I2S_TX", "I2S_LRCLK", "I2S_BCLK", "AUD_MCLK_P", "I2C_SDA", "I2C_SCL")],
         "ADC (4 fileiras)": [n for n, net in M.P1_NETS.items() if net in ("OUT_R1", "OUT_R2", "OUT_R3", "OUT_R4")],
-        "ADC (knobs, bateria)": [n for n, net in M.P1_NETS.items() if net in ("VBAT_S",)],
+        "ADC (knobs, bateria)": [n for n, net in M.P1_NETS.items() if net in ("VBAT_S", "VOL_ADC", "REG_ADC")],
         "Varredura": [n for n, net in M.P1_NETS.items() if net in ("SCAN_DATA_P", "SCAN_CLK_P", "SCAN_LATCH_P")],
         "Bootloader (MKL02)": [n for n, net in M.P1_NETS.items() if net.startswith("BL_") or net in ("PSWITCH", "POR_B")],
         "Energia do DCDC": ["DCDC_LP", "DCDC_IN", "DCDC_IN_Q", "DCDC_SENSE", "DCDC_PSWITCH"],

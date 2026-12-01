@@ -166,7 +166,7 @@ def hardware(r):
 
 def build_scene():
     meshes = []                                  # (mesh, color, opacity, name)
-    base = pv.read(os.path.join(OUT, "base.stl")); lid = pv.read(os.path.join(OUT, "tampo.stl"))
+    base = pv.read(os.path.join(OUT, "base.stl")); lid = pv.read(os.path.join(OUT, "tampo%s.stl" % os.environ.get("SLIM_TAMPO", "")))
     meshes.append((base, "#b9b4a8", 1.0, "base"))
     meshes.append((lid, "#efe6d2", 1.0, "tampo"))
     tr = part_transforms()

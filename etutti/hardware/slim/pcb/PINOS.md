@@ -11,25 +11,43 @@ Contrato entre a eletronica e a programacao. Numeracao da Teensy 4.1 (`teensy:av
 | 2 | SCAN_DATA_P | GPIO_EMC_04 | F2 | out | DADO do 74HC595 das 4 reguas (100 ohm em serie) |
 | 3 | SCAN_CLK_P | GPIO_EMC_05 | G5 | out | CLOCK (SRCLK) das reguas |
 | 4 | SCAN_LATCH_P | GPIO_EMC_06 | H5 | out | LATCH (RCLK) das reguas |
-| 5 | LED_G | GPIO_EMC_08 | H3 | out PWM (ânodo comum: LIGA em nível baixo) | LED verde |
+| 5 | LED_G | GPIO_EMC_08 | H3 | out PWM | LED verde |
 | 6 | SET | GPIO_B0_10 | D9 | out | arma o latch de energia (Q206): partida por USB com o knob ligado |
 | 7 | I2S_TX | GPIO_B1_01 | B11 | I2S | SAI1 TX_DATA0 -> SGTL5000 DIN |
 | 10 | KILL | GPIO_B0_00 | D7 | out | desarma o latch de energia (Q207): desligamento automatico |
-| 13 | LED_R | GPIO_B0_03 | D8 | out PWM (ânodo comum: LIGA em nível baixo) | LED vermelho |
+| 13 | LED_R | GPIO_B0_03 | D8 | out PWM | LED vermelho |
 | 14 | OUT_R1 | GPIO_AD_B1_02 | L11 | ADC | saida analogica da fileira 1 (a mais baixa) |
 | 15 | OUT_R2 | GPIO_AD_B1_03 | M12 | ADC | fileira 2 |
 | 16 | VBAT_S | GPIO_AD_B1_07 | K10 | ADC | VBAT/2 (1M/1M) |
+| 17 | VOL_ADC | GPIO_AD_B1_06 | J12 | ADC | cursor do potenciometro de volume RK097 (10 k entre 3V3 e GND; 1 k + 100 nF); o sentido do giro se acerta no firmware |
 | 18 | I2C_SDA | GPIO_AD_B1_01 | K11 | I2C | Wire SDA (SGTL5000 0x0A) |
 | 19 | I2C_SCL | GPIO_AD_B1_00 | J11 | I2C | Wire SCL |
 | 20 | I2S_LRCLK | GPIO_AD_B1_10 | L13 | I2S | LRCLK |
 | 21 | I2S_BCLK | GPIO_AD_B1_11 | J13 | I2S | BCLK |
+| 22 | REG_ADC | GPIO_AD_B1_08 | H13 | ADC | chave de 7 posicoes SRBV por escada de resistores (pull-up 4,7 k no 3V3; 100 nF); sem contato = 3,3 V; tabela abaixo |
 | 23 | AUD_MCLK_P | GPIO_AD_B1_09 | M13 | I2S | MCLK 11,3 MHz (100 ohm em serie) |
-| 25 | KNOB_N | GPIO_AD_B0_13 | L14 | in | 0 = knob de volume fora de OFF (inversor Q209, pull-up 100k no 3V3) |
+| 25 | KNOB_N | GPIO_AD_B0_13 | L14 | in | 0 = chave do volume (RV401) fechada = knob fora de OFF (inversor Q209, pull-up 100k no 3V3); so existe com o 3,3 V ligado |
 | 26 | OUT_R3 | GPIO_AD_B1_14 | G12 | ADC | fileira 3 |
 | 27 | OUT_R4 | GPIO_AD_B1_15 | J14 | ADC | fileira 4 (a mais alta) |
 
 Pinos de ADC das 4 linhas OUT: 14, 15, 26, 27 (cada um pertence aos dois conversores, ADC1 e ADC2: leitura em paralelo de duas fileiras de cada vez).
-Livres: 8, 9, 11, 12, 17, 22 (A8), 24 (A10) e os demais pads do RT1062 (os dois sensores de angulo estao no I2C: 18/19, enderecos 0x35 e 0x22; SGTL5000 0x0A).
+Livres: 8, 9, 11, 12, 24 (A10) e os demais pads do RT1062. O I2C (18/19) ficou so com o SGTL5000 (0x0A): os TMAG5273 sairam na R15SL.
+
+## Registros: escada de resistores no pino 22 (R15SL)
+
+Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170701 nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.
+
+| Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |
+|---:|---:|---:|---:|---|---:|
+| 1 | 2 | 330 | 0.217 V | 0.00 - 0.47 V | 0.22 V |
+| 2 | 3 | 1330 | 0.728 V | 0.47 - 0.91 V | 0.18 V |
+| 3 | 4 | 2330 | 1.094 V | 0.91 - 1.29 V | 0.18 V |
+| 4 | 5 | 3830 | 1.482 V | 1.29 - 1.67 V | 0.19 V |
+| 5 | 6 | 6030 | 1.855 V | 1.67 - 2.07 V | 0.19 V |
+| 6 | 7 | 10730 | 2.295 V | 2.07 - 2.49 V | 0.20 V |
+| 7 | 8 | 20730 | 2.690 V | 2.49 - 3.00 V | 0.20 V |
+
+Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.
 
 ## Bolas que mandam no posicionamento do BGA (12 x 12, 14 x 14, passo 0,8; colunas 1-14, linhas A-P sem I e O)
 
@@ -40,12 +58,12 @@ Livres: 8, 9, 11, 12, 17, 22 (A8), 24 (A10) e os demais pads do RT1062 (os dois 
 | Cristal 24 MHz e 32 kHz | P11 (XTALI), N11 (XTALO), N9 (RTC_XTALI), P9 (RTC_XTALO) |
 | I2S e I2C | B11 (B1_01), K11 (AD_B1_01), J11 (AD_B1_00), L13 (AD_B1_10), J13 (AD_B1_11), M13 (AD_B1_09) |
 | ADC (4 fileiras) | L11 (AD_B1_02), M12 (AD_B1_03), G12 (AD_B1_14), J14 (AD_B1_15) |
-| ADC (knobs, bateria) | K10 (AD_B1_07) |
+| ADC (knobs, bateria) | K10 (AD_B1_07), J12 (AD_B1_06), H13 (AD_B1_08) |
 | Varredura | F2 (EMC_04), G5 (EMC_05), H5 (EMC_06) |
 | Bootloader (MKL02) | F11 (AD_B0_04), E14 (AD_B0_06), F12 (AD_B0_07), F13 (AD_B0_08), F14 (AD_B0_09), G13 (AD_B0_10), G10 (AD_B0_11), F3 (EMC_01), D10 (B0_13), K3 (DCDC_PSWITCH), M7 (POR_B) |
 | Energia do DCDC | M2 (DCDC_LP), L2 (DCDC_IN), K4 (DCDC_IN_Q), J5 (DCDC_SENSE), K3 (DCDC_PSWITCH) |
 
-Lado da matriz (N = linhas A-C, S = L-P, O = colunas 1-3, L = 12-14; as letras cardeais valem para o desenho do esquema do NXP, nao para a placa; a orientacao final sai do posicionamento): USB (D+, D-): S; Flash QSPI: S/SO; Cristal 24 MHz e 32 kHz: S; I2S e I2C: L/N/SL/centro; ADC (4 fileiras): L/S/SL; ADC (knobs, bateria): centro; Varredura: O/centro; Bootloader (MKL02): L/O/S/centro; Energia do DCDC: O/SO/centro
+Lado da matriz (N = linhas A-C, S = L-P, O = colunas 1-3, L = 12-14; as letras cardeais valem para o desenho do esquema do NXP, nao para a placa; a orientacao final sai do posicionamento): USB (D+, D-): S; Flash QSPI: S/SO; Cristal 24 MHz e 32 kHz: S; I2S e I2C: L/N/SL/centro; ADC (4 fileiras): L/S/SL; ADC (knobs, bateria): L/centro; Varredura: O/centro; Bootloader (MKL02): L/O/S/centro; Energia do DCDC: O/SO/centro
 
 ## Notas
 

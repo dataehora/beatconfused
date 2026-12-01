@@ -1,3 +1,38 @@
+# eTutti Slim · Firmware (SPEC R15SL, sessão A6: knobs comerciais; as seções abaixo são histórico)
+
+## A6 · Knobs pelo ADC (R15SL §8.7 item 3, 1 dez 2026)
+
+Atende a **SPEC R15SL, item 8 e §8.7 item 3**. Contrato de pinos: `pcb/PINOS.md` (gerado pela Eletrônica na A6).
+
+**O que mudou em `etutti/firmware/slim/slim.ino`**
+- **Saiu** toda a leitura I²C dos TMAG5273 (`tmagInit/tmagAngle`, endereços 0x35/0x22, `tmagOk`, repetição a cada 1 s, `REG_A0`, `VOL_A_MIN/MAX`). O I²C (18/19) ficou só com o SGTL5000 (`Wire.begin()` continua, o codec usa).
+- **Volume** (pino 17, `VOL_ADC`, A3): pot RK097 de 10 k entre 3V3 e GND, cursor → 1 k → pino, 100 nF. `analogRead` de 12 bits, média de 4 leituras, filtro de 1 polo (0,25), **histerese de 12 contagens** (cerca de 1/3 de passo do CC 7) e mapa **linear** 40…4055 contagens → 0…1 (a lei de volume continua digital: `codec.volume(v × 0,8)` e CC 7).
+  - **Suposição documentada:** sentido horário = cursor para o 3V3 = mais alto. A folha do pino 1/3 está "conferir" (ELETRONICA A6.2). Se a peça real for ao contrário: compilar com `-DVOL_INVERT=1`, uma linha.
+- **Registros** (pino 22, `REG_ADC`, A8): 12 bits, média de 4; 7 faixas separadas nos pontos médios das tensões da escada (0,47 / 0,91 / 1,29 / 1,67 / 2,07 / 2,49 V; ideais 0,217 / 0,728 / 1,094 / 1,482 / 1,855 / 2,295 / 2,690 V).
+  - **Histerese:** a troca só vale com a leitura a 0,10 V do limite, para dentro da faixa nova (a margem mínima da escada é 0,18 V).
+  - **> 3,00 V = contato aberto entre posições** (3,30 V): não muda nada; guarda a última posição válida.
+  - **Debounce:** a mesma posição nova em 2 leituras seguidas (40 ms, a 50 Hz).
+  - Ao mudar: `setRegister`, EEPROM, **CC 26** com a máscara. Ordem L, LM, M, MM, MH, LH, H → `REG_MASK` como antes (a ordem física é a da peça: se vier invertida, inverte-se `REG_MASK`/a tabela).
+- **Chave do volume:** agora é mecânica (RK097), no nó HALL_X. O firmware só lê o pino 25 (`KNOB_N`, 0 = fora de OFF, via Q209), como antes; não dependia da Hall por outro caminho. Só comentários ajustados. O LED de falha rápida deixou de incluir "sensor de knob mudo" (não há sensor).
+- Bancada (`SLIM_BANCADA`, Teensy 4.0): sem mudança; os knobs simulados continuam (a leitura por ADC fica fora do build de bancada, como estava a do I²C).
+
+**Verificação (1 dez 2026)**
+- `check_pins.py` (agora com `PIN_VOL_ADC`/`PIN_REG_ADC`): 17 conferidos, 0 errados.
+- `check_placa.py` (KiCad python via `rodar_verificado.py`, saída inteira lida, código de saída 0, 1 dez 2026 01:10): lê `pcb/PINOS.md` e `pcb/principal/posicao_principal.json` (a placa posicionada na A6; o script não grava arquivos). **23 pinos conferidos, 0 errados** (17 → bola J12 `VOL_ADC`, 22 → bola H13 `REG_ADC`, 25 → L14 `KNOB_N`, 18/19 → I²C só com o codec). Acrescentei a ele a checagem dos `#define` do sketch (VOL_ADC, REG_ADC, KNOB_N, SET, KILL, VBAT_S) contra as redes da placa: 0 erros. Distâncias: VOL_ADC 12,3 mm, REG_ADC 30,1 mm até a outra ponta (estimativa Manhattan).
+- Compilação (Teensyduino 1.60, `usb=midi,speed=396`, com as amostras licenciadas locais, que continuam no .gitignore): **teensy41 (produção)**: flash código 78 016 B + dados 1 208 648 B, RAM1 variáveis 61 856 B (livre p/ locais 364 128), RAM2 22 400 B; **teensy40 (bancada)**: código 72 640 B + dados 1 207 528 B, RAM1 60 000 B, RAM2 22 400 B. Sem avisos nem erros.
+
+**Não testado**
+- **Nada rodou em hardware.** `arduino-cli board list` não achou Teensy conectado (só COM1 desconhecida) e não há pot nem escada de bancada; não gravei. As faixas, a histerese, o debounce e o sentido do volume são só cálculo e compilação.
+- Confirmar com as peças reais: sentido do pot; ordem física da SRBV (posição 1 no batente anti-horário?); tensões reais da escada (resistores ±1 % e ADC do RT1062: se as faixas ficarem estreitas, `REG_LIMIT_V` e `REG_HYST_V` são constantes no topo do bloco); ruído do ADC no pino 17 com o 3,3 V da bateria (a leitura é ratiométrica, mas o ADC do RT1062 usa o 3,3 V como referência, então segue o mesmo trilho).
+- O limite `VOL_ADC_LO/HI` (40/4055) é estimativa; o volume zero real depende do fim do curso e da resistência de contato.
+
+### Perguntas para o design
+1. O RK097 gira horário = mais alto (suposição)? Se a peça for ao contrário, compilo com `VOL_INVERT=1`. A Eletrônica/Design confirmam na folha ou na peça.
+2. A posição 1 (L) da SRBV fica no batente anti-horário, como no desenho do tampo? Senão a ordem de `REG_MASK` inverte.
+3. Há uma bancada (Teensy 4.0 + potenciômetro de 10 k e uma escada de 7 resistores) para testar o ADC antes do B2?
+
+---
+
 # eTutti Slim · Firmware (SPEC R2SL, etapa 1 — portão A)
 
 Atende a **SPEC R2SL §8, item 2**. Sketch próprio e independente da V4: `etutti/firmware/slim/` (`slim.ino`, `name.c` = nome USB “eTutti”, `check_pins.py`). **Compila** para Teensy 4.1:

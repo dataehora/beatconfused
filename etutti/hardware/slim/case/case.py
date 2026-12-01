@@ -31,8 +31,12 @@ LEFT, RIGHT, FRONT, BACK = -98.0, float(os.environ.get("SLIM_CASE_RIGHT", 149.0)
 CORNER_R, WALL, SKIN = 6.0, 2.0, 1.5
 SPLIT = L.SPLIT_Z
 BOARD_BOT, BOARD_T = 6.8, 1.2
-REG = (-46.0, 0.0)
-VOL = (-46.0, 3 * L.D)
+REG = (-45.25, 1.5)                                          # R15SL: SRBV axis as placed by the electronics (was (-46; 0))
+VOL = (-46.0, 48.064)                                        # R15SL: RK097 origin (pin 2) as placed by the electronics; the LED ring keeps its place
+SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
+REG_HOLE_D = 10.4                                            # M9 bushing + MJF +-0.3 + board-to-lid alignment (see FIT_CHECK A6)
+PLAT_TOP, PLAT_SKIN, POCKET_M = 16.8, 1.0, 0.8               # A6 proposal (exterior): flat top z 16.8, skin 1.0, 0.8 mm plan margin round the block
+KNOB_Z0 = PLAT_TOP + 0.5                                     # knob bottom (proposal)
 PLAT_R = 13.0
 WELL_D, WELL_DEPTH, BEAR_D = 19.0, 1.2, 5.4                  # R5SL: well D19.0 (was 17.6) takes the knob's skirt D18.4 (0.3 mm radial)
 KNOB_SKIRT_D = 18.4
@@ -47,7 +51,7 @@ P2_POCKET = (LEFT + 2.0, 55.0, LEFT + 2.0 + 15.0, 64.0, 0.6)       # x0, y0, x1,
 BAY = (-96.0, -14.5, -60.0, 45.5)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
 BATT = (34.5, 52.0, 5.35)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
 WIRE_SLOT = (-82.0, -74.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
-POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-93.0, 52.0), (-75.0, 64.0)]   # R11SL: the two right-hand posts moved 1.5 mm left with the strip's edge (the rulers grew to the left)   # main-board supports (D6 from the floor to z 6.8)
+POSTS = [(-55.5, -7.0), (-44.0, 14.25), (-40.0, 63.5), (-93.0, 52.0), (-75.0, 64.0)]   # R11SL: the two right-hand posts moved 1.5 mm left with the strip's edge (the rulers grew to the left)   # main-board supports (D6 from the floor to z 6.8)
 
 # ---- the lid's top surface (SPEC 3 / conceito wave5 + sec7), independent copy
 ROWZ = [10.6, 12.6, 14.6, 17.6]
@@ -154,7 +158,7 @@ def build_base():
 
 
 # ====================================================================== lid
-def build_lid():
+def build_lid(prop=False):
     top = profile_solid(S, SPLIT - 0.0)
     skin = profile_solid(lambda y: S(y) - SKIN, SPLIT - 0.0, inset=WALL)
     lid = top.cut(skin)
@@ -163,20 +167,20 @@ def build_lid():
     for r, k, x, y in key_xy():
         ceil = L.HOUSING_TOP[r] + 0.3
         lid = lid.union(cyl(x, y, ceil, S(y) - SKIN + 0.05, 20.0))
-    # platforms (R4SL, S2): the boss follows the lid (top = S(y) + raise), the well floor is HORIZONTAL (depth 1.2 at the axis, shallower in front, deeper
-    # behind), the bore is vertical, the collar is a horizontal ring.  Registers: +1.0 mm; volume: on the lid (+0).
-    zr = S(REG[1]) + 1.0
-    zv = S(VOL[1]) + S2_RISE_VOL
-    for (cx, cy), rise in ((REG, 1.0), (VOL, S2_RISE_VOL)):
-        zc = S(cy) + rise
-        zf = S(cy - WELL_D / 2) + rise - 0.1                 # horizontal floor: 0.1 mm deep at the front rim (registers: 13.81, as in the R3SL)
-        boss = cyl(cx, cy, zf - 1.5, zc + 4.0, 2 * PLAT_R).intersect(profile_solid(lambda y, r=rise: S(y) + r, SPLIT))
-        lid = lid.union(boss)
-        lid = lid.cut(cyl(cx, cy, zf, zc + 8.0, WELL_D))
-        lid = lid.union(cyl(cx, cy, zf - 0.01, zf + COLLAR_H, COLLAR_OD))
-        if zf - 1.5 > MAG_UNDER + 0.5:                          # retention tube under the lid (volume): keeps the head's 0.8 mm axial play
-            lid = lid.union(cyl(cx, cy, MAG_UNDER, zf - 1.4, COLLAR_OD))
-        lid = lid.cut(cyl(cx, cy, zf - 4.0, zf + COLLAR_H + 1, BEAR_D))
+    # R15SL: the magnetic knobs' platforms, wells, collars and retention tubes are GONE (superseded).  The lid is plain at both knobs (exterior unchanged); the SRBV's bushing
+    # passes through a hole D10.4 (no nut: the part stays on the main board and the lid lifts off it).  prop=True is the A6 PROPOSAL for the registers: a flat-topped platform
+    # (EXTERIOR change, awaiting J) over a pocket in the underside that covers the SRBV's block.
+    lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
+    zr = S(REG[1]) + (PLAT_TOP - S(REG[1]) if prop else 0.0)
+    if prop:
+        x0, x1 = REG[0] + SRBV_X[0] - POCKET_M, REG[0] + SRBV_X[1] + POCKET_M
+        y0, y1 = REG[1] + SRBV_Y[0] - POCKET_M, REG[1] + SRBV_Y[1] + POCKET_M
+        ow = 1.5                                                    # lid wall round the pocket
+        outer = box(x0 - ow, y0 - ow, 10.5, x1 + ow, y1 + ow, PLAT_TOP).edges("|Z").fillet(3.0)
+        lid = lid.union(outer)
+        lid = lid.cut(box(x0, y0, SPLIT - 1, x1, y1, PLAT_TOP - PLAT_SKIN))
+        lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, PLAT_TOP + 5, REG_HOLE_D))
+    zv = S(VOL[1])
     # key holes (R5SL): D11 straight through, no counterbore
     for r, k, x, y in key_xy():
         lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, S(y) + 3, KEY_HOLE_D))
@@ -203,24 +207,26 @@ def main():
         V.falha("RIGHT = %s: case sem largura" % RIGHT)
     base = build_base()
     lid, zr, zv, slot = build_lid()
+    lid_a6, zr_a6, _, _ = build_lid(prop=True)
     ring = build_ring(zv)
-    if not (base.val().isValid() and lid.val().isValid() and ring.val().isValid()):
+    if not (base.val().isValid() and lid.val().isValid() and ring.val().isValid() and lid_a6.val().isValid()):
         V.falha("sólido inválido: base %s, tampo %s, anel %s (nada foi gravado)" % (base.val().isValid(), lid.val().isValid(), ring.val().isValid()))
     V.forcar("case")
     export("base", base)
     export("tampo", lid)
+    export("tampo_A6", lid_a6)
     export("anel_led", ring)
     nums = {"planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
-            "tampo_z_centro_fileira": [round(S(y), 3) for y in L.ROW_Y], "plataforma_registros_z": round(zr, 3), "plataforma_volume_z": round(zv, 3),
-            "poco_fundo_registros": round(S(REG[1] - WELL_D / 2) + 1.0 - 0.1, 3), "poco_fundo_volume": round(S(VOL[1] - WELL_D / 2) + S2_RISE_VOL - 0.1, 3),
-            "face_de_baixo_sob_poco_registros": round(S(REG[1] - WELL_D / 2) + 1.0 - 1.6, 3), "face_de_baixo_sob_poco_volume": round(S(VOL[1] - WELL_D / 2) + S2_RISE_VOL - 1.6, 3),
+            "tampo_z_centro_fileira": [round(S(y), 3) for y in L.ROW_Y], "registros_eixo": list(REG), "volume_origem": list(VOL), "tampo_z_no_eixo_registros": round(S(REG[1]), 3), "plataforma_A6_topo_z": PLAT_TOP, "furo_registros_d": REG_HOLE_D,
+            "face_de_baixo_do_tampo_registros_frente_eixo_fundo": [round(S(REG[1] + SRBV_Y[0]) - SKIN, 3), round(S(REG[1]) - SKIN, 3), round(S(REG[1] + SRBV_Y[1]) - SKIN, 3)],
+            "face_de_baixo_do_tampo_volume_frente_eixo_fundo": [round(S(VOL[1] - 5.0) - SKIN, 3), round(S(VOL[1]) - SKIN, 3), round(S(VOL[1] + 8.3) - SKIN, 3)],
             "bateria": {"modelo": "VARTA 56457 201 016", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
-            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "anel": round(ring.val().Volume() / 1000, 3)},
+            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "tampo_A6": round(lid_a6.val().Volume() / 1000, 2), "anel": round(ring.val().Volume() / 1000, 3)},
             "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
     json.dump(nums, open(os.path.join(OUT, "numeros.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(nums, indent=1))
-    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "anel_led.step", "numeros.json")], T0, "case")
+    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "tampo_A6.step", "tampo_A6.stl", "anel_led.step", "numeros.json")], T0, "case")
 
 
 if __name__ == "__main__":
