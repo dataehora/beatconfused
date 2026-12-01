@@ -1,3 +1,77 @@
+# eTutti Slim · Eletrônica (SPEC R16SL, sessão A7: pesquisa do par volume + registros)
+
+Atende a **SPEC R16SL, itens 1, 2 e 5, e §8.8 item 1**. **Só pesquisa**: esquema, placa, PINOS, BOM e firmware da A6 ficam como estão até o J decidir (o par recomendado muda o lado de fora, ver [FIT_CHECK.md](FIT_CHECK.md) A7). Nada comprado, cotado ou roteado. As seções A6 e anteriores abaixo são histórico (a A6 está superada em: RK097 horizontal, R260).
+
+## A7.1 Método e regra de leitura
+
+Peça só entra com **desenho cotado lido** (imagem do PDF a 300 dpi) e **eixo para cima conferido no desenho**. Fontes: página de série da Alps (campo "Control part orientation"), catálogo Alps RK09L (p. 283), catálogo Alps SRBV (p. 140–141, já em `fornecimento/datasheets/alps/`), API do LCSC para estoque (1 dez 2026, consulta única por peça, sem recusa). Os PDFs baixados desta sessão ficaram fora do Git. **Nada do Nord, Casio, Yamaha, Roland, Korg ou Boss pôde ser confirmado:** as buscas não acharam lista de peças com PN do potenciômetro (só o "Nord 20640 10KA Pot for Electro" e o "25252 Master Level Pot", sem fabricante ou desenho).
+
+## A7.2 Candidatos a volume (eixo para cima)
+
+| Fabricante / PN | Eixo para cima? (desenho) | Corpo | Chave | LCSC / estoque | Veredito |
+|---|---|---|---|---|---|
+| **Alps RK09L1140A5L** (L1 15, sem detente) | **sim** (desenho p. 283, nº 2) | **7,45** (bucha até 10) | **nenhuma** | C7419101, **0** | candidato de corpo |
+| Alps **RK09L1140A2U** (L1 20) | sim | 7,45 | nenhuma | C470448, **7 131** | o que há em estoque; eixo longo |
+| Alps RK09L1140A5E | sim (mesma série; sufixo não está na página de série) | 7,45 | nenhuma | C470446, 282 | não li o sufixo |
+| Alps RK09K1130A5R (série eixo isolado) | vertical (listagem de distribuidor; **não li o desenho**) | ? | nenhuma | C209779, 375 | sem desenho lido: fora |
+| Alps **RK097** (todas as versões) | **não**: "Horizontal" em todas (página de série) | 11,35 | rotativa | C470572 etc. | sai (A6) |
+| Alps RK097___2 / ___U | não, horizontais | — | push-on/push-lock | — | sai |
+| Alps RK119 (11 mm, vertical, chave **de empurrar**) | sim (página de série) | **desenho não público** | só de empurrar | — | sem desenho lido: fora |
+| TT P091S / AB P09xS (clones do RK097) | lateral | 11,35 (Farnell) | rotativa | C5457205, 0 | lateral: fora |
+| Bourns PTV09A | vertical; **folha não lida** | ? | nenhuma | — | sem desenho lido: fora |
+| Yuwah R0913N ("RK097 vertical pcb mount", Alibaba) | anúncio diz vertical; **sem desenho** | ? | rotativa | — | **não é candidato** sem desenho; vale pedir a folha |
+
+**Conclusão:** nenhum potenciômetro de eixo para cima **com chave rotativa** com desenho lido. A família RK09L dá o corpo baixo e o eixo certo, sem chave. Recomendação de volume: **RK09L1140** (L1 12,5 ou 15; hoje o que há em estoque é o L1 = 20, cortável). O RK09L tem a **mesma bucha M9 × 0,75 e o mesmo eixo D de 6 mm** da SRBV: mesmo knob e furos parecidos.
+
+## A7.3 Candidatos a registros
+
+| PN | Eixo para cima | Corpo | Posições / detentes / batentes | LCSC / estoque | Veredito |
+|---|---|---|---|---|---|
+| Alps **SRBV170701** (L 15) | sim (p. 141) | **7,5** | 7 posições, 30°, clique por posição, batentes nas pontas (Alps), 0,3 A 16 V / **mín. 50 µA 3 V** | C470376, **2** | recomendada (já era a escolhida) |
+| Alps SRBV170501 (L 20) | sim | 7,5 | idem | C470375, **310** | reserva de estoque (eixo cortado em 5 mm, chato de 12 → 7) |
+| Alps SRBV181004 (8 posições, L 15) | sim | 7,5 | 8 posições | não consultei | permite **a 8ª posição = OFF** (A7.4, opção R) |
+| Alps SRBM / SRBQ / SRBD | vertical | **não li** | 6 / 9 posições nas listagens | — | a página de série da Alps negou acesso; a listagem do catálogo Alps (Mouser) não deu 7 posições |
+| NKK MR, Dailywell 1P8T | — | **sem corpo publicado** | 2–8 posições | — | fora (sem desenho lido) |
+| Potenciômetro com detentes lidos em 7 faixas | — | — | só **detente central** na RK09L | — | **não existe** com clique em cada posição |
+
+Nenhuma chave de 7 posições com batentes ficou **mais baixa que 7,5 mm** (a própria Alps vende a SRBV como a "versão de 7,5 mm").
+
+## A7.4 Chave sem desperdício (R16SL item 5)
+
+Sem chave no potenciômetro (A7.2), a pergunta é **como ligar o instrumento com zero ou quase zero de corrente**, sem a R260 de 1 kΩ (4 mA permanentes da A6, que o J **não aceita**). Orçamento herdado: OFF ≈ **14 µA** (A6.6; valor do BQ24075 de 6,5 µA **não reconferido** na folha da TI), ligado ≈ 105 mA. Números abaixo são **contas**; nada medido.
+
+| Solução | Corrente em OFF | Corrente ligado | Como funciona / problemas |
+|---|---|---|---|
+| **R: OFF = 8ª posição da SRBV181004** (comum no VBAT por pull-up de 1 MΩ; posições 1–7 levam ao GND pela escada) | **0 µA extra** (contato aberto na 8ª posição) | +3,7 µA (o pull-up) | a posição de OFF fica **no knob dos registros, não no volume**: o instrumento liga ao sair da posição OFF para L…H; a escada já passa 130–650 µA (acima dos 50 µA mínimos). É a única opção que usa só o contato **que a folha dá**. Muda a lógica (volume e liga/desliga em knobs diferentes) |
+| **H: Hall DRV5032 + ímã preso ao knob de volume** | ~0,5–3 µA (A6.6 contou 3 µA) | ~0 | com a placa a z 8 e o ímã no knob a z ≥ 23,5, a distância é ~13–16 mm: um ímã Ø6 × 2,5 N52 dá ~5 mT no eixo (conta de dipolo; o limiar do DRV5032 **não reli**). Sem folga e com o knob comercial modificado: **fraca** |
+| **T: pulso por timer nano (TPL5111, ~35 nA, valor de memória, conferir)**: o timer liga o potenciômetro por ~5 ms a cada ~250 ms e um comparador lê o cursor | ~0,05 µA + 37 µA × 2 % ≈ **0,8 µA** (pot 100 kΩ, RK09L tem 100 kΩ) | 0 | OFF = "primeiros graus do giro"; exige peças novas e uma latência de ~0,25 s ao ligar; o fim de curso do pot **não tem batente próprio de OFF** (sensação de OFF depende do knob) |
+| **P: botão de empurrar separado** (SET do latch, já existe) | 0 µA (contato aberto) | 0 | muda o lado de fora (botão novo); a lógica SET/KILL já existe |
+| Chave com ouro (mín. µA) | — | — | **não se aplica**: não há chave na peça escolhida (ouro só valeria se uma chave rotativa de eixo para cima com mínimo em µA existisse) |
+| Corrente de limpeza só no fechamento / pulsos do firmware | — | — | **não se aplicam**: sem chave mecânica no volume; em OFF não há firmware rodando |
+
+**Recomendação:** **R** (8ª posição da SRBV como OFF) se o J aceitar o liga/desliga no knob dos registros: é a de menor risco (0 µA em OFF, contato dentro da folha) e **aproveita o que já temos**. Se o OFF tem de ficar no volume, a opção é **T** (≈ 0,8 µA, com timer nano e comparador, a validar na bancada); H fica como reserva. **Decisão do J.**
+
+## A7.5 O que mudaria na placa se o J escolher
+
+- RV401 vira o RK09L (eixo para cima; footprint pelo desenho p. 283: 3 furos Ø1, passo 2,5, a 3,5 do plano de montagem, linhas na vista); sai a chave (R260, R261, C252) e o nó HALL_X depende da solução do OFF; R262/C253 ficam.
+- Pilares novos: um perto de cada knob (FIT_CHECK A7.4).
+- **Nada disso foi feito nesta sessão.**
+
+## A7.6 Faltas e riscos
+
+- **Modelos 3D:** não baixei STEP do RK09L (o EasyEDA tem o C7419101 mas não consultei: ~8 consultas da A6 já tinham sido feitas); **falta o knob** (A7.3 do FIT_CHECK); o STEP da SRBV é o de 4 posições (A6).
+- Direção do giro e posição dos batentes da SRBV só se confirmam com a peça.
+- Estoque da SRBV170701: **2** (reserva C470375, 310).
+- O que **não consegui ler**: folhas do Bourns PTV09A, do RK09K, das séries SRBM/Q/D e do Nord.
+
+## Perguntas ao J (as mesmas do FIT_CHECK A7, lado eletrônico)
+
+1. **OFF:** R (8ª posição dos registros), T (timer nano no volume), P (botão separado) ou H?
+2. **Volume sem chave integrada:** aceita o RK09L?
+3. Posso mandar o par para o Design/placa depois que o J escolher platô (A) ou pé da placa (P)?
+
+---
+
 # eTutti Slim · Eletrônica (SPEC R15SL, sessão A6: knobs comerciais; as seções antigas abaixo são histórico)
 
 Atende a **SPEC R15SL, item "Mudanças" 2, 3, 6, 8 e §8.7 item 1**. Nada é roteado, cotado ou comprado. Independente da V4. Tudo o que os knobs magnéticos (TMAG5273, DRV5032ZE, ímãs) diziam nas seções R2SL/R4SL abaixo está **superado**.
