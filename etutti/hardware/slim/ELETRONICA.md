@@ -1,3 +1,34 @@
+# eTutti Slim · Eletrônica e Design (SPEC R19SL, sessão A10: bateria de 2 fios e tomada de fone) — PARADA depois dos itens 1 e 2
+
+Refeita aqui (a sessão A10 anterior não conseguiu enviar a branch). Nada comprado, cotado ou aplicado; esquema, placa, firmware e modelo do case **não foram mudados** (a recomendação muda o lado de fora, §8.11 item 3). B2 não iniciado.
+
+## A10.1 Bateria LiPo 1S de 2 fios com PCM (releitura da folha, `fornecimento/datasheets/Kitronik_4652_folha.pdf`, PDF só de imagem, lido página a página)
+
+**Recomendada: Kitronik 4652** (célula 603450): máx. **6,2 × 34,5 × 52,0 mm**; **1050 mAh mínimos**; PCM: sobrecarga 4,18 / 4,23 / 4,31 V, descarga 2,30 / 2,40 / 2,50 V, sobrecorrente 1,2 / 1,3 / 1,6 A; sem NTC; 2 fios UL1007 24 AWG de 100 ± 2 mm; conector **JST‑PH de 2 vias**; 23 g; carga 0…45 °C. Preço de lista na página da Kitronik: **£4,30 sem IVA (£3,90 a partir de 10)**, "em estoque" na própria página; o código CPC BT07694 e o estoque de 8 do relatório anterior **não foram reverificados** aqui. A VARTA de hoje (£12,50) é 5,35 mm de espessura; a 4652 tem **+0,85 mm** (topo da bateria em z 7,8, com o tampo por baixo a ≥ 10,7: interno). Outras (do relatório anterior, não relidas): Jauch LP523450JU+PCM, SparkFun PRT‑13813: sem estoque no Reino Unido; PKCell LP503562: 62 mm, não cabe.
+
+**Sem NTC (releitura da TI SLUS810N, p. 9, 29 e 35):** "for applications that do not use the TS function, connect a 10‑kΩ fixed resistor from TS to VSS" = o **R259** que já está no esquema como DNP passa a ser montado. Sai: nada; J202 passa de SM03B (3 vias) a SM02B‑SRSS‑TB. Perde: o carregador não para com a bateria fria (< 0 °C) ou quente (> 45 °C); a PCM da bateria continua. Firmware: nada lê o NTC.
+
+## A10.2 Chave do volume (correção da A9)
+
+Folha Alps RK117 p. 30 (`fornecimento/datasheets/alps/Alps_RK117_p30_forca_chave.png`): chave 5R4411 (0,5 mm) **6 ± 3 N** (3 a 9 N; a A9 escreveu 6,3 N por erro de leitura), 5R4511 (1,5 mm) 5 ± 2 N; 3 A 16 V DC, 100 mΩ. PN de linha: RK117111400C. Estoque: não achado (LCSC/JLCPCB sem listagem).
+
+## A10.3 Tomada de fone com a bateria nova (Design; `posiciona_principal.py` com ganchos de estudo, nada gravado)
+
+- **(b) tomada menor:** não estudada com peça: o RK117 exige furos num retângulo de 14,5 × 12,1 mm e a tomada de 3,5 mm tem o plugue maior que a folga (conclusão do relatório anterior, não refeita).
+- **(a) parede de trás** (pátio da tomada 10,6 × 15,2 mm com a borda direita em x −83,7 / −83,4 / −83,0; pilar H5 (−75; 64) retirado; grade de poses de 0,25 mm; pata oval das orelhas com a extensão real): **0 pares de poses para o par de knobs numa linha** nos três casos. O relatório anterior achou um par com volume em (−77,25; 55,5): na minha conta a orelha esquerda do RK117 fica a 0,05 mm do pátio da tomada e o corpo a 0,1 mm da aba da USB‑C, folga que **não é robusta**; furo a 0,1 mm do arco R6 da quina.
+- **(d) bateria girada / mais curta, tomada na parede esquerda mais para a frente:** o furo desce de y 59,5 para ≤ 42,0 (−17,5 mm); a baia (y −14,5…45,5) passa a acabar em y 36,2 (bateria com fios ≤ 50,7 mm: a 4652 de 52 mm não cabe; precisa de uma de ~40 mm, p.ex. 803040, sem fonte com folha no Reino Unido); o pé da placa cresce até y 36,2. Sem a J301 no pé a linha existe (y 55,5; volume (−80,0; 55,5) giro 270°, registros (−51,5; 55,5), LED (−38,5; 55,5); pilares (−62,5; 52,5) e (−69,0; 50,5), flecha 0,063 / 0,038 mm).
+- **Todas mudam o lado de fora** (furo da tomada noutra parede ou noutra altura): parei e pergunto.
+
+## A10.4 Simplificações possíveis (estimativas; ~US$ 3,1 por tipo Extended por pedido; nada aplicado)
+
+BOM atual: **20 códigos Extended** (18 montados pela JLCPCB; SW401 e D401 são soldados em casa). S1 tirar o PTC F201: −1 tipo, perde o fusível do VBUS (o BQ24075 limita a entrada) · S2 tirar o TVS D201: −1, perde proteção a surto (o USBLC6 fica) · S3 ferrite FB301 por um Basic: −1 · S4 R102 2,2 M em 0603 Basic: −1 · S5 cristal Y101 por um Basic 3225: −1 (conferir carga/ESR) · S6 bateria soldada em pads, sem J202: −1 e sem crimpar (trocar a bateria pede solda) · S7 Kitronik 4652 no lugar da VARTA: −£8,20 por unidade, perde a proteção de temperatura na carga · S8 LED bicolor por verde simples: ~US$ 0,05, perde as cores de estado · S9 tirar o U302 (1,8 V do SGTL5000): −1, **conferir a folha antes**. S1–S6 juntas: 18 → 12 tipos, ~US$ 18 por pedido.
+
+## A10.5 Verificação desta sessão
+
+Folha da bateria e da TI relidas; RK117 p. 30 relida; `posiciona_principal.py` ganhou os ganchos `SLIM_J301_RECT`, `SLIM_GRID` e a extensão real das patas ovais (só para estudo: sem posição válida o script falha com código 2 sem gravar). Arquivos gravados nesta sessão: ver o PR.
+
+---
+
 # eTutti Slim · Eletrônica (SPEC R18SL, sessão A9: volume com clique de empurrar)
 
 Atende a **SPEC R18SL, "Mudanças" itens 5, 8 e 9 (lado da placa), §8.10 itens 1, 3 e 4**. Nada comprado, cotado ou roteado; o B2 não foi começado. As seções A8 e anteriores abaixo são histórico (a A8 está superada em: RK09L sem chave, OFF por amostrador TPL5111 + MCP6542, anel de LED).

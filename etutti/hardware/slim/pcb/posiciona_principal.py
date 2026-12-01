@@ -353,6 +353,8 @@ def main():
     c = rect_i(fp)
     set_pose(fp, -90.0 + ((ENV["paredes_internas"]["esquerda_x"] + 0.2) - c[0]), jy + (jy - (c[1] + c[3]) / 2), okj)
     placed["J301"] = grow(rect_i(fp), GAP)
+    if os.environ.get("SLIM_J301_RECT"):                    # study hook (A10): the jack's courtyard somewhere else (x0,y0,x1,y1 in the instrument frame); STUDY ONLY, needs SLIM_DROP_FIXED-style exit below
+        placed["J301"] = tuple(float(v) for v in os.environ["SLIM_J301_RECT"].split(","))
     fixed = ["J601", "J602", "J603", "J604", "J201", "J301"]      # A8: D401 is placed after the knob pair (it follows the volume axis)
 
     # ---------------------------------------------------------------- 2. the RT1062: the orientation that minimises the wire length to the fixed parts
@@ -397,8 +399,10 @@ def main():
                 if nm == "zona de escape do BGA":
                     if q[0] > r2[0] - r_ and q[0] < r2[2] + r_ and q[1] > r2[1] - r_ and q[1] < r2[3] + r_:
                         return nm
+            bb_ = pd.GetBoundingBox()                          # A10: the REAL extent of an oval lug pad (2.8 x 3.6), not a circle of its longest side
+            hx_, hy_ = T(bb_.GetWidth()) / 2.0, T(bb_.GetHeight()) / 2.0
             for ref2, r2 in placed.items():                   # the pin's hole and ring cross the board: no bottom part (nor its pads) there
-                if q[0] > r2[0] - r_ - 0.4 and q[0] < r2[2] + r_ + 0.4 and q[1] > r2[1] - r_ - 0.4 and q[1] < r2[3] + r_ + 0.4:
+                if q[0] > r2[0] - hx_ - 0.4 and q[0] < r2[2] + hx_ + 0.4 and q[1] > r2[1] - hy_ - 0.4 and q[1] < r2[3] + hy_ + 0.4:
                     return "peca " + ref2
             for (px, py) in POSTS:
                 if math.hypot(q[0] - px, q[1] - py) < 3.4 + r_:
@@ -425,6 +429,7 @@ def main():
             d = min(d, math.hypot(px - nx, py - ny))
         return d
 
+    GRID = float(os.environ.get("SLIM_GRID", 0.5))          # study hook (A10): a finer pose grid
     KNOB_SEP = 20.0                                      # between the two axes: two D15 knobs + 9 mm for the fingers
     BODY_GAP = 1.5                                       # between the two bodies
     ROTS = (0, 180, 90, 270)                             # 0 first: pins towards the player for the pot (the 60 deg dead gap of its travel at the bottom)
@@ -446,9 +451,9 @@ def main():
         fp = fps[ref]
         out = []
         for rot in ROTS:
-            for ix in range(int(-96.0 / 0.5), int(-36.0 / 0.5) + 1):
-                for iy in range(int(40.0 / 0.5), int(68.1 / 0.5) + 1):
-                    cx, cy = ix * 0.5, iy * 0.5
+            for ix in range(int(-96.0 / GRID), int(-36.0 / GRID) + 1):
+                for iy in range(int(40.0 / GRID), int(68.1 / GRID) + 1):
+                    cx, cy = ix * GRID, iy * GRID
                     set_pose(fp, cx, cy, rot)
                     why = pad_ring_ok(fp)
                     if why:
@@ -475,7 +480,7 @@ def main():
         for r2, rc2 in placed.items():
             print("  PLACED %s %s" % (r2, [round(v, 2) for v in rc2]))
         print("  POSTS", POSTS, "poly", [(round(a, 1), round(b, 1)) for a, b in poly])
-        for (xx, yy) in ((-77.0, 55.5), (-77.0, 53.5), (-85.0, 56.0), (-70.0, 53.0), (-66.0, 52.0), (-80.0, 52.5)):
+        for (xx, yy) in ((-77.25, 55.5), (-77.25, 56.0), (-77.25, 55.0)):
             for rot in ROTS:
                 fp_ = fps["RV401"]
                 set_pose(fp_, xx, yy, rot)
@@ -659,7 +664,7 @@ def main():
     print("new-pillar candidates: registers %d, volume %d" % (ncs, ncr))
     print("sag at 10 N, mm: registers %.3f -> %.3f with a pillar at (%.1f, %.1f); volume %.3f -> %.3f with a pillar at (%.1f, %.1f)" % (
         rank["registros"]["sem"], rank["registros"]["com"], new_posts[0][0], new_posts[0][1], rank["volume"]["sem"], rank["volume"]["com"], new_posts[1][0], new_posts[1][1]))
-    if os.environ.get("SLIM_DROP_FIXED") or os.environ.get("SLIM_DROP_POSTS"):
+    if os.environ.get("SLIM_DROP_FIXED") or os.environ.get("SLIM_DROP_POSTS") or os.environ.get("SLIM_J301_RECT"):
         print("STUDY ONLY (SLIM_DROP_*): axes SW401 (%.2f, %.2f) rot %d, RV401 (%.2f, %.2f) rot %d, D401 (%.2f, %.2f); new posts %s | NOTHING written" % (sx, sy, srot, rx, ry, rrot, lx, ly, new_posts))
         sys.exit(0)
     # the through-hole pads and the lugs' holes are no-go areas for every bottom part (pads grown by 0.5 mm: copper of other nets, vias and parts)
