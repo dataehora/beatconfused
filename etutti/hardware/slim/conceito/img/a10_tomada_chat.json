@@ -1,0 +1,473 @@
+{
+ "gravado": "2026-12-01 22:52:44",
+ "linha_y": 55.5,
+ "centro_area_x": -56.875,
+ "hoje": {
+  "tomada": [
+   -95.9,
+   54.2,
+   -80.7,
+   64.8
+  ],
+  "poses": 0
+ },
+ "b": {
+  "varredura": [
+   {
+    "comprimento": 15.2,
+    "meia_largura": 5.3,
+    "fim_x": -80.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 15.2,
+    "meia_largura": 4.3,
+    "fim_x": -80.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 15.2,
+    "meia_largura": 3.0,
+    "fim_x": -80.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 14.2,
+    "meia_largura": 5.3,
+    "fim_x": -81.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 14.2,
+    "meia_largura": 4.3,
+    "fim_x": -81.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 14.2,
+    "meia_largura": 3.0,
+    "fim_x": -81.7,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.5,
+    "meia_largura": 5.3,
+    "fim_x": -82.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.5,
+    "meia_largura": 4.3,
+    "fim_x": -82.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.5,
+    "meia_largura": 3.0,
+    "fim_x": -82.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.0,
+    "meia_largura": 5.3,
+    "fim_x": -82.9,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.0,
+    "meia_largura": 4.3,
+    "fim_x": -82.9,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 13.0,
+    "meia_largura": 3.0,
+    "fim_x": -82.9,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 12.5,
+    "meia_largura": 5.3,
+    "fim_x": -83.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 12.5,
+    "meia_largura": 4.3,
+    "fim_x": -83.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 12.5,
+    "meia_largura": 3.0,
+    "fim_x": -83.4,
+    "poses": 0,
+    "melhor": null
+   },
+   {
+    "comprimento": 12.0,
+    "meia_largura": 5.3,
+    "fim_x": -83.9,
+    "poses": 2,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 12.0,
+    "meia_largura": 4.3,
+    "fim_x": -83.9,
+    "poses": 2,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 12.0,
+    "meia_largura": 3.0,
+    "fim_x": -83.9,
+    "poses": 2,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.5,
+    "meia_largura": 5.3,
+    "fim_x": -84.4,
+    "poses": 4,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.5,
+    "meia_largura": 4.3,
+    "fim_x": -84.4,
+    "poses": 4,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.5,
+    "meia_largura": 3.0,
+    "fim_x": -84.4,
+    "poses": 4,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.0,
+    "meia_largura": 5.3,
+    "fim_x": -84.9,
+    "poses": 6,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.0,
+    "meia_largura": 4.3,
+    "fim_x": -84.9,
+    "poses": 6,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   },
+   {
+    "comprimento": 11.0,
+    "meia_largura": 3.0,
+    "fim_x": -84.9,
+    "poses": 6,
+    "melhor": [
+     -77.25,
+     180
+    ]
+   }
+  ],
+  "maior_comprimento_com_pose": 12.0,
+  "plugue": {
+   "ombro_x": -98.0,
+   "ponta_x": -84.0,
+   "nota": "a ponta do plugue de 3,5 mm (14 mm do ombro) chega a x -84,0; o RK117 exige a tomada inteira (com pads) antes de x -83,9"
+  }
+ },
+ "d": [
+  {
+   "centro_y": 38.0,
+   "tomada": [
+    -95.9,
+    32.7,
+    -80.7,
+    43.3
+   ],
+   "poses": 154,
+   "melhor": [
+    -77.25,
+    0
+   ],
+   "baia_termina_em_y": 32.2,
+   "comprimento_max_bateria_com_fios": 46.7
+  },
+  {
+   "centro_y": 40.0,
+   "tomada": [
+    -95.9,
+    34.7,
+    -80.7,
+    45.3
+   ],
+   "poses": 154,
+   "melhor": [
+    -77.25,
+    0
+   ],
+   "baia_termina_em_y": 34.2,
+   "comprimento_max_bateria_com_fios": 48.7
+  },
+  {
+   "centro_y": 41.0,
+   "tomada": [
+    -95.9,
+    35.7,
+    -80.7,
+    46.3
+   ],
+   "poses": 154,
+   "melhor": [
+    -77.25,
+    0
+   ],
+   "baia_termina_em_y": 35.2,
+   "comprimento_max_bateria_com_fios": 49.7
+  },
+  {
+   "centro_y": 42.0,
+   "tomada": [
+    -95.9,
+    36.7,
+    -80.7,
+    47.3
+   ],
+   "poses": 106,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "baia_termina_em_y": 36.2,
+   "comprimento_max_bateria_com_fios": 50.7
+  },
+  {
+   "centro_y": 43.0,
+   "tomada": [
+    -95.9,
+    37.7,
+    -80.7,
+    48.3
+   ],
+   "poses": 58,
+   "melhor": [
+    -79.75,
+    270
+   ],
+   "baia_termina_em_y": 37.2,
+   "comprimento_max_bateria_com_fios": 51.7
+  },
+  {
+   "centro_y": 44.0,
+   "tomada": [
+    -95.9,
+    38.7,
+    -80.7,
+    49.3
+   ],
+   "poses": 0,
+   "melhor": null,
+   "baia_termina_em_y": 38.2,
+   "comprimento_max_bateria_com_fios": 52.7
+  },
+  {
+   "centro_y": 46.0,
+   "tomada": [
+    -95.9,
+    40.7,
+    -80.7,
+    51.3
+   ],
+   "poses": 0,
+   "melhor": null,
+   "baia_termina_em_y": 40.2,
+   "comprimento_max_bateria_com_fios": 54.7
+  },
+  {
+   "centro_y": 48.0,
+   "tomada": [
+    -95.9,
+    42.7,
+    -80.7,
+    53.3
+   ],
+   "poses": 0,
+   "melhor": null,
+   "baia_termina_em_y": 42.2,
+   "comprimento_max_bateria_com_fios": 56.7
+  }
+ ],
+ "a": [
+  {
+   "meia_largura": 5.3,
+   "centro_x": -90.0,
+   "poses": 5,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -93.1,
+   "ate_o_arco_da_quina": -1.1
+  },
+  {
+   "meia_largura": 5.3,
+   "centro_x": -89.5,
+   "poses": 3,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -92.6,
+   "ate_o_arco_da_quina": -0.6
+  },
+  {
+   "meia_largura": 5.3,
+   "centro_x": -89.0,
+   "poses": 1,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -92.1,
+   "ate_o_arco_da_quina": -0.1
+  },
+  {
+   "meia_largura": 5.3,
+   "centro_x": -88.5,
+   "poses": 0,
+   "melhor": null,
+   "furo_borda_esq_x": -91.6,
+   "ate_o_arco_da_quina": 0.4
+  },
+  {
+   "meia_largura": 5.3,
+   "centro_x": -88.0,
+   "poses": 0,
+   "melhor": null,
+   "furo_borda_esq_x": -91.1,
+   "ate_o_arco_da_quina": 0.9
+  },
+  {
+   "meia_largura": 5.3,
+   "centro_x": -87.0,
+   "poses": 0,
+   "melhor": null,
+   "furo_borda_esq_x": -90.1,
+   "ate_o_arco_da_quina": 1.9
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -91.0,
+   "poses": 13,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -94.1,
+   "ate_o_arco_da_quina": -2.1
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -90.0,
+   "poses": 9,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -93.1,
+   "ate_o_arco_da_quina": -1.1
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -89.5,
+   "poses": 7,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -92.6,
+   "ate_o_arco_da_quina": -0.6
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -89.0,
+   "poses": 5,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -92.1,
+   "ate_o_arco_da_quina": -0.1
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -88.5,
+   "poses": 3,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -91.6,
+   "ate_o_arco_da_quina": 0.4
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -88.0,
+   "poses": 1,
+   "melhor": [
+    -77.25,
+    180
+   ],
+   "furo_borda_esq_x": -91.1,
+   "ate_o_arco_da_quina": 0.9
+  },
+  {
+   "meia_largura": 4.3,
+   "centro_x": -87.0,
+   "poses": 0,
+   "melhor": null,
+   "furo_borda_esq_x": -90.1,
+   "ate_o_arco_da_quina": 1.9
+  }
+ ]
+}
