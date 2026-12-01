@@ -17,7 +17,7 @@ OUT = os.path.join(HERE, "img")
 os.makedirs(OUT, exist_ok=True)
 INK, BLUE, RED, GREY = "#1d1d1f", "#1f5fa8", "#b3261e", "#8b8b8b"
 BLOCK = {"P": ("#cfe3f7", "Processador (RT1062, flash, boot, cristais)"), "E": ("#f7d9c4", "Energia e USB (BQ24075, TPS63001, latch, USB-C)"), "F": ("#d9f0d2", "Audio (SGTL5000, P2)"),
-         "I": ("#f3e3a7", "Knobs (sensores de angulo, chave Hall, LED, PROG)"), "R": ("#e3d1f0", "Reguas (4 FFC, series do scan)")}
+         "I": ("#f3e3a7", "Knobs (volume, registros), amostrador de OFF, LED, PROG"), "R": ("#e3d1f0", "Reguas (4 FFC, series do scan)")}
 SC = 11.0
 X0, Y1 = -100.0, 72.0                       # the page's left edge (x) and top (y)
 
@@ -47,7 +47,7 @@ def build():
     def C(x, y, d, fill="none", stroke=INK, w=1.0, dash=None):
         o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>' % (px(x), py(y), d / 2 * SC, fill, stroke, w, ' stroke-dasharray="%s"' % dash if dash else ""))
 
-    T("eTutti Slim - placa principal (SPEC R11SL): posicionamento SEM rotas. Vista de CIMA (frente/jogador embaixo, y para tras); pecas na face de baixo; mm.", 20, 20, 14)
+    T("eTutti Slim - placa principal (SPEC R17SL, sessao A8): posicionamento SEM rotas. Vista de CIMA (frente/jogador embaixo, y para tras); pecas na face de baixo, knobs e LED do anel na de cima; mm.", 20, 20, 14)
     # context: case walls, bay, rulers' left ends
     c = ENV["paredes_internas"]
     R(c["esquerda_x"], c["frente_y"], -20.0, c["tras_y"], "none", "#bbbbbb", 1.0, "6 3")
@@ -64,18 +64,31 @@ def build():
     e = POS["escape_bga"]["retangulo"]
     R(e[0], e[1], e[2], e[3], "none", RED, 1.2, "5 3")
     T("zona de escape do BGA (2,5 mm)", px(e[0]) + 3, py(e[3]) - 4, 10, RED)
-    # posts
-    for (x, y) in ENV["pilares"]["pontos"]:
-        C(x, y, 6.0, "none", "#7a5a2a", 1.0, "3 2")
+    # posts: the Design's five (brown) and the two reserved NEW ones (orange, 3.4 mm free disc)
+    for (x, y) in POS["pilares"]["usados"]:
+        C(x, y, 6.8, "none", "#7a5a2a", 1.0, "3 2")
         C(x, y, 2.2, "#fff", "#7a5a2a", 1.2)
-    # knobs
-    for nm, k in (("REGISTROS", ENV["knobs"]["registros"]["eixo"]), ("VOLUME", ENV["knobs"]["volume"]["eixo"])):
-        C(k[0], k[1], 26.0, "none", "#999", 0.8, "2 4")
-        C(k[0], k[1], 6.0, "none", RED, 1.0)
-        L((k[0] - 8, k[1]), (k[0] + 8, k[1]), RED, 0.6, "2 2")
-        L((k[0], k[1] - 8), (k[0], k[1] + 8), RED, 0.6, "2 2")
-        T("knob " + nm, px(k[0]), py(k[1]) - 14 * SC / 1.0 + 40, 10, RED, "middle")
-    C(ENV["knobs"]["volume"]["eixo"][0], ENV["knobs"]["volume"]["eixo"][1], 23.2, "none", "#d4a017", 1.0)
+    novos = POS["pilares"].get("novos_reservados", {})
+    for nm, (x, y) in novos.items():
+        C(x, y, 6.8, "#fde9c8", "#d97a00", 1.2, "3 2")
+        C(x, y, 2.2, "#fff", "#d97a00", 1.2)
+        T("novo (%s)" % nm, px(x), py(y) + 22, 9, "#d97a00", "middle")
+    for nm, alts in POS["pilares"].get("flecha_10N_mm", {}).items():
+        for a_, (x, y) in alts["alternativas"][1:4]:
+            C(x, y, 1.6, "#d97a00", "#d97a00", 0.5)
+    # knobs (top face): body rectangle, axis cross, D15 knob cap, and the ring-LED radius around the volume axis
+    for ref, nm in (("SW401", "REGISTROS (SRBV170501)"), ("RV401", "VOLUME (RK09L1140A2U)")):
+        k = POS["knobs_passantes"][ref]
+        bx0, by0, bx1, by1 = k["corpo"]
+        R(bx0, by0, bx1, by1, "none", RED, 1.0, "5 2")
+        C(k["x"], k["y"], 15.0, "none", "#999", 0.8, "2 4")
+        L((k["x"] - 3, k["y"]), (k["x"] + 3, k["y"]), RED, 0.8)
+        L((k["x"], k["y"] - 3), (k["x"], k["y"] + 3), RED, 0.8)
+        T(nm, px(k["x"]), py(by1) - 4, 10, RED, "middle")
+    kv = POS["knobs_passantes"]["RV401"]
+    C(kv["x"], kv["y"], 22.0, "none", "#d4a017", 1.0)
+    ks = POS["knobs_passantes"]["SW401"]
+    T("eixos a %.1f mm" % (((ks["x"] - kv["x"]) ** 2 + (ks["y"] - kv["y"]) ** 2) ** 0.5), px((ks["x"] + kv["x"]) / 2), py((ks["y"] + kv["y"]) / 2) - 16, 10, BLUE, "middle")
     # parts
     for ref, q in POS["pecas"].items():
         if ref.startswith("H") and q["codigo"] == "":
@@ -113,8 +126,8 @@ def build():
         ly += 22
     T("Notas:", lx, ly + 14, 12, INK, "start", 'font-weight="bold"')
     for i, t in enumerate(["Todas as pecas na face de baixo (JLCPCB). Placa em z 6,8, 1,2 mm.", "Tracejado vermelho = zona de escape do RT1062; castanho = pilares D6 (M2).",
-                           "Verde claro = pontas esquerdas das 4 reguas; FFC reto, boca da placa para +x.", "Circulo cinza D26 = plataforma do knob; D23,2 = anel de LED.",
-                           "Placa fora da baia da bateria (a parede da baia toca z 7,0 > 6,8)."]):
+                           "Verde claro = pontas esquerdas das 4 reguas; FFC reto, boca da placa para +x.", "Vermelho tracejado = corpo do knob; cinza = tampa D15; amarelo = raio 11 do anel de LED.",
+                           "Laranja = pilares NOVOS reservados (disco livre D6,8) e alternativas (pontos); marrom = os 5 do Design."]):
         T(t, lx, ly + 34 + i * 16, 10)
     o.append("</svg>")
     path = os.path.join(OUT, "planta_principal.svg")

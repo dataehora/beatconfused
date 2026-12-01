@@ -309,10 +309,6 @@ def main():
         r["pino1_y_relativo"] = round(pad_xy(fp, "1")[1] - pad_xy(fp, "8")[1], 2)
         placed[r["ref"]] = grow(rect_i(fp), GAP)
 
-    kn = ENV["knobs"]
-    vx, vy = kn["volume"]["eixo"]
-    commit("D401", vx, vy + 11.0, 0)
-
     # USB-C: mouth towards +y (the back wall), centred on the hole
     ux = ENV["conectores"]["usb_c"]["x"]
     fp = fps["J201"]
@@ -354,7 +350,7 @@ def main():
     c = rect_i(fp)
     set_pose(fp, -90.0 + ((ENV["paredes_internas"]["esquerda_x"] + 0.2) - c[0]), jy + (jy - (c[1] + c[3]) / 2), okj)
     placed["J301"] = grow(rect_i(fp), GAP)
-    fixed = ["J601", "J602", "J603", "J604", "D401", "J201", "J301"]
+    fixed = ["J601", "J602", "J603", "J604", "J201", "J301"]      # A8: D401 is placed after the knob pair (it follows the volume axis)
 
     # ---------------------------------------------------------------- 2. the RT1062: the orientation that minimises the wire length to the fixed parts
     U = fps["U101"]
@@ -383,8 +379,11 @@ def main():
     del placed["U101"]
     placed["U101"] = grow(rect_i(U), GAP)
 
-    # ---- R15SL: the two through-hole knobs (top face; their pins cross the board). Candidate poses around the knob axes of the Design's envelope; a pose is valid when every pad
-    # (annular ring) is inside the outline with the copper-edge clearance, outside the BGA escape zone and the post discs, and the body (rotated rectangle) does not touch a screw head.
+    # ---- R17SL / A8: the PAIR of through-hole knobs at the FOOT of the board (top face; their pins cross the board). The Design's envelope has no axis points for this spot (the A7 study found 2 714 valid
+    # plan positions with the bodies alone): the pair is searched here, on a 0.5 mm grid, against the REAL bottom parts already placed (FFC, USB-C, P2 jack, RT1062 + its escape zone), the board
+    # outline, the five existing posts (screw heads) and the pin rings.  A pose is valid when every pad (annular ring) is inside the outline with the copper-edge clearance, outside the BGA escape
+    # zone and 0.4 mm from the bottom parts, the pins are >= 3.4 mm from a post (the pins' tips come out ~2.3 mm below the board and would hit the pillar), the body (rotated rectangle) lies on the board
+    # and clear of a screw head.
     def pad_ring_ok(fp):
         for pd in fp.Pads():
             r_ = T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0
@@ -398,9 +397,12 @@ def main():
             for ref2, r2 in placed.items():                   # the pin's hole and ring cross the board: no bottom part (nor its pads) there
                 if q[0] > r2[0] - r_ - 0.4 and q[0] < r2[2] + r_ + 0.4 and q[1] > r2[1] - r_ - 0.4 and q[1] < r2[3] + r_ + 0.4:
                     return "peca " + ref2
+            for (px, py) in POSTS:
+                if math.hypot(q[0] - px, q[1] - py) < 3.4 + r_:
+                    return "pilar"
         return None
 
-    BODY = {"SW401": (-8.1, -10.5, 8.1, 8.0), "RV401": (-5.0, -4.75, 8.3, 4.75)}   # body rectangles in the footprint frame (datasheet; the courtyards are larger)
+    BODY = {"SW401": (-8.1, -10.5, 8.1, 8.0), "RV401": (-6.05, -4.85, 6.05, 8.35)}   # body rectangles in the footprint frame (datasheets; RV401 includes the pin row; the courtyards are larger)
 
     def body_rect(fp):                                   # the body (not the courtyard) in the instrument frame, as the bounding box of the rotated rectangle
         x0, y0, x1, y1 = BODY[fp.GetReference()]
@@ -413,149 +415,281 @@ def main():
             pts.append(I(X, Y))
         return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
-    def head_hit(rc):                                    # penetration (mm) of the body into a post's screw head (D3.8 + 0.3 clearance), summed over the posts
-        pen = 0.0
+    def head_clear(rc):                                  # smallest distance (mm) from a post's centre to the body: a screw head is D3.8 (+ 0.3 clearance) = 2.2 mm
+        d = 1e9
         for (px, py) in POSTS:
             nx, ny = min(max(px, rc[0]), rc[2]), min(max(py, rc[1]), rc[3])
-            pen += max(0.0, 2.2 - math.hypot(px - nx, py - ny))
-        return pen
+            d = min(d, math.hypot(px - nx, py - ny))
+        return d
 
-    # ---- the candidate poses of one knob, cheapest first (displacement from the Design's axis point + a penalty when the body hangs over the board edge)
-    def candidates(ref, ax, ay, window, taken, keep=80):
+    KNOB_SEP = 24.0                                      # between the two axes: two D15 knobs + 9 mm for the fingers
+    BODY_GAP = 1.5                                       # between the two bodies
+    ROTS = (0, 180, 90, 270)                             # 0 first: pins towards the player for the pot (the 60 deg dead gap of its travel at the bottom)
+
+    FOREIGN_PTH = []                                     # through-hole pads (incl. the USB-C shield tabs, which come out on the TOP face) of the parts already placed: no knob courtyard may cover them
+    for ref2 in placed:
+        if ref2 in fps:
+            for pd in fps[ref2].Pads():
+                if pd.GetDrillSize().x > 0:
+                    q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
+                    FOREIGN_PTH.append((q[0], q[1], max(T(pd.GetSize().x), T(pd.GetSize().y)) / 2.0))
+
+    def covers_pth(rc_, m=0.1):
+        return any(qx + r_ > rc_[0] - m and qx - r_ < rc_[2] + m and qy + r_ > rc_[1] - m and qy - r_ < rc_[3] + m for (qx, qy, r_) in FOREIGN_PTH)
+
+    def valid_poses(ref):
         fp = fps[ref]
         out = []
-        for rot in (0, 90, 180, 270):
-            for ix in range(int(window[0] / 0.25), int(window[1] / 0.25) + 1):
-                for iy in range(int(window[2] / 0.25), int(window[3] / 0.25) + 1):
-                    cx, cy = ax + ix * 0.25, ay + iy * 0.25
+        for rot in ROTS:
+            for ix in range(int(-96.0 / 0.5), int(-36.0 / 0.5) + 1):
+                for iy in range(int(40.0 / 0.5), int(68.1 / 0.5) + 1):
+                    cx, cy = ix * 0.5, iy * 0.5
                     set_pose(fp, cx, cy, rot)
-                    if pad_ring_ok(fp):
+                    why = pad_ring_ok(fp)
+                    if why:
+                        WHY[ref + " " + why] = WHY.get(ref + " " + why, 0) + 1
+                        continue
+                    if covers_pth(rect_i(fp)):
+                        WHY[ref + " cobre furo passante de peca de baixo (aba da USB-C)"] = WHY.get(ref + " cobre furo passante de peca de baixo (aba da USB-C)", 0) + 1
                         continue
                     rc = body_rect(fp)
-                    if any(overlap(rc, r_) for r_ in taken):
+                    if not rect_inside(rc, poly, 0.3):
+                        WHY[ref + " corpo fora da placa"] = WHY.get(ref + " corpo fora da placa", 0) + 1
                         continue
-                    out.append((math.hypot(ix * 0.25, iy * 0.25) + (0.0 if rect_inside(rc, poly, 0.0) else 4.0), cx, cy, rot))
-        out.sort()
-        return out[:keep]
-
-    # ---- a post that a knob covers has to move (the Design owns the posts: every move goes to the report as a request). post_problem: why a post spot is not valid
-    def post_problem(px, py, full=False):
-        if not inside_poly((px, py), poly) or dist_to_edge((px, py), poly) < 1.9:
-            return "borda"
-        if (px - 3.4 < esc[2] and px + 3.4 > esc[0] and py - 3.4 < esc[3] and py + 3.4 > esc[1]):
-            return "escape do BGA"
-        for ref in ("SW401", "RV401"):
-            bb = body_rect(fps[ref])
-            nx, ny = min(max(px, bb[0]), bb[2]), min(max(py, bb[1]), bb[3])
-            if math.hypot(px - nx, py - ny) < 2.2:
-                return "corpo de " + ref + " sobre a cabeca do parafuso"
-            cy_ = rect_i(fps[ref])
-            nx, ny = min(max(px, cy_[0]), cy_[2]), min(max(py, cy_[1]), cy_[3])
-            if math.hypot(px - nx, py - ny) < 1.15:
-                return "furo dentro do patio de " + ref
-            for pd in fps[ref].Pads():
-                q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
-                if math.hypot(px - q[0], py - q[1]) < 3.4:
-                    return "ponta de pino de " + ref + " a menos de 3,4 mm do pilar"
-        if full:                                                       # a NEW spot: also clear of the parts already placed (FFC, USB-C, jack, LED, BGA) and of the other posts
-            box = (px - 3.4, py - 3.4, px + 3.4, py + 3.4)
-            for ref2 in ("J601", "J602", "J603", "J604", "J201", "J301", "D401", "U101"):
-                if overlap(box, placed[ref2]):
-                    return "peca " + ref2
-            for (qx, qy) in POSTS:
-                if (qx, qy) != (px, py) and math.hypot(px - qx, py - qy) < 6.0:
-                    return "outro pilar"
-        return None
-
-    def plan_posts():
-        """The moves that clear every post the two knobs cover: [(k, from, to, why)], total distance; None if a post has no spot within 10 mm."""
-        plan, total, work = [], 0.0, list(POSTS)
-        for k, (px, py) in enumerate(POSTS):
-            why = post_problem(px, py)
-            if not why:
-                continue
-            best = None
-            for iy in range(-40, 41):
-                for ix in range(-40, 41):
-                    d = math.hypot(ix * 0.25, iy * 0.25)
-                    if best is not None and d >= best[0]:
+                    if head_clear(rc) < 2.2:
+                        WHY[ref + " corpo sobre cabeca de parafuso"] = WHY.get(ref + " corpo sobre cabeca de parafuso", 0) + 1
                         continue
-                    cx, cy = px + ix * 0.25, py + iy * 0.25
-                    work[k] = (cx, cy)
-                    saved = POSTS[k]
-                    POSTS[k] = (cx, cy)
-                    ok_ = post_problem(cx, cy, True) is None
-                    POSTS[k] = saved
-                    if ok_:
-                        best = (d, cx, cy)
-            work[k] = (px, py)
-            if best is None:
-                return None
-            plan.append((k, (px, py), (best[1], best[2]), why))
-            total += best[0]
-        return plan, total
+                    out.append((cx, cy, rot, rc, head_clear(rc)))
+        return out
+    WHY = {}
 
     thr = {}
-    taken = [placed["D401"]]
-    # the volume pot first (nothing of the Design's posts is near it), then the register switch: among its cheapest poses, the one whose post moves cost least
-    ax, ay = kn["volume"]["eixo"]
-    cv = candidates("RV401", ax, ay, (-6.0, 6.0, -8.0, 8.0), taken, keep=1)
-    if not cv:
-        V.falha("RV401: no valid pose for the volume pot near (%.1f, %.1f): NOTHING was written" % (ax, ay), 2)
-    set_pose(fps["RV401"], cv[0][1], cv[0][2], cv[0][3])
-    taken.append(rect_i(fps["RV401"]))
-    ax, ay = kn["registros"]["eixo"]
-    best = None
-    for (cst, cx, cy, rot) in candidates("SW401", ax, ay, (-4.0, 4.0, -4.0, 10.0), taken, keep=120):
-        set_pose(fps["SW401"], cx, cy, rot)
-        pl = plan_posts()
-        if pl is None:
-            continue
-        tot = cst + 0.5 * pl[1]
-        if best is None or tot < best[0]:
-            best = (tot, cx, cy, rot, pl[0])
-    if best is None:
-        V.falha("SW401: no valid pose (with every post it covers movable within 10 mm) near (%.1f, %.1f): NOTHING was written" % (ax, ay), 2)
-    set_pose(fps["SW401"], best[1], best[2], best[3])
-    moved = []
-    for (k, de, para, why) in best[4]:
-        POSTS[k] = para
-        moved.append({"pilar": "H%d" % (k + 1), "de": [de[0], de[1]], "para": [para[0], para[1]], "deslocamento_mm": round(math.hypot(para[0] - de[0], para[1] - de[1]), 2), "motivo": why})
-        print("PILAR H%d: (%.2f, %.2f) -> (%.2f, %.2f) (%.2f mm) because: %s" % (k + 1, de[0], de[1], para[0], para[1], math.hypot(para[0] - de[0], para[1] - de[1]), why))
-    for ref, key in (("SW401", "registros"), ("RV401", "volume")):
+    vs, vr = valid_poses("SW401"), valid_poses("RV401")
+    print("valid poses on the 0.5 mm grid: SW401 %d, RV401 %d | rejected: %s" % (len(vs), len(vr), WHY), flush=True)
+    if not vs or not vr:
+        V.falha("no valid pose for the knob pair (SW401 %d, RV401 %d): NOTHING was written" % (len(vs), len(vr)), 2)
+    PREF_ROT = {0: 0.0, 180: 1.0, 90: 1.0, 270: 1.0}
+    import numpy as np
+    import pilares_a8 as PA8
+    RV = np.array([[c[0], c[1], PREF_ROT[c[2]], c[3][0], c[3][1], c[3][2], c[3][3], min(c[4], 8.0), c[2]] for c in vr])
+    pairs = []
+    for (sx, sy, srot, src, shc) in vs:
+        ok = (np.hypot(RV[:, 0] - sx, RV[:, 1] - sy) >= KNOB_SEP)
+        g = BODY_GAP
+        ok &= ~((src[0] - g < RV[:, 5]) & (RV[:, 3] < src[2] + g) & (src[1] - g < RV[:, 6]) & (RV[:, 4] < src[3] + g))   # the two bodies at least BODY_GAP apart
+        for k in np.nonzero(ok)[0]:
+            # geometric score (smaller is better): rotation preference, distance to the screw heads (wider is better), the pair near the foot's middle
+            sc = PREF_ROT[srot] + RV[k, 2] - 0.2 * min(shc, 8.0) - 0.2 * RV[k, 7] + 0.05 * abs(0.5 * (sy + RV[k, 1]) - 57.5)
+            pairs.append((float(sc), sx, sy, srot, src, float(RV[k, 0]), float(RV[k, 1]), int(RV[k, 8]), tuple(float(v) for v in RV[k, 3:7])))
+    print("valid pairs (axes >= %.0f mm apart, body gap %.1f mm): %d" % (KNOB_SEP, BODY_GAP, len(pairs)))
+    if not pairs:
+        V.falha("no pair of knob poses with the axes %.0f mm apart: NOTHING was written" % KNOB_SEP, 2)
+    pairs.sort(key=lambda t: t[0])
+    RING = 11.0
+    led = fps["D401"]
+    RK = PA8.Ranker(poly, POSTS)                          # the sag model: built once (5 posts of the Design's contract)
+    esc_box = esc
+
+    def pad_list(ref):
+        return [(I(T(pd.GetPosition().x), T(pd.GetPosition().y)), T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0) for pd in fps[ref].Pads()]
+
+    def led_spots(rx, ry, taken_):
+        """The ring LED (top face, 0805) at RING mm from the volume axis: every angle (5 deg steps) with its margins, best first."""
+        out = []
+        pads_ = pad_list("SW401") + pad_list("RV401")
+        for a_ in range(0, 360, 5):
+            lx, ly = rx + RING * math.cos(math.radians(a_)), ry + RING * math.sin(math.radians(a_))
+            set_pose(led, lx, ly, 0)
+            rcl = rect_i(led)
+            if not rect_inside(rcl, poly, 0.5) or covers_pth(rcl, 0.5):
+                continue
+            if any(overlap(grow(rcl, 0.5), t_) for t_ in taken_):
+                continue
+            if any(overlap(grow(rcl, 0.6), placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101")):
+                continue
+            pad_clear = min(math.hypot(q[0] - min(max(q[0], rcl[0]), rcl[2]), q[1] - min(max(q[1], rcl[1]), rcl[3])) - r_ for q, r_ in pads_)
+            post_clear = min(math.hypot(px - min(max(px, rcl[0]), rcl[2]), py - min(max(py, rcl[1]), rcl[3])) for (px, py) in POSTS)
+            if pad_clear < 0.8 or post_clear < 2.2:
+                continue
+            edge = min(dist_to_edge((x_, y_), poly) for x_ in (rcl[0], rcl[2]) for y_ in (rcl[1], rcl[3]))
+            out.append((min(pad_clear, 3.0) + min(post_clear - 2.2, 3.0) + min(edge, 3.0), lx, ly, a_, rcl))
+        out.sort(key=lambda t: -t[0])
+        return out
+
+    PWHY = {}
+    EDGE_OK = {}
+
+    def candidates_for(axis, pads_, bodies, led_rc, other=()):
+        """Spots for a NEW post (R17SL item 5): 9.5..16.5 mm from the axis, on the board, off the knobs' bodies and pins, the LED, the parts already placed and the other posts."""
+        res = []
+        for (px, py) in PA8.ring_points(axis, 9.5, 16.5, 1.0):
+            def no(why):
+                PWHY[why] = PWHY.get(why, 0) + 1
+                return False
+            key_ = (round(px, 2), round(py, 2))
+            if key_ not in EDGE_OK:
+                EDGE_OK[key_] = inside_poly((px, py), poly) and dist_to_edge((px, py), poly) >= 2.6
+            if not EDGE_OK[key_]:
+                no("borda")
+                continue
+            box = (px - 3.4, py - 3.4, px + 3.4, py + 3.4)
+            if overlap(box, esc_box):
+                no("escape do BGA")
+                continue
+            if any(overlap(box, placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101")):
+                no("peca fixa")
+                continue
+            if min(math.hypot(px - min(max(px, t_[0]), t_[2]), py - min(max(py, t_[1]), t_[3])) for t_ in list(bodies) + [led_rc]) < 2.2:
+                no("corpo de knob ou LED")
+                continue
+            if any(math.hypot(px - q[0], py - q[1]) < 3.4 + r_ for q, r_ in pads_):
+                no("pino de knob")
+                continue
+            if any(math.hypot(px - qx, py - qy) < 6.0 for (qx, qy) in list(POSTS) + list(other)):
+                no("outro pilar")
+                continue
+            res.append((px, py))
+        return res
+
+    best_cfg = None
+    n_try = 0
+    step_ = max(1, len(pairs) // 150)                    # at most ~150 pairs, spread over the score order (each costs ~1 s)
+    import time as _t
+    t_pairs = _t.time()
+    for pr_ in pairs[::step_]:
+        if n_try % 10 == 0:
+            print('  pair search: %d tries, %.0f s' % (n_try, _t.time() - t_pairs), flush=True)
+        sc, sx, sy, srot, src, rx, ry, rrot, rrc = pr_
+        set_pose(fps["SW401"], sx, sy, srot)
+        set_pose(fps["RV401"], rx, ry, rrot)
+        pads_ = pad_list("SW401") + pad_list("RV401")
+        spots = led_spots(rx, ry, [src, rrc])
+        for (sl, lx, ly, ang, rcl) in spots[:4]:
+            placed["D401"] = grow(rcl, GAP)
+            cs = candidates_for((sx, sy), pads_, [src, rrc], rcl)
+            cr = candidates_for((rx, ry), pads_, [src, rrc], rcl)
+            n_try += 1
+            if not cs or not cr:
+                continue
+            rk = RK.rank((sx, sy), (rx, ry), cs, cr)
+            if not rk["registros"]["melhor"] or not rk["volume"]["melhor"]:
+                continue
+            worst = max(rk["registros"]["com"], rk["volume"]["com"])
+            key = (0.0 if worst <= 0.085 else round(worst, 3), sc)   # up to 0.085 mm (15 % under the 0.1 mm goal) every pair is equal: then the geometric score decides
+            if best_cfg is None or key < best_cfg[0]:
+                best_cfg = (key, pr_, (lx, ly, ang, rcl), rk, len(cs), len(cr))
+            break                                                    # the best LED angle that leaves room for both pillars is enough for this pair
+    print("pairs tried with a LED + two pillars: %d | pillar-candidate rejections: %s" % (n_try, PWHY))
+    if best_cfg is None:
+        V.falha("no pair of knob poses leaves room for the ring LED and a new pillar near EACH knob: NOTHING was written", 2)
+    key, (sc, sx, sy, srot, src, rx, ry, rrot, rrc), (lx, ly, ang, rcl), rank, ncs, ncr = best_cfg
+    set_pose(fps["SW401"], sx, sy, srot)
+    set_pose(fps["RV401"], rx, ry, rrot)
+    set_pose(led, lx, ly, 0)
+    placed["D401"] = grow(rect_i(led), GAP)
+    taken = [src, rrc, rect_i(led)]
+    for ref, nm in (("SW401", "registros"), ("RV401", "volume")):
         bb = body_rect(fps[ref])
         x_, y_ = I(T(fps[ref].GetX()), T(fps[ref].GetY()))
-        thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": kn[key]["eixo"],
+        thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": [round(x_, 2), round(y_, 2)],
                     "patio": [round(v, 2) for v in rect_i(fps[ref])]}
-        print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f | Design's axis point %s" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3], kn[key]["eixo"]))
+        print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3]))
+    print("axes distance %.2f mm | D401 at (%.2f, %.2f), %.0f deg from the volume axis, %.1f mm" % (math.hypot(sx - rx, sy - ry), lx, ly, ang, RING))
+    moved = []                                           # the five posts of the Design's contract stay where they are (the SRBV left the front: H2 goes back to its contract spot)
+    new_posts = [rank["registros"]["melhor"], rank["volume"]["melhor"]]
+    print("new-pillar candidates: registers %d, volume %d" % (ncs, ncr))
+    print("sag at 10 N, mm: registers %.3f -> %.3f with a pillar at (%.1f, %.1f); volume %.3f -> %.3f with a pillar at (%.1f, %.1f)" % (
+        rank["registros"]["sem"], rank["registros"]["com"], new_posts[0][0], new_posts[0][1], rank["volume"]["sem"], rank["volume"]["com"], new_posts[1][0], new_posts[1][1]))
     # the through-hole pads and the lugs' holes are no-go areas for every bottom part (pads grown by 0.5 mm: copper of other nets, vias and parts)
     for ref in ("SW401", "RV401"):
         for pd in fps[ref].Pads():
             r_ = T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0 + 0.5
             q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
             keepouts.append(((q[0] - r_, q[1] - r_, q[0] + r_, q[1] + r_), "furo passante " + ref))
+    for (px, py) in new_posts:                           # the reserved discs of the two new pillars (free of bottom parts and copper, like a Design post)
+        keepouts.append(((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar novo"))
     keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
 
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
     ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
-              "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
+              "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
     HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-72.0, 51.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
             "U103": (-50.0, 14.0), "Y101": (-44.0, 20.0), "Y102": (-52.0, 20.0)}
     todo = [r for r in comps if r not in placed and r not in thr]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
+    off = {}                                                               # courtyard rectangle of every part at the origin, for each rotation (the pose only shifts it)
     for r in todo:
         c0 = fps[r]
-        set_pose(c0, 0, 0, 0)
-        rr = rect_i(c0)
-        area[r] = (rr[2] - rr[0]) * (rr[3] - rr[1])
-    # first the ICs and connectors (large), then passives
-    todo.sort(key=lambda r: -area[r])
+        for rot in (0, 90, 180, 270):
+            set_pose(c0, 0, 0, rot)
+            off[(r, rot)] = grow(rect_i(c0), GAP)
+        rr = off[(r, 0)]
+        area[r] = (rr[2] - rr[0] - 2 * GAP) * (rr[3] - rr[1] - 2 * GAP)
+    # first the ICs and connectors (large), then the parts of the RT1062's own groups (decoupling next to the BGA must not lose its spot to a displaced part), then the other passives
+    def prio(r):
+        code = comps[r]["fields"].get("Codigo", "")
+        return 0 if area[r] > 8.0 else (1 if code[:1] == "P" else 2)
+    todo.sort(key=lambda r: (prio(r), -area[r]))
     # place anchors needed before their dependants
-    order = [r for r in todo if r in ("J202", "U202", "U204", "U301", "SW403", "U201", "U102", "U103", "Y101", "Y102", "L201", "L102", "Q201")]
-    rest = [r for r in todo if r not in order]
-    order += rest
+    SPECIAL = ("U301", "U502", "U501", "Q205", "Q210", "Q211", "J202", "U202", "U204", "SW403", "U201", "U102", "U103", "Y101", "Y102", "L201", "L102", "Q201")
+    big = [r for r in todo if area[r] > 8.0]
+    big.sort(key=lambda r: (SPECIAL.index(r) if r in SPECIAL else 99, -area[r]))
+    small = [r for r in todo if area[r] <= 8.0]
+    small.sort(key=lambda r: (SPECIAL.index(r) if r in SPECIAL else 99, prio(r), -area[r]))
+    order = big + small
+    HALO = 1.6                                                             # R17SL: while the ICs and connectors are placed each keeps a 1.6 mm halo free, so its decoupling / ladder parts find room next to it
+    big_set = set(big)
+    halos = {r for r in big if r[0] in "UJYL"}                               # ICs, connectors, crystals, inductors (not the SOT-23s)
+    # ---- occupancy raster (0.25 mm): a fast PRE-filter (outside the board / 0.3 mm from its edge, keep-outs, placed parts); the exact `free()` still decides every candidate it lets through
+    import numpy as np
+    RES, GX0, GY0 = 0.25, -98.0, -11.0
+    NX, NY = int(74.0 / RES) + 1, int(82.0 / RES) + 1
+    GXs = GX0 + (np.arange(NX) + 0.5) * RES
+    GYs = GY0 + (np.arange(NY) + 0.5) * RES
+    MX, MY = np.meshgrid(GXs, GYs, indexing="ij")
+    inside_m = np.zeros(MX.shape, bool)
+    dmin = np.full(MX.shape, 1e9)
+    for (x0_, y0_), (x1_, y1_) in zip(poly, poly[1:] + poly[:1]):
+        cond = ((y0_ > MY) != (y1_ > MY)) & (MX < (x1_ - x0_) * (MY - y0_) / ((y1_ - y0_) if y1_ != y0_ else 1e-9) + x0_)
+        inside_m ^= cond
+        dx_, dy_ = x1_ - x0_, y1_ - y0_
+        t_ = np.clip(((MX - x0_) * dx_ + (MY - y0_) * dy_) / (dx_ * dx_ + dy_ * dy_), 0.0, 1.0)
+        dmin = np.minimum(dmin, np.hypot(MX - (x0_ + t_ * dx_), MY - (y0_ + t_ * dy_)))
+    occ0 = ~inside_m | (dmin < EDGE_MARGIN)
+    occ = occ0.copy()
+
+    def cells(r_):
+        ix0 = max(0, int(math.ceil((r_[0] - GX0) / RES - 0.5)))
+        ix1 = min(NX, int(math.floor((r_[2] - GX0) / RES - 0.5)) + 1)
+        iy0 = max(0, int(math.ceil((r_[1] - GY0) / RES - 0.5)))
+        iy1 = min(NY, int(math.floor((r_[3] - GY0) / RES - 0.5)) + 1)
+        return ix0, ix1, iy0, iy1
+
+    def mark(r_):
+        ix0, ix1, iy0, iy1 = cells(r_)
+        occ[ix0:ix1, iy0:iy1] = True
+
+    def raster_free(r_):
+        if r_[0] < GX0 or r_[2] > GX0 + NX * RES or r_[1] < GY0 or r_[3] > GY0 + NY * RES:
+            return False
+        ix0, ix1, iy0, iy1 = cells(r_)
+        return not occ[ix0:ix1, iy0:iy1].any()
+    for r_, _ in keepouts:
+        mark(r_)
+    for r_ in placed.values():
+        mark(r_)
+    gridpts = [(GX0 + 0.5 * i, GY0 + 0.5 * j) for i in range(int(74.0 / 0.5) + 1) for j in range(int(82.0 / 0.5) + 1)]
     report = {}
     for ref in order:
+        if halos and ref not in big_set:                                   # the ICs and connectors are all placed: shrink their halos and rebuild the raster
+            for r_ in halos:
+                placed[r_] = grow(rect_i(fps[r_]), GAP)
+            halos = set()
+            occ[:, :] = occ0
+            for r_, _ in keepouts:
+                mark(r_)
+            for r_ in placed.values():
+                mark(r_)
         code = comps[ref]["fields"].get("Codigo", "")
         anchor_ref = ANCHOR.get(code, "U101")
         if anchor_ref not in placed and anchor_ref not in thr:
@@ -568,22 +702,19 @@ def main():
             ax, ay = q
         fp = fps[ref]
         best = None
-        tried = 0
-        # candidate positions: rings around the anchor, step 0.5
-        cands = []
-        R = 0.0
-        while R < 70 and len(cands) < 30000:
-            n = max(1, int(2 * math.pi * R / 0.5))
-            for i in range(n):
-                a_ = 2 * math.pi * i / n
-                cands.append((ax + R * math.cos(a_), ay + R * math.sin(a_), R))
-            R += 0.5
+        # candidate positions: the whole board on a 0.5 mm grid, nearest to the anchor first (the old rings stopped 49 mm from it and left the last parts without a spot)
+        cands = sorted(((cx, cy, math.hypot(cx - ax, cy - ay)) for (cx, cy) in gridpts), key=lambda t: t[2])
         found = 0
+        _t0 = _t.time()
         for (cx, cy, Rr) in cands:
             if found >= 10:
                 break
             ok_any = False
             for rot in (0, 90, 180, 270):
+                o_ = off[(ref, rot)]
+                rc = (o_[0] + cx, o_[1] + cy, o_[2] + cx, o_[3] + cy)
+                if not raster_free(rc):
+                    continue
                 set_pose(fp, cx, cy, rot)
                 if ref == 'J202':                                      # JST SH: the mouth (hold-down tabs' side) towards -y, to the battery bay
                     sg = [I(T(pd.GetPosition().x), T(pd.GetPosition().y))[1] for pd in fp.Pads() if pd.GetNumber() in ('1', '2', '3')]
@@ -602,7 +733,12 @@ def main():
         if best is None:
             V.falha("%s: no free spot (the placement did not close: NOTHING was written)" % ref, 2)
         commit(ref, best[1], best[2], best[3])
+        if ref in halos:
+            placed[ref] = grow(rect_i(fps[ref]), GAP + HALO)
+        mark(placed[ref])
         report[ref] = {"custo": round(best[0], 1)}
+        if _t.time() - _t0 > 5:
+            print('  slow part %s: %.0f s, spot (%.1f, %.1f), %.1f mm from its anchor' % (ref, _t.time() - _t0, best[1], best[2], math.hypot(best[1] - ax, best[2] - ay)), flush=True)
 
     # ---------------------------------------------------------------- 4. holes, keep-outs, silk
     for k, (px, py) in enumerate(POSTS):
@@ -651,9 +787,12 @@ def main():
     json.dump(pro, open(pro_path, "w"), indent=2)
 
     HEIGHT = {"BGA": 1.6, "TYPE-C": 3.25, "Jack": 5.0, "SH_SM03B": 2.9, "FFC": 1.0, "SOIC": 1.75, "FNR3015": 1.5, "L_0805": 1.3, "L_0603": 0.9, "C_0805": 1.45, "C_0603": 0.9,
-              "C_0402": 0.55, "Rotary_Alps_SRBV": 7.5, "Pot_Alps_RK097": 11.35, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
+              "C_0402": 0.55, "Rotary_Alps_SRBV": 7.5, "Pot_Alps_RK09L": 7.45, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
     rec = {"revisao": "R4SL", "quadro": "instrumento (x direita, y TRAS); no KiCad: X = 200 + x, Y = 100 - y", "pecas": {}, "pads": [], "orientacao": {"bga_rot": rot_bga, "ffc": {r["ref"]: r["rot"] for r in rows}},
-           "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved}, "knobs_passantes": thr}
+           "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved,
+                                                                                  "novos_reservados": {"registros": list(new_posts[0]), "volume": list(new_posts[1])},
+                                                                                  "flecha_10N_mm": {k_: {"sem": round(v_["sem"], 4), "com": round(v_["com"], 4), "alternativas": [[a_, list(c_)] for a_, c_ in v_["alternativas"]]} for k_, v_ in rank.items()},
+                                                                                  "reserva_raio_mm": 3.4}, "knobs_passantes": thr}
     for ref, fp in fps.items():
         c = rect_i(fp)
         h = ""

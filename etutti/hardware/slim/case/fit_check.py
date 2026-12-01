@@ -68,6 +68,9 @@ def main():
         solids["regua%d" % r] = [m for m in grp if m[3] == "regua%d" % r][0][0]
         solids["grade%d" % r] = [m for m in grp if m[3] == "grade%d" % r][0][0]
     solids["placa"] = [m for m in G[2] if m[3] == "placa"][0][0]
+    for m, col, op, nm in M.CP.knobs():            # A8: the two knobs are solids too (the cut shafts and the bushings must not touch them)
+        if col == "#1a1a1a":
+            solids[nm] = m
     comps = []                                    # (name, mesh, own solids that do not count)
     for m, col, op, nm in G[2]:
         if nm not in ("placa",):
@@ -87,12 +90,14 @@ def main():
     for m, col, op, nm in G[1]:
         if nm.startswith("porca"):
             comps.append((nm, m, {"base"}))
-    for m, col, op, nm in M.CP.knobs():                    # A6: the registers knob (cylinder approximation) must not touch the lid
+    for m, col, op, nm in M.CP.knobs():                    # A8: each knob (body and white inlay) must not touch the lid, the bushings, the shafts
+        comps.append((nm + ("_linha" if col != "#1a1a1a" else ""), m, set()))
+    for m, col, op, nm in M.CP.led_ring():                 # A8: the LED ring + light pipe sit in the lid's slot (contact, not interference)
         comps.append((nm, m, set()))
     bad = []
     n_tests = 0
     for nm, m, own in comps:
-        pts = dens(m)
+        pts = dens(m) if nm != "anel_led" else np.array(m.points)       # A8: a long triangle diagonal across the C-shaped ring's opening has its midpoint in the lid's bridge (not on the part)
         bb = np.array(m.bounds)
         for sn, sol in solids.items():
             if sn in own or sn == nm:
@@ -105,7 +110,7 @@ def main():
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R15SL", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump({"revisao": "R17SL/A8", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     V.exige([os.path.join(M.OUT, "fit_check%s.json" % VAR)], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:

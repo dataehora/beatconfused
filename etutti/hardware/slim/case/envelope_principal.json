@@ -1,5 +1,5 @@
 {
- "revisao": "R4SL",
+ "revisao": "R17SL/A8",
  "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
  "placa": {
   "z_baixo": 6.8,
@@ -139,7 +139,21 @@
   ],
   "furo_placa_d": 2.2,
   "parafuso": "M2 por cima, autoatarraxante no pilar (piloto 1,75)",
-  "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm"
+  "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm",
+  "novos": {
+   "H6": [
+    -62.0,
+    52.5
+   ],
+   "H7": [
+    -87.0,
+    50.5
+   ],
+   "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)",
+   "furo_placa_d": 2.2,
+   "cabeca_m2_d": 3.8,
+   "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"
+  }
  },
  "baia_bateria": {
   "x": [
@@ -167,34 +181,59 @@
   }
  },
  "knobs": {
+  "revisao": "R17SL/A8: par no pe da placa, tampo PLANO; o sensor Hall e o ima sairam (R15SL)",
   "registros": {
+   "peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima",
    "eixo": [
-    -46.0,
-    0.0
+    -51.0,
+    55.5
    ],
-   "sensor": "U401 TMAG5273A2 no eixo, face de baixo"
+   "corpo_z_topo": 15.5,
+   "bucha": {
+    "d": 9.0,
+    "topo_z": 22.5
+   },
+   "furo_no_tampo_d": 10.4,
+   "eixo_cortado_ponta_z": 29.1,
+   "knob": {
+    "d": 15.0,
+    "z": [
+     23.0,
+     30.5
+    ]
+   }
   },
   "volume": {
+   "peca": "RV401 Alps RK09L1140A2U (C470448), de furo passante, face de cima, pinos para +x",
    "eixo": [
-    -46.0,
-    48.064409910036346
+    -77.0,
+    53.5
    ],
-   "sensor": "U402 TMAG5273B2 no eixo",
-   "chave_off": {
-    "pos": [
-     -51.09,
-     42.97
-    ],
-    "peca": "U403 DRV5032ZE, ima de OFF Ø4 x 2,0 a 7,2 mm, 225 graus"
+   "corpo_z_topo": 15.45,
+   "bucha": {
+    "d": 9.0,
+    "topo_z": 22.45
+   },
+   "furo_no_tampo_d": 10.4,
+   "eixo_cortado_ponta_z": 29.1,
+   "knob": {
+    "d": 15.0,
+    "z": [
+     23.0,
+     30.5
+    ]
    },
    "anel_led": {
     "raio_interno": 10.4,
     "raio_externo": 11.6,
-    "led": "D401 a 11,0 mm do eixo, a 90 graus (atras)"
+    "raio_central": 11.0,
+    "arco_graus": 300.0,
+    "ponte_no_lado": "-x (180 graus)",
+    "led": "D401 em (-66.00; 53.50), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo"
    }
   },
-  "plataforma_d": 26.0,
-  "regra": "nada sob o ima alem do sensor; o ima fica ACIMA da placa (z 8,5-11,0)"
+  "tampo": "PLANO nos dois knobs (sem platô, sem poco, sem plataforma); a frente-esquerda e lisa; o tampo na face de cima: z 21.781 (registros), 21.625 (volume); face de baixo: 20.281 / 20.125",
+  "regra": "nada sobre a placa dentro de r 10,4 do eixo do volume alem do LED e do proprio pot; as abas de blindagem da USB-C saem na face de cima (pads SH x -70,32 / -61,68, y 61,08 / 65,26)"
  },
  "conectores": {
   "usb_c": {
@@ -266,6 +305,6 @@
  },
  "avisos": [
   "a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -58,5",
-  "o LED reverso precisa de janela na placa sob o anel (a definir com a folha do LED)"
+  "R17SL/A8: o LED do anel (D401) esta na face de CIMA da placa; o anel de luz do tampo e um arco de 300 graus (ponte de 60 graus no lado -x) com tubo de luz D2,8 ate o LED"
  ]
 }

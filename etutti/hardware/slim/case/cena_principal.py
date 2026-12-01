@@ -88,7 +88,7 @@ def affine_for(ref):
         if p["ref"] == ref and p["n"] in lib and dcnt[p["n"]] == 1:
             src.append(lib[p["n"]])
             dst.append((p["x"], p["y"]))
-    if len(src) < 2:                           # R12SL: pads with repeated numbers (SW403's 1,1,2,2): match the pad SETS under the 8 rotations / mirrors
+    if len(src) < 3 or np.linalg.matrix_rank(np.array(src) - np.mean(src, axis=0)) < 2:   # R12SL (A8: also collinear pads, e.g. the RK09L's three pins: a 2-point fit cannot tell a mirror from a rotation): pads with repeated numbers (SW403's 1,1,2,2): match the pad SETS under the 8 rotations / mirrors
         lp = np.array([(x, y) for n, x, y in allp])
         pp = np.array([(p["x"], p["y"]) for p in POS["pads"] if p["ref"] == ref])
         if len(lp) == len(pp) and len(lp) >= 2:
@@ -111,10 +111,10 @@ def affine_for(ref):
     return None
 
 
-Z_OFF = {"C49284723": 2.8, "C470376": 0.5}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
+Z_OFF = {"C49284723": 2.8, "C470376": 0.5, "C470375": 0.5, "C470448": 4.95}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
 
 
-YFLIP = {"C470376"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
+YFLIP = {"C470376", "C470375", "C470448"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
 PRE_ROT = {"C49284723": 90.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
 
 
@@ -145,36 +145,36 @@ def box_mesh(q):
 def board_mesh():
     poly = [tuple(p) for p in POS["placa"]["contorno"]]
     wp = cq.Workplane("XY").workplane(offset=BOARD_BOT).polyline(poly).close().extrude(BOARD_T)
-    for (x, y) in ENVP["pilares"]["pontos"]:
+    for (x, y) in list(ENVP["pilares"]["pontos"]) + [tuple(p) for p in C.NEW_POSTS]:
         wp = wp.cut(cq.Workplane("XY").workplane(offset=BOARD_BOT - 1).center(x, y).circle(1.1).extrude(4))
     return CR.stl_mesh(wp, "placa_principal")
 
 
-def rk097_mesh():
-    """RK097 (Alps RK09711110EL, C470572) built from the maker's drawing (body 9.5 x 13.3 x 11.35, axis 6.5 above the board, bushing M7 x 7, shaft D6 L = 20 from the body face, 12 mm D flat,
-    5 pins).  APPROXIMATION: no STEP of this part exists (EasyEDA has only the dual C336003).  Footprint frame: origin = pin 2, shaft towards -x, z = board's top face."""
-    ax = 6.5
-    body = cq.Workplane("XY").box(13.3, 9.5, 11.35, centered=False).translate((-5.0, -4.75, 0.0))
-    bush = cq.Workplane("YZ").workplane(offset=-12.0).center(0, ax).circle(3.5).extrude(7.0)
-    shaft = cq.Workplane("YZ").workplane(offset=-25.0).center(0, ax).circle(3.0).extrude(13.0)
-    flat = cq.Workplane("XY").box(12.0, 2.0, 2.0, centered=False).translate((-25.0, -3.0 - 0.0, ax + 3.0 - 1.5 - 0.0)).translate((0, 0, -0.0))
-    shaft = shaft.cut(cq.Workplane("XY").box(12.0, 3.0, 8.0, centered=False).translate((-25.0, 1.5, ax - 4.0)))      # D flat: 1.5 mm from the axis on +y
-    w = body.union(bush).union(shaft)
-    for (px, py) in ((0, -2.5), (0, 0), (0, 2.5), (6.25, -2.5), (6.25, 2.5)):
-        w = w.union(cq.Workplane("XY").workplane(offset=-3.5).center(px, py).circle(0.3).extrude(3.6))
-    return CR.stl_mesh(w, "rk097_aprox")
+def shaft_mesh(cx, cy, z0, z1, name):
+    """the cut shaft of a knob part: D6 with the flat 4.5 across (1.5 from the axis) on the -y side, from z0 to the cut tip z1 (A8: both parts end at z 29.1)"""
+    sh = cq.Workplane("XY").workplane(offset=z0).center(cx, cy).circle(3.0).extrude(z1 - z0)
+    sh = sh.cut(cq.Workplane("XY").box(8, 4, z1 - z0 - 23.5 + z0 + 1, centered=(True, False, False)).translate((cx, cy - 1.5 - 4, 23.5)))
+    return CR.stl_mesh(sh, name)
 
 
 def knobs():
-    """Registers knob: APPROXIMATION (cylinder D15 x 15 + white line), the size of the generic push-on knob RS PRO 777-7312 (no STEP, no datasheet read here): the Nord 50404 has no
-    published size and is discontinued.  Sits on the SRBV's D shaft (flat z 23.5..30.5), bottom 0.5 above the proposed platform.  There is NO volume knob: the RK097 is horizontal."""
+    """R17SL/A8: the OWN knob (case/knob.py, D15 x 7.5, z 23.0..30.5) on each axis; the same model twice.  Needs case/out/knob_corpo.stl and knob_linha.stl."""
     out = []
-    cx, cy = C.REG
-    kn = cq.Workplane("XY").workplane(offset=C.KNOB_Z0).center(cx, cy).circle(7.5).extrude(15.0)
-    line = cq.Workplane("XY").workplane(offset=C.KNOB_Z0 + 14.9).center(cx, cy + 3.5).rect(0.8, 6.0).extrude(0.15)
-    out.append((CR.stl_mesh(kn, "knob_registros_0"), "#1a1a1a", 1.0, "knob_registros"))
-    out.append((CR.stl_mesh(line, "knob_registros_1"), "#f5f5f5", 1.0, "knob_registros"))
+    kb = pv.read(os.path.join(OUT, "knob_corpo.stl"))
+    kl = pv.read(os.path.join(OUT, "knob_linha.stl"))
+    for nm, (cx, cy) in (("knob_registros", C.REG), ("knob_volume", C.VOL)):
+        a = kb.copy()
+        a.translate((cx, cy, C.KNOB_Z), inplace=True)
+        b = kl.copy()
+        b.translate((cx, cy, C.KNOB_Z), inplace=True)
+        out.append((a, "#1a1a1a", 1.0, nm))
+        out.append((b, "#f5f5f5", 1.0, nm))
     return out
+
+
+def led_ring():
+    """translucent LED ring + light pipe (case/out/anel_led.stl)"""
+    return [(pv.read(os.path.join(OUT, "anel_led.stl")), "#f2f2ee", 0.85, "anel_led")]
 
 
 def battery():
@@ -196,6 +196,7 @@ def build():
     meshes = [t for t in meshes if t[3] != "tampo"] + [t for t in meshes if t[3] == "tampo"]
     meshes.append((board_mesh(), "#1f6b4a", 1.0, "placa"))
     cache = {}
+    shafts = []
     report = {"modelos_reais": [], "caixas": []}
     for ref, q in POS["pecas"].items():
         if ref.startswith("H") and not q["codigo"]:
@@ -205,20 +206,17 @@ def build():
         A = affine_for(ref)
         mesh = None
         yflip = False
-        if ref == "RV401" and A is not None:                 # A6: parametric RK097 (see rk097_mesh)
-            if "rk097" not in cache:
-                cache["rk097"] = rk097_mesh()
-            mesh = place(cache["rk097"], A, (0, 0), top=True)
-            col = "#7a7a7a"
-            report["modelos_reais"].append(ref + " (aproximacao da folha)")
-        elif lc in STEP_BY_LCSC and A is not None:
+        if lc in STEP_BY_LCSC and A is not None:
             if lc not in cache:
                 cache[lc] = step_mesh(STEP_BY_LCSC[lc], "m_" + lc)
             mesh = place(cache[lc], A, CENTER.get(fpn, (0, 0)), top=(q.get('lado') == 'cima'), zoff=Z_OFF.get(lc, 0.0), prerot=PRE_ROT.get(lc, 0.0), yflip=(lc in YFLIP))
             if ref == "SW401":      # A6: the EasyEDA STEP (a 4-position sibling) has a 3.0 x 0.8 tab rising 2.3 mm above the cover (world z 15.5..17.8, y -6.6); the Alps drawing shows no such tab: removed here, kept as a RISK in the report
                 x0_, y0_ = POS["pecas"][ref]["x"], POS["pecas"][ref]["y"]
                 mesh = mesh.clip_box(bounds=(x0_ - 2.5, x0_ + 2.5, y0_ - 8.8, y0_ - 7.0, 15.6, 19.0), invert=True)
-            col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd"}.get(lc, "#262626")
+            if ref in ("SW401", "RV401"):         # A8: keep the part up to the bushing's top (z 22.5), then the shaft cut to z 29.1 (the STEP's own shaft is the wrong length)
+                mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)
+                shafts.append(shaft_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
+            col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd", "C470375": "#8d8d8d", "C470448": "#8d8d8d"}.get(lc, "#262626")
             report["modelos_reais"].append(ref)
         else:
             key = next((k for k in KICAD_PASSIVE if fpn.startswith(k)), None)
@@ -234,6 +232,9 @@ def build():
                 report["caixas"].append("%s (%s)" % (ref, fpn))
         meshes.append((mesh, col, 1.0, ref))
     meshes.append((battery(), "#c7b9a5", 1.0, "bateria"))
+    for sm in shafts:
+        meshes.append((sm, "#b9b9b9", 1.0, "eixo"))
+    meshes += led_ring()
     meshes += knobs()
     json.dump({"modelos_reais": len(report["modelos_reais"]), "caixas": report["caixas"]}, open(os.path.join(OUT, "cena_principal.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     return meshes
@@ -244,17 +245,16 @@ def main():
     V.forcar("cena_principal")
     cx = -62.0
     # bottom view of the board with the parts: base, lid and rulers hidden (the battery stays)
-    rn = set(json.load(open(os.path.join(HW, "pcb", "regua", "posicao_regua.json"), encoding="utf-8"))["pecas"].keys()) | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume"}
+    rn = set(json.load(open(os.path.join(HW, "pcb", "regua", "posicao_regua.json"), encoding="utf-8"))["pecas"].keys()) | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume", "anel_led", "eixo"}
     rn |= {"regua%d" % r for r in range(4)} | {"grade%d" % r for r in range(4)}
     sel = [m for m in meshes if m[3] not in rn]
     CR.shot(sel, "cena_principal_baixo", cam=[(cx, 30, -150), (cx, 30, 6), (0, 1, 0)], size=(1500, 1400), hide=())
     # iso: case base + board + parts + battery + rulers' left ends, lid hidden
     CR.shot(meshes, "cena_principal_iso", cam=[(-170, -120, 120), (-60, 30, 6), (0, 0, 1)], hide=("tampo",), size=(1800, 1100))
-    # section through the registers knob and its sensor (y = 0), the back half seen from the front
-    CR.shot(meshes, "corte_principal_registros", normal=(0, 1, 0), origin=(0, 0.01, 0), cam=[(-46, -150, 12), (-46, 0, 12), (0, 0, 1)], size=(1800, 800), scale=22)
-    CR.shot(meshes, "corte_principal_volume", normal=(0, 1, 0), origin=(0, C.VOL[1], 0), cam=[(-46, -100, 14), (-46, C.VOL[1], 14), (0, 0, 1)], size=(1800, 800), scale=24)
-    # longitudinal section through the strip (x = -47): the right half kept, seen from -x
-    CR.shot(meshes, "corte_principal_longitudinal", normal=(1, 0, 0), origin=(-47.0, 0, 0), cam=[(-200, 30, 8), (-47, 30, 8), (0, 0, 1)], size=(2000, 760), scale=44)
+    # R17SL/A8: sections through each knob's axis (the back half kept, seen from the front) and a longitudinal one through the registers' axis (x = REG, seen from -x)
+    CR.shot(meshes, "corte_principal_registros", normal=(0, 1, 0), origin=(0, C.REG[1], 0), cam=[(C.REG[0], -100, 22), (C.REG[0], C.REG[1], 22), (0, 0, 1)], size=(1800, 800), scale=20)
+    CR.shot(meshes, "corte_principal_volume", normal=(0, 1, 0), origin=(0, C.VOL[1], 0), cam=[(C.VOL[0], -100, 22), (C.VOL[0], C.VOL[1], 22), (0, 0, 1)], size=(1800, 800), scale=20)
+    CR.shot(meshes, "corte_principal_longitudinal", normal=(1, 0, 0), origin=(C.REG[0], 0, 0), cam=[(-200, 30, 14), (C.REG[0], 30, 14), (0, 0, 1)], size=(2000, 760), scale=44)
 
 
 if __name__ == "__main__":
