@@ -13,9 +13,10 @@
    without those two files the same sketch builds with the synthesised reed tables. 8 voices, four ranks per note (16', 8' M1, 8' M2, 4').
    Velocity = bellows pressure (accordionLevel / accordionBrightness, as in etutti_synth).
 
-   Knobs (R17SL/A8): volume = Alps RK09L pot (no switch) on pin 17, registers = Alps SRBV170501 on pin 22 (resistor ladder). OFF is the
-   FIRMWARE's job (option T): volume under ~3 % of the travel = fade + KILL pulse; back on only above ~6 %. Pin 25 is free again.
-   A watchdog (WDOG1, 2 s) is mandatory: a hung firmware can no longer be switched off by the knob in hardware.
+   Knobs (R18SL/A9): volume = Alps RK117 pot WITH a momentary push switch on pins 17 (wiper) and 25 (PUSH_N, active LOW), registers = Alps SRBV170501
+   on pin 22 (resistor ladder). The pot is only a volume (stop to stop). Power: ONE CLICK on the volume knob switches ON (hardware: the switch's edge sets
+   the latch, no firmware involved); HOLDING it 3 s switches OFF (fade + KILL pulse; with USB: soft off, a click wakes). The press that switched the
+   instrument on is ignored until it is released. A watchdog (WDOG1, 2 s) stays: a hung firmware that does not feed it resets and boots again.
    Registers (7 positions, 30 deg apart), CC 26 mask: 1 = 16', 2 = 8' M1, 4 = 8' M2, 8 = 4':
      1 L (Bassoon)  2 LM (Bandoneon)  3 M (Clarinet)  4 MM (Violin)  5 MH (Oboe)  6 LH (Organ)  7 H (Piccolo)
 
@@ -31,6 +32,7 @@
 #include <Wire.h>                       // I2C: only the SGTL5000 (the TMAG5273 knob sensors left in R15SL)
 #include <EEPROM.h>
 #include "reed_sampler.h"
+#include "power_logic.h"     // push key, volume and register decoding (pure logic, tested on the PC: test/host_test_power.cpp)
 
 #if !defined(MIDI_INTERFACE)
 #error "Choose USB Type: MIDI (usb=midi) or Serial + MIDI (usb=serialmidi)"
@@ -65,7 +67,8 @@
 #define PIN_SET        6     // pulse high: sets the power latch
 #define PIN_LED_R      13    // common anode: LOW = lit
 #define PIN_VBAT_S     16    // VBAT / 2
-#define PIN_VOL_ADC    17    // volume pot RK09L wiper (A3), 12 bit; top of the pot ~3.05 V (D212 drop) = ~86 % of full scale
+#define PIN_VOL_ADC    17    // volume pot RK117 wiper (A3), 12 bit; the top of the pot is +3V3 itself = full scale 4095
+#define PIN_PUSH_N     25    // volume knob push switch: LOW = pressed (Q212 pulls it down), internal pull-up
 #define PIN_REG_ADC    22    // register switch SRBV, resistor ladder (A8)
 static const uint8_t PIN_OUT[4] = {14, 15, 26, 27};   // analog line of rows 1..4
 
@@ -318,42 +321,21 @@ static void eeSaveBottoms() {
 }
 
 // ---------------------------------------------------------------- knobs (R15SL): commercial parts read by the ADC, no I2C
-// Volume: Alps RK09L1140A2U, 10 k linear, no switch. Wiper -> 10 k -> pin 17 (VOL_ADC), 100 nF. With the 3.3 V on, the top of the pot sits at
-//   3.3 V minus the D212 drop (~3.05 V): the full-scale reading is ~86 % of 4095 (~3520). ASSUMPTION (PINOS.md): pin 1 (anticlockwise) = GND = 0,
-//   so clockwise = louder. If the real part turns out the other way, build with -DVOL_INVERT=1.
-//   OFF (option T) is decided here: x < VOL_OFF_BELOW = off, x > VOL_OFF_ABOVE = back on (hysteresis).
-// Registers: Alps SRBV170501, 7 positions, resistor ladder on pin 22 (REG_ADC): see PINOS.md for the voltages.
-//   Between two positions the contact opens: 3.3 V (> 3.0 V) = invalid, the last valid position stays.
+// Volume: Alps RK117 (10 k linear, 300 deg between stops, with push switch). Wiper -> 10 k -> pin 17 (VOL_ADC), 100 nF; pin 3 of the pot on +3V3 (powered only while the instrument is on).
+//   ASSUMPTION (PINOS.md): pin 1 (anticlockwise) = GND = 0, so clockwise = louder. If the real part turns out the other way, build with -DVOL_INVERT=1.
+// Registers: Alps SRBV170501, 7 positions, resistor ladder on pin 22 (REG_ADC): see PINOS.md for the voltages; decoding in power_logic.h (RegDecoder).
 #ifndef VOL_INVERT
 #define VOL_INVERT   0
 #endif
-#define VOL_ADC_LO   15.0f    // counts (12 bit) at the OFF end of the travel (the wiper reaches ~GND through the 10 k only into a high-Z pin)
-#ifndef VOL_ADC_HI
-#define VOL_ADC_HI   3500.0f  // counts at the far end (~86 % of 4095 = 3520 expected; confirm with the real part)
-#endif
 #define VOL_HYST     10.0f    // counts: the smoothed reading must move this far from the value last used
-#define VOL_OFF_BELOW 0.03f   // fraction of the travel: under this = OFF
-#define VOL_OFF_ABOVE 0.06f   // above this = out of OFF
-#define REG_ADC_BITS 4095.0f
-#define REG_HYST_V   0.10f    // volts past the decision limit before a position changes (the smallest margin of the ladder is 0.18 V)
-#define REG_INVALID_V 3.00f
-static const float REG_LIMIT_V[6] = {0.47f, 0.91f, 1.29f, 1.67f, 2.07f, 2.49f};   // midpoints between the ideal voltages 0.217 .. 2.690 V
 static int readAvg(uint8_t pin, int n) { uint32_t s = 0; for (int i = 0; i < n; i++) s += analogRead(pin); return (int)(s / n); }
+static RegDecoder regDec;
 static void updateRegister() {
   float v = readAvg(PIN_REG_ADC, 4) * 3.3f / REG_ADC_BITS;
-  static int cand = -1, candCount = 0;
-  int p = -1;
-  if (v <= REG_INVALID_V) {                                       // open contact (between positions) = 3.3 V: keep the last one
-    p = 0;
-    while (p < 6 && v > REG_LIMIT_V[p]) p++;
-    float lo = p == 0 ? -1.0f : REG_LIMIT_V[p - 1] + REG_HYST_V;  // hysteresis: well inside the zone of the NEW position
-    float hi = p == 6 ? REG_INVALID_V : REG_LIMIT_V[p] - REG_HYST_V;
-    if (p != regPos && !(v >= lo && v <= hi)) p = -1;
-  }
-  if (p < 0 || p == regPos) { cand = -1; candCount = 0; return; }
-  if (p != cand) { cand = p; candCount = 1; return; }
-  if (++candCount < 2) return;                                    // two readings in a row (40 ms): debounce of the contact
-  regPos = p; cand = -1; candCount = 0;
+  regDec.pos = regPos;                                            // the decoder follows the position in force (EEPROM, MIDI)
+  int p = regDec.feed(v);
+  if (p < 0) return;
+  regPos = p;
   setRegister(REG_MASK[p]); eeSaveReg();
   usbMIDI.sendControlChange(26, registerMask, 1);
   lastActivity = millis();
@@ -364,11 +346,7 @@ static bool readVolume(float &out) {
   float c = readAvg(PIN_VOL_ADC, 4);
   volRaw = volRaw < 0 ? c : volRaw + 0.25f * (c - volRaw);
   if (volUsed < 0 || fabsf(volRaw - volUsed) > VOL_HYST) volUsed = volRaw;
-  float x = (volUsed - VOL_ADC_LO) / (VOL_ADC_HI - VOL_ADC_LO);   // linear: the loudness law is digital (codec.volume, CC 7)
-  x = x < 0 ? 0 : (x > 1 ? 1 : x);
-#if VOL_INVERT
-  x = 1.0f - x;
-#endif
+  float x = volumeFromCounts(volUsed, VOL_INVERT);               // linear: the loudness law is digital (codec.volume, CC 7)
   volSm = x;
   out = x;
   return true;
@@ -390,12 +368,11 @@ static uint32_t bootMs = 0, lowSince = 0, lastKill = 0;
 static int lastCC = -1;
 static float volSm0 = 0.5f;                      // last volume used while on (fade start)
 static bool softOff = false;                     // knob OFF with the cable in: silent, charging, MIDI still alive
-static bool autoOff = false;                     // switched off by the idle/empty timers: stay off until the knob goes through OFF
-static bool knobOff = false;                     // volume knob in the OFF zone (firmware decides, R17SL option T)
+static bool knobOff = false;                     // switched off (R18SL: by a 3 s hold or the idle/empty timers); with USB the instrument stays alive in soft off
+static PushLogic pushKey;
 static bool rulerFault = false;
 
-// Watchdog (WDOG1, 2 s): mandatory since R17SL, the hardware no longer cuts the battery with the knob in OFF while the instrument runs.
-// A hung firmware resets, boots, reads the volume and (knob in OFF, no USB) pulses KILL. Fed in loop() and in every long step.
+// Watchdog (WDOG1, 2 s): a hung firmware resets and boots again. Fed in loop() and in every long step.
 static void wdogStart() {
   WDOG1_WMCR = 0;                                // no power-down counter
   WDOG1_WCR = WDOG_WCR_WT(3) | WDOG_WCR_WDA | (1 << 4) | WDOG_WCR_WDE;   // (3+1) x 0.5 s = 2 s; WDA/SRS written 1 = no WDOG_B assertion
@@ -545,6 +522,7 @@ void setup() {
   pinMode(PIN_KILL, OUTPUT); digitalWrite(PIN_KILL, LOW);
   pinMode(PIN_SET, OUTPUT); digitalWrite(PIN_SET, LOW);
   pinMode(PIN_CHG_STAT, INPUT); pinMode(PIN_PGOOD_N, INPUT);
+  pinMode(PIN_PUSH_N, INPUT_PULLUP);
   pinMode(PIN_SCAN_DATA, OUTPUT); pinMode(PIN_SCAN_CLK, OUTPUT); pinMode(PIN_SCAN_LATCH, OUTPUT);
   digitalWriteFast(PIN_SCAN_CLK, LOW); digitalWriteFast(PIN_SCAN_LATCH, LOW);
   analogReadResolution(ADC_BITS);
@@ -560,8 +538,8 @@ void setup() {
 #endif
 #if !SLIM_BANCADA
   { float v0 = 0; for (int i = 0; i < 12; i++) { readVolume(v0); delay(2); }   // settle the filter on the pot
-    knobOff = v0 < VOL_OFF_BELOW;
-    if (!knobOff && usbPresent()) pulsePin(PIN_SET, 10);   // started from USB with the knob out of OFF: arm the latch so the battery takes over when the cable goes
+    pushKey.begin(digitalRead(PIN_PUSH_N) == LOW, millis());   // a press still held now is the one that switched us on: ignored until released
+    if (usbPresent()) pulsePin(PIN_SET, 10);               // started from USB: arm the latch so the battery takes over when the cable goes
   }
 #endif
   codecOk = codec.enable();                      // I2C 0x0A; false if the codec does not answer
@@ -603,10 +581,7 @@ void setup() {
 #endif
   lastActivity = millis();
   wdogStart();
-#if !SLIM_BANCADA
-  if (knobOff && !usbPresent()) pulsePin(PIN_KILL, 50);   // woke with the knob in OFF and no cable (e.g. after a watchdog reset): switch off again
-#endif
-  if (!knobOff) playTick();
+  playTick();
 }
 
 #if SLIM_BENCH_PRINT
@@ -654,28 +629,29 @@ void loop() {
       if (cc != lastCC) { if (lastCC >= 0) lastActivity = now; lastCC = cc; usbMIDI.sendControlChange(7, cc, 1); }
     }
     bool usb = usbPresent();
-    if (!knobOff && v < VOL_OFF_BELOW) {         // knob into OFF (R17SL option T): fade, save, KILL
+    PushEvent pe = pushKey.update(digitalRead(PIN_PUSH_N) == LOW, now);
+    if (pe != PUSH_NONE) lastActivity = now;
+    if (pe == PUSH_HOLD && !knobOff) {           // 3 s hold: fade, save, KILL (with USB the board stays alive in soft off)
       knobOff = true; lastKill = now;
       powerDown(codecOk ? 0.8f * volSm0 : 0.0f);
-    } else if (knobOff && v > VOL_OFF_ABOVE && !autoOff) {   // knob out of OFF while the cable (or a late battery) keeps us alive: arm the latch, tick
+    } else if (pe == PUSH_CLICK && knobOff) {    // a click wakes a soft-off instrument (only possible with USB: otherwise the battery is cut and the click boots it)
       knobOff = false; lastCC = -1;
       pulsePin(PIN_SET, 10);
       calibrateRest(); lastActivity = now; playTick();
     }
-    if (v < VOL_OFF_BELOW) autoOff = false;
     softOff = knobOff;
     if (knobOff) {
-      if (!usb && now - lastKill > 2000) { lastKill = now; pulsePin(PIN_KILL, 50); }   // still alive on battery in OFF: insist
+      if (!usb && now - lastKill > 2000) { lastKill = now; pulsePin(PIN_KILL, 50); }   // still alive on battery after a KILL (e.g. a held switch): insist
       if (codecOk) codec.volume(0.0f);
     } else {
       volSm0 = v;
       if (codecOk) codec.volume(v * 0.8f);
     }
-    // automatic switch-off (15 min idle, or empty battery for 5 s), only without USB; the volume knob in OFF is handled above
+    // automatic switch-off (15 min idle, or empty battery for 5 s), only without USB
     bool idle = !usb && (now - lastActivity > 15UL * 60UL * 1000UL);
     if (batteryV() < 3.3f && !usb) { if (!lowSince) lowSince = now; } else lowSince = 0;
     bool empty = lowSince && (now - lowSince > 5000);
-    if ((idle || empty) && !usb && !knobOff) { knobOff = true; autoOff = true; lastKill = now; powerDown(0.8f * volSm0); }
+    if ((idle || empty) && !usb && !knobOff) { knobOff = true; lastKill = now; powerDown(0.8f * volSm0); }
 #endif
     updateLed(now);
   }

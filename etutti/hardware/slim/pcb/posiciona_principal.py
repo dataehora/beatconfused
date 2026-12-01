@@ -225,6 +225,9 @@ def main():
     BIG = {n for n, v in nets.items() if len(v) > 14}
 
     POSTS = [tuple(p_) for p_ in ENV["pilares"]["pontos"]]          # the Design's posts; R15SL: a post that the through-hole knobs cover is moved (below) and the move is reported
+    if os.environ.get("SLIM_DROP_POSTS"):                           # study hook (A9): posts of the Design's contract left out, to see what the foot could hold
+        _drop = [tuple(float(v) for v in t.split(",")) for t in os.environ["SLIM_DROP_POSTS"].split(";")]
+        POSTS = [p_ for p_ in POSTS if p_ not in _drop]
     POSTS0 = list(POSTS)
     placed = {}                              # ref -> rect (instrument frame, grown by GAP)
     keepouts = []                            # (rect, name)
@@ -402,7 +405,7 @@ def main():
                     return "pilar"
         return None
 
-    BODY = {"SW401": (-8.1, -10.5, 8.1, 8.0), "RV401": (-6.05, -4.85, 6.05, 8.35)}   # body rectangles in the footprint frame (datasheets; RV401 includes the pin row; the courtyards are larger)
+    BODY = {"SW401": (-8.1, -10.5, 8.1, 8.0), "RV401": (-5.85, -7.5, 5.85, 8.35)}   # body rectangles in the footprint frame (datasheets; RV401 includes the pin row; the courtyards are larger)
 
     def body_rect(fp):                                   # the body (not the courtyard) in the instrument frame, as the bounding box of the rotated rectangle
         x0, y0, x1, y1 = BODY[fp.GetReference()]
@@ -422,10 +425,12 @@ def main():
             d = min(d, math.hypot(px - nx, py - ny))
         return d
 
-    KNOB_SEP = 24.0                                      # between the two axes: two D15 knobs + 9 mm for the fingers
+    KNOB_SEP = 20.0                                      # between the two axes: two D15 knobs + 9 mm for the fingers
     BODY_GAP = 1.5                                       # between the two bodies
     ROTS = (0, 180, 90, 270)                             # 0 first: pins towards the player for the pot (the 60 deg dead gap of its travel at the bottom)
 
+    for _r in [x for x in os.environ.get("SLIM_DROP_FIXED", "").split(",") if x]:     # study hook (A9): a fixed part's courtyard taken away to see what the foot could hold
+        placed.pop(_r, None)
     FOREIGN_PTH = []                                     # through-hole pads (incl. the USB-C shield tabs, which come out on the TOP face) of the parts already placed: no knob courtyard may cover them
     for ref2 in placed:
         if ref2 in fps:
@@ -464,57 +469,43 @@ def main():
     WHY = {}
 
     thr = {}
+    if os.environ.get("SLIM_DEBUG_WHY"):
+        for r_, nm_ in keepouts:
+            print("  KEEPOUT %s %s" % (nm_, [round(v, 2) for v in r_]))
+        for r2, rc2 in placed.items():
+            print("  PLACED %s %s" % (r2, [round(v, 2) for v in rc2]))
+        print("  POSTS", POSTS, "poly", [(round(a, 1), round(b, 1)) for a, b in poly])
+        for (xx, yy) in ((-77.0, 55.5), (-77.0, 53.5), (-85.0, 56.0), (-70.0, 53.0), (-66.0, 52.0), (-80.0, 52.5)):
+            for rot in ROTS:
+                fp_ = fps["RV401"]
+                set_pose(fp_, xx, yy, rot)
+                why = pad_ring_ok(fp_)
+                if not why and covers_pth(rect_i(fp_)):
+                    why = "cobre PTH"
+                rc_ = body_rect(fp_)
+                if not why and not rect_inside(rc_, poly, 0.3):
+                    why = "corpo fora"
+                if not why and head_clear(rc_) < 2.2:
+                    why = "cabeca"
+                print("  RV401 (%.1f, %.1f) rot %d: %s  | body %s" % (xx, yy, rot, why or "OK", [round(v, 2) for v in rc_]))
     vs, vr = valid_poses("SW401"), valid_poses("RV401")
     print("valid poses on the 0.5 mm grid: SW401 %d, RV401 %d | rejected: %s" % (len(vs), len(vr), WHY), flush=True)
     if not vs or not vr:
         V.falha("no valid pose for the knob pair (SW401 %d, RV401 %d): NOTHING was written" % (len(vs), len(vr)), 2)
-    PREF_ROT = {0: 0.0, 180: 1.0, 90: 1.0, 270: 1.0}
     import numpy as np
     import pilares_a8 as PA8
-    RV = np.array([[c[0], c[1], PREF_ROT[c[2]], c[3][0], c[3][1], c[3][2], c[3][3], min(c[4], 8.0), c[2]] for c in vr])
-    pairs = []
-    for (sx, sy, srot, src, shc) in vs:
-        ok = (np.hypot(RV[:, 0] - sx, RV[:, 1] - sy) >= KNOB_SEP)
-        g = BODY_GAP
-        ok &= ~((src[0] - g < RV[:, 5]) & (RV[:, 3] < src[2] + g) & (src[1] - g < RV[:, 6]) & (RV[:, 4] < src[3] + g))   # the two bodies at least BODY_GAP apart
-        for k in np.nonzero(ok)[0]:
-            # geometric score (smaller is better): rotation preference, distance to the screw heads (wider is better), the pair near the foot's middle
-            sc = PREF_ROT[srot] + RV[k, 2] - 0.2 * min(shc, 8.0) - 0.2 * RV[k, 7] + 0.05 * abs(0.5 * (sy + RV[k, 1]) - 57.5)
-            pairs.append((float(sc), sx, sy, srot, src, float(RV[k, 0]), float(RV[k, 1]), int(RV[k, 8]), tuple(float(v) for v in RV[k, 3:7])))
-    print("valid pairs (axes >= %.0f mm apart, body gap %.1f mm): %d" % (KNOB_SEP, BODY_GAP, len(pairs)))
-    if not pairs:
-        V.falha("no pair of knob poses with the axes %.0f mm apart: NOTHING was written" % KNOB_SEP, 2)
-    pairs.sort(key=lambda t: t[0])
-    RING = 11.0
-    led = fps["D401"]
+    import time as _t
+    # ---- R18SL / A9: the two knobs and the LED on ONE horizontal line (same y), the group centred in x on the interface area and in y on the lid's highest band (the Design's numbers, case/knobs_a9.json).
+    DJ = json.load(open(os.path.join(HW, "case", "knobs_a9.json"), encoding="utf-8"))
+    XC, YB = DJ["interface"]["centro_x"], DJ["faixa_alta"]["centro_y"]
+    SEP_MIN = DJ["espacamento_min_eixos_knobs"]                 # knob D16 + 4 mm for the fingers
+    LED_MIN = DJ["led"]["dist_min_ao_eixo_knob"]                # knob radius 8 + 2 + LED window radius 1.5
+    print("line: xc %.3f yb %.2f | knob axes >= %.1f apart, LED >= %.1f from each axis" % (XC, YB, SEP_MIN, LED_MIN), flush=True)
     RK = PA8.Ranker(poly, POSTS)                          # the sag model: built once (5 posts of the Design's contract)
     esc_box = esc
-
+    led = fps["D401"]
     def pad_list(ref):
         return [(I(T(pd.GetPosition().x), T(pd.GetPosition().y)), T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0) for pd in fps[ref].Pads()]
-
-    def led_spots(rx, ry, taken_):
-        """The ring LED (top face, 0805) at RING mm from the volume axis: every angle (5 deg steps) with its margins, best first."""
-        out = []
-        pads_ = pad_list("SW401") + pad_list("RV401")
-        for a_ in range(0, 360, 5):
-            lx, ly = rx + RING * math.cos(math.radians(a_)), ry + RING * math.sin(math.radians(a_))
-            set_pose(led, lx, ly, 0)
-            rcl = rect_i(led)
-            if not rect_inside(rcl, poly, 0.5) or covers_pth(rcl, 0.5):
-                continue
-            if any(overlap(grow(rcl, 0.5), t_) for t_ in taken_):
-                continue
-            if any(overlap(grow(rcl, 0.6), placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101")):
-                continue
-            pad_clear = min(math.hypot(q[0] - min(max(q[0], rcl[0]), rcl[2]), q[1] - min(max(q[1], rcl[1]), rcl[3])) - r_ for q, r_ in pads_)
-            post_clear = min(math.hypot(px - min(max(px, rcl[0]), rcl[2]), py - min(max(py, rcl[1]), rcl[3])) for (px, py) in POSTS)
-            if pad_clear < 0.8 or post_clear < 2.2:
-                continue
-            edge = min(dist_to_edge((x_, y_), poly) for x_ in (rcl[0], rcl[2]) for y_ in (rcl[1], rcl[3]))
-            out.append((min(pad_clear, 3.0) + min(post_clear - 2.2, 3.0) + min(edge, 3.0), lx, ly, a_, rcl))
-        out.sort(key=lambda t: -t[0])
-        return out
 
     PWHY = {}
     EDGE_OK = {}
@@ -536,7 +527,7 @@ def main():
             if overlap(box, esc_box):
                 no("escape do BGA")
                 continue
-            if any(overlap(box, placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101")):
+            if any(overlap(box, placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101") if r_ in placed):
                 no("peca fixa")
                 continue
             if min(math.hypot(px - min(max(px, t_[0]), t_[2]), py - min(max(py, t_[1]), t_[3])) for t_ in list(bodies) + [led_rc]) < 2.2:
@@ -551,38 +542,106 @@ def main():
             res.append((px, py))
         return res
 
+
+    def led_ok(lx, ly, taken_):
+        set_pose(led, lx, ly, 0)
+        rcl = rect_i(led)
+        if not rect_inside(rcl, poly, 0.5) or covers_pth(rcl, 0.5):
+            return None
+        if any(overlap(grow(rcl, 0.5), t_) for t_ in taken_):
+            return None
+        if any(overlap(grow(rcl, 0.6), placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101") if r_ in placed):
+            return None
+        post_clear = min(math.hypot(px - min(max(px, rcl[0]), rcl[2]), py - min(max(py, rcl[1]), rcl[3])) for (px, py) in POSTS)
+        if post_clear < 2.2:
+            return None
+        return rcl
+
+    byy_s, byy_r = {}, {}
+    for c in vs:
+        byy_s.setdefault(round(c[1], 1), []).append(c)
+    for c in vr:
+        byy_r.setdefault(round(c[1], 1), []).append(c)
+    ys_ = sorted(set(byy_s) & set(byy_r))
+    print("lines (y) with a valid pose for BOTH knobs: %d  (%s)" % (len(ys_), ys_[:3] + ["..."] + ys_[-3:] if ys_ else "none"), flush=True)
+    if not ys_:
+        V.falha("no common y line for the two knobs: NOTHING was written", 2)
+    if os.environ.get("SLIM_DEBUG_POSES"):
+        for nm_, vv in (("SW401", vs), ("RV401", vr)):
+            xs_ = {}
+            for c in vv:
+                xs_.setdefault(int(c[0] // 4) * 4, set()).add(round(c[1]))
+            print("  %s valid by x band: %s" % (nm_, {k: (min(v), max(v), len(v)) for k, v in sorted(xs_.items())}), flush=True)
+    PREF_ROT = {0: 0.0, 180: 0.3, 90: 0.6, 270: 0.6}
+    combos = []
+    for y in ys_:
+        led_x = []
+        for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1):
+            led_x.append(ix * 0.5)
+        for (sx, sy, srot, src, shc) in byy_s[y]:
+            for (rx, ry, rrot, rrc, rhc) in byy_r[y]:
+                if abs(sx - rx) < SEP_MIN:
+                    continue
+                g = BODY_GAP
+                if (src[0] - g < rrc[2]) and (rrc[0] < src[2] + g) and (src[1] - g < rrc[3]) and (rrc[1] < src[3] + g):
+                    continue
+                combos.append((y, sx, srot, src, rx, rrot, rrc, min(shc, 8.0), min(rhc, 8.0)))
+    print("knob pairs on a common line: %d" % len(combos), flush=True)
+    if os.environ.get("SLIM_DEBUG_POSES"):
+        for y in ys_:
+            print("  y %.1f: SW401 %s | RV401 %s" % (y, sorted((c[0], c[2]) for c in byy_s[y]), sorted((c[0], c[2]) for c in byy_r[y])), flush=True)
+    if not combos:
+        V.falha("no pair of knob poses on a common line with the axes %.0f mm apart: NOTHING was written" % SEP_MIN, 2)
+    scored = []
+    LED_XS = [ix * 0.5 for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1)]
+    for (y, sx, srot, src, rx, rrot, rrc, shc, rhc) in combos:
+        # the LED: any x on the line that keeps LED_MIN from both axes; every x is a candidate (the main loop takes the first one that passes its own margins)
+        cands = sorted((v for v in LED_XS if abs(v - sx) >= LED_MIN and abs(v - rx) >= LED_MIN), key=lambda v: abs((min(sx, rx, v) + max(sx, rx, v)) / 2 - XC))
+        for lx in cands[:12]:
+            xc = (min(sx, rx, lx) + max(sx, rx, lx)) / 2
+            cost = abs(xc - XC) + 0.5 * abs(y - YB) + PREF_ROT[srot] + PREF_ROT[rrot] - 0.05 * (shc + rhc)
+            scored.append((cost, y, sx, srot, src, rx, rrot, rrc, lx))
+    scored.sort(key=lambda t: t[0])
+    print("pairs with a LED spot (before the LED's own checks): %d | best cost %.2f" % (len(scored), scored[0][0]), flush=True)
+
+    PWHY = {}
+    EDGE_OK = {}
     best_cfg = None
     n_try = 0
-    step_ = max(1, len(pairs) // 150)                    # at most ~150 pairs, spread over the score order (each costs ~1 s)
-    import time as _t
-    t_pairs = _t.time()
-    for pr_ in pairs[::step_]:
-        if n_try % 10 == 0:
-            print('  pair search: %d tries, %.0f s' % (n_try, _t.time() - t_pairs), flush=True)
-        sc, sx, sy, srot, src, rx, ry, rrot, rrc = pr_
-        set_pose(fps["SW401"], sx, sy, srot)
-        set_pose(fps["RV401"], rx, ry, rrot)
+    t0_ = _t.time()
+    for (cost, y, sx, srot, src, rx, rrot, rrc, lx) in scored:
+        if n_try >= 150 or (best_cfg is not None and best_cfg[0][0] == 0.0):
+            break
+        # the LED: the first x (cost order) that passes its own margins
+        set_pose(fps["SW401"], sx, y, srot)
+        set_pose(fps["RV401"], rx, y, rrot)
         pads_ = pad_list("SW401") + pad_list("RV401")
-        spots = led_spots(rx, ry, [src, rrc])
-        for (sl, lx, ly, ang, rcl) in spots[:4]:
-            placed["D401"] = grow(rcl, GAP)
-            cs = candidates_for((sx, sy), pads_, [src, rrc], rcl)
-            cr = candidates_for((rx, ry), pads_, [src, rrc], rcl)
-            n_try += 1
-            if not cs or not cr:
-                continue
-            rk = RK.rank((sx, sy), (rx, ry), cs, cr)
-            if not rk["registros"]["melhor"] or not rk["volume"]["melhor"]:
-                continue
-            worst = max(rk["registros"]["com"], rk["volume"]["com"])
-            key = (0.0 if worst <= 0.085 else round(worst, 3), sc)   # up to 0.085 mm (15 % under the 0.1 mm goal) every pair is equal: then the geometric score decides
-            if best_cfg is None or key < best_cfg[0]:
-                best_cfg = (key, pr_, (lx, ly, ang, rcl), rk, len(cs), len(cr))
-            break                                                    # the best LED angle that leaves room for both pillars is enough for this pair
+        rcl = led_ok(lx, y, [src, rrc])
+        if rcl is None:
+            continue
+        pad_clear = min(math.hypot(q[0] - min(max(q[0], rcl[0]), rcl[2]), q[1] - min(max(q[1], rcl[1]), rcl[3])) - r_ for q, r_ in pads_)
+        if pad_clear < 0.8:
+            continue
+        placed["D401"] = grow(rcl, GAP)
+        cs = candidates_for((sx, y), pads_, [src, rrc], rcl)
+        cr = candidates_for((rx, y), pads_, [src, rrc], rcl)
+        n_try += 1
+        if n_try % 20 == 0:
+            print("  tries %d, %.0f s, cost %.2f" % (n_try, _t.time() - t0_, cost), flush=True)
+        if not cs or not cr:
+            continue
+        rk = RK.rank((sx, y), (rx, y), cs, cr)
+        if not rk["registros"]["melhor"] or not rk["volume"]["melhor"]:
+            continue
+        worst = max(rk["registros"]["com"], rk["volume"]["com"])
+        key = (0.0 if worst <= 0.085 else round(worst, 3), cost)
+        if best_cfg is None or key < best_cfg[0]:
+            best_cfg = (key, (cost, sx, y, srot, src, rx, y, rrot, rrc), (lx, y, 0.0, rcl), rk, len(cs), len(cr))
     print("pairs tried with a LED + two pillars: %d | pillar-candidate rejections: %s" % (n_try, PWHY))
     if best_cfg is None:
-        V.falha("no pair of knob poses leaves room for the ring LED and a new pillar near EACH knob: NOTHING was written", 2)
+        V.falha("no pair on a common line leaves room for the LED and a new pillar near EACH knob: NOTHING was written", 2)
     key, (sc, sx, sy, srot, src, rx, ry, rrot, rrc), (lx, ly, ang, rcl), rank, ncs, ncr = best_cfg
+    RING = math.hypot(lx - rx, ly - ry)
     set_pose(fps["SW401"], sx, sy, srot)
     set_pose(fps["RV401"], rx, ry, rrot)
     set_pose(led, lx, ly, 0)
@@ -600,6 +659,9 @@ def main():
     print("new-pillar candidates: registers %d, volume %d" % (ncs, ncr))
     print("sag at 10 N, mm: registers %.3f -> %.3f with a pillar at (%.1f, %.1f); volume %.3f -> %.3f with a pillar at (%.1f, %.1f)" % (
         rank["registros"]["sem"], rank["registros"]["com"], new_posts[0][0], new_posts[0][1], rank["volume"]["sem"], rank["volume"]["com"], new_posts[1][0], new_posts[1][1]))
+    if os.environ.get("SLIM_DROP_FIXED") or os.environ.get("SLIM_DROP_POSTS"):
+        print("STUDY ONLY (SLIM_DROP_*): axes SW401 (%.2f, %.2f) rot %d, RV401 (%.2f, %.2f) rot %d, D401 (%.2f, %.2f); new posts %s | NOTHING written" % (sx, sy, srot, rx, ry, rrot, lx, ly, new_posts))
+        sys.exit(0)
     # the through-hole pads and the lugs' holes are no-go areas for every bottom part (pads grown by 0.5 mm: copper of other nets, vias and parts)
     for ref in ("SW401", "RV401"):
         for pd in fps[ref].Pads():

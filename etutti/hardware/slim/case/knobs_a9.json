@@ -1,0 +1,30 @@
+{
+ "revisao": "R18SL/A9",
+ "faixa_alta": {
+  "criterio": "S(y) >= max - 0.3 mm",
+  "z_max": 22.001,
+  "y_do_maximo": 62.0,
+  "y": [
+   54.45,
+   67.75
+  ],
+  "centro_y": 61.1,
+  "z_na_borda_da_faixa": 21.701
+ },
+ "interface": {
+  "x": [
+   -96.0,
+   -17.75
+  ],
+  "centro_x": -56.875,
+  "conta": "(-96.0 + (-17.75)) / 2 = -56.875; -17.75 = primeiro centro de tecla das fileiras 2 e 4 (-7.75) menos o raio do disco D20 sob a tecla (10,0)"
+ },
+ "knob": {
+  "d": 16.0
+ },
+ "espacamento_min_eixos_knobs": 20.0,
+ "led": {
+  "janela_d": 3.0,
+  "dist_min_ao_eixo_knob": 11.5
+ }
+}
