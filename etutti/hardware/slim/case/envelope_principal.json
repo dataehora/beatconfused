@@ -1,5 +1,5 @@
 {
- "revisao": "R17SL/A8",
+ "revisao": "R20SL/A11",
  "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
  "placa": {
   "z_baixo": 6.8,
@@ -59,6 +59,14 @@
    ],
    [
     -95.8,
+    36.2
+   ],
+   [
+    -80.2,
+    36.2
+   ],
+   [
+    -80.2,
     47.0
    ],
    [
@@ -109,8 +117,8 @@
    -81.0
   ],
   "bolso_y": [
-   55.0,
-   64.0
+   37.5,
+   46.5
   ]
  },
  "pilares": {
@@ -162,7 +170,7 @@
   ],
   "y": [
    -14.5,
-   45.5
+   36.2
   ],
   "parede_direita_x": [
    -60.0,
@@ -175,7 +183,7 @@
     -82.0,
     -74.0
    ],
-   "y": 45.5,
+   "y": 36.2,
    "z_de": 3.0,
    "destino": "J202 (JST SH 3 vias, boca para -y), entre x -80 e -66, y 49-52"
   }
@@ -246,7 +254,7 @@
    ]
   },
   "p2": {
-   "y": 59.5,
+   "y": 42.0,
    "parede": "esquerda",
    "z_centro": 4.0,
    "furo_d": 6.2

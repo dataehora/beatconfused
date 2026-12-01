@@ -158,12 +158,11 @@ def shaft_mesh(cx, cy, z0, z1, name):
 
 
 def knobs():
-    """R17SL/A8: the OWN knob (case/knob.py, D15 x 7.5, z 23.0..30.5) on each axis; the same model twice.  Needs case/out/knob_corpo.stl and knob_linha.stl."""
+    """A9/A11: the Keychron-style knob (case/knob_a9.py, D16 x 8.0, z 23.0..31.0), one file per knob (they differ only in the round counterbore).  Needs case/out/knob_a9_{volume,registros,linha}.stl."""
     out = []
-    kb = pv.read(os.path.join(OUT, "knob_corpo.stl"))
-    kl = pv.read(os.path.join(OUT, "knob_linha.stl"))
-    for nm, (cx, cy) in (("knob_registros", C.REG), ("knob_volume", C.VOL)):
-        a = kb.copy()
+    kl = pv.read(os.path.join(OUT, "knob_a9_linha.stl"))
+    for nm, (cx, cy), f in (("knob_registros", C.REG, "knob_a9_registros.stl"), ("knob_volume", C.VOL, "knob_a9_volume.stl")):
+        a = pv.read(os.path.join(OUT, f))
         a.translate((cx, cy, C.KNOB_Z), inplace=True)
         b = kl.copy()
         b.translate((cx, cy, C.KNOB_Z), inplace=True)
@@ -173,22 +172,27 @@ def knobs():
 
 
 def led_ring():
-    """translucent LED ring + light pipe (case/out/anel_led.stl)"""
-    return [(pv.read(os.path.join(OUT, "anel_led.stl")), "#f2f2ee", 0.85, "anel_led")]
+    """A11: the simple LED's light pipe D2.9 (case/out/luz_led.stl)"""
+    return [(pv.read(os.path.join(OUT, "luz_led.stl")), "#f2f2ee", 0.85, "luz_led")]
 
 
 def battery():
-    m = CR.step_mesh(os.path.join(HW, "fornecimento", "bateria", "VARTA_56457201012_LPP523450S_PCM_W.stp"), "bateria_full")
-    m = m.clip_box(bounds=(-20, 20, -32.0, 30, -1, 8), invert=False)        # cell + PCM + a stub of wire (the STEP's wires run 53 mm further to -y)
-    pts = np.array(m.points)
-    # STEP: wires at -y, body y -26.75..25.25, thickness z -0.06..5.3.  Rotate 180 deg about z (wires exit towards +y), body at y -13.75 .. 38.25, x centred in the bay, bottom at z 1.6
+    """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the floor (z 1.6), 0.75 mm from the bay's front wall."""
+    w, l, t = C.BATT
     bx = (C.BAY[0] + C.BAY[2]) / 2
-    x = bx - pts[:, 0]
-    y = (-13.75 + 25.25) - pts[:, 1] + 13.75 - 13.75 + 0.0
-    y = 38.25 - (pts[:, 1] + 26.75) + 0.0 - 0.0
-    z = 1.6 + (pts[:, 2] + 0.06)
-    m.points = np.column_stack([x, y, z])
-    return m
+    y0 = C.BAY[1] + 0.75
+    box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, 1.6))
+    return CR.stl_mesh(box, "bateria_full")
+
+
+def rk117_mesh(x, y):
+    """A10/A11: the Alps RK117 (no manufacturer STEP): body 13 x 11.7 x 6.5 (long side along x: the part is turned 270 deg), bushing D7 up to z 21.5, shaft D6 to the cut tip z 30.1."""
+    z0 = C.BOARD_BOT + C.BOARD_T
+    body = cq.Workplane("XY").workplane(offset=z0).center(x, y).rect(13.0, 11.7).extrude(6.5)
+    bush = cq.Workplane("XY").workplane(offset=z0 + 6.5).center(x, y).circle(3.5).extrude(C.VOL_BUSH_TOP - (z0 + 6.5))
+    shaft = cq.Workplane("XY").workplane(offset=C.VOL_BUSH_TOP).center(x, y).circle(3.0).extrude(C.SHAFT_TIP_Z - C.VOL_BUSH_TOP)
+    flat = cq.Workplane("XY").box(8, 4, C.SHAFT_TIP_Z - 24.5 + 1, centered=(True, False, False)).translate((x, y - 1.5 - 4, 24.5))   # the shaft's flat (4.5 across, from z 24.5 up) on the -y side, as the knob's D-hole
+    return CR.stl_mesh(body.union(bush).union(shaft.cut(flat)), "rk117")
 
 
 def build():
@@ -213,11 +217,15 @@ def build():
             if ref == "SW401":      # A6: the EasyEDA STEP (a 4-position sibling) has a 3.0 x 0.8 tab rising 2.3 mm above the cover (world z 15.5..17.8, y -6.6); the Alps drawing shows no such tab: removed here, kept as a RISK in the report
                 x0_, y0_ = POS["pecas"][ref]["x"], POS["pecas"][ref]["y"]
                 mesh = mesh.clip_box(bounds=(x0_ - 2.5, x0_ + 2.5, y0_ - 8.8, y0_ - 7.0, 15.6, 19.0), invert=True)
-            if ref in ("SW401", "RV401"):         # A8: keep the part up to the bushing's top (z 22.5), then the shaft cut to z 29.1 (the STEP's own shaft is the wrong length)
+            if ref == "SW401":         # A8: keep the part up to the bushing's top (z 22.5), then the shaft cut to z 29.1 (the STEP's own shaft is the wrong length)
                 mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)
                 shafts.append(shaft_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
             col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd", "C470375": "#8d8d8d", "C470448": "#8d8d8d"}.get(lc, "#262626")
             report["modelos_reais"].append(ref)
+        elif ref == "RV401":
+            mesh = rk117_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"])
+            col = "#8d8d8d"
+            report["modelos_reais"].append(ref + " (solido do desenho Alps)")
         else:
             key = next((k for k in KICAD_PASSIVE if fpn.startswith(k)), None)
             if key and A is not None:

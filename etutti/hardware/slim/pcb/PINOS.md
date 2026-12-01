@@ -60,7 +60,7 @@ O volume e um Alps RK117 com chave de empurrar momentanea (0,5 mm). **Um clique 
 - **O toque que ligou o instrumento ainda esta apertado quando o firmware sobe**: `PushLogic.begin(pressed)` o ignora ate ser solto (ligar nunca desliga).
 - Soltar depois do HOLD nao gera clique. A borda de subida do `PUSH_G` e o que arma o latch (C260 + Q205): segurar a chave com o `KILL` ja dado nao religa.
 - Ler o volume em `VOL_ADC` (pino 17): o topo do pot e o proprio +3V3, fundo de escala ~4095; `volumeFromCounts` (power_logic.h) usa 1 % de cada ponta como batente. Partida por USB: pulsar `SET` (pino 6) como antes.
-- Contato molhado: R286 270 ohm do VBAT ate a chave: **a chave da Alps pede >= 10 mA**; so conduz apertada (11 mA a 3,0 V, 15 mA a 4,2 V).
+- Contato molhado: R286 220 ohm do VBAT ate a chave: **a chave da Alps pede >= 10 mA**; so conduz apertada (13,6 mA a 3,0 V, 19 mA a 4,2 V).
 
 ## Bolas que mandam no posicionamento do BGA (12 x 12, 14 x 14, passo 0,8; colunas 1-14, linhas A-P sem I e O)
 

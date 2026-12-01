@@ -210,11 +210,22 @@ def rk117():
              "pot RK117 push switch vertical", attr="through_hole", ref_y=-9.0, val_y=10.0)
     L += [rect(-5.85, -6.5, 5.85, 6.5, "F.Fab", 0.1), '	(fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
           rect(-6.15, -7.8, 6.15, 8.7, "F.CrtYd", 0.05),
-          line(-5.85, -6.5, 5.85, -6.5, "F.SilkS", 0.12), line(-5.85, 6.5, -3.5, 6.5, "F.SilkS", 0.12), line(3.5, 6.5, 5.85, 6.5, "F.SilkS", 0.12)]
+          line(-5.85, 6.5, -3.5, 6.5, "F.SilkS", 0.12), line(3.5, 6.5, 5.85, 6.5, "F.SilkS", 0.12)]
     for num, x, y in (("1", -2.5, 7.5), ("2", 0.0, 7.5), ("3", 2.5, 7.5), ("S1", -2.5, -7.0), ("S2", 2.5, -7.0)):
         L.append('	(pad "%s" thru_hole circle (at %s %s) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))' % (num, f(x), f(y)))
     for x in (-4.65, 4.65):
         L.append('	(pad "MP" thru_hole oval (at %s 0) (size 2.8 3.6) (drill oval 1.8 2.6) (layers "*.Cu" "*.Mask"))' % f(x))
+    write(name, L)
+    return name
+
+
+def bat_pads():
+    """A11/S6: two solder pads for the battery's two wires (AWG26), bottom-face part: 3 x 4 mm, 4 mm apart (pad 1 = +, pad 2 = -); no hole (a hole would reach into the top-face courtyard of the pots above it): the wires are tied with a dab of adhesive."""
+    name = "Bat_Solder_Pads_2"
+    L = head(name, "battery wire pads 2 x (3 x 4 mm), 4 mm pitch", "battery pads", ref_y=-4.0, val_y=4.0)
+    L += [rect(-3.5, -2.5, 3.5, 2.5, "F.Fab", 0.1), _courtyard(-4.0, -3.0, 4.0, 3.0)]
+    for num, x in (("1", -2.0), ("2", 2.0)):
+        L.append('\t(pad "%s" smd rect (at %s 0) (size 3 4) (layers "F.Cu" "F.Paste" "F.Mask"))' % (num, f(x)))
     write(name, L)
     return name
 
@@ -288,7 +299,7 @@ def check_bga():
 
 
 def write_all():
-    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117()]
+    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()]
     n = check_bga()
     return names, n
 

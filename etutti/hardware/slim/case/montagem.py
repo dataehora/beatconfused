@@ -109,7 +109,7 @@ def build_groups():
     # step 2: battery + main board (everything from the main-board scene that belongs to it)
     allm = CP.build()
     ruler_refs = set(CR.POS["pecas"].keys())
-    drop = ruler_refs | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume", "anel_led"} | {"regua%d" % r for r in range(4)} | {"grade%d" % r for r in range(4)}
+    drop = ruler_refs | {"base", "tampo", "ferragem", "ks33d", "knob_registros", "knob_volume", "anel_led", "luz_led"} | {"regua%d" % r for r in range(4)} | {"grade%d" % r for r in range(4)}
     G[2] = [m for m in allm if m[3] not in drop]
     # steps 3..6: one ruler with its grade, hardware (screws + spacers), parts and FFC cable
     cables = {}

@@ -31,14 +31,16 @@ LEFT, RIGHT, FRONT, BACK = -98.0, float(os.environ.get("SLIM_CASE_RIGHT", 149.0)
 CORNER_R, WALL, SKIN = 6.0, 2.0, 1.5
 SPLIT = L.SPLIT_Z
 BOARD_BOT, BOARD_T = 6.8, 1.2
-REG = (-51.0, 55.5)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
-VOL = (-77.0, 53.5)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
-LED_RING = (-66.0, 53.5)                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
+REG = (-51.5, 55.5)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
+VOL = (-80.0, 55.5)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
+LED_RING = (-38.5, 55.5)                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
+VOL_BUSH_TOP = 21.5                                          # A9/A10: RK117 bushing D7 x 7 on its 6.5 mm body: z 14.5..21.5
 BUSH_D, BUSH_TOP = 9.0, 22.5                                 # both parts: M9 x 0.75 bushing, 7 mm tall on the 7.5 mm body (board top z 8.0): z 15.5 .. 22.5 (Alps SRBV p.141: L_B 7; RK09L p.307: L_B 7 for L1 = 20)
-KNOB_H, KNOB_D, KNOB_Z = 7.5, 15.0, 23.0                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
-SHAFT_TIP_Z = 29.1                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
+KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 23.0                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
+SHAFT_TIP_Z = 30.1                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
 RING_R = 11.0                                                # LED ring: centre radius (D401 sits on it)
 SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
+VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11: RK117 bushing D7 + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
 REG_HOLE_D = 10.4                                            # M9 bushing + MJF +-0.3 + board-to-lid alignment (see FIT_CHECK A8)
 PLAT_TOP, PLAT_SKIN, POCKET_M = 16.8, 1.0, 0.8               # A6 proposal (exterior): flat top z 16.8, skin 1.0, 0.8 mm plan margin round the block
 KNOB_Z0 = PLAT_TOP + 0.5                                     # knob bottom (proposal)
@@ -52,13 +54,13 @@ BRIDGE_DEG = 60.0                                            # R17SL: the lid br
 S2_RISE_VOL = 1.0                                            # R4SL item 3: S2 = lid + 1.0 on both knobs
 MAG_UNDER = 12.31                                            # underside of the lid under a knob: magnet top 11.0 + 0.5 skin + 0.8 axial play
 USB = (-66.0, 5.2, 9.0, 3.6)                                 # x, z, width, height (back wall)
-P2 = (59.5, 4.0, 6.2)                                       # y, z, diameter (left wall)
-P2_POCKET = (LEFT + 2.0, 55.0, LEFT + 2.0 + 15.0, 64.0, 0.6)       # x0, y0, x1, y1, depth: under the P2
-BAY = (-96.0, -14.5, -60.0, 45.5)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
-BATT = (34.5, 52.0, 5.35)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
+P2 = (42.0, 4.0, 6.2)                                       # y, z, diameter (left wall)
+P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
+BAY = (-96.0, -14.5, -60.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
+BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
 WIRE_SLOT = (-82.0, -74.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
 POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-93.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
-NEW_POSTS = [(-62.0, 52.5), (-87.0, 50.5)]                   # R17SL item 5 / A8: one more post beside each knob (H6 registers side, H7 volume side), screwed like the others
+NEW_POSTS = [(-62.5, 52.5), (-69.0, 50.5)]                   # R17SL item 5 / A8: one more post beside each knob (H6 registers side, H7 volume side), screwed like the others
 
 # ---- the lid's top surface (SPEC 3 / conceito wave5 + sec7), independent copy
 ROWZ = [10.6, 12.6, 14.6, 17.6]
@@ -177,32 +179,46 @@ def build_lid():
     # R17SL/A8: the lid is FLAT at the knobs (no platform, no well, the front-left is plain again).  Both parts (SRBV170501 and RK09L1140A2U) have a M9 x 0.75 bushing 7 mm tall
     # (z 15.5..22.5) that passes through a hole D10.4 in the lid (0.7 mm radial: MJF +-0.3 and board-to-lid alignment +-0.4, soft-summed 0.57); no nut: the part stays on the main board and
     # the lid lifts off it.  The bushing's top (22.5) stands 0.7..0.9 mm above the lid's top (21.6..21.8); the knob (bottom z 23.0) covers it.
-    for kx, ky in (REG, VOL):
-        lid = lid.cut(cyl(kx, ky, SPLIT - 0.5, S(ky) + 5, REG_HOLE_D))
+    lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
+    lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, S(VOL[1]) + 5, VOL_HOLE_D))
+    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # A11: one simple LED: a D3.0 window with a light pipe (the C-shaped ring slot and its bridge are gone)
+    for (tx0, ty0, tx1, ty1, tw, ang) in marks():
+        zt = S((ty0 + ty1) / 2)
+        tk = box(-(((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, -tw / 2, zt - MARK_DEPTH, (((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, tw / 2, zt + 1.0)
+        tk = tk.rotate((0, 0, 0), (0, 0, 1), ang).translate(((tx0 + tx1) / 2, (ty0 + ty1) / 2, 0))
+        lid = lid.cut(tk)
     # key holes (R5SL): D11 straight through, no counterbore
     for r, k, x, y in key_xy():
         lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, S(y) + 3, KEY_HOLE_D))
-    # LED ring window round the volume knob (R17SL item 6): a C-shaped through slot (r 10.4..11.6, 300 deg), the 60 deg bridge on the -x side holds the island to the lid
-    ring_slot = ring_blank()
-    lid = lid.cut(ring_slot)
+    ring_slot = None
     return lid, ring_slot
 
 
-def ring_blank():
-    ann = cyl(VOL[0], VOL[1], SPLIT - 0.1, 30.0, RING_OD).cut(cyl(VOL[0], VOL[1], SPLIT - 0.2, 30.1, RING_ID))
-    half = RING_OD / 2 * math.sin(math.radians(BRIDGE_DEG / 2))
-    return ann.cut(box(VOL[0] - RING_OD / 2 - 1, VOL[1] - half, SPLIT - 1, VOL[0], VOL[1] + half, 31.0))
+MARK_DEPTH, MARK_W = 0.3, 0.5                              # recess for the paint: 0.3 deep x 0.5 wide (what MJF prints, like the 0.18 mm C/F dots of the buttons)
+
+
+def marks():
+    """A11 (R18SL item 7): the markings round the knobs as radial tick recesses, (x0, y0, x1, y1, width, angle of the box in degrees).  Volume: 11 ticks every 30 deg from -150 to +150 (0 at the top = +y,
+    clockwise), 0 / 5 / 10 longer; registers: 7 ticks every 30 deg from -90 to +90.  The letters of the registers (L ... H) are in the drawing (renders/a9_marcacoes.svg), not in the 3D model."""
+    out = []
+    for i in range(11):
+        a = -150 + 30 * i
+        r0, r1 = 9.3, (11.3 if i in (0, 5, 10) else 10.5)
+        out.append(_tick(VOL, a, r0, r1))
+    for i in range(7):
+        out.append(_tick(REG, -90 + 30 * i, 9.3, 11.0))
+    return out
+
+
+def _tick(c, a, r0, r1):
+    sa, ca = math.sin(math.radians(a)), math.cos(math.radians(a))
+    return (c[0] + r0 * sa, c[1] + r0 * ca, c[0] + r1 * sa, c[1] + r1 * ca, MARK_W, math.degrees(math.atan2(ca, sa)))
 
 
 def build_ring():
-    """translucent LED ring (the C-shaped slot filled, 1.5 mm = the lid's skin, top follows the lid) + a light pipe (D2.8 cut to the slot's 1.2 mm width) down to 0.3 above D401"""
-    ann = ring_blank()
-    top = ann.intersect(profile_solid(S, SPLIT - 0.5))
-    ring = top.cut(ann.intersect(profile_solid(lambda y: S(y) - RING_H, SPLIT - 0.5)))
-    z_led = BOARD_BOT + BOARD_T + 0.7 + 0.3                     # D401: 0805, 0.7 mm tall on the board's top face
-    zb = S(LED_RING[1]) - RING_H
-    pipe = cyl(LED_RING[0], LED_RING[1], z_led, zb + 0.05, 2.8).intersect(ann)            # inside the slot's footprint (r 10.4..11.6): the pipe never touches the lid's underside
-    return ring.union(pipe)
+    """A11: the light pipe of the simple LED: a D2.9 clear cylinder in the D3.0 window, from 0.3 above D401 (0805, 0.7 tall on the board's top face) up to the lid's top surface"""
+    z_led = BOARD_BOT + BOARD_T + 0.7 + 0.3
+    return cyl(LED_RING[0], LED_RING[1], z_led, S(LED_RING[1]) - 0.05, 2.9)
 
 
 def export(name, wp):
@@ -221,22 +237,22 @@ def main():
         V.falha("sólido inválido: base %s, tampo %s, anel %s (nada foi gravado)" % (base.val().isValid(), lid.val().isValid(), ring.val().isValid()))
     n_lid = len(lid.val().Solids())
     if n_lid != 1:
-        V.falha("o tampo tem %d sólidos (esperado 1: a ponte do anel deve segurar a ilha)" % n_lid)
+        V.falha("o tampo tem %d sólidos (esperado 1)" % n_lid)
     V.forcar("case")
     export("base", base)
     export("tampo", lid)
-    export("anel_led", ring)
+    export("luz_led", ring)
     nums = {"planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
             "tampo_z_centro_fileira": [round(S(y), 3) for y in L.ROW_Y], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
             "bateria": {"modelo": "VARTA 56457 201 016", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
-            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "anel": round(ring.val().Volume() / 1000, 3)},
+            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
             "tampo_solidos": n_lid, "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
     json.dump(nums, open(os.path.join(OUT, "numeros.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(nums, indent=1))
-    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "anel_led.step", "numeros.json")], T0, "case")
+    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "luz_led.step", "numeros.json")], T0, "case")
 
 
 if __name__ == "__main__":

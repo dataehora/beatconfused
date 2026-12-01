@@ -18,19 +18,16 @@ P2,U102,1,PJRC MKL02 bootloader (Teensy 4.1),QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm
 P3,C125,1,220nF,C_0402_1005Metric,C16772,basica,0.002,JLC,conferir,desacoplamento da flash
 P3,U103,1,W25Q64JVSSIM,SOIC-8_5.3x5.3mm_P1.27mm,C5362615,estendida,2.970,JLC,final,64 Mbit como a Teensy 4.1; 3944 em estoque
 P5,C120 C121,2,12pF,C_0402_1005Metric,C1547,basica,0.001,JLC,conferir,Teensy C1
-P5,R102,1,2.2M,R_0402_1005Metric,C11490,estendida,0.002,JLC,final,Teensy R5
+P5,R102 R103,2,1M,R_0402_1005Metric,C26083,basica,0.001,JLC,final,"A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %"
 P5,C122 C123,2,20pF,C_0402_1005Metric,C1554,basica,0.001,JLC,conferir,Teensy C3
 P5,Y101,1,24MHz 8pF,Crystal_SMD_3225-4Pin_3.2x2.5mm,C524739,estendida,0.120,JLC,conferir,7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)
 P5,Y102,1,32.768kHz,Crystal_SMD_3215-2Pin_3.2x1.5mm,C32346,basica,0.150,JLC,conferir,"Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)"
 E1,R201 R202,2,5.1k,R_0402_1005Metric,C25905,basica,0.001,JLC,final,
 E1,J201,1,TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,estendida,0.150,JLC,final,"HRO TYPE-C-31-M-12 (a mesma da V4), face de baixo, borda da placa, montada pela JLCPCB; STEP: 8,94 x 7,9 x 4,1 mm, z -0,85...3,25"
-E2,F201,1,500mA 6V PTC,R_0603_1608Metric,C69679,estendida,0.030,JLC,conferir,"PTC do VBUS (SPEC 5.2); mais um tipo Extended (+US$ 3,09 na JLCPCB): pode sair, o BQ24075 ja limita a corrente"
-E2,D201,1,SMF5.0A,D_SOD-123F,C151296,estendida,0.050,JLC,final,TVS do VBUS
 E2,U201,1,USBLC6-2SC6,SOT-23-6,C7519,estendida,0.050,JLC,conferir,
 E3,R204,1,1.5k,R_0402_1005Metric,C25867,basica,0.001,JLC,conferir,obrigatorio (teste de curto no start-up); so vale com EN2=1
 E3,C204,1,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
-E3,R205,1,10k,R_0402_1005Metric,C25744,basica,0.001,JLC,final,EN1 = 1 quando ha USB (USB500)
-E3,R259,1,10k,R_0402_1005Metric,C25744,basica,0.001,nao montar,final,"SO para a bateria B1 (2 fios, sem NTC): o BQ24075 passa a ver 10 k = 25 C; com B2/B3 (NTC de 10 k) nao montar"
+E3,R205 R259,2,10k,R_0402_1005Metric,C25744,basica,0.001,JLC,final,EN1 = 1 quando ha USB (USB500)
 E3,C201 C202 C203,3,10uF,C_0805_2012Metric,C15850,basica,0.008,JLC,final,
 E3,R208 R209,2,1M,R_0402_1005Metric,C26083,basica,0.001,JLC,final,medida da bateria: V(pino 16) = VBAT/2
 E3,R203,1,2.2k,R_0402_1005Metric,C25879,basica,0.001,JLC,conferir,"ICHG = 890/2200 = 0,405 A (0,4 C da bateria de 1000 mAh)"
@@ -43,11 +40,11 @@ E5,C210 C211,2,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
 E5,C207 C208 C209,3,10uF,C_0805_2012Metric,C15850,basica,0.008,JLC,final,
 E5,L201,1,2.2uH,L_Changjiang_FNR3015S,C167747,estendida,0.080,JLC,final,"FNR3015S2R2MT, 3 x 3 x 1,5 mm, Isat 2 A (a carga media e ~0,15 A); era o FNR4020 de 2,6 mm (regra de alturas a)"
 E5,U204,1,TPS63001DRCR,Texas_DRC0010J,C28060,estendida,1.400,JLC,final,"3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia"
-E6,J202,1,SM03B-SRSS-TB,JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,C160403,estendida,0.300,JLC,conferir,"bateria: 1 +, 2 NTC, 3 - (cabo com plugue JST SH de 3 vias soldado/crimpado pelo J: nenhuma das 3 baterias vem com SH). JST SH de lado, 2,9 mm de altura, face de baixo, montado pela JLCPCB (regra de alturas a: o PH de 5,5 mm nao cabe sob a placa)"
+E6,J202,1,BAT_PADS,Bat_Solder_Pads_2,-,sem peca,0.000,casa (fios da bateria soldados nos pads),conferir,"A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)"
 F1,C302 C304 C305 C307,4,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
 F1,R301 R302,2,2.2k,R_0402_1005Metric,C25879,basica,0.001,JLC,conferir,
 F1,C301 C303 C306,3,2.2uF,C_0402_1005Metric,C12530,basica,0.003,JLC,conferir,
-F1,FB301,1,600R@100MHz,L_0603_1608Metric,C19330,estendida,0.020,JLC,conferir,Audio Board: ferrite 600 no VDDA
+F1,FB301,1,600R@100MHz 200mA GZ1608D601TF,L_0603_1608Metric,C1002,basica,0.005,JLC,final,"A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA"
 F1,U301,1,SGTL5000XNLA3R2,QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm,C2651833,estendida,9.350,JLC,final,"QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A"
 F1,U302,1,XC6206P182MR,SOT-23-3,C347373,estendida,0.030,JLC,conferir,"1,8 V do VDDD (a Audio Board usa AP7313)"
 F2,J301,1,PJ-327A (XUNPU),Jack_3.5mm_PJ-327A_SMD,C49284723,estendida,0.150,JLC,conferir,"XUNPU PJ-327A (a mesma da V4), face de baixo, parede esquerda; pads 2/5 manga (HP_VGND, nunca no GND), 6 anel, 4 ponta, 3 contato da ponta (nao usado); footprint do esquema e o do PJ-327A SHOU HAN, so placeholder (pads reais, do EasyEDA, no passo 2)"
@@ -62,13 +59,13 @@ I1,SW401,1,SRBV170501,Rotary_Alps_SRBV_Vertical,C470375,estendida,4.710,"casa (f
 I2,C253,1,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,"filtro do ADC do volume, junto do pino 17"
 I2,R262,1,10k,R_0402_1005Metric,C25744,basica,0.001,JLC,final,"A8: 1 k -> 10 k: filtro do cursor (com C253: fc = 160 Hz, de sobra para volume) e protecao do pino 17 contra os pulsos do amostrador quando o RT1062 esta sem energia"
 I2,RV401,1,RK117111400C,Pot_Alps_RK117_Push_Vertical,-,fora da JLCPCB,2.500,"casa (face de cima, furo passante)",conferir,"R18SL: volume = Alps RK117 com chave de empurrar momentanea de 0,5 mm (RK117111400C: 10 kohm 1B linear, sem detente, eixo chato D L1 = 20 a cortar; a variante RK1171114-F15-C0-B103 tem L1 = 15). Desenho cotado lido (catalogo Alps RK117, p.31, desenho 3): corpo 11,7 x 13 x 6,5 mm sobre a placa, bucha D7 x 7, eixo D6 com chato de 4,5 x 10 mm, ponta a 26,5 mm da face de montagem, 300 graus com batentes (2 a 25 mN.m), chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (R286 de 270 ohm da o contato molhado), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; S1 = PUSH_V (VBAT por R286), S2 = PUSH_G; as 2 orelhas (MP) no GND. NAO ha LCSC nem estoque JLCPCB (busca de 1 dez 2026): compra em distribuidor, soldado em casa. Direcao 1/3 e orelhas: conferir com a peca."
+I3,R410,1,33,R_0402_1005Metric,C25105,basica,0.001,JLC,final,"A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo"
 I3,R409,1,330,R_0402_1005Metric,C25104,basica,0.001,JLC,conferir,
-I3,R410,1,47,R_0402_1005Metric,C25118,basica,0.001,JLC,final,
 I3,D401,1,XL-2012SURUGC,LED_0805_RG_4pad,C965845,estendida,0.050,casa (face de cima),final,"R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume"
 I4,SW403,1,Program,SW_Push_1P1T_XKB_TS-1187A,C318884,basica,0.020,JLC,conferir,"PROG: dentro do case, so abrindo a base (SPEC 4)"
 I5,C260,1,10nF,C_0402_1005Metric,C15195,basica,0.001,JLC,final,"acopla a BORDA de subida do PUSH_G (chave apertada) na porta do Q205: pulso de ~10 ms, folga larga para o latch (R251 1 M x portas ~1,3 nF = 0,4 ms ate virar). Soltar a chave da um pulso negativo de -VBAT na porta (AO3400A: Vgs max +-12 V)"
 I5,R253 R287,2,1M,R_0402_1005Metric,C26083,basica,0.001,JLC,final,mantem a porta do Q205 (SETG) em 0 entre cliques; com C260 forma o pulso de SET de ~10 ms (tau = 1 M x 10 nF)
-I5,R286,1,270,R_0402_1005Metric,C25190,basica,0.001,JLC,conferir,"contato molhado: a chave da Alps pede >= 10 mA; 270 ohm = 11 mA a 3,0 V, 15 mA a 4,2 V, so enquanto apertada"
+I5,R286,1,220,R_0402_1005Metric,C25091,basica,0.001,JLC,final,"contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada"
 I5,Q205 Q212,2,AO3400A,SOT-23,C20917,basica,0.010,JLC,final,"SET pelo clique do knob de volume: a BORDA de subida do PUSH_G (C260) puxa a porta do Q205 por ~10 ms e ela puxa ARMB para GND (o latch arma). So a borda: segurar o knob 3 s nao mantem o SET, entao o KILL do firmware nao religa o instrumento"
 R1,R601,1,100k,R_0402_1005Metric,C25741,basica,0.001,JLC,final,pull-down da linha OUT da fileira (saidas dos TMAG5253 ficam em alta impedancia sem EN)
 R1,J601,1,FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF),FFC_8P_0.5_KH-H1.0,C3250113,estendida,0.100,JLC,conferir,"fileira 1: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)"

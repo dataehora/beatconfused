@@ -680,7 +680,7 @@ def main():
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
     ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
               "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
-    HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-72.0, 51.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
+    HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
             "U103": (-50.0, 14.0), "Y101": (-44.0, 20.0), "Y102": (-52.0, 20.0)}
     todo = [r for r in comps if r not in placed and r not in thr]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
@@ -783,11 +783,6 @@ def main():
                 if not raster_free(rc):
                     continue
                 set_pose(fp, cx, cy, rot)
-                if ref == 'J202':                                      # JST SH: the mouth (hold-down tabs' side) towards -y, to the battery bay
-                    sg = [I(T(pd.GetPosition().x), T(pd.GetPosition().y))[1] for pd in fp.Pads() if pd.GetNumber() in ('1', '2', '3')]
-                    mp = [I(T(pd.GetPosition().x), T(pd.GetPosition().y))[1] for pd in fp.Pads() if pd.GetNumber() == 'MP']
-                    if sum(mp) / len(mp) >= sum(sg) / len(sg) - 0.5:
-                        continue
                 rc = grow(rect_i(fp), GAP)
                 if not free(rc):
                     continue

@@ -7,12 +7,12 @@ OFF  : the cross-coupled latch (Q203/Q204) always has ONE side on: its pull-up (
        R287 / R253 (no source), the TPL5111 / MCP6542 / divider / memory of the A8 sampler are gone.  Leakage allowance: AO3400A IGSS (gate leakage) on the 4 gates held by the latch and the
        two SET/KILL gates: 6 x 10 nA typical (datasheet maximum 100 nA each at 12 V, 0 at 0 V gate-source).
 ON   : what the A9 hardware adds on the knob side: the pot (10 k +-20 % from +3V3 to GND) = 330 uA; the latch's own 1 M pull-up (3.3 uA); nothing else.
-PRESSED: R286 270 ohm + switch 0.1 ohm + (R287 1 M || Q212 gate) = VBAT / 270 ohm, only while the switch is down (the Alps switch asks for >= 10 mA).
+PRESSED: R286 220 ohm + switch 0.1 ohm + (R287 1 M || Q212 gate) = VBAT / 220 ohm, only while the switch is down (the Alps switch asks for >= 10 mA).
 """
 import json
 import os
 
-R_LATCH, R_POT, R286 = 1.0e6, 10e3, 270.0
+R_LATCH, R_POT, R286 = 1.0e6, 10e3, 220.0
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
                                      "latch": round(3.7 / R_LATCH * 1e6, 2), "total_tipico": round(3.3 / R_POT * 1e6 + 3.7 / R_LATCH * 1e6, 1)}
     res["a8_para_comparar"] = {"desligado_uA_tipico": 5.1, "ligado_lado_do_knob_uA": 310.0, "nota": "A8: TPL5111 + MCP6542 + divisor + memoria (consumo_a8.py); o A9 tira tudo isso"}
     res["pecas"] = {"sairam": ["U501 TPL5111", "U502 MCP6542", "D210", "D211", "D212", "D213", "Q210", "Q211", "R280", "R281", "R282", "R283", "R284", "R285", "C255", "C256", "C257", "C258", "C259"],
-                    "entraram": ["R286 270 ohm", "R287 1 M", "Q212 AO3400A"], "mudaram": ["RV401: RK09L1140A2U -> Alps RK117 com chave de empurrar", "C260: ponto de ligacao (PUSH_G -> SETG)", "R253: SETG"]}
+                    "entraram": ["R286 220 ohm", "R287 1 M", "Q212 AO3400A"], "mudaram": ["RV401: RK09L1140A2U -> Alps RK117 com chave de empurrar", "C260: ponto de ligacao (PUSH_G -> SETG)", "R253: SETG"]}
     print(json.dumps(res, indent=1, ensure_ascii=False))
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "consumo_a9.json")
     json.dump(res, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
