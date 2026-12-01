@@ -6,12 +6,12 @@
 Run first: case.py, cena_principal.py's inputs (pcb/principal/posicao_principal.json), pcb/regua/posiciona_regua.py (positions).
 Steps (the order is justified in FIT_CHECK.md):
   1  the base with the 8 nuts in their pockets (one per guide)
-  2  the battery in its bay, then the main board on its 5 posts (the FFC connectors J601..J604 face +x, open towards the rulers)
+  2  the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler (they close the assembly); note names on the keys
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
-EasyEDA STEP by LCSC code fitted to the placed pads), VARTA 523450 (maker's STEP), M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
+EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (a box from the datasheet drawing) and its two wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
 D3.8 x 1.6, nut 4.0 AF x 1.6, spacer D3.8/D2.2 x 1.3).  The FFC CABLE has no maker's model (custom 20 mm): drawn as a 0.3 x 4.5 mm ribbon of the right length.
 """
 import json
@@ -188,7 +188,7 @@ def details(n):
         r = ENV["fileiras"][0]
         return (r["x_left"] + L.M2_ENDS[0], r["y"], 3.0), (r["x_left"] + L.M2_ENDS[1], r["y"], 3.0), 14
     if n == 2:
-        return (-33.0, 24.0, 7.0), (-78.0, 14.0, 5.0), 34
+        return (-66.0, 44.0, 5.0), (-78.0, 14.0, 5.0), 30      # A12: left = the wires' path from the slot to the pads, right = the battery in its recessed bay
     if n == 8:
         p = (-64.0, 54.0, 24.0)
         return p, p, 22

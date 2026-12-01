@@ -1,4 +1,29 @@
-# eTutti Slim · FIT_CHECK (SPEC R20SL, sessão A11: opção (d), tomada na parede esquerda)
+# eTutti Slim · FIT_CHECK (SPEC R21SL, sessão A12: rebaixo, fios da bateria, montagem)
+
+**Arquivos verificados (R13SL, saída inteira lida):** `case/out/{base,tampo,luz_led}.step/stl` e `numeros.json` (`case/case.py`, 1 dez 23:34:55; sólidos válidos); `case/out/fios_a12.json` (`case/fios_a12.py`, 23:35:32, código 0); `case/out/fit_check.json` (**0 interferências em 365 pares**, 23:36:42).
+
+## A12.1 Rebaixo do piso sob a bateria (R21SL item 4)
+
+Rebaixo de **0,6 mm** em x −94,0…−62,0, y −14,25…29,25 (`case.RECESS`): **piso restante 1,0 mm** (o mínimo do MJF, sem sobra para tirar mais). Topo da bateria (8,5 mm): z 1,0 + 8,5 = **9,5**; o tampo por baixo sobre a baia fica a ≥ **10,7** (mínimo de `S(y) − 1,5` em y −14,5…36,2): **folga 1,2 mm** (era 0,6); a LiPo incha ~10 % da espessura (0,85 mm) com o uso: sobram 0,35 mm. Interno: o lado de fora não muda.
+
+## A12.2 Fios da bateria (`case/fios_a12.py`, `case/out/fios_a12.json`)
+
+Dois fios AWG26 UL1007 (Ø1,3, raio 0,65) saem da ponta da PCM da bateria (y 28,75; x −79,0 o GND e x −77,0 o VBAT) e atravessam a fenda da parede da baia (x −82…−74, z ≥ 3,0); correm a **z 4,3** no vão sem placa entre a baia e o pé e sobem aos pads J202 por baixo da placa:
+
+| Fio | Caminho | Comprimento |
+|---|---|---|
+| **GND (preto)** | (−79,0; 28,75; 5,0) → (−79,0; 45,6) → leste a y 45,6 → (−55,2; 45,6) → norte → (−55,2; 50,0) → sobe ao pad 2 (z 6,75) | **47,5 mm** |
+| **VBAT (vermelho)** | (−77,0; 28,75; 5,0) → (−77,0; 43,6) → leste a y 43,6 → (−52,9; 43,6) → norte → (−52,9; 54,0) → sobe ao pad 1 | **51,8 mm** |
+
+O fio de VBAT passa ao sul da curva do GND, então **os fios nunca se cruzam**. Folgas medidas (centro do fio − raio): **H7 (−69; 50,5): 1,25 mm**; H6: 3,25; **peças de baixo: 0,98 mm (a menor, no C125)**; **piso: 2,05** (z 4,3 − 0,65 − 1,6); face de baixo da placa: 1,85; parede da fenda: 0,69; J301: 1,11; entre os dois fios: 0,7. **Amarração:** boss D5,0 no piso em (−66,0; 40,0) até z 4,4, com **fenda de 2,7 × 1,4 mm passante em y** para uma abraçadeira de 2,5 × 1,2 mm que prende os dois fios (passam a 0,45 mm da borda do boss, a abraçadeira dá a volta). Os fios têm 150 mm de fábrica: cortar em ~75 mm.
+
+## A12.3 Vistas e montagem
+
+Vistas e montagem em `case/renders/` (`vista_*.png`, `montagem_p1…p8_*.png`) e `case/montagem/` (`conjunto.glb`, `base.step`, `montagem.json`). Montagem com **8 passos** (base com as 8 porcas; **bateria no rebaixo, fios pela fenda e amarrados; placa com os fios soldados nos pads por baixo**; 4 réguas; 32 chaves; tampo, LED e knobs).
+
+---
+
+## (histórico) eTutti Slim · FIT_CHECK (SPEC R20SL, sessão A11: opção (d), tomada na parede esquerda)
 
 Detalhes e tabela de arquivos verificados em `ELETRONICA.md` A11 (mesmo PR). Resumo do Design:
 

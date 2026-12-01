@@ -177,12 +177,22 @@ def led_ring():
 
 
 def battery():
-    """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the floor (z 1.6), 0.75 mm from the bay's front wall."""
+    """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
     w, l, t = C.BATT
     bx = (C.BAY[0] + C.BAY[2]) / 2
     y0 = C.BAY[1] + 0.75
-    box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, 1.6))
+    box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, C.L.FLOOR_T - C.RECESS[4]))
     return CR.stl_mesh(box, "bateria_full")
+
+
+def wires():
+    """A12: the battery's two wires (case/fios_a12.py paths; tubes of radius 0.65): red = VBAT, black = GND; both end on the pads J202."""
+    import fios_a12 as F
+    out = []
+    for name, net, path in F.PATHS:
+        pl = pv.lines_from_points(np.array(path, float)).tube(radius=F.R_WIRE, n_sides=12)
+        out.append((pl, "#c0392b" if net == "VBAT" else "#222222", 1.0, name))
+    return out
 
 
 def rk117_mesh(x, y):
@@ -240,6 +250,7 @@ def build():
                 report["caixas"].append("%s (%s)" % (ref, fpn))
         meshes.append((mesh, col, 1.0, ref))
     meshes.append((battery(), "#c7b9a5", 1.0, "bateria"))
+    meshes += wires()
     for sm in shafts:
         meshes.append((sm, "#b9b9b9", 1.0, "eixo"))
     meshes += led_ring()

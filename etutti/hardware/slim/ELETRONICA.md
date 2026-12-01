@@ -1,4 +1,20 @@
-# eTutti Slim · Eletrônica e Design (SPEC R20SL, sessão A11: simplificações, bateria curta e tomada na parede esquerda)
+# eTutti Slim · Eletrônica (SPEC R21SL, sessão A12: fechamento da opção d)
+
+**Mudança na placa: nenhuma** (o caminho dos fios cabe sem mexer nos pads J202 nem na fenda; DRC e paridade da A11 continuam valendo: `pcb/principal/build/drc_principal.json` de 1 dez 23:11:04, 0 erros / 0 avisos, paridade 0 contra o `slim_principal.kicad_sch` de 23:11:02; a placa não foi regravada).
+
+## A12.1 Itens de compra registrados (R21SL item 2; nada cotado nem comprado)
+
+| Item | O que fazer na fase de compra |
+|---|---|
+| **Bateria** Cellevia LP803040 (Ormix, Riga, UE: 4 em estoque, €9,00 / €8,25 a 3+, página de 1 dez) | pedir **ao fornecedor os limiares reais da PCM** (a folha só dá os limites do projeto: sobrecarga ≤ 4,30 V, descarga ≥ 2,5 V) e a data da folha; **cotar também a Akyga AKY0571** (mesma folha; Rapid UK £9,49 sem IVA em encomenda de 9 semanas; TME PL lista AKY‑LP803040, preço e estoque só com login) |
+| **RK117111400C** (volume) | sem LCSC nem estoque achado: cotação com a **Alps** (força da chave 6 ± 3 N); reserva documentada **RK09L1140A2U** (C470448) |
+| **SRBV170501** (C470375) | 310 em estoque na LCSC; peça de casa |
+| Fios da bateria | cortar em ~75 mm (o caminho mais longo tem 51,8 mm mais a folga de soldagem), AWG26 UL1007, ferro a ≤ 350 °C por ≤ 3 s (folha da bateria), uma abraçadeira de 2,5 × 1,2 mm |
+| Peças de casa | SW401, RV401, D401 e os fios da bateria nos pads J202 |
+
+---
+
+## (histórico) eTutti Slim · Eletrônica e Design (SPEC R20SL, sessão A11: simplificações, bateria curta e tomada na parede esquerda)
 
 **Opção (d) aplicada.** Nada comprado nem cotado; B2 não iniciado.
 
