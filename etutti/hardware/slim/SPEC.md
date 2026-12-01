@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R19SL
+# eTutti Slim — SPEC R20SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -9,6 +9,30 @@ O J cola no Chat **só um bloco**. Por isso:
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
 
+## Mudanças desde a R19SL (1 dez 2026)
+
+Revisão da sessão A10 (PR #253; plantas do Chat no PR #254, `conceito/img/a10_tomada_plantas_chat.png` e `a10_tomada_b_corte_chat.png`). Decisões do J:
+
+1. **Regra permanente nova (vale para toda sessão daqui em diante):** **toda troca que tira um tipo Extended da JLCPCB sem perder função está aprovada de antemão.** O Code aplica, registra no `ELETRONICA.md` (o que saiu, o que entrou, folha lida, economia) e não pergunta. Só pergunta quando a troca perde alguma coisa (função, proteção, ajuste fino, facilidade de troca) ou muda o lado de fora.
+2. **Simplificações da A10 aprovadas e a aplicar já (§8.12 item 1):**
+   - **S1** sai o PTC **F201** (o BQ24075 limita a entrada);
+   - **S2** sai o TVS **D201** (o USBLC6 continua para ESD);
+   - **S3** ferrite **FB301** → ferrite **Basic** equivalente (600 Ω a 100 MHz, corrente ≥ a do VDDA);
+   - **S4** **R102 2,2 MΩ** → resistor **Basic** (0603 se o 0402 não for Basic);
+   - **S5** cristal **Y101** → 24 MHz **Basic** (conferir carga 8 pF e ESR na folha do RT1062; se nenhum Basic cumprir, fica o atual e diz por quê);
+   - **S6** bateria **soldada direto em pads** na placa, **sem o J202** (tira o conector e o crimpar);
+   - **U302** (1,8 V do VDDD do SGTL5000): sai **só se a folha do SGTL5000 confirmar** que o regulador interno serve nesta ligação (VDDIO/VDDA 3,3 V) sem piorar o áudio; se a folha não fechar, fica e diz por quê.
+   - **Não aprovadas** (perdem função): S8 (LED de uma cor) e S9 (registros sem clique).
+3. **Tomada de fone: opção (d)** da A10. O furo Ø6,2 da tomada **desce na parede esquerda de y 59,5 para y ≤ 42,0** (o valor final sai do posicionamento; o mais perto de 42 que funcionar), com a baia mais curta e o **pé da placa crescendo para baixo** até ~y 36,2 em x −95,8…−80,2. **Mudança no lado de fora aprovada** nesses termos.
+   - **Condição:** achar antes uma **bateria LiPo 1S de 2 fios com PCM** que caiba: **comprimento com a saída dos fios ≤ 50,7 mm** (baia de y −14,5 a ~36,2), largura ≤ 34,5, espessura ≤ 8,5 (o tampo, por baixo, está a z ≥ 10,7 sobre a baia), **≥ 1000 mAh**, com **folha com desenho lido** e **à venda em quantidade unitária com estoque** no **Reino Unido ou na UE** (p. ex. 803040, 8 × 30 × 40). Pode-se ler o preço de lista; nada é cotado nem comprado.
+   - **Se não houver essa bateria:** opção **(c)**: volta o **RK09L** (sem chave, A8) e o liga passa para uma **chave de empurrar separada**. Como isso põe um elemento novo no lado de fora, o Code **estuda e para** (onde fica a chave, peça com desenho lido, cortes), sem aplicar, e pergunta ao J.
+4. **Bateria sem NTC: aprovada** (perde a proteção de temperatura na carga; a PCM continua). **TS do BQ24075 com 10 kΩ ao GND** (folha da TI, R259 passa a ser montado). Vale para qualquer bateria de 2 fios.
+   - A **Kitronik 4652** (CPC BT07694) fica como a bateria das opções (a)/(c); com a (d), a bateria é a curta do item 3.
+5. **RK117: risco de estoque aceito.** Peça de linha **RK117111400C**; a cotação com a Alps fica para a fase de compra. O **RK09L1140A2U** (C470448) fica documentado como reserva.
+6. **Força da chave: 6 ± 3 N** (3 a 9 N), corrigindo a A9 (6,3 N).
+7. **Sequência:** só a sessão A11 (§8.12). O B2 continua parado.
+
+---
 ## Mudanças desde a R18SL (1 dez 2026)
 
 Revisão da sessão A9 (PR #251). Decisões do J e uma diretriz nova:
@@ -785,4 +809,19 @@ Uma sessão, uma etapa por vez, sem nada em paralelo.
 3. **Se a recomendação não mudar o lado de fora:** Eletrônica (esquema sem NTC, TS do BQ24075 pela folha, conector de 2 vias, tomada, RK117 e a linha dos knobs no pé da placa, pilares H6/H7, DRC 0/0 e paridade contra o esquema, PINOS, BOM, consumo); Design (linha dos knobs e do LED centrada, knobs, marcações, tampo sem o anel, fit check, vistas e montagem); Programação e som (ajustes e compilação; testes no PC). **Se mudar:** parar depois dos itens 1 e 2 e perguntar.
 4. Lista das simplificações possíveis (item 1), com números.
 5. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.12 Sessão A11 — simplificações, bateria curta e tomada na parede esquerda [Eletrônica + Design + Programação e som]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_verificado.py` (regra da R13SL).
+
+1. **Eletrônica, simplificações (R20SL itens 1 e 2):** aplicar S1–S6 e, se a folha confirmar, a saída do U302; TS com o R259 de 10 kΩ montado; esquema, ERC 0/0, netlist conferida; BOM conferida no LCSC e na JLCPCB (Basic/Extended e estoque). Dizer quantos tipos Extended ficam (hoje 17–18) e a economia por pedido.
+2. **Eletrônica, pesquisa da bateria curta (item 3):** tabela (fabricante, PN, medidas máximas do desenho, mAh, PCM, fios, folha/desenho lido sim/não, distribuidor, país, estoque, preço de lista visto) e recomendação.
+3. **Se a bateria existir — opção (d):**
+   - **Design:** baia nova, furo da tomada na parede esquerda (y final), pé da placa crescendo para baixo (contrato `envelope_principal.json`), linha dos knobs y 55,5 com o volume RK117, os registros e o LED (conjunto centrado o melhor possível em x na área de interface), tampo sem o anel, LED simples Ø3, marcações, pilares (o H5 sai do caminho dos pinos do RK117) e H6/H7 com flecha a 10 N ≤ 0,1 mm, fit check, `vistas.py` e montagem, `RESTRICOES_CASE.md`.
+   - **Eletrônica:** posicionamento da placa principal com a J301 no lugar novo e os pads da bateria; furos dos pilares; DRC 0/0 e paridade contra o esquema (dizer os arquivos e as horas); PINOS e consumo.
+   - **Programação e som:** ajustes, compilação (teensy41 e a de bancada teensy40), testes no PC.
+4. **Se a bateria não existir — opção (c):** estudo da chave de empurrar separada (peça com desenho lido, onde fica no tampo, cortes), RK09L de volta no esquema só como estudo; **parar sem aplicar** e perguntar ao J.
+5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
