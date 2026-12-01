@@ -60,7 +60,8 @@ def main():
     T0 = V.inicio()
     G, cables = M.build_groups()
     desloca(G)
-    lid = pv.read(os.path.join(M.OUT, "tampo.stl"))
+    VAR = os.environ.get("SLIM_TAMPO", "")                       # "" = official lid (exterior unchanged); "_A6" = the A6 proposal (raised registers platform)
+    lid = pv.read(os.path.join(M.OUT, "tampo%s.stl" % VAR))
     solids = {"base": [m for m in G[1] if m[3] == "base"][0][0], "tampo": lid}
     for r in range(4):
         grp = G[3 + r]
@@ -86,6 +87,8 @@ def main():
     for m, col, op, nm in G[1]:
         if nm.startswith("porca"):
             comps.append((nm, m, {"base"}))
+    for m, col, op, nm in M.CP.knobs():                    # A6: the registers knob (cylinder approximation) must not touch the lid
+        comps.append((nm, m, set()))
     bad = []
     n_tests = 0
     for nm, m, own in comps:
@@ -102,8 +105,8 @@ def main():
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R13SL", "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    V.exige([os.path.join(M.OUT, "fit_check.json")], T0, "fit_check")
+    json.dump({"revisao": "R15SL", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    V.exige([os.path.join(M.OUT, "fit_check%s.json" % VAR)], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:
         print(b)

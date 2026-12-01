@@ -197,7 +197,7 @@ def main():
             netinfo[name] = ni
         return netinfo[name]
 
-    TOP_FACE = {"D401"}                     # R5SL item 6: the ring LED is soldered at home on the TOP face (R6SL: a 0805 bicolor)
+    TOP_FACE = {"D401", "SW401", "RV401"}   # R5SL item 6: the ring LED is soldered at home on the TOP face; R15SL: the two commercial knobs (through-hole, soldered at home) too
     fps = {}
     for ref, c in sorted(comps.items()):
         fp = load_fp(c["fp"])
@@ -224,9 +224,11 @@ def main():
     # ---- big nets: power / ground (excluded from the wire-length cost except through the anchor IC)
     BIG = {n for n, v in nets.items() if len(v) > 14}
 
+    POSTS = [tuple(p_) for p_ in ENV["pilares"]["pontos"]]          # the Design's posts; R15SL: a post that the through-hole knobs cover is moved (below) and the move is reported
+    POSTS0 = list(POSTS)
     placed = {}                              # ref -> rect (instrument frame, grown by GAP)
     keepouts = []                            # (rect, name)
-    for (px, py) in ENV["pilares"]["pontos"]:
+    for (px, py) in POSTS:
         keepouts.append(((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar"))
     # chamfer corner (back-left): a keep-out triangle approximated by a rectangle
     # ---- helpers
@@ -251,7 +253,7 @@ def main():
                 continue
             pts = []
             for r2, p2 in nets[n]:
-                if r2 == ref or r2 not in placed:
+                if r2 == ref or (r2 not in placed and r2 not in thr):      # thr: the through-hole knobs (not in `placed`: their body is on the top face)
                     continue
                 if n in BIG and r2 != anchor_ref:
                     continue
@@ -308,10 +310,9 @@ def main():
         placed[r["ref"]] = grow(rect_i(fp), GAP)
 
     kn = ENV["knobs"]
-    for ref, pos in (("U401", kn["registros"]["eixo"]), ("U402", kn["volume"]["eixo"]), ("U403", kn["volume"]["chave_off"]["pos"])):
-        commit(ref, pos[0], pos[1], 0)
     vx, vy = kn["volume"]["eixo"]
     commit("D401", vx, vy + 11.0, 0)
+
     # USB-C: mouth towards +y (the back wall), centred on the hole
     ux = ENV["conectores"]["usb_c"]["x"]
     fp = fps["J201"]
@@ -353,7 +354,7 @@ def main():
     c = rect_i(fp)
     set_pose(fp, -90.0 + ((ENV["paredes_internas"]["esquerda_x"] + 0.2) - c[0]), jy + (jy - (c[1] + c[3]) / 2), okj)
     placed["J301"] = grow(rect_i(fp), GAP)
-    fixed = ["J601", "J602", "J603", "J604", "U401", "U402", "U403", "D401", "J201", "J301"]
+    fixed = ["J601", "J602", "J603", "J604", "D401", "J201", "J301"]
 
     # ---------------------------------------------------------------- 2. the RT1062: the orientation that minimises the wire length to the fixed parts
     U = fps["U101"]
@@ -382,12 +383,165 @@ def main():
     del placed["U101"]
     placed["U101"] = grow(rect_i(U), GAP)
 
+    # ---- R15SL: the two through-hole knobs (top face; their pins cross the board). Candidate poses around the knob axes of the Design's envelope; a pose is valid when every pad
+    # (annular ring) is inside the outline with the copper-edge clearance, outside the BGA escape zone and the post discs, and the body (rotated rectangle) does not touch a screw head.
+    def pad_ring_ok(fp):
+        for pd in fp.Pads():
+            r_ = T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0
+            q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
+            if not inside_poly(q, poly) or dist_to_edge(q, poly) < r_ + 0.35:
+                return "borda"
+            for r2, nm in keepouts:
+                if nm == "zona de escape do BGA":
+                    if q[0] > r2[0] - r_ and q[0] < r2[2] + r_ and q[1] > r2[1] - r_ and q[1] < r2[3] + r_:
+                        return nm
+            for ref2, r2 in placed.items():                   # the pin's hole and ring cross the board: no bottom part (nor its pads) there
+                if q[0] > r2[0] - r_ - 0.4 and q[0] < r2[2] + r_ + 0.4 and q[1] > r2[1] - r_ - 0.4 and q[1] < r2[3] + r_ + 0.4:
+                    return "peca " + ref2
+        return None
+
+    BODY = {"SW401": (-8.1, -10.5, 8.1, 8.0), "RV401": (-5.0, -4.75, 8.3, 4.75)}   # body rectangles in the footprint frame (datasheet; the courtyards are larger)
+
+    def body_rect(fp):                                   # the body (not the courtyard) in the instrument frame, as the bounding box of the rotated rectangle
+        x0, y0, x1, y1 = BODY[fp.GetReference()]
+        th = math.radians(fp.GetOrientationDegrees())
+        px, py = fp.GetPosition().x, fp.GetPosition().y
+        pts = []
+        for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            X = T(px) + x * math.cos(th) + y * math.sin(th)
+            Y = T(py) - x * math.sin(th) + y * math.cos(th)
+            pts.append(I(X, Y))
+        return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+    def head_hit(rc):                                    # penetration (mm) of the body into a post's screw head (D3.8 + 0.3 clearance), summed over the posts
+        pen = 0.0
+        for (px, py) in POSTS:
+            nx, ny = min(max(px, rc[0]), rc[2]), min(max(py, rc[1]), rc[3])
+            pen += max(0.0, 2.2 - math.hypot(px - nx, py - ny))
+        return pen
+
+    # ---- the candidate poses of one knob, cheapest first (displacement from the Design's axis point + a penalty when the body hangs over the board edge)
+    def candidates(ref, ax, ay, window, taken, keep=80):
+        fp = fps[ref]
+        out = []
+        for rot in (0, 90, 180, 270):
+            for ix in range(int(window[0] / 0.25), int(window[1] / 0.25) + 1):
+                for iy in range(int(window[2] / 0.25), int(window[3] / 0.25) + 1):
+                    cx, cy = ax + ix * 0.25, ay + iy * 0.25
+                    set_pose(fp, cx, cy, rot)
+                    if pad_ring_ok(fp):
+                        continue
+                    rc = body_rect(fp)
+                    if any(overlap(rc, r_) for r_ in taken):
+                        continue
+                    out.append((math.hypot(ix * 0.25, iy * 0.25) + (0.0 if rect_inside(rc, poly, 0.0) else 4.0), cx, cy, rot))
+        out.sort()
+        return out[:keep]
+
+    # ---- a post that a knob covers has to move (the Design owns the posts: every move goes to the report as a request). post_problem: why a post spot is not valid
+    def post_problem(px, py, full=False):
+        if not inside_poly((px, py), poly) or dist_to_edge((px, py), poly) < 1.9:
+            return "borda"
+        if (px - 3.4 < esc[2] and px + 3.4 > esc[0] and py - 3.4 < esc[3] and py + 3.4 > esc[1]):
+            return "escape do BGA"
+        for ref in ("SW401", "RV401"):
+            bb = body_rect(fps[ref])
+            nx, ny = min(max(px, bb[0]), bb[2]), min(max(py, bb[1]), bb[3])
+            if math.hypot(px - nx, py - ny) < 2.2:
+                return "corpo de " + ref + " sobre a cabeca do parafuso"
+            cy_ = rect_i(fps[ref])
+            nx, ny = min(max(px, cy_[0]), cy_[2]), min(max(py, cy_[1]), cy_[3])
+            if math.hypot(px - nx, py - ny) < 1.15:
+                return "furo dentro do patio de " + ref
+            for pd in fps[ref].Pads():
+                q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
+                if math.hypot(px - q[0], py - q[1]) < 3.4:
+                    return "ponta de pino de " + ref + " a menos de 3,4 mm do pilar"
+        if full:                                                       # a NEW spot: also clear of the parts already placed (FFC, USB-C, jack, LED, BGA) and of the other posts
+            box = (px - 3.4, py - 3.4, px + 3.4, py + 3.4)
+            for ref2 in ("J601", "J602", "J603", "J604", "J201", "J301", "D401", "U101"):
+                if overlap(box, placed[ref2]):
+                    return "peca " + ref2
+            for (qx, qy) in POSTS:
+                if (qx, qy) != (px, py) and math.hypot(px - qx, py - qy) < 6.0:
+                    return "outro pilar"
+        return None
+
+    def plan_posts():
+        """The moves that clear every post the two knobs cover: [(k, from, to, why)], total distance; None if a post has no spot within 10 mm."""
+        plan, total, work = [], 0.0, list(POSTS)
+        for k, (px, py) in enumerate(POSTS):
+            why = post_problem(px, py)
+            if not why:
+                continue
+            best = None
+            for iy in range(-40, 41):
+                for ix in range(-40, 41):
+                    d = math.hypot(ix * 0.25, iy * 0.25)
+                    if best is not None and d >= best[0]:
+                        continue
+                    cx, cy = px + ix * 0.25, py + iy * 0.25
+                    work[k] = (cx, cy)
+                    saved = POSTS[k]
+                    POSTS[k] = (cx, cy)
+                    ok_ = post_problem(cx, cy, True) is None
+                    POSTS[k] = saved
+                    if ok_:
+                        best = (d, cx, cy)
+            work[k] = (px, py)
+            if best is None:
+                return None
+            plan.append((k, (px, py), (best[1], best[2]), why))
+            total += best[0]
+        return plan, total
+
+    thr = {}
+    taken = [placed["D401"]]
+    # the volume pot first (nothing of the Design's posts is near it), then the register switch: among its cheapest poses, the one whose post moves cost least
+    ax, ay = kn["volume"]["eixo"]
+    cv = candidates("RV401", ax, ay, (-6.0, 6.0, -8.0, 8.0), taken, keep=1)
+    if not cv:
+        V.falha("RV401: no valid pose for the volume pot near (%.1f, %.1f): NOTHING was written" % (ax, ay), 2)
+    set_pose(fps["RV401"], cv[0][1], cv[0][2], cv[0][3])
+    taken.append(rect_i(fps["RV401"]))
+    ax, ay = kn["registros"]["eixo"]
+    best = None
+    for (cst, cx, cy, rot) in candidates("SW401", ax, ay, (-4.0, 4.0, -4.0, 10.0), taken, keep=120):
+        set_pose(fps["SW401"], cx, cy, rot)
+        pl = plan_posts()
+        if pl is None:
+            continue
+        tot = cst + 0.5 * pl[1]
+        if best is None or tot < best[0]:
+            best = (tot, cx, cy, rot, pl[0])
+    if best is None:
+        V.falha("SW401: no valid pose (with every post it covers movable within 10 mm) near (%.1f, %.1f): NOTHING was written" % (ax, ay), 2)
+    set_pose(fps["SW401"], best[1], best[2], best[3])
+    moved = []
+    for (k, de, para, why) in best[4]:
+        POSTS[k] = para
+        moved.append({"pilar": "H%d" % (k + 1), "de": [de[0], de[1]], "para": [para[0], para[1]], "deslocamento_mm": round(math.hypot(para[0] - de[0], para[1] - de[1]), 2), "motivo": why})
+        print("PILAR H%d: (%.2f, %.2f) -> (%.2f, %.2f) (%.2f mm) because: %s" % (k + 1, de[0], de[1], para[0], para[1], math.hypot(para[0] - de[0], para[1] - de[1]), why))
+    for ref, key in (("SW401", "registros"), ("RV401", "volume")):
+        bb = body_rect(fps[ref])
+        x_, y_ = I(T(fps[ref].GetX()), T(fps[ref].GetY()))
+        thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": kn[key]["eixo"],
+                    "patio": [round(v, 2) for v in rect_i(fps[ref])]}
+        print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f | Design's axis point %s" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3], kn[key]["eixo"]))
+    # the through-hole pads and the lugs' holes are no-go areas for every bottom part (pads grown by 0.5 mm: copper of other nets, vias and parts)
+    for ref in ("SW401", "RV401"):
+        for pd in fps[ref].Pads():
+            r_ = T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0 + 0.5
+            q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
+            keepouts.append(((q[0] - r_, q[1] - r_, q[0] + r_, q[1] + r_), "furo passante " + ref))
+    keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
+
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
-    ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U403", "E5": "U204", "E6": "J202",
-              "F1": "U301", "F2": "J301", "I1": "U401", "I2": "U402", "I3": "D401", "I4": "J202", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
+    ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
+              "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
     HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-72.0, 51.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
             "U103": (-50.0, 14.0), "Y101": (-44.0, 20.0), "Y102": (-52.0, 20.0)}
-    todo = [r for r in comps if r not in placed]
+    todo = [r for r in comps if r not in placed and r not in thr]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
     for r in todo:
         c0 = fps[r]
@@ -404,7 +558,7 @@ def main():
     for ref in order:
         code = comps[ref]["fields"].get("Codigo", "")
         anchor_ref = ANCHOR.get(code, "U101")
-        if anchor_ref not in placed:
+        if anchor_ref not in placed and anchor_ref not in thr:
             anchor_ref = "U101"
         if ref in HOME:
             ax, ay = HOME[ref]
@@ -418,7 +572,7 @@ def main():
         # candidate positions: rings around the anchor, step 0.5
         cands = []
         R = 0.0
-        while R < 70 and len(cands) < 4000:
+        while R < 70 and len(cands) < 30000:
             n = max(1, int(2 * math.pi * R / 0.5))
             for i in range(n):
                 a_ = 2 * math.pi * i / n
@@ -451,7 +605,7 @@ def main():
         report[ref] = {"custo": round(best[0], 1)}
 
     # ---------------------------------------------------------------- 4. holes, keep-outs, silk
-    for k, (px, py) in enumerate(ENV["pilares"]["pontos"]):
+    for k, (px, py) in enumerate(POSTS):
         fp = pcbnew.FootprintLoad(KICAD_FP + "/MountingHole.pretty", "MountingHole_2.2mm_M2")
         fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_2.2mm_M2"))
         fp.SetReference("H%d" % (k + 1))
@@ -497,9 +651,9 @@ def main():
     json.dump(pro, open(pro_path, "w"), indent=2)
 
     HEIGHT = {"BGA": 1.6, "TYPE-C": 3.25, "Jack": 5.0, "SH_SM03B": 2.9, "FFC": 1.0, "SOIC": 1.75, "FNR3015": 1.5, "L_0805": 1.3, "L_0603": 0.9, "C_0805": 1.45, "C_0603": 0.9,
-              "C_0402": 0.55, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
+              "C_0402": 0.55, "Rotary_Alps_SRBV": 7.5, "Pot_Alps_RK097": 11.35, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
     rec = {"revisao": "R4SL", "quadro": "instrumento (x direita, y TRAS); no KiCad: X = 200 + x, Y = 100 - y", "pecas": {}, "pads": [], "orientacao": {"bga_rot": rot_bga, "ffc": {r["ref"]: r["rot"] for r in rows}},
-           "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}}
+           "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved}, "knobs_passantes": thr}
     for ref, fp in fps.items():
         c = rect_i(fp)
         h = ""

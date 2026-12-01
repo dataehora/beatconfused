@@ -33,6 +33,19 @@ for pin, net, pad, ball in rows:
 far.sort(reverse=True)
 print("pinos: %d conferidos, %d errados; mais longos: %s" % (len(rows), bad, ", ".join("%s %.0f mm" % (n, d) for d, n in far[:4])))
 
+# R15SL: the sketch's pins (VOL_ADC 17, REG_ADC 22, KNOB_N 25 ...) must sit on the ball that carries the same net on the placed board
+ino = open(os.path.join(HERE, "slim.ino"), encoding="utf-8").read()
+rowmap = {r[0]: (r[1], r[3]) for r in rows}
+sk = {"PIN_VOL_ADC": "VOL_ADC", "PIN_REG_ADC": "REG_ADC", "PIN_KNOB_N": "KNOB_N", "PIN_SET": "SET", "PIN_KILL": "KILL", "PIN_VBAT_S": "VBAT_S"}
+for d, net in sk.items():
+    m = re.search(r"#define %s\s+(\d+)" % d, ino)
+    pin = int(m.group(1)) if m else None
+    ball = rowmap.get(pin, (None, None))[1]
+    ok = ball in bga and norm(bga[ball]["net"]) == net
+    print("sketch %-12s pino %-3s -> bola %-4s rede na placa %-10s %s" % (d, pin, ball, norm(bga[ball]["net"]) if ball in bga else "-", "ok" if ok else "ERRO"))
+    bad += not ok
+print("sketch x placa: %d erros no total" % bad)
+
 
 def p_of(ref, n):
     return next(p for p in pads if p["ref"] == ref and p["n"] == n)

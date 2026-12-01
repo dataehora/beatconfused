@@ -111,9 +111,10 @@ def affine_for(ref):
     return None
 
 
-Z_OFF = {"C49284723": 2.8}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
+Z_OFF = {"C49284723": 2.8, "C470376": 0.5}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
 
 
+YFLIP = {"C470376"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
 PRE_ROT = {"C49284723": 90.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
 
 
@@ -149,24 +150,30 @@ def board_mesh():
     return CR.stl_mesh(wp, "placa_principal")
 
 
+def rk097_mesh():
+    """RK097 (Alps RK09711110EL, C470572) built from the maker's drawing (body 9.5 x 13.3 x 11.35, axis 6.5 above the board, bushing M7 x 7, shaft D6 L = 20 from the body face, 12 mm D flat,
+    5 pins).  APPROXIMATION: no STEP of this part exists (EasyEDA has only the dual C336003).  Footprint frame: origin = pin 2, shaft towards -x, z = board's top face."""
+    ax = 6.5
+    body = cq.Workplane("XY").box(13.3, 9.5, 11.35, centered=False).translate((-5.0, -4.75, 0.0))
+    bush = cq.Workplane("YZ").workplane(offset=-12.0).center(0, ax).circle(3.5).extrude(7.0)
+    shaft = cq.Workplane("YZ").workplane(offset=-25.0).center(0, ax).circle(3.0).extrude(13.0)
+    flat = cq.Workplane("XY").box(12.0, 2.0, 2.0, centered=False).translate((-25.0, -3.0 - 0.0, ax + 3.0 - 1.5 - 0.0)).translate((0, 0, -0.0))
+    shaft = shaft.cut(cq.Workplane("XY").box(12.0, 3.0, 8.0, centered=False).translate((-25.0, 1.5, ax - 4.0)))      # D flat: 1.5 mm from the axis on +y
+    w = body.union(bush).union(shaft)
+    for (px, py) in ((0, -2.5), (0, 0), (0, 2.5), (6.25, -2.5), (6.25, 2.5)):
+        w = w.union(cq.Workplane("XY").workplane(offset=-3.5).center(px, py).circle(0.3).extrude(3.6))
+    return CR.stl_mesh(w, "rk097_aprox")
+
+
 def knobs():
-    """Knob solids from the Design's numbers (S2): knob, stem, head, magnets, LED ring."""
+    """Registers knob: APPROXIMATION (cylinder D15 x 15 + white line), the size of the generic push-on knob RS PRO 777-7312 (no STEP, no datasheet read here): the Nord 50404 has no
+    published size and is discontinued.  Sits on the SRBV's D shaft (flat z 23.5..30.5), bottom 0.5 above the proposed platform.  There is NO volume knob: the RK097 is horizontal."""
     out = []
-    for name, (cx, cy), rise, vol in (("registros", C.REG, 1.0, False), ("volume", C.VOL, C.S2_RISE_VOL, True)):
-        zc = C.S(cy) + rise
-        zf = C.S(cy - C.WELL_D / 2) + rise - 0.1
-        top = zc + 4.8
-        knob = cq.Workplane("XY").workplane(offset=zf + 0.3).center(cx, cy).circle(8.2).extrude(top - zf - 0.3)
-        zs_top = C.S(cy + C.WELL_D / 2) + rise + 0.5
-        knob = knob.union(cq.Workplane("XY").workplane(offset=zf + 0.3).center(cx, cy).circle(C.KNOB_SKIRT_D / 2).extrude(zs_top - zf - 0.3))   # R5SL skirt
-        stem = cq.Workplane("XY").workplane(offset=11.0).center(cx, cy).circle(2.5).extrude(zf + 0.3 - 11.0)
-        head = cq.Workplane("XY").workplane(offset=9.0).center(cx, cy).circle(9.5 if vol else 5.0).extrude(2.0)
-        mag = cq.Workplane("XY").workplane(offset=8.5).center(cx, cy).circle(3.0).extrude(2.5)
-        for i, (w, col) in enumerate(((knob, "#fbf9f3"), (stem, "#d9d9d9"), (head, "#d9d9d9"), (mag, "#c0392b"))):
-            out.append((CR.stl_mesh(w, "knob_%s_%d" % (name, i)), col, 1.0, "knob_" + name))
-        if vol:
-            off = cq.Workplane("XY").workplane(offset=8.5).center(cx - 7.2 * 0.7071, cy - 7.2 * 0.7071).circle(2.0).extrude(2.0)
-            out.append((CR.stl_mesh(off, "knob_off"), "#c0392b", 1.0, "knob_volume"))
+    cx, cy = C.REG
+    kn = cq.Workplane("XY").workplane(offset=C.KNOB_Z0).center(cx, cy).circle(7.5).extrude(15.0)
+    line = cq.Workplane("XY").workplane(offset=C.KNOB_Z0 + 14.9).center(cx, cy + 3.5).rect(0.8, 6.0).extrude(0.15)
+    out.append((CR.stl_mesh(kn, "knob_registros_0"), "#1a1a1a", 1.0, "knob_registros"))
+    out.append((CR.stl_mesh(line, "knob_registros_1"), "#f5f5f5", 1.0, "knob_registros"))
     return out
 
 
@@ -198,10 +205,19 @@ def build():
         A = affine_for(ref)
         mesh = None
         yflip = False
-        if lc in STEP_BY_LCSC and A is not None:
+        if ref == "RV401" and A is not None:                 # A6: parametric RK097 (see rk097_mesh)
+            if "rk097" not in cache:
+                cache["rk097"] = rk097_mesh()
+            mesh = place(cache["rk097"], A, (0, 0), top=True)
+            col = "#7a7a7a"
+            report["modelos_reais"].append(ref + " (aproximacao da folha)")
+        elif lc in STEP_BY_LCSC and A is not None:
             if lc not in cache:
                 cache[lc] = step_mesh(STEP_BY_LCSC[lc], "m_" + lc)
-            mesh = place(cache[lc], A, CENTER.get(fpn, (0, 0)), top=(q.get('lado') == 'cima'), zoff=Z_OFF.get(lc, 0.0), prerot=PRE_ROT.get(lc, 0.0))
+            mesh = place(cache[lc], A, CENTER.get(fpn, (0, 0)), top=(q.get('lado') == 'cima'), zoff=Z_OFF.get(lc, 0.0), prerot=PRE_ROT.get(lc, 0.0), yflip=(lc in YFLIP))
+            if ref == "SW401":      # A6: the EasyEDA STEP (a 4-position sibling) has a 3.0 x 0.8 tab rising 2.3 mm above the cover (world z 15.5..17.8, y -6.6); the Alps drawing shows no such tab: removed here, kept as a RISK in the report
+                x0_, y0_ = POS["pecas"][ref]["x"], POS["pecas"][ref]["y"]
+                mesh = mesh.clip_box(bounds=(x0_ - 2.5, x0_ + 2.5, y0_ - 8.8, y0_ - 7.0, 15.6, 19.0), invert=True)
             col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd"}.get(lc, "#262626")
             report["modelos_reais"].append(ref)
         else:

@@ -140,18 +140,38 @@ def led():
 
 
 def srbv():
-    """Alps SRBV (7.5 mm thin vertical rotary switch). Hole pattern read off Alps catalogue p.141 (10 x D0.9 in two rows of 5,
-    2.5 mm pitch, rows 16.2 mm apart; 2 x D2.0 mounting holes): APPROXIMATE, to be replaced by the maker's STEP/EasyEDA footprint at stage 2."""
-    name = "Rotary_Alps_SRBV_7p5_Vertical"
-    L = head(name, "Alps SRBV rotary switch, vertical, 10 pins (1 and 10 common, 2..9 positions); APPROXIMATE (stage 1 placeholder)",
-             "rotary switch SRBV", attr="through_hole", ref_y=-10.5, val_y=10.5)
-    L += [rect(-8.1, -9.2, 8.1, 9.2, "F.Fab", 0.1), rect(-8.6, -9.7, 8.6, 9.7, "F.CrtYd", 0.05)]
-    for i in range(5):                     # terminals 1..5 along the bottom row, 10..6 along the top row
+    """Alps SRBV170701 (7.5 mm thin vertical rotary switch, 7 positions). R15SL: pattern from the Alps catalogue (p.141, 'PCB mounting hole dimensions', viewed from the shaft side =
+    from above): origin = shaft centre; 10 x D0.9 holes in two rows of 5 at 2.5 mm pitch, the rows 18.3 mm apart (EasyEDA C470376 draws +-9.15 with a 2.54 pitch and D1.2 holes);
+    the 2 locating lugs 'D2' at x = +-8.0, 1.1 mm towards the top row (EasyEDA: plated D2.0 / pad 3.0, followed here). Terminals 6..10 on the top row (y -9.15, left to right),
+    5..1 on the bottom row (y +9.15, 5 at the left, 1 at the right). Body: 16.2 wide, 10.5 above and 8.0 below the shaft (STEP y -9.35 .. +10.5). Pad D1.6 / drill 0.9 (datasheet); MP = lugs."""
+    name = "Rotary_Alps_SRBV_Vertical"
+    L = head(name, "Alps SRBV170701 rotary switch, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual), shaft centre at the origin; R15SL, from the Alps catalogue p.141",
+             "rotary switch SRBV", attr="through_hole", ref_y=-12.0, val_y=11.8)
+    L += [rect(-8.1, -10.5, 8.1, 8.0, "F.Fab", 0.1), '	(fp_circle (center 0 0) (end 4.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
+          rect(-8.5, -10.9, 8.5, 9.9, "F.CrtYd", 0.05),
+          line(-8.1, -10.5, 8.1, -10.5, "F.SilkS", 0.12), line(-8.1, 8.0, -6.6, 8.0, "F.SilkS", 0.12), line(6.6, 8.0, 8.1, 8.0, "F.SilkS", 0.12)]
+    for i in range(5):
         x = 5.0 - 2.5 * i
-        L.append('	(pad "%d" thru_hole circle (at %s 8.1) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (i + 1, f(x)))
-        L.append('	(pad "%d" thru_hole circle (at %s -8.1) (size 1.5 1.5) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (10 - i, f(x)))
+        L.append('	(pad "%d" thru_hole circle (at %s 9.15) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (i + 1, f(x)))
+        L.append('	(pad "%d" thru_hole circle (at %s -9.15) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (10 - i, f(-x)))
     for x in (-8.0, 8.0):
-        L.append('	(pad "" np_thru_hole circle (at %s 0) (size 2 2) (drill 2) (layers "*.Cu" "*.Mask"))' % f(x))
+        L.append('	(pad "MP" thru_hole circle (at %s -1.1) (size 3 3) (drill 2) (layers "*.Cu" "*.Mask"))' % f(x))
+    write(name, L)
+    return name
+
+
+def rk097():
+    """Alps RK097 single-unit pot with rotary switch (RK09711110EL, LCSC C470572). Alps drawing: 5 x D1(+0.1) holes, the pot column 1-2-3 at 2.5 mm pitch 5.0 mm behind the bushing face,
+    the switch column 6.25 mm further back, the two columns 5.0 mm apart (y +-2.5). Origin = pin 2 (wiper). Shaft along -x (the bushing face at x = -5.0), the body 13.3 mm long x 9.5 mm wide
+    (x -5.0 .. 8.3), axis 6.5 mm above the board (HORIZONTAL type), body top 11.35 mm; terminals 3.5 mm below. Pin 3 at +y, 1 at -y (view from the component side, per the drawing's 'viewed
+    from the mounting side'): conferir with the part; only the direction of the volume depends on it."""
+    name = "Pot_Alps_RK097_Switch_TH"
+    L = head(name, "Alps RK097 9 mm pot + rotary switch, horizontal, THT; origin at the wiper pin 2, shaft towards -x; R15SL, from the Alps drawing (RK097 series)",
+             "pot RK097 switch", attr="through_hole", ref_y=-6.5, val_y=6.5)
+    L += [rect(-5.0, -4.75, 8.3, 4.75, "F.Fab", 0.1), line(-5.0, 0.0, -32.0, 0.0, "F.Fab", 0.1), rect(-5.3, -5.05, 8.6, 5.05, "F.CrtYd", 0.05),
+          line(-5.0, -4.85, 8.3, -4.85, "F.SilkS", 0.12), line(-5.0, 4.85, 8.3, 4.85, "F.SilkS", 0.12)]
+    for num, x, y in (("1", 0.0, -2.5), ("2", 0.0, 0.0), ("3", 0.0, 2.5), ("S1", 6.25, -2.5), ("S2", 6.25, 2.5)):
+        L.append('	(pad "%s" thru_hole circle (at %s %s) (size 1.6 1.6) (drill 1.05) (layers "*.Cu" "*.Mask"))' % (num, f(x), f(y)))
     write(name, L)
     return name
 
@@ -225,7 +245,7 @@ def check_bga():
 
 
 def write_all():
-    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d()]
+    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk097()]
     n = check_bga()
     return names, n
 

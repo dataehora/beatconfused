@@ -13,7 +13,7 @@
    without those two files the same sketch builds with the synthesised reed tables. 8 voices, four ranks per note (16', 8' M1, 8' M2, 4').
    Velocity = bellows pressure (accordionLevel / accordionBrightness, as in etutti_synth).
 
-   Registers (SPEC 4, clockwise from bottom-left, 45 deg apart), CC 26 mask: 1 = 16', 2 = 8' M1, 4 = 8' M2, 8 = 4':
+   Registers (R15SL: Alps SRBV 7 positions, 30 deg apart, resistor ladder on pin 22; volume = RK097 pot on pin 17), CC 26 mask: 1 = 16', 2 = 8' M1, 4 = 8' M2, 8 = 4':
      1 L (Bassoon)  2 LM (Bandoneon)  3 M (Clarinet)  4 MM (Violin)  5 MH (Oboe)  6 LH (Organ)  7 H (Piccolo)
 
    MIDI out: notes (channel 1) with velocity, CC 7 volume and CC 26 register when the knobs change. MIDI in (any channel):
@@ -25,7 +25,7 @@
    Pin map = pcb/PINOS.md (checked by check_pins.py, check_placa.py).
    ============================================================ */
 #include <Audio.h>
-#include <Wire.h>
+#include <Wire.h>                       // I2C: only the SGTL5000 (the TMAG5273 knob sensors left in R15SL)
 #include <EEPROM.h>
 #include "reed_sampler.h"
 
@@ -60,11 +60,11 @@
 #define PIN_LED_G      5     // common anode: LOW = lit
 #define PIN_KILL       10    // pulse high: resets the power latch (auto-off)
 #define PIN_SET        6     // pulse high: sets the power latch
-#define PIN_KNOB_N     25    // low = volume knob out of OFF (Hall switch, inverted by Q209)
+#define PIN_KNOB_N     25    // low = volume knob out of OFF (mechanical switch of the RK097 on node HALL_X, inverted by Q209)
 #define PIN_LED_R      13    // common anode: LOW = lit
 #define PIN_VBAT_S     16    // VBAT / 2
-#define TMAG_REG_ADDR 0x35   // TMAG5273A2: register knob
-#define TMAG_VOL_ADDR 0x22   // TMAG5273B2: volume knob
+#define PIN_VOL_ADC    17    // volume pot RK097 wiper (A3), 12 bit
+#define PIN_REG_ADC    22    // register switch SRBV, resistor ladder (A8)
 static const uint8_t PIN_OUT[4] = {14, 15, 26, 27};   // analog line of rows 1..4
 
 // ---------------------------------------------------------------- keyboard (SPEC 1): rows x 8 keys, MIDI notes (C4 = 60)
@@ -315,56 +315,55 @@ static void eeSaveBottoms() {
   bottomsDirty = false;
 }
 
-// ---------------------------------------------------------------- knobs: two TMAG5273 angle sensors (I2C), magnet on the knob stem
-// Registers: 7 absolute positions every 45 deg, clockwise from bottom-left, with hysteresis; the zone between 7 and 1 keeps the last one.
-// Volume: continuous angle between the OFF click and the end stop. REG_A0 / VOL_A_* are the sensor-frame angles of those mechanical points:
-// set with the first knob (the sensor frame depends on how the chip sits). Defaults below are placeholders.
-#define REG_A0       225.0f   // sensor angle of position 1 (deg)
-#define REG_HYST     8.0f     // a new position needs to be within 22.5 - REG_HYST deg of its centre
-#define VOL_A_MIN    40.0f    // sensor angle just after the OFF click (volume 0)
-#define VOL_A_MAX    300.0f   // end stop (volume 1)
-static bool tmagOk[2] = {false, false};
-static uint32_t tmagRetryAt = 0;
-static bool tmagWrite(uint8_t addr, uint8_t reg, uint8_t val) {
-  Wire.beginTransmission(addr); Wire.write(reg); Wire.write(val); return Wire.endTransmission() == 0;
-}
-static bool tmagInit(uint8_t addr) {
-  bool ok = tmagWrite(addr, 0x02, 0x30);        // SENSOR_CONFIG_1: MAG_CH_EN = X and Y
-  ok &= tmagWrite(addr, 0x03, 0x07);            // SENSOR_CONFIG_2: ANGLE_EN = X 1st, Y 2nd; +-266 mT range (the magnet gives 80-150 mT at the die)
-  ok &= tmagWrite(addr, 0x01, 0x02);            // DEVICE_CONFIG_2: continuous measure (~2.3 mA); wake-and-sleep (mode 3) is a later saving
-  return ok;
-}
-static bool tmagAngle(uint8_t addr, float &deg) {   // ANGLE_RESULT_MSB/LSB at 0x19/0x1A: 13 bits, 4 fractional (xxxx/16)
-  Wire.beginTransmission(addr); Wire.write(0x19);
-  if (Wire.endTransmission(false) != 0) return false;
-  if (Wire.requestFrom((int)addr, 2) != 2) return false;
-  uint16_t v = (Wire.read() << 8); v |= Wire.read();
-  deg = (v & 0x1FFF) / 16.0f;
-  return true;
-}
+// ---------------------------------------------------------------- knobs (R15SL): commercial parts read by the ADC, no I2C
+// Volume: Alps RK097 10 k pot between +3V3 and GND, wiper -> 1 k -> pin 17 (VOL_ADC), 100 nF. ASSUMPTION (to confirm with the real part):
+//   clockwise = wiper towards +3V3 = louder. If the real part turns out the other way, build with -DVOL_INVERT=1.
+//   The OFF switch of the same part is mechanical (node HALL_X, pin 25 KNOB_N), no longer a Hall switch.
+// Registers: Alps SRBV170701, 7 positions, resistor ladder on pin 22 (REG_ADC): see PINOS.md for the voltages.
+//   Between two positions the contact opens: 3.3 V (> 3.0 V) = invalid, the last valid position stays.
+#ifndef VOL_INVERT
+#define VOL_INVERT   0
+#endif
+#define VOL_ADC_LO   40.0f    // counts (12 bit) at the end of the travel near OFF; the wiper never reaches exactly 0 or 4095 (1 k, contact)
+#define VOL_ADC_HI   4055.0f
+#define VOL_HYST     12.0f    // counts: the smoothed reading must move this far from the value last used (about 1/3 of a CC step)
+#define REG_ADC_BITS 4095.0f
+#define REG_HYST_V   0.10f    // volts past the decision limit before a position changes (the smallest margin of the ladder is 0.18 V)
+#define REG_INVALID_V 3.00f
+static const float REG_LIMIT_V[6] = {0.47f, 0.91f, 1.29f, 1.67f, 2.07f, 2.49f};   // midpoints between the ideal voltages 0.217 .. 2.690 V
+static int readAvg(uint8_t pin, int n) { uint32_t s = 0; for (int i = 0; i < n; i++) s += analogRead(pin); return (int)(s / n); }
 static void updateRegister() {
-  float a;
-  if (!tmagOk[0] || !tmagAngle(TMAG_REG_ADDR, a)) return;
-  float rel = fmodf(a - REG_A0 + 720.0f, 360.0f);                 // clockwise from position 1
-  int p = (int)((rel + 22.5f) / 45.0f);
-  if (p > 6) return;                                              // dead zone between 7 and 1: keep the last one
-  float off = rel - 45.0f * p;
-  if (p != regPos && fabsf(off) <= 22.5f - REG_HYST) {            // hysteresis
-    regPos = p; setRegister(REG_MASK[p]); eeSaveReg();
-    usbMIDI.sendControlChange(26, registerMask, 1);
-    lastActivity = millis();
+  float v = readAvg(PIN_REG_ADC, 4) * 3.3f / REG_ADC_BITS;
+  static int cand = -1, candCount = 0;
+  int p = -1;
+  if (v <= REG_INVALID_V) {                                       // open contact (between positions) = 3.3 V: keep the last one
+    p = 0;
+    while (p < 6 && v > REG_LIMIT_V[p]) p++;
+    float lo = p == 0 ? -1.0f : REG_LIMIT_V[p - 1] + REG_HYST_V;  // hysteresis: well inside the zone of the NEW position
+    float hi = p == 6 ? REG_INVALID_V : REG_LIMIT_V[p] - REG_HYST_V;
+    if (p != regPos && !(v >= lo && v <= hi)) p = -1;
   }
+  if (p < 0 || p == regPos) { cand = -1; candCount = 0; return; }
+  if (p != cand) { cand = p; candCount = 1; return; }
+  if (++candCount < 2) return;                                    // two readings in a row (40 ms): debounce of the contact
+  regPos = p; cand = -1; candCount = 0;
+  setRegister(REG_MASK[p]); eeSaveReg();
+  usbMIDI.sendControlChange(26, registerMask, 1);
+  lastActivity = millis();
 }
 static float volSm = 0;
+static float volRaw = -1, volUsed = -1;                           // smoothed counts, and the value last passed on
 static bool readVolume(float &out) {
-  float a;
-  if (!tmagOk[1] || !tmagAngle(TMAG_VOL_ADDR, a)) return false;
-  float rel = fmodf(a - VOL_A_MIN + 720.0f, 360.0f);
-  float x = rel / (VOL_A_MAX - VOL_A_MIN);
-  if (rel > 330.0f) x = 0;                                        // just before the OFF click: the sensor wraps, treat as 0
+  float c = readAvg(PIN_VOL_ADC, 4);
+  volRaw = volRaw < 0 ? c : volRaw + 0.25f * (c - volRaw);
+  if (volUsed < 0 || fabsf(volRaw - volUsed) > VOL_HYST) volUsed = volRaw;
+  float x = (volUsed - VOL_ADC_LO) / (VOL_ADC_HI - VOL_ADC_LO);   // linear: the loudness law is digital (codec.volume, CC 7)
   x = x < 0 ? 0 : (x > 1 ? 1 : x);
-  volSm += 0.2f * (x - volSm);
-  out = volSm;
+#if VOL_INVERT
+  x = 1.0f - x;
+#endif
+  volSm = x;
+  out = x;
   return true;
 }
 
@@ -377,7 +376,7 @@ static bool charging() { return false; }
 static void pulsePin(uint8_t, uint32_t) {}       // no latch on the bench: never touch the pins
 #else
 static float batteryV() { return analogRead(PIN_VBAT_S) * 3.3f / 4095.0f * 2.0f; }
-static bool knobOn() { return digitalRead(PIN_KNOB_N) == LOW; }   // Hall switch: low = knob out of OFF
+static bool knobOn() { return digitalRead(PIN_KNOB_N) == LOW; }   // RK097 switch: low = knob out of OFF
 static bool usbPresent() { return digitalRead(PIN_PGOOD_N) == LOW; }
 static bool charging() { return digitalRead(PIN_CHG_STAT) == LOW; }
 static void pulsePin(uint8_t pin, uint32_t ms) { digitalWrite(pin, HIGH); delay(ms); digitalWrite(pin, LOW); }
@@ -390,8 +389,8 @@ static bool rulerFault = false;
 static void led(bool r, bool g) { digitalWriteFast(PIN_LED_R, r ? LOW : HIGH); digitalWriteFast(PIN_LED_G, g ? LOW : HIGH); }
 static bool codecOk = false;
 static void updateLed(uint32_t now) {
-  bool sensorFault = !codecOk || rulerFault || (!SLIM_BANCADA && !(tmagOk[0] && tmagOk[1]));
-  if (sensorFault) { led((now / 150) & 1, false); return; }                                            // fast red: codec, ruler or knob sensor silent
+  bool sensorFault = !codecOk || rulerFault || false;
+  if (sensorFault) { led((now / 150) & 1, false); return; }                                            // fast red: codec or ruler silent
   if (batteryV() < 3.45f && !usbPresent()) { led(((now / 1000) % 3) == 0, false); return; }            // slow red: low battery
   if (now - bootMs < 600) { led(true, true); return; }                                                 // orange: reading the keys at start
   if (usbPresent() && charging()) { led(true, true); return; }                                         // orange: charging
@@ -524,7 +523,6 @@ void setup() {
   Wire.begin(); Wire.setClock(400000);
 #if !SLIM_BANCADA
   if (knobOn()) pulsePin(PIN_SET, 10);           // started from USB with the knob already on: arm the latch so the battery takes over when the cable goes
-  tmagOk[0] = tmagInit(TMAG_REG_ADDR); tmagOk[1] = tmagInit(TMAG_VOL_ADDR);
 #endif
   codecOk = codec.enable();                      // I2C 0x0A; false if the codec does not answer
   codec.volume(0.0f);
@@ -601,11 +599,6 @@ void loop() {
   if (now - slow >= 20) {                        // 50 Hz: knobs, power, LED
     slow = now;
 #if !SLIM_BANCADA
-    if (!(tmagOk[0] && tmagOk[1]) && now > tmagRetryAt) {   // an absent sensor is retried once a second, never blocks
-      tmagRetryAt = now + 1000;
-      if (!tmagOk[0]) tmagOk[0] = tmagInit(TMAG_REG_ADDR);
-      if (!tmagOk[1]) tmagOk[1] = tmagInit(TMAG_VOL_ADDR);
-    }
     updateRegister();
     float v = volSm;
     if (readVolume(v)) {
@@ -617,7 +610,7 @@ void loop() {
     softOff = usb && !on;
     if (codecOk) codec.volume(softOff ? 0.0f : v * 0.8f);
     if (!on) allSoundOff();
-    // power: the Hall switch drops the battery path in hardware when the knob goes to OFF. The firmware only handles the automatic switch-off.
+    // power: the mechanical switch of the volume knob drops the battery path in hardware when the knob goes to OFF. The firmware only handles the automatic switch-off.
     bool idle = !usb && (now - lastActivity > 15UL * 60UL * 1000UL);
     if (batteryV() < 3.3f && !usb) { if (!lowSince) lowSince = now; } else lowSince = 0;
     bool empty = lowSince && (now - lowSince > 5000);

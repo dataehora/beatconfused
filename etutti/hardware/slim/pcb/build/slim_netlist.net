@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused-3b1\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-11-26T15:40:15")
+		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
+		(date "2026-12-01T00:03:02")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -4501,78 +4501,6 @@
 			)
 		)
 		(comp
-			(ref "C250")
-			(value "100nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "desacoplamento da chave Hall")
-			(fields
-				(field
-					(name "Codigo") "E4")
-				(field
-					(name "LCSC") "C1525")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "desacoplamento da chave Hall")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "E4")
-			)
-			(property
-				(name "LCSC")
-				(value "C1525")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "E · Energia")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_E.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/E · Energia/")
-				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
-			)
-			(tstamps "96ed34d0-d752-500f-b12b-a36f94d6401d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C251")
 			(value "100nF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
@@ -4630,6 +4558,78 @@
 				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
 			)
 			(tstamps "8d552fa7-e335-57ed-aabd-d2f907d215e1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C252")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "com R261: debounce do contato; HALL_X = 0 em OFF (chave aberta, nada conduz), VBAT com a chave fechada")
+			(fields
+				(field
+					(name "Codigo") "E4")
+				(field
+					(name "LCSC") "C52923")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "com R261: debounce do contato; HALL_X = 0 em OFF (chave aberta, nada conduz), VBAT com a chave fechada")
+			)
+			(libsource
+				(lib "slim")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Codigo")
+				(value "E4")
+			)
+			(property
+				(name "LCSC")
+				(value "C52923")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "E · Energia")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_E.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/E · Energia/")
+				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
+			)
+			(tstamps "492514da-c40b-57e0-97a3-659ea73715ca")
 			(units
 				(unit
 					(name "A")
@@ -5060,7 +5060,7 @@
 			(value "AO3400A")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
 			(datasheet "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
-			(description "liga o OUT quando o latch ARM esta alto E o knob fora de OFF (em serie com Q202)")
+			(description "liga o OUT quando o latch ARM esta alto E a chave do volume fechada (em serie com Q202)")
 			(fields
 				(field
 					(name "Codigo") "E4")
@@ -5073,7 +5073,7 @@
 				(field
 					(name "Datasheet") "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
 				(field
-					(name "Description") "liga o OUT quando o latch ARM esta alto E o knob fora de OFF (em serie com Q202)")
+					(name "Description") "liga o OUT quando o latch ARM esta alto E a chave do volume fechada (em serie com Q202)")
 			)
 			(libsource
 				(lib "slim")
@@ -5135,7 +5135,7 @@
 			(value "AO3400A")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
 			(datasheet "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
-			(description "knob em OFF (HALL_X baixo) = aberto: bateria desconectada em hardware, mesmo com o latch armado")
+			(description "chave do volume aberta = OFF (HALL_X baixo): aberto, bateria desconectada em hardware, mesmo com o latch armado")
 			(fields
 				(field
 					(name "Codigo") "E4")
@@ -5148,7 +5148,7 @@
 				(field
 					(name "Datasheet") "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
 				(field
-					(name "Description") "knob em OFF (HALL_X baixo) = aberto: bateria desconectada em hardware, mesmo com o latch armado")
+					(name "Description") "chave do volume aberta = OFF (HALL_X baixo): aberto, bateria desconectada em hardware, mesmo com o latch armado")
 			)
 			(libsource
 				(lib "slim")
@@ -5360,7 +5360,7 @@
 			(value "AO3400A")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
 			(datasheet "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
-			(description "SET pela borda: knob saindo de OFF arma o latch")
+			(description "SET pela borda: a chave do volume fechando arma o latch")
 			(fields
 				(field
 					(name "Codigo") "E4")
@@ -5373,7 +5373,7 @@
 				(field
 					(name "Datasheet") "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
 				(field
-					(name "Description") "SET pela borda: knob saindo de OFF arma o latch")
+					(name "Description") "SET pela borda: a chave do volume fechando arma o latch")
 			)
 			(libsource
 				(lib "slim")
@@ -5660,7 +5660,7 @@
 			(value "AO3400A")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
 			(datasheet "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
-			(description "estado do knob para o firmware sem divisor: KNOB_N = 0 com o knob fora de OFF (pino 25); so existe com o 3,3 V ligado")
+			(description "estado da chave do volume para o firmware: KNOB_N = 0 com a chave fechada (pino 25); so existe com o 3,3 V ligado")
 			(fields
 				(field
 					(name "Codigo") "E4")
@@ -5673,7 +5673,7 @@
 				(field
 					(name "Datasheet") "https://www.aosmd.com/res/datasheets/AO3400A.pdf")
 				(field
-					(name "Description") "estado do knob para o firmware sem divisor: KNOB_N = 0 com o knob fora de OFF (pino 25); so existe com o 3,3 V ligado")
+					(name "Description") "estado da chave do volume para o firmware: KNOB_N = 0 com a chave fechada (pino 25); so existe com o 3,3 V ligado")
 			)
 			(libsource
 				(lib "slim")
@@ -6292,78 +6292,6 @@
 				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
 			)
 			(tstamps "e2b3b61e-d834-5b5c-b7e6-21479b4c256d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R250")
-			(value "1M")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "pull-up da chave Hall: HALL_X alto = knob fora de OFF (so conduz, 3,7 uA, com o knob em OFF)")
-			(fields
-				(field
-					(name "Codigo") "E4")
-				(field
-					(name "LCSC") "C26083")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "pull-up da chave Hall: HALL_X alto = knob fora de OFF (so conduz, 3,7 uA, com o knob em OFF)")
-			)
-			(libsource
-				(lib "slim")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Codigo")
-				(value "E4")
-			)
-			(property
-				(name "LCSC")
-				(value "C26083")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "E · Energia")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_E.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/E · Energia/")
-				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
-			)
-			(tstamps "b2b2871e-cd0f-5cc1-a2d2-71dbe0725e81")
 			(units
 				(unit
 					(name "A")
@@ -7030,6 +6958,150 @@
 			)
 		)
 		(comp
+			(ref "R260")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "corrente de molhamento do contato da chave do RV401: 3,3 a 4,2 mA com a chave fechada (a folha da Alps da 10 mA min. a 16 V; abaixo disso so por ensaio); zero com a chave aberta")
+			(fields
+				(field
+					(name "Codigo") "E4")
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "corrente de molhamento do contato da chave do RV401: 3,3 a 4,2 mA com a chave fechada (a folha da Alps da 10 mA min. a 16 V; abaixo disso so por ensaio); zero com a chave aberta")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "E4")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "E · Energia")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_E.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/E · Energia/")
+				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
+			)
+			(tstamps "32b0b1cf-7e24-5a24-bb86-47337b2a1fb0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R261")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "filtro RC do contato com C252: tau = 10 ms; repique e trepidacao menores que ~5 ms nao derrubam o 3,3 V; HALL_X sobe em ~3 ms e cai em ~17 ms")
+			(fields
+				(field
+					(name "Codigo") "E4")
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "filtro RC do contato com C252: tau = 10 ms; repique e trepidacao menores que ~5 ms nao derrubam o 3,3 V; HALL_X sobe em ~3 ms e cai em ~17 ms")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "E4")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "E · Energia")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_E.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/E · Energia/")
+				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
+			)
+			(tstamps "28e0ea19-f3bc-54ba-ba63-1ad133a5aad6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U201")
 			(value "USBLC6-2SC6")
 			(footprint "Package_TO_SOT_SMD:SOT-23-6")
@@ -7324,73 +7396,6 @@
 						)
 						(pin
 							(num "10")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U403")
-			(value "DRV5032ZEDBZR")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "https://www.ti.com/lit/ds/symlink/drv5032.pdf")
-			(description "chave Hall omnipolar de microcorrente (2,3 uA a 20 Hz), saida em dreno aberto, BOP 33-63 mT (versao ZE, a mais insensivel: o ima central do knob da 5-13 mT na posicao da chave); alimentada direto pela bateria; sob o knob de volume; baixa (campo presente) = knob em OFF")
-			(fields
-				(field
-					(name "Codigo") "E4")
-				(field
-					(name "LCSC") "C266118")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/drv5032.pdf")
-				(field
-					(name "Description") "chave Hall omnipolar de microcorrente (2,3 uA a 20 Hz), saida em dreno aberto, BOP 33-63 mT (versao ZE, a mais insensivel: o ima central do knob da 5-13 mT na posicao da chave); alimentada direto pela bateria; sob o knob de volume; baixa (campo presente) = knob em OFF")
-			)
-			(libsource
-				(lib "slim")
-				(part "DRV5032")
-				(description "TI DRV5032 ultra-low-power Hall switch, SOT-23 (DBZ): 1 VCC, 2 OUT, 3 GND")
-			)
-			(property
-				(name "Codigo")
-				(value "E4")
-			)
-			(property
-				(name "LCSC")
-				(value "C266118")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "E · Energia")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_E.kicad_sch")
-			)
-			(sheetpath
-				(names "/E · Energia/")
-				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
-			)
-			(tstamps "e7279363-9014-5a5e-8cda-b0f679bb3f65")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -8394,82 +8399,10 @@
 			)
 		)
 		(comp
-			(ref "C401")
+			(ref "C253")
 			(value "100nF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "desacoplamento do U401, junto do pino 4")
-			(fields
-				(field
-					(name "Codigo") "I1")
-				(field
-					(name "LCSC") "C1525")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "desacoplamento do U401, junto do pino 4")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "I1")
-			)
-			(property
-				(name "LCSC")
-				(value "C1525")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "I · Interface")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_I.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/I · Interface/")
-				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
-			)
-			(tstamps "e5d11192-68b3-5ee1-b90b-14dc738002e9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C402")
-			(value "100nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "desacoplamento do U402, junto do pino 4")
+			(description "filtro do ADC do volume, junto do pino 17")
 			(fields
 				(field
 					(name "Codigo") "I2")
@@ -8483,7 +8416,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "desacoplamento do U402, junto do pino 4")
+					(name "Description") "filtro do ADC do volume, junto do pino 17")
 			)
 			(libsource
 				(lib "slim")
@@ -8522,7 +8455,79 @@
 				(names "/I · Interface/")
 				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
 			)
-			(tstamps "8bea056e-f35a-50cd-8b41-5de54b3582f5")
+			(tstamps "12e4dfdf-bd6d-5cab-a912-884fe920ca26")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C254")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "filtro do ADC dos registros, junto do pino 22 (fonte de ate 4,7 k)")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "filtro do ADC dos registros, junto do pino 22 (fonte de ate 4,7 k)")
+			)
+			(libsource
+				(lib "slim")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "ddafaea0-3ef4-51cf-8858-ccdc09048a5b")
 			(units
 				(unit
 					(name "A")
@@ -8610,6 +8615,654 @@
 						)
 						(pin
 							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R262")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "filtro RC do cursor do volume (com C253: fc = 1,6 kHz); limita a corrente no pino")
+			(fields
+				(field
+					(name "Codigo") "I2")
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "filtro RC do cursor do volume (com C253: fc = 1,6 kHz); limita a corrente no pino")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I2")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "85a23ed9-5149-5c5d-beec-b9a155aae46e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R270")
+			(value "330")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 1 (posicao 1 = L): REG_ADC = 0,217 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25104")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 1 (posicao 1 = L): REG_ADC = 0,217 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25104")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "a558ffdb-c5d5-5f23-b5a4-8b349d72deb9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R271")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 2: 0,728 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 2: 0,728 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "08817e6e-56dc-586d-a2e0-e959e48eab99")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R272")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 3: 1,094 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 3: 1,094 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "c704598a-de7a-55e5-834e-959c29b43a87")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R273")
+			(value "1.5k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 4: 1,482 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25867")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 4: 1,482 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25867")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "bd51805c-51ca-539a-99cc-3835edab0189")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R274")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 5: 1,855 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25879")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 5: 1,855 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25879")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "07aff48a-77b8-5710-8931-7894c76aaf61")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R275")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 6: 2,295 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25900")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 6: 2,295 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25900")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "479ea6d1-acf1-5b15-9122-cb832f5be3c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R276")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "degrau 7: 2,690 V")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "degrau 7: 2,690 V")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "7f68c556-8617-5485-ae38-1c0c20571f80")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R277")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "pull-up da escada: sem contato (entre posicoes) REG_ADC = 3,3 V; corrente na chave 130 a 650 uA (minimo da peca 50 uA a 3 V)")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C25900")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "pull-up da escada: sem contato (entre posicoes) REG_ADC = 3,3 V; corrente na chave 130 a 650 uA (minimo da peca 50 uA a 3 V)")
+			)
+			(libsource
+				(lib "slim")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C25900")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "3e906990-4778-54a7-b2c9-a8237df173be")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -8760,6 +9413,170 @@
 			)
 		)
 		(comp
+			(ref "RV401")
+			(value "RK09711110EL")
+			(footprint "slim:Pot_Alps_RK097_Switch_TH")
+			(datasheet "https://tech.alpsalpine.com/e/products/detail/RK09711110EL/")
+			(description "R15SL: volume = Alps RK097 de 1 unidade com chave rotativa (10 kohm, curva 1B, eixo chato D de 6 mm, L = 20 mm, SPST aberta em CCW total, 3 A 16 V DC, 10 mA 16 V min.). Pot: 3 no +3V3, 1 no GND, cursor 2 -> VOL_W (o sentido do giro se inverte no firmware); chave S1 no VBAT, S2 no no SW_N (OFF). Soldado em casa. ATENCAO: a folha e o STEP mostram um potenciometro HORIZONTAL (eixo paralelo a placa, altura do eixo 6,5 mm)")
+			(fields
+				(field
+					(name "Codigo") "I2")
+				(field
+					(name "LCSC") "C470572")
+				(field
+					(name "Montagem") "casa (face de cima, furo passante)")
+				(field
+					(name "Footprint") "slim:Pot_Alps_RK097_Switch_TH")
+				(field
+					(name "Datasheet") "https://tech.alpsalpine.com/e/products/detail/RK09711110EL/")
+				(field
+					(name "Description") "R15SL: volume = Alps RK097 de 1 unidade com chave rotativa (10 kohm, curva 1B, eixo chato D de 6 mm, L = 20 mm, SPST aberta em CCW total, 3 A 16 V DC, 10 mA 16 V min.). Pot: 3 no +3V3, 1 no GND, cursor 2 -> VOL_W (o sentido do giro se inverte no firmware); chave S1 no VBAT, S2 no no SW_N (OFF). Soldado em casa. ATENCAO: a folha e o STEP mostram um potenciometro HORIZONTAL (eixo paralelo a placa, altura do eixo 6,5 mm)")
+			)
+			(libsource
+				(lib "slim")
+				(part "RK097_SW")
+				(description "Alps RK097 9 mm pot with rotary switch (RK09711110EL): 1-3 track, 2 wiper, S1-S2 switch (open at full counter-clockwise)")
+			)
+			(property
+				(name "Codigo")
+				(value "I2")
+			)
+			(property
+				(name "LCSC")
+				(value "C470572")
+			)
+			(property
+				(name "Montagem")
+				(value "casa (face de cima, furo passante)")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "2a7b2fd1-e552-5829-aef4-c34f2b1d6b98")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "S1")
+						)
+						(pin
+							(num "S2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW401")
+			(value "SRBV170701")
+			(footprint "slim:Rotary_Alps_SRBV_Vertical")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/190b925bc48073e99305ed7b719b3b35.pdf?productCode=C470376")
+			(description "R15SL: registros = Alps SRBV170701 (7 posicoes, 30 graus, 1 polo, sem curto entre posicoes, eixo chato D de 6 mm, L = 15 mm, altura do corpo 7,5 mm, 0,3 A 16 V DC / 50 uA 3 V DC minimo). Comuns 1 e 10 no REG_ADC; contatos 2..8 nos degraus da escada (a ordem fisica das posicoes vem da peca: conferir; se for invertida o firmware inverte a tabela); 9 = terminal virtual (sem ligacao); as 2 orelhas metalicas (MP) no GND. Estoque da C470376: 2 pecas; a SRBV170501 (L = 20 mm, C470375) tem 315")
+			(fields
+				(field
+					(name "Codigo") "I1")
+				(field
+					(name "LCSC") "C470376")
+				(field
+					(name "Montagem") "casa (face de cima, furo passante)")
+				(field
+					(name "Footprint") "slim:Rotary_Alps_SRBV_Vertical")
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/190b925bc48073e99305ed7b719b3b35.pdf?productCode=C470376")
+				(field
+					(name "Description") "R15SL: registros = Alps SRBV170701 (7 posicoes, 30 graus, 1 polo, sem curto entre posicoes, eixo chato D de 6 mm, L = 15 mm, altura do corpo 7,5 mm, 0,3 A 16 V DC / 50 uA 3 V DC minimo). Comuns 1 e 10 no REG_ADC; contatos 2..8 nos degraus da escada (a ordem fisica das posicoes vem da peca: conferir; se for invertida o firmware inverte a tabela); 9 = terminal virtual (sem ligacao); as 2 orelhas metalicas (MP) no GND. Estoque da C470376: 2 pecas; a SRBV170501 (L = 20 mm, C470375) tem 315")
+			)
+			(libsource
+				(lib "slim")
+				(part "SRBV_7P")
+				(description "Alps SRBV170701 7-position non-shorting rotary switch, 30 deg, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual)")
+			)
+			(property
+				(name "Codigo")
+				(value "I1")
+			)
+			(property
+				(name "LCSC")
+				(value "C470376")
+			)
+			(property
+				(name "Montagem")
+				(value "casa (face de cima, furo passante)")
+			)
+			(property
+				(name "Sheetname")
+				(value "I · Interface")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_I.kicad_sch")
+			)
+			(sheetpath
+				(names "/I · Interface/")
+				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
+			)
+			(tstamps "fcea46ca-84db-52ab-9747-9867baa0305c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "MP")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW403")
 			(value "Program")
 			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
@@ -8822,158 +9639,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U401")
-			(value "TMAG5273A2QDBVT")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tmag5273.pdf")
-			(description "sensor de angulo (CORDIC XY) do knob de registros (7 posicoes): face de baixo, sob o eixo do knob, le o ima diametral atraves da placa; versao A2: +-133/+-266 mT, endereco I2C 0x35 de fabrica (o outro sensor usa o outro endereco; SGTL5000 = 0x0A); 1,7-3,6 V, 2,3 mA em modo continuo, ~0,2 mA em wake-and-sleep de 10 ms")
-			(fields
-				(field
-					(name "Codigo") "I1")
-				(field
-					(name "LCSC") "C3020565")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmag5273.pdf")
-				(field
-					(name "Description") "sensor de angulo (CORDIC XY) do knob de registros (7 posicoes): face de baixo, sob o eixo do knob, le o ima diametral atraves da placa; versao A2: +-133/+-266 mT, endereco I2C 0x35 de fabrica (o outro sensor usa o outro endereco; SGTL5000 = 0x0A); 1,7-3,6 V, 2,3 mA em modo continuo, ~0,2 mA em wake-and-sleep de 10 ms")
-			)
-			(libsource
-				(lib "slim")
-				(part "TMAG5273")
-				(description "TI TMAG5273 3-axis Hall sensor with angle CORDIC, I2C, SOT-23-6 (DBV)")
-			)
-			(property
-				(name "Codigo")
-				(value "I1")
-			)
-			(property
-				(name "LCSC")
-				(value "C3020565")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "I · Interface")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_I.kicad_sch")
-			)
-			(sheetpath
-				(names "/I · Interface/")
-				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
-			)
-			(tstamps "bfb194b2-081b-5247-87b1-8b2c72adf7fc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U402")
-			(value "TMAG5273B2QDBVR")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tmag5273.pdf")
-			(description "sensor de angulo (CORDIC XY) do knob de volume (continuo): face de baixo, sob o eixo do knob, le o ima diametral atraves da placa; versao B2: +-133/+-266 mT, endereco I2C 0x22 de fabrica (o outro sensor usa o outro endereco; SGTL5000 = 0x0A); 1,7-3,6 V, 2,3 mA em modo continuo, ~0,2 mA em wake-and-sleep de 10 ms")
-			(fields
-				(field
-					(name "Codigo") "I2")
-				(field
-					(name "LCSC") "C41935525")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmag5273.pdf")
-				(field
-					(name "Description") "sensor de angulo (CORDIC XY) do knob de volume (continuo): face de baixo, sob o eixo do knob, le o ima diametral atraves da placa; versao B2: +-133/+-266 mT, endereco I2C 0x22 de fabrica (o outro sensor usa o outro endereco; SGTL5000 = 0x0A); 1,7-3,6 V, 2,3 mA em modo continuo, ~0,2 mA em wake-and-sleep de 10 ms")
-			)
-			(libsource
-				(lib "slim")
-				(part "TMAG5273")
-				(description "TI TMAG5273 3-axis Hall sensor with angle CORDIC, I2C, SOT-23-6 (DBV)")
-			)
-			(property
-				(name "Codigo")
-				(value "I2")
-			)
-			(property
-				(name "LCSC")
-				(value "C41935525")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "I · Interface")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_I.kicad_sch")
-			)
-			(sheetpath
-				(names "/I · Interface/")
-				(tstamps "/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964/")
-			)
-			(tstamps "c7d135e3-8eb7-5921-8f05-9b737f0d52ed")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -10346,42 +11011,6 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "DRV5032")
-			(description "TI DRV5032 ultra-low-power Hall switch, SOT-23 (DBZ): 1 VCC, 2 OUT, 3 GND")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "DRV5032")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "TI DRV5032 ultra-low-power Hall switch, SOT-23 (DBZ): 1 VCC, 2 OUT, 3 GND")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VCC")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "OUT")
-					(type "open_collector")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
 			(part "FerriteBead_Small")
 			(description "Ferrite bead, small symbol")
 			(footprints
@@ -11725,6 +12354,52 @@
 		)
 		(libpart
 			(lib "slim")
+			(part "RK097_SW")
+			(description "Alps RK097 9 mm pot with rotary switch (RK09711110EL): 1-3 track, 2 wiper, S1-S2 switch (open at full counter-clockwise)")
+			(fields
+				(field
+					(name "Reference") "RV")
+				(field
+					(name "Value") "RK097_SW")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Alps RK097 9 mm pot with rotary switch (RK09711110EL): 1-3 track, 2 wiper, S1-S2 switch (open at full counter-clockwise)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "END1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "WIPER")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "END3")
+					(type "passive")
+				)
+				(pin
+					(num "S1")
+					(name "SW_A")
+					(type "passive")
+				)
+				(pin
+					(num "S2")
+					(name "SW_B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slim")
 			(part "SGTL5000XNLA3")
 			(description "Low Power Stereo Codec with Headphone Amp, QFN-20")
 			(docs "https://www.nxp.com/docs/en/data-sheet/SGTL5000.pdf")
@@ -11886,6 +12561,82 @@
 		)
 		(libpart
 			(lib "slim")
+			(part "SRBV_7P")
+			(description "Alps SRBV170701 7-position non-shorting rotary switch, 30 deg, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual)")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SRBV_7P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Alps SRBV170701 7-position non-shorting rotary switch, 30 deg, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "C1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P6")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P7")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "NC9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "C2")
+					(type "passive")
+				)
+				(pin
+					(num "MP")
+					(name "MP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slim")
 			(part "SW_Push")
 			(description "Push button switch, generic, two pins")
 			(fields
@@ -11912,57 +12663,6 @@
 					(num "2")
 					(name "2")
 					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
-			(part "TMAG5273")
-			(description "TI TMAG5273 3-axis Hall sensor with angle CORDIC, I2C, SOT-23-6 (DBV)")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TMAG5273")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "TI TMAG5273 3-axis Hall sensor with angle CORDIC, I2C, SOT-23-6 (DBV)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SCL")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "GND_T")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "VCC")
-					(type "power_in")
-				)
-				(pin
-					(num "5")
-					(name "INT")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "SDA")
-					(type "bidirectional")
 				)
 			)
 		)
@@ -12380,16 +13080,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C401")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C402")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "C601")
 				(pin "1")
 				(pintype "passive")
@@ -12466,6 +13156,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R277")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R301")
 				(pin "1")
 				(pintype "passive")
@@ -12473,6 +13168,12 @@
 			(node
 				(ref "R302")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV401")
+				(pin "3")
+				(pinfunction "END3_3")
 				(pintype "passive")
 			)
 			(node
@@ -12569,18 +13270,6 @@
 				(ref "U302")
 				(pin "3")
 				(pinfunction "VI_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U401")
-				(pin "4")
-				(pinfunction "VCC_4")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U402")
-				(pin "4")
-				(pinfunction "VCC_4")
 				(pintype "power_in")
 			)
 		)
@@ -13336,7 +14025,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C250")
+				(ref "C252")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C253")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C254")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -13372,16 +14071,6 @@
 			)
 			(node
 				(ref "C307")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C401")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C402")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -13648,6 +14337,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R260")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R270")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R601")
 				(pin "2")
 				(pintype "passive")
@@ -13665,6 +14364,18 @@
 			(node
 				(ref "R604")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV401")
+				(pin "1")
+				(pinfunction "END1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "MP")
+				(pinfunction "MP_MP")
 				(pintype "passive")
 			)
 			(node
@@ -13896,36 +14607,6 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U401")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U401")
-				(pin "3")
-				(pinfunction "GND_T_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U402")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U402")
-				(pin "3")
-				(pinfunction "GND_T_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U403")
-				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "power_in")
-			)
-			(node
 				(ref "Y101")
 				(pin "2")
 				(pinfunction "G_2")
@@ -13948,6 +14629,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C252")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "Q202")
 				(pin "1")
 				(pinfunction "G_1")
@@ -13960,15 +14646,9 @@
 				(pintype "input")
 			)
 			(node
-				(ref "R250")
+				(ref "R261")
 				(pin "2")
 				(pintype "passive")
-			)
-			(node
-				(ref "U403")
-				(pin "2")
-				(pinfunction "OUT_2")
-				(pintype "open_collector")
 			)
 		)
 		(net
@@ -14049,18 +14729,6 @@
 				(pinfunction "CTRL_CLK_19")
 				(pintype "input")
 			)
-			(node
-				(ref "U401")
-				(pin "1")
-				(pinfunction "SCL_1")
-				(pintype "input")
-			)
-			(node
-				(ref "U402")
-				(pin "1")
-				(pinfunction "SCL_1")
-				(pintype "input")
-			)
 		)
 		(net
 			(code "38")
@@ -14082,18 +14750,6 @@
 				(pin "18")
 				(pinfunction "CTRL_DATA_18")
 				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "6")
-				(pinfunction "SDA_6")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U402")
-				(pin "6")
-				(pinfunction "SDA_6")
-				(pintype "bidirectional")
 			)
 		)
 		(net
@@ -14483,6 +15139,181 @@
 		)
 		(net
 			(code "59")
+			(name "REG_ADC")
+			(class "Default")
+			(node
+				(ref "C254")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R277")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "1")
+				(pinfunction "C1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "10")
+				(pinfunction "C2_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U101")
+				(pin "H13")
+				(pinfunction "GPIO_AD_B1_08_H13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "60")
+			(name "REG_L1")
+			(class "Default")
+			(node
+				(ref "R270")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R271")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "2")
+				(pinfunction "P1_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "REG_L2")
+			(class "Default")
+			(node
+				(ref "R271")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R272")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "3")
+				(pinfunction "P2_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "REG_L3")
+			(class "Default")
+			(node
+				(ref "R272")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R273")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "4")
+				(pinfunction "P3_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "REG_L4")
+			(class "Default")
+			(node
+				(ref "R273")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R274")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "5")
+				(pinfunction "P4_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "REG_L5")
+			(class "Default")
+			(node
+				(ref "R274")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R275")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "6")
+				(pinfunction "P5_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "REG_L6")
+			(class "Default")
+			(node
+				(ref "R275")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R276")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "7")
+				(pinfunction "P6_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "REG_L7")
+			(class "Default")
+			(node
+				(ref "R276")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW401")
+				(pin "8")
+				(pinfunction "P7_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
 			(name "RTC_XTALI")
 			(class "Default")
 			(node
@@ -14504,7 +15335,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "68")
 			(name "RTC_XTALO")
 			(class "Default")
 			(node
@@ -14526,7 +15357,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "69")
 			(name "SCAN_CLK")
 			(class "Default")
 			(node
@@ -14560,7 +15391,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "70")
 			(name "SCAN_CLK_P")
 			(class "Default")
 			(node
@@ -14576,7 +15407,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "71")
 			(name "SCAN_DATA")
 			(class "Default")
 			(node
@@ -14610,7 +15441,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "72")
 			(name "SCAN_DATA_P")
 			(class "Default")
 			(node
@@ -14626,7 +15457,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "73")
 			(name "SCAN_LATCH")
 			(class "Default")
 			(node
@@ -14660,7 +15491,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "74")
 			(name "SCAN_LATCH_P")
 			(class "Default")
 			(node
@@ -14676,7 +15507,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "75")
 			(name "SET")
 			(class "Default")
 			(node
@@ -14698,7 +15529,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "76")
 			(name "SETG")
 			(class "Default")
 			(node
@@ -14719,7 +15550,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "77")
 			(name "SGTL_VAG")
 			(class "Default")
 			(node
@@ -14735,7 +15566,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "78")
 			(name "SGTL_VDDA")
 			(class "Default")
 			(node
@@ -14761,7 +15592,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "79")
 			(name "SGTL_VDDD")
 			(class "Default")
 			(node
@@ -14783,7 +15614,28 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "80")
+			(name "SW_N")
+			(class "Default")
+			(node
+				(ref "R260")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R261")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV401")
+				(pin "S2")
+				(pinfunction "SW_B_S2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "81")
 			(name "SYSOFF")
 			(class "Default")
 			(node
@@ -14806,7 +15658,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "82")
 			(name "USB_DN")
 			(class "Default")
 			(node
@@ -14841,7 +15693,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "83")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -14876,16 +15728,11 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "84")
 			(name "VBAT")
 			(class "Default")
 			(node
 				(ref "C203")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C250")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -14901,11 +15748,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R250")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "R251")
 				(pin "1")
 				(pintype "passive")
@@ -14913,6 +15755,12 @@
 			(node
 				(ref "R252")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV401")
+				(pin "S1")
+				(pinfunction "SW_A_S1")
 				(pintype "passive")
 			)
 			(node
@@ -14927,15 +15775,9 @@
 				(pinfunction "BAT_3")
 				(pintype "passive")
 			)
-			(node
-				(ref "U403")
-				(pin "1")
-				(pinfunction "VCC_1")
-				(pintype "power_in")
-			)
 		)
 		(net
-			(code "76")
+			(code "85")
 			(name "VBAT_S")
 			(class "Default")
 			(node
@@ -14961,7 +15803,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "86")
 			(name "VBUS")
 			(class "Default")
 			(node
@@ -15019,7 +15861,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "87")
 			(name "VBUS_F")
 			(class "Default")
 			(node
@@ -15050,7 +15892,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "88")
 			(name "VBUS_G")
 			(class "Default")
 			(node
@@ -15071,7 +15913,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "89")
 			(name "VDD_HIGH_CAP")
 			(class "Default")
 			(node
@@ -15092,7 +15934,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "90")
 			(name "VDD_SNVS_CAP")
 			(class "Default")
 			(node
@@ -15108,7 +15950,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "91")
 			(name "VDD_SNVS_IN")
 			(class "Default")
 			(node
@@ -15134,7 +15976,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "92")
 			(name "VDD_SOC")
 			(class "Default")
 			(node
@@ -15225,7 +16067,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "93")
 			(name "VDD_USB_CAP")
 			(class "Default")
 			(node
@@ -15251,7 +16093,44 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "94")
+			(name "VOL_ADC")
+			(class "Default")
+			(node
+				(ref "C253")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R262")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U101")
+				(pin "J12")
+				(pinfunction "GPIO_AD_B1_06_J12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "95")
+			(name "VOL_W")
+			(class "Default")
+			(node
+				(ref "R262")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV401")
+				(pin "2")
+				(pinfunction "WIPER_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "96")
 			(name "VSYS")
 			(class "Default")
 			(node
@@ -15295,7 +16174,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "97")
 			(name "XTALI")
 			(class "Default")
 			(node
@@ -15322,7 +16201,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "98")
 			(name "XTALO")
 			(class "Default")
 			(node
@@ -15344,7 +16223,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "99")
 			(name "unconnected-(D102-Pad2)")
 			(class "Default")
 			(node
@@ -15354,7 +16233,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "100")
 			(name "unconnected-(J201-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -15365,7 +16244,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "101")
 			(name "unconnected-(J201-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -15376,7 +16255,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "102")
 			(name "unconnected-(J301-TN-Pad3)")
 			(class "Default")
 			(node
@@ -15387,7 +16266,18 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "103")
+			(name "unconnected-(SW401-NC9-Pad9)")
+			(class "Default")
+			(node
+				(ref "SW401")
+				(pin "9")
+				(pinfunction "NC9_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "104")
 			(name "unconnected-(U101B-CCM_CLK1_N-PadP13)")
 			(class "Default")
 			(node
@@ -15398,7 +16288,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "105")
 			(name "unconnected-(U101B-CCM_CLK1_P-PadN13)")
 			(class "Default")
 			(node
@@ -15409,7 +16299,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "106")
 			(name "unconnected-(U101B-GPANAIO-PadN10)")
 			(class "Default")
 			(node
@@ -15420,7 +16310,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "107")
 			(name "unconnected-(U101B-ONOFF-PadM6)")
 			(class "Default")
 			(node
@@ -15431,7 +16321,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "108")
 			(name "unconnected-(U101B-PMIC_STBY_REQ-PadL7)")
 			(class "Default")
 			(node
@@ -15442,7 +16332,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "109")
 			(name "unconnected-(U101B-TEST_MODE-PadK6)")
 			(class "Default")
 			(node
@@ -15453,7 +16343,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "110")
 			(name "unconnected-(U101B-USB_OTG1_CHD_B-PadN12)")
 			(class "Default")
 			(node
@@ -15464,7 +16354,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "111")
 			(name "unconnected-(U101B-USB_OTG2_DN-PadN7)")
 			(class "Default")
 			(node
@@ -15475,7 +16365,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "112")
 			(name "unconnected-(U101B-USB_OTG2_DP-PadP7)")
 			(class "Default")
 			(node
@@ -15486,7 +16376,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "113")
 			(name "unconnected-(U101B-WAKEUP-PadL6)")
 			(class "Default")
 			(node
@@ -15497,7 +16387,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "114")
 			(name "unconnected-(U101C-GPIO_AD_B0_00-PadM14)")
 			(class "Default")
 			(node
@@ -15508,7 +16398,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "115")
 			(name "unconnected-(U101C-GPIO_AD_B0_01-PadH10)")
 			(class "Default")
 			(node
@@ -15519,7 +16409,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "116")
 			(name "unconnected-(U101C-GPIO_AD_B0_12-PadK14)")
 			(class "Default")
 			(node
@@ -15530,7 +16420,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "117")
 			(name "unconnected-(U101C-GPIO_AD_B0_14-PadH14)")
 			(class "Default")
 			(node
@@ -15541,7 +16431,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "118")
 			(name "unconnected-(U101C-GPIO_AD_B0_15-PadL10)")
 			(class "Default")
 			(node
@@ -15552,7 +16442,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "119")
 			(name "unconnected-(U101C-GPIO_AD_B1_04-PadL12)")
 			(class "Default")
 			(node
@@ -15563,7 +16453,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "120")
 			(name "unconnected-(U101C-GPIO_AD_B1_05-PadK12)")
 			(class "Default")
 			(node
@@ -15574,29 +16464,7 @@
 			)
 		)
 		(net
-			(code "109")
-			(name "unconnected-(U101C-GPIO_AD_B1_06-PadJ12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "J12")
-				(pinfunction "GPIO_AD_B1_06_J12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "110")
-			(name "unconnected-(U101C-GPIO_AD_B1_08-PadH13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H13")
-				(pinfunction "GPIO_AD_B1_08_H13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "111")
+			(code "121")
 			(name "unconnected-(U101C-GPIO_AD_B1_12-PadH12)")
 			(class "Default")
 			(node
@@ -15607,7 +16475,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "122")
 			(name "unconnected-(U101C-GPIO_AD_B1_13-PadH11)")
 			(class "Default")
 			(node
@@ -15618,7 +16486,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "123")
 			(name "unconnected-(U101D-GPIO_B0_01-PadE7)")
 			(class "Default")
 			(node
@@ -15629,7 +16497,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "124")
 			(name "unconnected-(U101D-GPIO_B0_02-PadE8)")
 			(class "Default")
 			(node
@@ -15640,7 +16508,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "125")
 			(name "unconnected-(U101D-GPIO_B0_04-PadC8)")
 			(class "Default")
 			(node
@@ -15651,7 +16519,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "126")
 			(name "unconnected-(U101D-GPIO_B0_05-PadB8)")
 			(class "Default")
 			(node
@@ -15662,7 +16530,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "127")
 			(name "unconnected-(U101D-GPIO_B0_06-PadA8)")
 			(class "Default")
 			(node
@@ -15673,7 +16541,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "128")
 			(name "unconnected-(U101D-GPIO_B0_07-PadA9)")
 			(class "Default")
 			(node
@@ -15684,7 +16552,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "129")
 			(name "unconnected-(U101D-GPIO_B0_08-PadB9)")
 			(class "Default")
 			(node
@@ -15695,7 +16563,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "130")
 			(name "unconnected-(U101D-GPIO_B0_09-PadC9)")
 			(class "Default")
 			(node
@@ -15706,7 +16574,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "131")
 			(name "unconnected-(U101D-GPIO_B0_11-PadA10)")
 			(class "Default")
 			(node
@@ -15717,7 +16585,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "132")
 			(name "unconnected-(U101D-GPIO_B0_12-PadC10)")
 			(class "Default")
 			(node
@@ -15728,7 +16596,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "133")
 			(name "unconnected-(U101D-GPIO_B0_14-PadE10)")
 			(class "Default")
 			(node
@@ -15739,7 +16607,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "134")
 			(name "unconnected-(U101D-GPIO_B0_15-PadE11)")
 			(class "Default")
 			(node
@@ -15750,7 +16618,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "135")
 			(name "unconnected-(U101D-GPIO_B1_00-PadA11)")
 			(class "Default")
 			(node
@@ -15761,7 +16629,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "136")
 			(name "unconnected-(U101D-GPIO_B1_02-PadC11)")
 			(class "Default")
 			(node
@@ -15772,7 +16640,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "137")
 			(name "unconnected-(U101D-GPIO_B1_03-PadD11)")
 			(class "Default")
 			(node
@@ -15783,7 +16651,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "138")
 			(name "unconnected-(U101D-GPIO_B1_04-PadE12)")
 			(class "Default")
 			(node
@@ -15794,7 +16662,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "139")
 			(name "unconnected-(U101D-GPIO_B1_05-PadD12)")
 			(class "Default")
 			(node
@@ -15805,7 +16673,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "140")
 			(name "unconnected-(U101D-GPIO_B1_06-PadC12)")
 			(class "Default")
 			(node
@@ -15816,7 +16684,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "141")
 			(name "unconnected-(U101D-GPIO_B1_07-PadB12)")
 			(class "Default")
 			(node
@@ -15827,7 +16695,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "142")
 			(name "unconnected-(U101D-GPIO_B1_08-PadA12)")
 			(class "Default")
 			(node
@@ -15838,7 +16706,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "143")
 			(name "unconnected-(U101D-GPIO_B1_09-PadA13)")
 			(class "Default")
 			(node
@@ -15849,7 +16717,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "144")
 			(name "unconnected-(U101D-GPIO_B1_10-PadB13)")
 			(class "Default")
 			(node
@@ -15860,7 +16728,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "145")
 			(name "unconnected-(U101D-GPIO_B1_11-PadC13)")
 			(class "Default")
 			(node
@@ -15871,7 +16739,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "146")
 			(name "unconnected-(U101D-GPIO_B1_12-PadD13)")
 			(class "Default")
 			(node
@@ -15882,7 +16750,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "147")
 			(name "unconnected-(U101D-GPIO_B1_13-PadD14)")
 			(class "Default")
 			(node
@@ -15893,7 +16761,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "148")
 			(name "unconnected-(U101D-GPIO_B1_14-PadC14)")
 			(class "Default")
 			(node
@@ -15904,7 +16772,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "149")
 			(name "unconnected-(U101D-GPIO_B1_15-PadB14)")
 			(class "Default")
 			(node
@@ -15915,7 +16783,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "150")
 			(name "unconnected-(U101E-GPIO_EMC_00-PadE3)")
 			(class "Default")
 			(node
@@ -15926,7 +16794,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "151")
 			(name "unconnected-(U101E-GPIO_EMC_02-PadF4)")
 			(class "Default")
 			(node
@@ -15937,7 +16805,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "152")
 			(name "unconnected-(U101E-GPIO_EMC_03-PadG4)")
 			(class "Default")
 			(node
@@ -15948,7 +16816,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "153")
 			(name "unconnected-(U101E-GPIO_EMC_07-PadH4)")
 			(class "Default")
 			(node
@@ -15959,7 +16827,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "154")
 			(name "unconnected-(U101E-GPIO_EMC_09-PadC2)")
 			(class "Default")
 			(node
@@ -15970,7 +16838,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "155")
 			(name "unconnected-(U101E-GPIO_EMC_10-PadG1)")
 			(class "Default")
 			(node
@@ -15981,7 +16849,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "156")
 			(name "unconnected-(U101E-GPIO_EMC_11-PadG3)")
 			(class "Default")
 			(node
@@ -15992,7 +16860,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "157")
 			(name "unconnected-(U101E-GPIO_EMC_12-PadH1)")
 			(class "Default")
 			(node
@@ -16003,7 +16871,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "158")
 			(name "unconnected-(U101E-GPIO_EMC_13-PadA6)")
 			(class "Default")
 			(node
@@ -16014,7 +16882,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "159")
 			(name "unconnected-(U101E-GPIO_EMC_14-PadB6)")
 			(class "Default")
 			(node
@@ -16025,7 +16893,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "160")
 			(name "unconnected-(U101E-GPIO_EMC_15-PadB1)")
 			(class "Default")
 			(node
@@ -16036,7 +16904,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "161")
 			(name "unconnected-(U101E-GPIO_EMC_16-PadA5)")
 			(class "Default")
 			(node
@@ -16047,7 +16915,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "162")
 			(name "unconnected-(U101E-GPIO_EMC_17-PadA4)")
 			(class "Default")
 			(node
@@ -16058,7 +16926,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "163")
 			(name "unconnected-(U101E-GPIO_EMC_18-PadB2)")
 			(class "Default")
 			(node
@@ -16069,7 +16937,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "164")
 			(name "unconnected-(U101E-GPIO_EMC_19-PadB4)")
 			(class "Default")
 			(node
@@ -16080,7 +16948,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "165")
 			(name "unconnected-(U101E-GPIO_EMC_20-PadA3)")
 			(class "Default")
 			(node
@@ -16091,7 +16959,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "166")
 			(name "unconnected-(U101E-GPIO_EMC_21-PadC1)")
 			(class "Default")
 			(node
@@ -16102,7 +16970,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "167")
 			(name "unconnected-(U101E-GPIO_EMC_22-PadF1)")
 			(class "Default")
 			(node
@@ -16113,7 +16981,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "168")
 			(name "unconnected-(U101E-GPIO_EMC_23-PadG2)")
 			(class "Default")
 			(node
@@ -16124,7 +16992,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "169")
 			(name "unconnected-(U101E-GPIO_EMC_24-PadD3)")
 			(class "Default")
 			(node
@@ -16135,7 +17003,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "170")
 			(name "unconnected-(U101E-GPIO_EMC_25-PadD2)")
 			(class "Default")
 			(node
@@ -16146,7 +17014,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "171")
 			(name "unconnected-(U101E-GPIO_EMC_26-PadB3)")
 			(class "Default")
 			(node
@@ -16157,7 +17025,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "172")
 			(name "unconnected-(U101E-GPIO_EMC_27-PadA2)")
 			(class "Default")
 			(node
@@ -16168,7 +17036,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "173")
 			(name "unconnected-(U101E-GPIO_EMC_28-PadD1)")
 			(class "Default")
 			(node
@@ -16179,7 +17047,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "174")
 			(name "unconnected-(U101E-GPIO_EMC_29-PadE1)")
 			(class "Default")
 			(node
@@ -16190,7 +17058,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "175")
 			(name "unconnected-(U101E-GPIO_EMC_30-PadC6)")
 			(class "Default")
 			(node
@@ -16201,7 +17069,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "176")
 			(name "unconnected-(U101E-GPIO_EMC_31-PadC5)")
 			(class "Default")
 			(node
@@ -16212,7 +17080,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "177")
 			(name "unconnected-(U101E-GPIO_EMC_32-PadD5)")
 			(class "Default")
 			(node
@@ -16223,7 +17091,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "178")
 			(name "unconnected-(U101E-GPIO_EMC_33-PadC4)")
 			(class "Default")
 			(node
@@ -16234,7 +17102,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "179")
 			(name "unconnected-(U101E-GPIO_EMC_34-PadD4)")
 			(class "Default")
 			(node
@@ -16245,7 +17113,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "180")
 			(name "unconnected-(U101E-GPIO_EMC_35-PadE5)")
 			(class "Default")
 			(node
@@ -16256,7 +17124,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "181")
 			(name "unconnected-(U101E-GPIO_EMC_36-PadC3)")
 			(class "Default")
 			(node
@@ -16267,7 +17135,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "182")
 			(name "unconnected-(U101E-GPIO_EMC_37-PadE4)")
 			(class "Default")
 			(node
@@ -16278,7 +17146,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "183")
 			(name "unconnected-(U101E-GPIO_EMC_38-PadD6)")
 			(class "Default")
 			(node
@@ -16289,7 +17157,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "184")
 			(name "unconnected-(U101E-GPIO_EMC_39-PadB7)")
 			(class "Default")
 			(node
@@ -16300,7 +17168,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "185")
 			(name "unconnected-(U101E-GPIO_EMC_40-PadA7)")
 			(class "Default")
 			(node
@@ -16311,7 +17179,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "186")
 			(name "unconnected-(U101E-GPIO_EMC_41-PadC7)")
 			(class "Default")
 			(node
@@ -16322,7 +17190,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "187")
 			(name "unconnected-(U101F-GPIO_SD_B0_00-PadJ4)")
 			(class "Default")
 			(node
@@ -16333,7 +17201,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "188")
 			(name "unconnected-(U101F-GPIO_SD_B0_01-PadJ3)")
 			(class "Default")
 			(node
@@ -16344,7 +17212,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "189")
 			(name "unconnected-(U101F-GPIO_SD_B0_02-PadJ1)")
 			(class "Default")
 			(node
@@ -16355,7 +17223,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "190")
 			(name "unconnected-(U101F-GPIO_SD_B0_03-PadK1)")
 			(class "Default")
 			(node
@@ -16366,7 +17234,7 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "191")
 			(name "unconnected-(U101F-GPIO_SD_B0_04-PadH2)")
 			(class "Default")
 			(node
@@ -16377,7 +17245,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "192")
 			(name "unconnected-(U101F-GPIO_SD_B0_05-PadJ2)")
 			(class "Default")
 			(node
@@ -16388,7 +17256,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "193")
 			(name "unconnected-(U101F-GPIO_SD_B1_00-PadL5)")
 			(class "Default")
 			(node
@@ -16399,7 +17267,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "194")
 			(name "unconnected-(U101F-GPIO_SD_B1_01-PadM5)")
 			(class "Default")
 			(node
@@ -16410,7 +17278,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "195")
 			(name "unconnected-(U101F-GPIO_SD_B1_02-PadM3)")
 			(class "Default")
 			(node
@@ -16421,7 +17289,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "196")
 			(name "unconnected-(U101F-GPIO_SD_B1_03-PadM4)")
 			(class "Default")
 			(node
@@ -16432,7 +17300,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "197")
 			(name "unconnected-(U101F-GPIO_SD_B1_04-PadP2)")
 			(class "Default")
 			(node
@@ -16443,7 +17311,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "198")
 			(name "unconnected-(U101F-GPIO_SD_B1_05-PadN3)")
 			(class "Default")
 			(node
@@ -16454,7 +17322,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "199")
 			(name "unconnected-(U102-PTA0{slash}IRQ_0-Pad14)")
 			(class "Default")
 			(node
@@ -16465,7 +17333,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "200")
 			(name "unconnected-(U102-PTA2-Pad16)")
 			(class "Default")
 			(node
@@ -16476,7 +17344,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "201")
 			(name "unconnected-(U102-PTB3{slash}IRQ_10-Pad11)")
 			(class "Default")
 			(node
@@ -16487,7 +17355,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "202")
 			(name "unconnected-(U202-TMR-Pad14)")
 			(class "Default")
 			(node
@@ -16498,7 +17366,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "203")
 			(name "unconnected-(U301-I2S_DOUT-Pad16)")
 			(class "Default")
 			(node
@@ -16509,7 +17377,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "204")
 			(name "unconnected-(U301-LINEIN_L-Pad9)")
 			(class "Default")
 			(node
@@ -16520,7 +17388,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "205")
 			(name "unconnected-(U301-LINEIN_R-Pad8)")
 			(class "Default")
 			(node
@@ -16531,7 +17399,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "206")
 			(name "unconnected-(U301-LINEOUT_L-Pad7)")
 			(class "Default")
 			(node
@@ -16542,7 +17410,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "207")
 			(name "unconnected-(U301-LINEOUT_R-Pad6)")
 			(class "Default")
 			(node
@@ -16553,7 +17421,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "208")
 			(name "unconnected-(U301-MIC-Pad10)")
 			(class "Default")
 			(node
@@ -16564,7 +17432,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "209")
 			(name "unconnected-(U301-MIC_BIAS-Pad11)")
 			(class "Default")
 			(node
@@ -16572,28 +17440,6 @@
 				(pin "11")
 				(pinfunction "MIC_BIAS_11")
 				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "200")
-			(name "unconnected-(U401-INT-Pad5)")
-			(class "Default")
-			(node
-				(ref "U401")
-				(pin "5")
-				(pinfunction "INT_5")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "201")
-			(name "unconnected-(U402-INT-Pad5)")
-			(class "Default")
-			(node
-				(ref "U402")
-				(pin "5")
-				(pinfunction "INT_5")
-				(pintype "passive+no_connect")
 			)
 		)
 	)
