@@ -1,4 +1,32 @@
-# eTutti Slim — SPEC R16SL
+# eTutti Slim — SPEC R17SL
+
+## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
+
+O J cola no Chat **só um bloco**. Por isso:
+
+1. A resposta final do Code **termina com um único bloco de código** (entre três crases), com o título `PARA COLAR NO CHAT` na primeira linha. **Nada depois do bloco.**
+2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
+3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
+4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R16SL (1 dez 2026)
+
+Revisão da sessão A7 (PR #247). Decisões do J:
+
+1. **Registros no pé da placa, junto do volume** (opção P da A7; EXTERNO aprovado). Os dois knobs ficam atrás, à esquerda, onde o tampo é mais alto: **tampo plano, sem platô** (a A7 achou 4,2 mm de sobra e 2 714 posições válidas em planta). A frente‑esquerda fica sem knob: o Design devolve ali o tampo liso (sai a plataforma antiga dos registros).
+2. **Peças do par:**
+   - **registros: Alps SRBV170501** (C470375, 7 posições, 30°, eixo L 20, estoque 310), com o eixo cortado em 5 mm (fica com os 7 mm de chato da 170701, que tem só 2 em estoque);
+   - **volume: Alps RK09L1140A2U** (C470448, eixo para cima, corpo 7,45 mm, eixo L1 20, estoque 7 131), **sem chave**, com o eixo cortado. O Design calcula o corte para o knob do item 4 e diz quanto chato sobra.
+3. **OFF no volume (suposição do Chat, o J não respondeu; ele pediu para atender a especificação, que põe o OFF no volume):** opção **T** da A7: um timer de nano‑ampères liga o potenciômetro em pulsos e um comparador lê o cursor; "OFF" = começo do curso.
+   - Meta: **≤ 1 µA desligado**, nenhum mA desperdiçado ligado. Latch, SET/KILL e lógica com USB como estão.
+   - A Eletrônica escolhe as peças com folha lida (timer, comparador, valor do pot), conta a corrente, a latência para ligar e o que acontece com a bateria baixa, e diz como dar ao OFF uma sensação de fim de curso (o RK09L não tem clique no começo).
+   - A opção **R** (8ª posição da SRBV181004 como OFF, 0 µA) fica documentada como alternativa: se o J preferir, troca-se depois.
+4. **Knob: desenho próprio**, estilo Nord (preto, linha branca), **Ø15 × ~7,5 mm**, furo D, impresso como os botões, **topo ≤ z 31,0** (o botão mais alto). O mesmo knob nos dois. Modelo 3D nosso.
+5. **Pilares:** um pilar a mais perto de cada knob, para a flecha com 10 N ficar **≤ 0,1 mm** (a A7 calculou 0,083 / 0,069 mm com pilares em (−33,25; −2,5) e (−46; 36,06), mas para os knobs na posição antiga; refazer para a posição nova).
+6. **LED do anel:** continua em volta do knob de volume, no lugar novo.
+7. **Sequência:** só a sessão A8 (§8.9). O B2 continua parado até o J aprovar a A8.
+
+---
 
 ## Mudanças desde a R15SL (1 dez 2026)
 
@@ -680,3 +708,13 @@ Uma sessão, sem nada em paralelo. Primeiro a pesquisa; a placa só muda depois 
 3. **Se o par recomendado couber sem mudar o lado de fora:** a Eletrônica atualiza esquema, posicionamento (DRC 0/0, paridade contra o esquema), PINOS, BOM e consumo; a Programação ajusta e compila. **Se precisar mudar o lado de fora:** parar depois dos itens 1 e 2 e perguntar ao J.
 4. Relatar a arrumação do repositório (R16SL item 6).
 5. `FIT_CHECK.md` e `ELETRONICA.md` com as perguntas com contexto e a lista de **todas** as imagens geradas. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+
+### 8.9 Sessão A8 — par de knobs no pé da placa [Eletrônica + Design + Programação e som]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo.
+
+1. **Eletrônica:** esquema (RK09L sem chave; SRBV170501 + escada; circuito do OFF da opção T, R17SL item 3, com peças de folha lida e a conta de corrente); posicionamento do par no pé da placa (sem invadir o escape do BGA; peças de baixo, LED do anel, pilares H3/H5 e os pilares novos); DRC 0/0 e paridade contra o esquema; PINOS, BOM, consumo desligado e ligado.
+2. **Design:** tampo plano com os furos do par, frente‑esquerda lisa; knob próprio Ø15 × ~7,5 (modelo 3D); corte dos eixos; pilares novos com a flecha a 10 N ≤ 0,1 mm; cortes cotados; fit check; `case/vistas.py` (planta e isométrica, com e sem tampa) e a montagem.
+3. **Programação e som:** firmware do volume, dos registros e do OFF (opção T); compilar.
+4. Regra de verificação da R13SL. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
+5. **Resposta ao Chat pela regra permanente do topo desta SPEC** (um único bloco `PARA COLAR NO CHAT`, modelo do prompt preenchido, nada depois).
