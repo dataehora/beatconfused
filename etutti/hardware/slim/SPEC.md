@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R21SL
+# eTutti Slim — SPEC R22SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -9,6 +9,19 @@ O J cola no Chat **só um bloco**. Por isso:
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
 
+## Mudanças desde a R21SL (2 dez 2026)
+
+Revisão da sessão A12 (PR #258). Decisões do J:
+
+1. **Ponto de amarração dos fios da bateria aceito** como está (boss D5,0 em (−66,0; 40,0) com abraçadeira de 2,5 mm). Conferir na montagem real.
+2. **Folga bateria–tampo aceita:** 1,2 mm (0,35 mm depois de ~10 % de inchaço; bateria inchada é trocada).
+3. **Fase A do Slim encerrada.** A placa principal do `main` (posicionada na A11: tomada em y 42, RK117, pads da bateria; DRC 0/0, paridade 0) é a base do roteamento. **Mudanças nela daqui em diante só pelo roteamento ou com o J aprovando.**
+4. **Começa a sessão B (roteamento da placa principal), pelo B2.** Como o B1 (regras e camadas, commit d8be7eb, base e5b4fc7) foi feito sobre um posicionamento antigo, a sessão B2 **primeiro refaz a base do B1 sobre o `main` atual** (mesmas regras já aprovadas: 4 camadas da JLCPCB, **via do BGA 0,50 / 0,30 mm**, a 0,45/0,20 só como reserva) e depois faz o **plano de escape** (§8.2, B2). Para no fim do B2; o B3 (escape de fato) é a sessão seguinte.
+5. **Salvaguarda mantida (R7SL item 4):** se o escape não fechar em 2 sessões de escape (B3 + uma repetição), o J roteia o restante com o Freerouting e o Code entrega a placa, as regras e o DSN.
+6. **Regras mantidas:** troca que tira tipo Extended sem perder função está aprovada (R20SL); nada é comprado nem cotado; uma sessão do Code por vez.
+7. **Sequência:** só a sessão B2 (§8.14).
+
+---
 ## Mudanças desde a R20SL (1 dez 2026)
 
 Revisão da sessão A11 (PR #256). O J aceitou todas as recomendações:
@@ -848,3 +861,19 @@ Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_veri
 2. **Eletrônica:** só se o caminho dos fios pedir mudança interna (por exemplo, girar os pads ou mudar a fenda): aplicar, DRC 0/0 e paridade contra o esquema. Registrar no `ELETRONICA.md` os itens de compra da R21SL item 2 (cotar a Akyga, pedir os limiares da PCM).
 3. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. Não comece o B2.
 4. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.14 Sessão B2 — base do roteamento e plano de escape do RT1062 [Roteamento + Eletrônica]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_verificado.py` (regra da R13SL). Trabalhe na branch `slim-3b2`; a `slim-3b1-bga` antiga fica só como referência.
+
+1. **Base (refaz o B1):** gerar a base de roteamento a partir da placa principal do `main` atual (A11/A12), com as regras do B1 (stack-up, via 0,50/0,30, larguras e folgas, papel das camadas, `.kicad_dru`). DRC 0/0 e paridade contra o esquema, com o número de ligações abertas. Dizer o que mudou em relação ao B1 antigo (posição do RT1062, vizinhos, zona de escape).
+2. **Plano de escape (B2 da §8.2):**
+   - mapa das 196 bolas: usadas / não usadas / alimentação; anel por anel, em qual camada cada uma sai e por que lado;
+   - bolas de alimentação e não usadas ligadas aos planos;
+   - caminho previsto dos sinais sensíveis: USB (par diferencial), I²S, cristal, QSPI da flash, MKL02;
+   - quantas vias no BGA, se cabem na zona de escape de 2,5 mm e quanta folga sobra na faixa da placa;
+   - imagem do mapa (bolas coloridas por camada de saída, com as direções).
+3. **Avaliação curta:** se o plano parece fechar com o método previsto (`bga_fanout.py` do KiCadRoutingTools ou outro melhor), os riscos e o que o B3 vai fazer.
+4. Estado em `slim/pcb/principal/rota/estado.json` (B1 refeito, B2 feito), `ROTEAMENTO.md` atualizado. Nada de rota além do plano. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B3.**
+5. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
