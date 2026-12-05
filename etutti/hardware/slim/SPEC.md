@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R28SL
+# eTutti Slim — SPEC R29SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,15 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R28SL (5 dez 2026)
+
+Resposta à sessão A16 retomada (PR #284, mesclado): travessas, 16 pés, fone O1 e USB-C 10,6 × 5,6 aplicados; na mesa 0,062 mm numa tecla e 0,210 no acorde de 5; fit check 561 pares, 0 interferências. O J aprovou.
+
+1. **Case fechado para esta fase.** Riscos a conferir no protótipo (já em `RESTRICOES_CASE.md`): rigidez no colo (correção anotada: piso de FR-4 1,6), rigidez do pé (150 N/mm), capa da USB-C e colar do fone medidos em cabos reais.
+2. **Próximo: B2 (§8.14).** A base do roteamento sai da placa principal do `main` **atual** (com o RT1062 3,7 mm à frente da A13 e a USB-C da A15), não da A11/A12.
+
+---
 
 ## Mudanças desde a R27SL (5 dez 2026)
 
@@ -988,7 +997,7 @@ Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_veri
 
 Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_verificado.py` (regra da R13SL). Trabalhe na branch `slim-3b2`; a `slim-3b1-bga` antiga fica só como referência.
 
-1. **Base (refaz o B1):** gerar a base de roteamento a partir da placa principal do `main` atual (A11/A12), com as regras do B1 (stack-up, via 0,50/0,30, larguras e folgas, papel das camadas, `.kicad_dru`). DRC 0/0 e paridade contra o esquema, com o número de ligações abertas. Dizer o que mudou em relação ao B1 antigo (posição do RT1062, vizinhos, zona de escape).
+1. **Base (refaz o B1):** gerar a base de roteamento a partir da placa principal do `main` atual (com as mudanças da A13 e da A15; ver R29SL), com as regras do B1 (stack-up, via 0,50/0,30, larguras e folgas, papel das camadas, `.kicad_dru`). DRC 0/0 e paridade contra o esquema, com o número de ligações abertas. Dizer o que mudou em relação ao B1 antigo (posição do RT1062, vizinhos, zona de escape).
 2. **Plano de escape (B2 da §8.2):**
    - mapa das 196 bolas: usadas / não usadas / alimentação; anel por anel, em qual camada cada uma sai e por que lado;
    - bolas de alimentação e não usadas ligadas aos planos;
