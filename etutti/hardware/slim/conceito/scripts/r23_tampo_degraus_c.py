@@ -76,13 +76,14 @@ def shot(meshes, path, cam, label, size=(1800, 1000)):
     pl.close()
 
 
-def figure(path):
+def figure(path, zb=None, neck=10.0, title=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Circle, Rectangle
     bot = json.load(open(os.path.join(D.SLIM, "estudos", "botao", "botao.json"), encoding="utf-8"))
-    zb = {f["fileira"]: f["base_da_cabeca_repouso_z"] for f in bot["por_fileira"]}
+    if zb is None:
+        zb = {f["fileira"]: f["base_da_cabeca_repouso_z"] for f in bot["por_fileira"]}
     fig = plt.figure(figsize=(17, 15))
     gs = fig.add_gridspec(3, 4, height_ratios=[1.15, 1.0, 1.25])
     # --- 1. longitudinal section on the side wall of the well (x = well edge, left or right: the same)
@@ -97,7 +98,7 @@ def figure(path):
         yb = WELL[3] if r == 3 else RISER_Y[r]
         ax.add_patch(Rectangle((ya, TREAD[r] - 1.5), yb - ya, 1.5, fc=COL_TREAD[r], ec="#333"))
         y = L.ROW_Y[r]
-        ax.add_patch(Rectangle((y - 5, TREAD[r]), 10, zb[r + 1] - TREAD[r], fc="#eee", ec="#999", alpha=0.7))
+        ax.add_patch(Rectangle((y - neck / 2, TREAD[r]), neck, zb[r + 1] - TREAD[r], fc="#eee", ec="#999", alpha=0.7))
         ax.add_patch(Rectangle((y - 7.5, zb[r + 1]), 15, 3.8, fc="#f6f3ec", ec="#888", alpha=0.7))
         ax.text((ya + yb) / 2, TREAD[r] - 2.6, "piso fileira %d  z %.2f" % (r + 1, TREAD[r]), ha="center", fontsize=8)
         for yy in (ya + 0.01, yb - 0.01):
@@ -130,7 +131,7 @@ def figure(path):
         ax.plot([WELL[0], WELL[2]], [tz, tz], color="#333", lw=2)
         for kk in [k for rr, k, x, yy in C.key_xy() if rr == r]:
             x = L.ROW_X0[r] + L.P * kk
-            ax.add_patch(Rectangle((x - 5, tz), 10, zb[r + 1] - tz, fc="#eee", ec="#999"))
+            ax.add_patch(Rectangle((x - neck / 2, tz), neck, zb[r + 1] - tz, fc="#eee", ec="#999"))
             ax.add_patch(Rectangle((x - 7.5, zb[r + 1]), 15, 3.8, fc="#f6f3ec", ec="#888"))
         if r == 3:
             for c in (B.VOL, B.REG):
@@ -164,7 +165,7 @@ def figure(path):
     ax.set_aspect("equal")
     ax.set_title("3. Planta: área do teclado (pisos em cinza, parede vertical em vermelho) dentro do plano superior (azul)", fontsize=10)
     ax.tick_params(labelsize=7)
-    fig.suptitle("eTutti Slim R23SL rodada 3: a borda do teclado é igual à esquerda e à direita; pisos até o fim da área do teclado, parede vertical até o plano superior", fontsize=12)
+    fig.suptitle(title or "eTutti Slim R23SL rodada 3: a borda do teclado é igual à esquerda e à direita; pisos até o fim da área do teclado, parede vertical até o plano superior", fontsize=12)
     fig.tight_layout()
     fig.savefig(path, dpi=110)
 

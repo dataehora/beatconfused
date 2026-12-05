@@ -1,0 +1,53 @@
+{
+ "pisos_z": [
+  16.05,
+  18.05,
+  20.05,
+  23.05
+ ],
+ "subida_pisos": 2.04,
+ "cabeca_base_repouso": [
+  21.55,
+  23.55,
+  25.55,
+  28.55
+ ],
+ "botao_topo_repouso": [
+  25.35,
+  27.35,
+  29.35,
+  32.35
+ ],
+ "botao_topo_A11": [
+  24.0,
+  26.0,
+  28.0,
+  31.0
+ ],
+ "pescoco_d": 6.0,
+ "haste_comprimento": 7.2,
+ "furo_tampo_d": 7.0,
+ "bolso_sob_o_tampo_d": 12.0,
+ "plano": {
+  "frente": 16.65,
+  "horizontal": 23.65
+ },
+ "knobs": {
+  "volume": [
+   -71.9,
+   48.064409910036346
+  ],
+  "registros": [
+   -45.9,
+   48.064409910036346
+  ],
+  "led": [
+   -58.9,
+   48.064409910036346
+  ],
+  "sobem": 1.15,
+  "topo": 31.65
+ },
+ "tampo_valido": true,
+ "tampo_solidos": 1
+}
