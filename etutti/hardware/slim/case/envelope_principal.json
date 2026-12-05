@@ -145,6 +145,25 @@
     64.0
    ]
   ],
+  "so_apoio": [
+   [
+    -40.5,
+    8.5
+   ],
+   [
+    -40.0,
+    63.5
+   ],
+   [
+    -62.7,
+    46.06
+   ]
+  ],
+  "tp": [
+   -98.0,
+   52.0
+  ],
+  "nota_a14": "R25SL: so 5 pilares tem parafuso e furo na placa (H5 = T+P, H7, (-75;64), H8, (-55,5;-7)); os de apoio (H2, (-40;63,5), H6) nao tem furo",
   "furo_placa_d": 2.2,
   "parafuso": "M2 por cima, autoatarraxante no pilar (piloto 1,75)",
   "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm",

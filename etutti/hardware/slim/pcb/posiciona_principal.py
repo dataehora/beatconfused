@@ -886,6 +886,10 @@ def main():
 
     # ---------------------------------------------------------------- 4. holes, keep-outs, silk
     for k, (px, py) in enumerate(POSTS + (new_posts if FIXED else [])):      # R24SL: the new pillars (H6, H7, H8) get their M2 hole too: the case's posts are screwed like the others
+        if any(abs(px - q[0]) < 0.25 and abs(py - q[1]) < 0.25 for q in ENV["pilares"].get("so_apoio", [])):
+            print("pillar H%d (%.2f, %.2f): SUPPORT ONLY, no hole in the board (R25SL item 5)" % (k + 1, px, py))
+            continue
+        print("pillar H%d (%.2f, %.2f): screw hole%s" % (k + 1, px, py, " (T+P from below)" if abs(px - ENV["pilares"]["tp"][0]) < 0.25 and abs(py - ENV["pilares"]["tp"][1]) < 0.25 else ""))
         fp = pcbnew.FootprintLoad(KICAD_FP + "/MountingHole.pretty", "MountingHole_2.2mm_M2")
         fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_2.2mm_M2"))
         fp.SetReference("H%d" % (k + 1))

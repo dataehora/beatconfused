@@ -4,6 +4,18 @@ Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenci
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
+## A14 (R25SL, 5 dez 2026): casca até o fundo, bandeja por dentro, 6 parafusos
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R93 | Casca e bandeja | casca (`tampo.*`) com a saia até z 0, paredes de 2,0, arestas R6 / R1,5 / R1,5; bandeja (`base.*`) a 0,15 mm da face interna, aro 1,2 × 4,0, chanfro 0,4 | a emenda passa a ser uma linha de 0,15 mm no fundo; a bandeja só pende dos 6 parafusos | aplicado |
+| R94 | Fixação | 5 T (M2 × 8, de baixo, em torres Ø5 da casca) em (−60,0; −13,0), (60,0; −13,0), (143,0; −13,0), (143,0; 65,0), (60,0; 64,0) + T+P (M2 × 14) em H5 (−98,0; 52,0) | única exceção aprovada a "nenhum furo no piso": 6 furos Ø2,2 com escareado Ø4,2; 6 pés Ø8 × 1,5 | aplicado; comprimentos adotados, a confirmar |
+| R95 | Pilares da placa | furo de parafuso só em H1, T+P (H5), (−75; 64), H7, H8; H2, (−40; 63,5) e H6 só apoiam | 3 furos a menos na placa | aplicado; DRC 0/0, paridade 0 |
+| R96 | Conectores na parede | a casca desce na vertical: folgas 0,20 (placa) / 0,39 (J301) / 0,50 / 1,8 (J201); entalhes na aba da bandeja | USB‑C 3,8 mm atrás da face de fora: só 2,85 mm de plugue entram | aplicado; risco aberto (FIT_CHECK A14, pergunta 1) |
+| R97 | Rigidez | knobs 10 N para baixo 0,066 / 0,058 mm (≤ 0,1); 20 N para cima 0,47 / 0,31 mm; tomada e FFC repartidos; tração máx. 35,8 N | devolver parafuso não muda nenhum caso acima do limite | informado |
+| R98 | Bandeja sem paredes | limite superior: 1,5 mm (1 tecla), 4,9 mm (acorde de 8), 9,6 mm (32) a 3 N por tecla | pode amolecer sob a mão | **aberto** (pergunta 2) |
+
+
 ## A13 retomada (R24SL, 5 dez 2026): itens novos
 
 | ID | Fator | Medida | Efeito | Estado |
@@ -38,7 +50,7 @@ Organizado por cota do case (**A13 retomada, R24SL: 252,0 × 89,1; botões até 
 | **Profundidade, frente** (parede y −18,5) | baia (R07: frente em y −14,5 + parede 2,0 + folga 2,0); frente do tampo (R32: 3,1 mm de tampo acima do corte); faixa da principal em y −9,0 | a régua da fileira 1 começa em y −7,5: 11,0 mm até a parede | até ~4 mm se a baia subisse | baia: outra bateria ou posição; tampo: mudar a frente (muda o exterior) |
 | **Profundidade, trás** (parede y 70,6) | pé da principal (y 68,1 + 0,5, R02, R03, R45); USB‑C na parede (R02); fileira 4 termina em y 55,6 | 15,0 mm entre a régua da fileira 4 e a parede; pé a 0,5 | ~14 mm se o pé e o USB‑C saíssem de trás | mover USB‑C/P2 para os lados (R02, R03: muda o exterior e a placa) |
 | **Altura: piso** (z 1,6) | A12: espessura do piso (R18: 1,0 sob o bolso dos postes; R37: bolso do P2; **R83: rebaixo de 0,6 mm sob a bateria, piso 1,0 mm**) | 1,0 mm de piso restante (mínimo do MJF) | ~0,5 mm | piso mais fino (MJF 1,0 mínimo): não |
-| **Altura: divisão base/tampo** (z 8,0) | face de cima da principal (R01: P2 ≈ 5,0 sob a face + 0,2 + bolso 0,6; R22: RT1062 ≥ 3,0) | 0,2 mm no P2 | até ~1,2 mm (subir tudo junto) com um jack mais baixo | outro P2 (R01 regra a) ou face de cima (soldado em casa) |
+| **Altura: divisão base/tampo (A14: não há mais divisão; a casca vai até z 0 e a bandeja entra por dentro, R93)** (z 8,0 só conta como a face de cima da principal) | face de cima da principal (R01: P2 ≈ 5,0 sob a face + 0,2 + bolso 0,6; R22: RT1062 ≥ 3,0) | 0,2 mm no P2 | até ~1,2 mm (subir tudo junto) com um jack mais baixo | outro P2 (R01 regra a) ou face de cima (soldado em casa) |
 | **Altura: tampo** (R23SL/A13: pisos z **16,05 / 18,05 / 20,05 / 23,05**, plano superior **16,65 → 23,65**, horizontal de y 40,05 à traseira; borda da frente 15,07) | degraus 2/2/3 mm e plano inclinado; **a inclinação continua à frente de y −11 até a borda** (aceito, R24SL item 6); teto das teclas 0,3 sobre as carcaças (R33); bolso Ø12 sob cada tecla a 0,2 do topo da haste; furos Ø7 (R31 superado) | 0,3 sobre as carcaças; 0,2 sobre a haste em repouso (0,414 apertada) | nenhum sem mudar o teclado | — |
 | **Altura: botões** (topo **25,35 / 27,35 / 29,35 / 32,35**, base da cabeça 21,55 / 23,55 / 25,55 / 28,55) | pescoço Ø6 × 7,2 do topo da haste à base da cabeça, cabeça 3,8, curso 3,5, folga 2,0 sobre o piso (R23SL) | folga no fim do curso **2,00** (as quatro fileiras); botão × tampo mín. 0,509 (apertado), 0,538 (repouso) | 1 mm por mm de folga cedida | cabeça mais perto do tampo: risco de raspar |
 | **Altura: par de knobs (R24SL)** (knob A9 Ø16 × 8,0, base z **24,15**, topo **32,15**, os dois na mesma altura) | plano z 23,65 na linha dos knobs; buchas até z 22,5 (SRBV) e 21,5 (RK117); botão mais alto (fileira 4) z 32,35 | knob **0,5 sobre o plano**, **0,2 sob os botões da fileira 4**; **rebaixo Ø19 × 0,6 centrado no volume** (tampo 0,9 ali): folga do knob ao fundo **1,10 em repouso, 0,60 com a chave de 0,5 mm apertada**; o registros não tem chave e não tem rebaixo | — | o chato do volume começa em z 24,5 (6,75 de encaixe) |

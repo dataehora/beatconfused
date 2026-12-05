@@ -80,6 +80,16 @@ PLANE_Z0, PLANE_Z1 = TREAD[0] + BEAD, TREAD[3] + BEAD        # 16.65 at y -11 ..
 PLANE_Y0, PLANE_Y1 = AREA[1], RISER_Y[2]
 EDGE_R = 0.5                                                 # fillet between the wall and the plane
 
+# ---- R25SL / A14: the upper case is a SHELL whose walls go down to z 0; the lower case is a TRAY inside it (SPEC R25SL items 1-4)
+R_TOP, R_BOT = 1.5, 1.5                                      # outer edges: top edges at the two ends, bottom edge all round (vertical corners stay R6)
+GAP, RIM_T, RIM_H = 0.15, 1.2, 4.0                           # tray: 0.15 mm gap to the shell's inner face, 1.2 x 4.0 rim against it, 0.4 chamfer on its bottom edge
+TRAY_CHAMFER = 0.4
+TOWER_D, PILOT, SCREW_D, BOSS_D, BOSS_H = 5.0, 1.75, 2.2, 6.0, 1.0   # shell towers D5 (pilot D1.75, thread-forming M2), tray hole D2.2, tray boss D6 x 1.0 under every T (floor 1.6 + 1.0 = 2.6)
+T_SCREWS = [(-60.0, -13.0), (60.0, -13.0), (143.0, -13.0), (143.0, 65.0), (60.0, 64.0)]   # 5 x T (M2 from below into towers of the shell); the Chat's spots (-62;-14) (60;-14) (145;-14) (145;65) (60;64) moved 2.24 / 1.0 / 2.24 / 2.0 / 0.0 mm by torres_a14.py (clear of rulers, board, battery, rails, keys)
+TP = (-98.0, 52.0)                                           # T+P: M2 from below through post H5 and the board into a tower of the shell (the only point that holds tray, board and shell)
+SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)]   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6
+TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 1.5                          # stick-on silicone feet under the screw heads
+
 
 def S(y):
     t = min(1.0, (y - PLANE_Y0) / (PLANE_Y1 - PLANE_Y0))      # the slope also runs on in front of y -11 (one plane under the front rim: a crease there made the R0.5 fillet fail)
@@ -170,7 +180,11 @@ def build_base():
     base = base.union(back)
     # main-board supports: D6 posts from the floor to the board's bottom face (z 6.8), pilot D1.75 for a thread-forming M2
     for px, py in POSTS + NEW_POSTS:
-        base = base.union(cyl(px, py, L.FLOOR_T - 0.05, BOARD_BOT, 6.0)).cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))
+        base = base.union(cyl(px, py, L.FLOOR_T - 0.05, BOARD_BOT, 6.0))
+        if (px, py) == TP:
+            base = base.cut(cyl(px, py, -1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
+        elif (px, py) not in SUPPORT_ONLY:
+            base = base.cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))     # the other screwed pillars: pilot for the board's M2 from above (thread-forming)
     # A12: recess under the battery (floor 1.0 there) and the tie boss for its wires
     x0r, y0r, x1r, y1r, dr = RECESS
     base = base.cut(box(x0r, y0r, L.FLOOR_T - dr, x1r, y1r, L.FLOOR_T + 0.1))
@@ -187,15 +201,18 @@ def build_base():
 
 
 # ====================================================================== lid
+NOTCHES = [((LEFT + WALL - 1.0, 37.4), (LEFT + WALL + 4.0, 46.4)), ((USB[0] - 4.7, BACK - WALL - 4.0), (USB[0] + 4.7, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (x -70.7..-61.3)
+
+
 def build_lid():
     """R23SL item 1: shell under the plane; the keyboard area is a well with one flat floor per row (1.5 mm slab under it), vertical risers half way between rows, a vertical wall
     (1.5 mm thick) up to the plane with a R0.5 fillet on its top edge; D12 pocket + D7 hole over every stem; knobs and LED holes in the plane."""
-    full = profile_solid(S, 0.0)
+    full = envelope()
     rim = full.cut(area_rect(0, -1, 80))
     rim_edges = [e for e in rim.edges().vals() if e.BoundingBox().zmin > 15.0 and AREA[0] - 0.2 < e.Center().x < AREA[2] + 0.2 and AREA[1] - 0.2 < e.Center().y < AREA[3] + 0.2]
     outer = rim.newObject(rim_edges).fillet(EDGE_R)
-    skin = profile_solid(lambda y: S(y) - SKIN, SPLIT, inset=WALL)
-    lid = outer.cut(skin).cut(plan(0, -1, SPLIT + 1))                      # nothing below the split
+    skin = profile_solid(lambda y: S(y) - SKIN, 0.0, inset=WALL)
+    lid = outer.cut(skin).cut(plan(0, -1, 1.0))                            # R25SL: the walls go down to z 0 (nothing below it)
     for r in range(4):                                                       # floor slab (1.5 under the floor) and the wall ring of this band
         lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r]).intersect(band_box(r)))
         ring = area_rect(SKIN, TREAD[r] - SKIN, 60).cut(area_rect(0, TREAD[r] - SKIN - 1, 61))
@@ -218,7 +235,64 @@ def build_lid():
         tk = box(-(((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, -tw / 2, zt - MARK_DEPTH, (((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, tw / 2, zt + 1.0)
         tk = tk.rotate((0, 0, 0), (0, 0, 1), ang).translate(((tx0 + tx1) / 2, (ty0 + ty1) / 2, 0))
         lid = lid.cut(tk)
+    # R25SL: jack (left wall) and USB-C (back wall) go through the SHELL; towers of the 5 T and of the T+P
+    lid = lid.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
+    lid = lid.cut(box(USB[0] - USB[2] / 2, BACK - WALL - 1, USB[1] - USB[3] / 2, USB[0] + USB[2] / 2, BACK + 1, USB[1] + USB[3] / 2))
+    for x, y in T_SCREWS:
+        lid = lid.union(cyl(x, y, L.FLOOR_T + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, L.FLOOR_T + BOSS_H - 0.1, L.FLOOR_T + BOSS_H + 8.0, PILOT))
+    x, y = TP
+    lid = lid.union(cyl(x, y, BOARD_BOT + BOARD_T, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, BOARD_BOT + BOARD_T - 0.1, BOARD_BOT + BOARD_T + 8.0, PILOT))
     return lid, None
+
+
+def envelope():
+    """the shell's outer solid: the lid profile down to z 0, top edges at the two ends R1.5 and the bottom edge all round R1.5 (n = 60: OCC only fillets the end edges of a coarse profile; the chords
+    of the front/back arcs are within 0.03 mm of them)"""
+    env = profile_solid(S, 0.0, n=60)
+    bb = env.val().BoundingBox()
+    for xs in (bb.xmin, bb.xmax):
+        env = env.edges(cq.selectors.BoxSelector((xs - 0.6, bb.ymin + 3, 10.0), (xs + 0.6, bb.ymax - 3, 40.0))).fillet(R_TOP)
+    env = env.edges(cq.selectors.BoxSelector((bb.xmin - 1, bb.ymin - 1, -0.1), (bb.xmax + 1, bb.ymax + 1, 0.1))).fillet(R_BOT)
+    return env
+
+
+# ====================================================================== tray
+def build_tray(screws=True, rim_on=True):
+    """R25SL items 2, 4: the old base without its outer walls, inside the shell (plan inset WALL + 0.15, bottom flush at z 0), a 1.2 x 4.0 rim against the shell's wall (notched where the jack and the USB-C
+    are), 0.4 chamfer on the bottom edge, a D6 x 1.0 boss and a countersunk D2.2 hole under every T, the T+P hole through H5."""
+    base = build_base()
+    inner = plan(WALL + GAP, -1, 40)
+    tray = base.intersect(inner)
+    rim = plan(WALL + GAP, 0.0, RIM_H).cut(plan(WALL + GAP + RIM_T, -1, RIM_H + 2))
+    for (a, b) in NOTCHES:
+        rim = rim.cut(box(a[0], a[1], -1.0, b[0], b[1], RIM_H + 1.0))
+    if screws:
+        for x, y in T_SCREWS:                                                # the towers stand over the rim: its top is cut down to the boss (z 2.6) in a D5.6 disc round every T
+            rim = rim.cut(cyl(x, y, L.FLOOR_T + BOSS_H, RIM_H + 1.0, TOWER_D + 0.6))
+    if rim_on:
+        tray = tray.union(rim)
+    try:
+        bb = tray.val().BoundingBox()
+        tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, -0.1), (bb.xmax + 0.5, bb.ymax + 0.5, 0.1))).chamfer(TRAY_CHAMFER)
+    except Exception as e:  # noqa: BLE001
+        print("chanfro da bandeja falhou:", e)
+    if screws:
+        for x, y in T_SCREWS:
+            tray = tray.union(cyl(x, y, L.FLOOR_T - 0.05, L.FLOOR_T + BOSS_H, BOSS_D))
+            tray = tray.cut(cyl(x, y, -1.0, L.FLOOR_T + BOSS_H + 0.1, SCREW_D))
+            tray = tray.cut(cq.Workplane("XY").workplane(offset=-0.01).center(x, y).circle(2.1).workplane(offset=1.0).circle(1.1).loft())      # 90 deg countersink D4.2 -> D2.2
+        x, y = TP
+        tray = tray.cut(cq.Workplane("XY").workplane(offset=-0.01).center(x, y).circle(2.1).workplane(offset=1.0).circle(1.1).loft())
+    return tray
+
+
+def feet():
+    """six stick-on silicone feet D8 x 1.5 under the screw heads (the T+P foot is moved 1.5 mm inwards: the shell's bottom edge is rounded there)"""
+    out = None
+    for x, y in T_SCREWS + [(TP[0] + 1.5, TP[1])]:
+        f = cyl(x, y, -TUNE_FOOT_H, 0.0, TUNE_FOOT_D)
+        out = f if out is None else out.union(f)
+    return out
 
 
 MARK_DEPTH, MARK_W = 0.3, 0.5                              # recess for the paint: 0.3 deep x 0.5 wide (what MJF prints, like the 0.18 mm C/F dots of the buttons)
@@ -257,9 +331,10 @@ def main():
     T0 = V.inicio()
     if RIGHT <= LEFT + 50:
         V.falha("RIGHT = %s: case sem largura" % RIGHT)
-    base = build_base()
+    base = build_tray()                                       # R25SL: out/base.* is now the TRAY and out/tampo.* the SHELL (file names kept for the scripts that read them)
     lid, slot = build_lid()
     ring = build_ring()
+    pes = feet()
     if not (base.val().isValid() and lid.val().isValid() and ring.val().isValid()):
         V.falha("sólido inválido: base %s, tampo %s, anel %s (nada foi gravado)" % (base.val().isValid(), lid.val().isValid(), ring.val().isValid()))
     n_lid = len(lid.val().Solids())
@@ -269,6 +344,7 @@ def main():
     export("base", base)
     export("tampo", lid)
     export("luz_led", ring)
+    export("pes", pes)
     nums = {"planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
             "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,

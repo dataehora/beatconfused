@@ -9,7 +9,9 @@ Steps (the order is justified in FIT_CHECK.md):
   2  the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
-  7  the 32 KS-33D switches, pressed into the grade and the ruler (they close the assembly); note names on the keys
+  7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
+  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), with the 6 feet
+  9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
 EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (a box from the datasheet drawing) and its two wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
 D3.8 x 1.6, nut 4.0 AF x 1.6, spacer D3.8/D2.2 x 1.3).  The FFC CABLE has no maker's model (custom 20 mm): drawn as a 0.3 x 4.5 mm ribbon of the right length.
@@ -36,6 +38,9 @@ REN, OUT = CR.REN, CR.OUT
 MONT = os.path.join(HERE, "montagem")
 os.makedirs(MONT, exist_ok=True)
 ENV = CR.ENV
+HW = os.path.normpath(os.path.join(HERE, ".."))
+import case as _C  # noqa: E402
+C_T_SCREWS, C_TP = _C.T_SCREWS, _C.TP
 CABLE_L, CABLE_W, CABLE_T, INSERT = 20.0, 4.5, 0.3, 3.4
 COL = {"base": "#b9b4a8", "porca": "#c9ccd0", "placa": "#1f6b4a", "bateria": "#c7b9a5", "regua": "#2f6b3a", "grade": "#6b5a3a", "ferr": "#9aa0a6", "cabo": "#d9c27a", "ks": "#cfd8cf"}
 
@@ -153,8 +158,21 @@ def build_groups():
             m.translate((k["x"] - CR.SW_AXIS[0], k["y"] - CR.SW_AXIS[1], ri["z_top"] - CR.SW_SEAT), inplace=True)
             sws.append((m, COL["ks"], 1.0, "ks_%s_%d" % (k["note"], r)))
     G[7] = sws
-    # step 8 (A8): the lid goes on (the keys come through its holes, the bushings through D10.4), then the LED ring and, LAST, the two knobs pressed on from above
-    G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + CP.led_ring() + CP.knobs()
+    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 6 silicone feet
+    scr = []
+    for (sx, sy), ln in [(q, 8.0) for q in C_T_SCREWS] + [(C_TP, 14.0)]:      # M2 x 8 under the T (floor 1.6 + boss 1.0 + 5.4 in the tower); M2 x 14 under the T+P (board's top at z 8.0 + 6 in the tower)
+        shank = pv.Cylinder(center=(sx, sy, ln / 2), direction=(0, 0, 1), radius=1.0, height=ln, resolution=24)
+        head = pv.Cone(center=(sx, sy, 0.5), direction=(0, 0, 1), height=1.0, radius=2.1, resolution=24, capping=True)
+        scr += [(shank, COL["ferr"], 1.0, "parafuso_T"), (head, COL["ferr"], 1.0, "parafuso_T")]
+    feet = [(pv.read(os.path.join(OUT, "pes.stl")), "#3a3a3a", 1.0, "pes")]
+    G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + scr + feet
+    # step 9: the button heads (R25SL item 8), the LED ring, the two knobs
+    btn = pv.read(os.path.join(HW, "estudos", "botao", "botao.stl"))
+    heads = []
+    for r in range(4):
+        for k in ENV["fileiras"][r]["keys"]:
+            heads.append((btn.translate((k["x"], k["y"], L.BTN_BASE[r]), inplace=False), "#b26a00", 1.0, "botao%d" % r))
+    G[9] = heads + CP.led_ring() + CP.knobs()
     return G, cables
 
 
@@ -190,6 +208,8 @@ def details(n):
     if n == 2:
         return (-66.0, 44.0, 5.0), (-78.0, 14.0, 5.0), 30      # A12: left = the wires' path from the slot to the pads, right = the battery in its recessed bay
     if n == 8:
+        return (_C.TP[0], _C.TP[1], 6.0), (_C.T_SCREWS[1][0], _C.T_SCREWS[1][1], 6.0), 22      # left = the T+P (through H5, the board), right = a front T (tray boss, tower)
+    if n == 9:
         p = (-64.0, 54.0, 24.0)
         return p, p, 22
     r = ENV["fileiras"][n - 3] if n <= 6 else ENV["fileiras"][0]
@@ -226,22 +246,22 @@ def main():
         for k in ri["keys"]:
             notes.append(((k["x"], k["y"], ri["z_top"] + 6.5), k["note"]))
     iso = [(-175, -150, 165), (30, 28, 8), (0, 0, 1)]
-    for n in range(1, 9):
+    for n in range(1, 10):
         ms = scene_upto(G, n)
         lab = notes if n == 7 else None
         shot(ms, "montagem_p%d_iso" % n, iso, labels=lab)
         a, b, sc = details(n)
         for tag, p in (("esq", a), ("dir", b)):
-            if n == 8 and tag == "dir":
+            if n == 9 and tag == "dir":
                 continue
             cam = [(p[0] - 38, p[1] - 52, p[2] + 40), p, (0, 0, 1)]
             shot(ms, "montagem_p%d_%s" % (n, tag), cam, size=(1400, 900), scale=sc, labels=([q for q in notes if abs(q[0][0] - p[0]) < 30 and abs(q[0][1] - p[1]) < 14] if n == 7 else None))
-    allm = scene_upto(G, 8)
+    allm = scene_upto(G, 9)
     ok = export_glb(allm, os.path.join(MONT, "conjunto.glb"))
     shutil.copy(os.path.join(OUT, "base.step"), os.path.join(MONT, "base.step"))
-    json.dump({"passos": 8, "glb": ok, "cabos": cables}, open(os.path.join(MONT, "montagem.json"), "w", encoding="utf-8"), indent=1)
+    json.dump({"passos": 9, "glb": ok, "cabos": cables}, open(os.path.join(MONT, "montagem.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(cables))
-    V.exige([os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 9) for t in ("iso", "esq", "dir") if not (n == 8 and t == "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
+    V.exige([os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 10) for t in ("iso", "esq", "dir") if not (n == 9 and t == "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
     if not ok:
         V.falha("o GLB nao foi exportado")
 
