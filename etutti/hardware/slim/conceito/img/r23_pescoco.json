@@ -1,0 +1,38 @@
+{
+ "a": {
+  "tit": "(a) pescoço Ø10 (hoje), furo Ø11",
+  "tread": 14.01,
+  "hole": 11.0,
+  "neck": 10.0,
+  "collar": 0.0,
+  "head_base": 20.2,
+  "shank": 5.85,
+  "visivel_pescoco": 6.19,
+  "topo": 24.0,
+  "tensao_MPa_5N": 0.41
+ },
+ "b": {
+  "tit": "(b) pescoço Ø7 + gola Ø10 × 1.2, furo Ø11",
+  "tread": 14.01,
+  "hole": 11.0,
+  "neck": 7.0,
+  "collar": 1.2,
+  "head_base": 20.2,
+  "shank": 5.85,
+  "visivel_pescoco": 6.19,
+  "topo": 24.0,
+  "tensao_MPa_5N": 1.2
+ },
+ "c": {
+  "tit": "(c) pescoço Ø7, furo Ø8, piso +2.04",
+  "tread": 16.05,
+  "hole": 8.0,
+  "neck": 7.0,
+  "collar": 0.0,
+  "head_base": 21.55,
+  "shank": 7.2,
+  "visivel_pescoco": 5.5,
+  "topo": 25.35,
+  "tensao_MPa_5N": 1.1
+ }
+}
