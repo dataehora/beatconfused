@@ -16,8 +16,8 @@ import layout_slim as L  # noqa: E402
 STRIP_X0, STRIP_X1 = -58.5, float(os.environ.get("SLIM_STRIP_X1", -36.3))          # the strip under the knobs (the bay's right wall ends at -58.8)
 Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner face (68.6)
 TAB_X1, TAB_HALF = -26.75, 5.5             # tabs for rows 1 and 3: the FFC gap is the same 5.5 mm on the four rows
-FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 47.0    # foot: from the left wall (0.2 gap) to the strip; its front edge 0.3 behind the bay's back wall (46.7)
-EAR_Y0, EAR_X1 = 36.2, -80.2               # A11 (option d, R20SL item 3): the foot grows DOWN along the left wall to the bay's end, so the headphone jack can sit at y ~42 (the bay is shorter: the 42.5 mm battery)
+FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip; R23SL: its front edge grows to y 37.5 (the bay's back wall ends at 37.4) to cover the knobs' pads (SRBV front pins y 38.1)
+EAR_Y0, EAR_X1 = 36.2, -85.2               # A11 (option d, R20SL item 3): the foot grows DOWN along the left wall to the bay's end, so the headphone jack can sit at y ~42 (the bay is shorter: the 42.5 mm battery)
 CORNER_CUT = (3.0, 2.8)                    # chamfer at the back-left corner (the wall's inner corner radius is 4)
 
 
@@ -25,7 +25,7 @@ def outline():
     r1, r3 = L.ROW_Y[0], L.ROW_Y[2]
     return [(STRIP_X0, Y_FRONT), (STRIP_X1, Y_FRONT), (STRIP_X1, r1 - TAB_HALF), (TAB_X1, r1 - TAB_HALF), (TAB_X1, r1 + TAB_HALF), (STRIP_X1, r1 + TAB_HALF),
             (STRIP_X1, r3 - TAB_HALF), (TAB_X1, r3 - TAB_HALF), (TAB_X1, r3 + TAB_HALF), (STRIP_X1, r3 + TAB_HALF), (STRIP_X1, Y_BACK),
-            (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1]), (FOOT_X0, EAR_Y0), (EAR_X1, EAR_Y0), (EAR_X1, FOOT_Y0), (STRIP_X0, FOOT_Y0)]
+            (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1])] + ([(FOOT_X0, EAR_Y0), (EAR_X1, EAR_Y0), (EAR_X1, FOOT_Y0)] if EAR_Y0 < FOOT_Y0 - 1e-6 else [(FOOT_X0, FOOT_Y0)]) + [(STRIP_X0, FOOT_Y0)]
 
 
 def main():
@@ -42,10 +42,11 @@ def main():
            "paredes_internas": {"esquerda_x": C.LEFT + C.WALL, "tras_y": C.BACK - C.WALL, "frente_y": C.FRONT + C.WALL, "raio_canto_interno": 4.0},
            "folga_sob_a_placa_mm": {"geral": round(C.BOARD_BOT - 1.6, 2), "sob_o_P2_bolso": round(C.BOARD_BOT - 1.6 + 0.6, 2), "bolso_x": [C.P2_POCKET[0], C.P2_POCKET[2]], "bolso_y": [C.P2_POCKET[1], C.P2_POCKET[3]]},
            "pilares": {"d": 6.0, "pontos": C.POSTS, "furo_placa_d": 2.2, "parafuso": "M2 por cima, autoatarraxante no pilar (piloto 1,75)", "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm",
-                       "novos": {"H6": list(C.NEW_POSTS[0]), "H7": list(C.NEW_POSTS[1]), "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)", "furo_placa_d": 2.2, "cabeca_m2_d": 3.8, "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"}},
+                       "novos": {"H6": list(C.NEW_POSTS[0]), "H7": list(C.NEW_POSTS[1]), "H8": list(C.NEW_POSTS[2]), "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)", "furo_placa_d": 2.2, "cabeca_m2_d": 3.8, "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"}},
            "baia_bateria": {"x": [C.BAY[0], C.BAY[2]], "y": [C.BAY[1], C.BAY[3]], "parede_direita_x": [C.BAY[2], C.BAY[2] + 1.2], "altura_parede_z": 7.0, "bateria": "VARTA 56457 201 016: 34,5 x 52,0 x 5,35 (STEP 5,36)",
                           "saida_dos_fios": {"x": [C.WIRE_SLOT[0], C.WIRE_SLOT[1]], "y": C.BAY[3], "z_de": C.WIRE_SLOT[2], "destino": "J202 (JST SH 3 vias, boca para -y), entre x -80 e -66, y 49-52"}},
            "knobs": {"revisao": "R17SL/A8: par no pe da placa, tampo PLANO; o sensor Hall e o ima sairam (R15SL)",
+                     "led": {"eixo": list(C.LED_RING), "furo_d": C.LED_HOLE_D},
                      "registros": {"peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima", "eixo": list(C.REG), "corpo_z_topo": 15.5, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP},
                                    "furo_no_tampo_d": C.REG_HOLE_D, "eixo_cortado_ponta_z": C.SHAFT_TIP_Z, "knob": {"d": C.KNOB_D, "z": [C.KNOB_Z, C.KNOB_Z + C.KNOB_H]}},
                      "volume": {"peca": "RV401 Alps RK09L1140A2U (C470448), de furo passante, face de cima, pinos para +x", "eixo": list(C.VOL), "corpo_z_topo": 15.45, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP - 0.05},

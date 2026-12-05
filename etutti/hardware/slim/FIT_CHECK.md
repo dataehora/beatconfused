@@ -1,6 +1,14 @@
 # eTutti Slim · FIT_CHECK (SPEC R21SL, sessão A12: rebaixo, fios da bateria, montagem)
 
-**Arquivos verificados (R13SL, saída inteira lida):** `case/out/{base,tampo,luz_led}.step/stl` e `numeros.json` (`case/case.py`, 1 dez 23:34:55; sólidos válidos); `case/out/fios_a12.json` (`case/fios_a12.py`, 23:35:32, código 0); `case/out/fit_check.json` (**0 interferências em 365 pares**, 23:36:42).
+## A13 retomada (SPEC R24SL, 5 dez 2026): case +5 mm, knobs na linha da fileira 4, placa, fit check
+
+**Case** (`case/case.py`, `layout_slim.py`; botão e tampo em degraus como na etapa 1-2): x −103,0…149,0 (252,0 × 89,1). Andaram −5,0 mm: tomada (furo Ø6,2 em y 42,0 acompanha a parede), baia (x −101,0…−65,0), rebaixo do piso (−99,0…−67,0), bolso do P2, amarração (−71,0; 40,0), fenda dos fios (−87…−79), H5 (−98,0; 52,0), borda esquerda do pé e orelha (−85,2). Knobs: volume (−76,9; 48,06), registros (−50,7; 48,06), LED e tubo de luz (−63,8; 56,06). Rebaixo Ø19 × 0,6 sob o volume: tampo 0,9 ali; knob (base 24,15, topo 32,15) a **1,10** do fundo em repouso e **0,60** apertado. Eixos cortados em z 31,25 (chato do volume a partir de z 24,5; do registros, 23,5).
+
+**Placa** (`pcb/posiciona_principal.py`, saída inteira lida): fecha em 125 peças, RT1062 em (−47,25; 29,3) (**3,7 mm à frente**), zona de escape x −55,75…−38,75, y 20,8…37,8; pé até y 37,5 (orelha x −100,8…−85,2, y 36,2…37,5, a tomada em (−98,455; 42,0)). SW401 rot 0 e RV401 rot 270 nos eixos fixos; D401 fixo. **Folgas finais:** zona de escape × pads do SRBV **0,31 mm** (pino da frente em y 38,11); J604 × pads do SRBV 0,71 (corpo 2,11; pátio 1,67); volume × pátio da tomada **0,51**; pads do SRBV a x −41,2: **4,9 mm da borda da faixa** (x −36,3), cobre a 2,33 do contorno; LED × pátio da USB‑C 1,73 mm. **Pilares** (flecha a 10 N): registros 0,442 → **0,141** com H6 (−62,7; 46,06) → **0,052** com H8 (−39,7; 55,06); volume 0,536 → 0,058 com H7 (−88,9; 51,06) → 0,055 com os três. H6/H7/H8 têm furo M2 na placa (H6..H8 na lista de furos) e pilar D6 no case. J202 em (−70,0; 55,5), pads −72 (VBAT) e −68 (GND); amarração (−71,0; 40,0). DRC: **0 erros, 0 avisos, 385 não ligados (a placa não foi roteada), paridade 0**; `check_placa.py`: 23 pinos conferidos, 0 errados, sketch × placa 0 erros.
+
+**Fit check** (`case/fit_check.py`): **366 pares, 0 interferências** (a 1ª rodada achou uma: o fio VBAT 0,084 mm dentro da base, porque os fios ainda saíam da fenda antiga; `fios_a12.py` refeito: VBAT sai por x −84 e GND por x −82). Botões × tampo e hastes (`case/fit_botoes.py`): 128 pares, 0 interferências, folga 2,00 no fim do curso. Fios: H7 3,69, H6 1,65, peças de baixo 0,75, piso 2,05, placa 1,85, parede da fenda 0,69, J301 1,11, entre fios 0,70.
+
+**Desenhos esquemáticos** (`case/desenhos_a13.py`, lidos do modelo): `case/renders/a13_desenho_{planta,frontal,cortes}.png` (cortes A-A pelo eixo do volume e B-B pela linha dos knobs). Vistas e montagem regeneradas.
 
 ## A12.1 Rebaixo do piso sob a bateria (R21SL item 4)
 

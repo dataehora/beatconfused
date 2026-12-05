@@ -27,17 +27,17 @@ import verificacao as V  # noqa: E402
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 
-LEFT, RIGHT, FRONT, BACK = -98.0, float(os.environ.get("SLIM_CASE_RIGHT", 149.0)), -18.5, 70.6       # R4SL: +8.0 mm to the left (battery 523450); R12SL: right wall at 149.0: plan 247.0 x 89.1; the keyboard moved 1.5 mm right (layout_slim.KEY_DX), so the longest rulers (rows 1 and 3) end at x 143.65: 3.35 mm to the wall's inner face (147.0)
+LEFT, RIGHT, FRONT, BACK = -103.0, float(os.environ.get("SLIM_CASE_RIGHT", 149.0)), -18.5, 70.6       # R4SL: +8.0 mm to the left (battery 523450); R12SL: right wall at 149.0: plan 247.0 x 89.1; the keyboard moved 1.5 mm right (layout_slim.KEY_DX), so the longest rulers (rows 1 and 3) end at x 143.65: 3.35 mm to the wall's inner face (147.0)
 CORNER_R, WALL, SKIN = 6.0, 2.0, 1.5
 SPLIT = L.SPLIT_Z
 BOARD_BOT, BOARD_T = 6.8, 1.2
-REG = (-51.5, 55.5)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
-VOL = (-80.0, 55.5)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
-LED_RING = (-38.5, 55.5)                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
+REG = (float(os.environ.get("SLIM_REG_X", -50.7)), 48.06)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
+VOL = (float(os.environ.get("SLIM_VOL_X", -76.9)), 48.06)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
+LED_RING = (float(os.environ.get("SLIM_LED_X", -63.8)), float(os.environ.get("SLIM_LED_Y", 56.06)))                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
 VOL_BUSH_TOP = 21.5                                          # A9/A10: RK117 bushing D7 x 7 on its 6.5 mm body: z 14.5..21.5
 BUSH_D, BUSH_TOP = 9.0, 22.5                                 # both parts: M9 x 0.75 bushing, 7 mm tall on the 7.5 mm body (board top z 8.0): z 15.5 .. 22.5 (Alps SRBV p.141: L_B 7; RK09L p.307: L_B 7 for L1 = 20)
-KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 23.0                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
-SHAFT_TIP_Z = 30.1                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
+KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 24.15                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
+SHAFT_TIP_Z = 31.25                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
 RING_R = 11.0                                                # LED ring: centre radius (D401 sits on it)
 SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
 VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11: RK117 bushing D7 + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
@@ -47,7 +47,8 @@ KNOB_Z0 = PLAT_TOP + 0.5                                     # knob bottom (prop
 PLAT_R = 13.0
 WELL_D, WELL_DEPTH, BEAR_D = 19.0, 1.2, 5.4                  # R5SL: well D19.0 (was 17.6) takes the knob's skirt D18.4 (0.3 mm radial)
 KNOB_SKIRT_D = 18.4
-KEY_HOLE_D = 11.0                                            # R5SL: D11 through, no counterbore (only the button's D10 shank passes)
+VOL_RECESS = (19.0, 0.6)                                      # R24SL item 5: D x depth of the recess round the volume knob in the lid's plane (knob clearance 1.10 at rest, 0.60 pushed; lid 0.9 thick there)
+KEY_HOLE_D = L.KEY_HOLE_D                                            # R5SL: D11 through, no counterbore (only the button's D10 shank passes)
 COLLAR_OD, COLLAR_H = 9.0, 3.0
 RING_OD, RING_ID, RING_H = 23.2, 20.8, 1.5
 BRIDGE_DEG = 60.0                                            # R17SL: the lid bridge in the LED ring's slot (on the side away from the LED)
@@ -56,37 +57,33 @@ MAG_UNDER = 12.31                                            # underside of the 
 USB = (-66.0, 5.2, 9.0, 3.6)                                 # x, z, width, height (back wall)
 P2 = (42.0, 4.0, 6.2)                                       # y, z, diameter (left wall)
 P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
-BAY = (-96.0, -14.5, -60.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
+BAY = (-101.0, -14.5, -65.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
-RECESS = (-94.0, -14.25, -62.0, 29.25, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
-TIE = (-66.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
-WIRE_SLOT = (-82.0, -74.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
-POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-93.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
-NEW_POSTS = [(-62.5, 52.5), (-69.0, 50.5)]                   # R17SL item 5 / A8: one more post beside each knob (H6 registers side, H7 volume side), screwed like the others
+RECESS = (-99.0, -14.25, -67.0, 29.25, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
+TIE = (-71.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
+WIRE_SLOT = (-87.0, -79.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
+POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-98.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
+NEW_POSTS = [(-62.7, 46.06), (-88.9, 51.06), (-39.7, 55.06)]                   # R17SL item 5 / A8, R24SL item 7: one more post beside each knob (H6 registers side, H7 volume side) + H8 (second one for the registers), screwed like the others; positions from pcb/posiciona_principal.py (A13)
 
-# ---- the lid's top surface (SPEC 3 / conceito wave5 + sec7), independent copy
-ROWZ = [10.6, 12.6, 14.6, 17.6]
+# ---- the lid's top surface (R23SL): FLAT floor per row inside the keyboard area, one inclined plane outside it (SPEC R23SL item 1)
+ROWZ = [10.6, 12.6, 14.6, 17.6]                              # legacy (A11 ramp), only the old study scripts read these
 SL = (ROWZ[1] - ROWZ[0]) / L.D
 DSTEP = ROWZ[3] - (ROWZ[0] + SL * 3 * L.D)
 Y0S, WS, YC, LC = 38.3, 3.6, 50.0, 12.0
 OFF = L.HOUSING_TOP[0] + 3.16 - ROWZ[0]
-
-
-def _ss(t):
-    t = max(0.0, min(1.0, t))
-    return t * t * t * (t * (6 * t - 15) + 10)
-
-
-def H(y):
-    z = ROWZ[0] + SL * y + DSTEP * _ss((y - Y0S) / WS)
-    if y > YC:
-        u = min(y - YC, LC)
-        z -= SL * u * u / (2 * LC) + (SL * (y - YC - LC) if y > YC + LC else 0)
-    return z
+AREA = (-19.0, -11.0, 142.0, 59.0)                           # keyboard area x0 y0 x1 y1, corners R4
+AREA_R = 4.0
+RISER_Y = [(L.ROW_Y[r] + L.ROW_Y[r + 1]) / 2 for r in range(3)]   # 8.008 / 24.023 / 40.039 (SPEC: 8.01 / 24.03 / 40.05)
+TREAD = L.TREAD                                              # 16.05 / 18.05 / 20.05 / 23.05
+BEAD = 0.6                                                   # wall height at the front of row 1 and over all of row 4
+PLANE_Z0, PLANE_Z1 = TREAD[0] + BEAD, TREAD[3] + BEAD        # 16.65 at y -11 ... 23.65 from the row-4 riser to the back
+PLANE_Y0, PLANE_Y1 = AREA[1], RISER_Y[2]
+EDGE_R = 0.5                                                 # fillet between the wall and the plane
 
 
 def S(y):
-    z = H(y) + OFF
+    t = min(1.0, (y - PLANE_Y0) / (PLANE_Y1 - PLANE_Y0))      # the slope also runs on in front of y -11 (one plane under the front rim: a crease there made the R0.5 fillet fail)
+    z = PLANE_Z0 + (PLANE_Z1 - PLANE_Z0) * t
     if y < FRONT + 4:
         t = (FRONT + 4 - y) / 4
         z -= 1.2 * (1 - math.sqrt(max(0, 1 - t * t)))
@@ -94,6 +91,21 @@ def S(y):
         t = (y - (BACK - 6)) / 6
         z -= 2.0 * (1 - math.sqrt(max(0, 1 - t * t)))
     return z
+
+
+def tread_of(y):
+    return TREAD[sum(y > ry for ry in RISER_Y)]
+
+
+def area_rect(grow, z0, z1):
+    x0, y0, x1, y1 = AREA
+    return (cq.Workplane("XY").workplane(offset=z0).center((x0 + x1) / 2, (y0 + y1) / 2).rect(x1 - x0 + 2 * grow, y1 - y0 + 2 * grow).extrude(z1 - z0)
+            .edges("|Z").fillet(AREA_R + grow))
+
+
+def band_box(r):
+    ys = [-300.0] + RISER_Y + [300.0]
+    return box(-300, ys[r], -10, 400, ys[r + 1], 100)
 
 
 def plan(inset=0.0, z0=0.0, h=1.0):
@@ -105,7 +117,7 @@ def plan(inset=0.0, z0=0.0, h=1.0):
 def profile_solid(fn, z_min=0.0, inset=0.0, n=260):
     """Solid whose top is z = fn(y) (and bottom z_min), extruded along x over the plan, intersected with the plan outline."""
     y0, y1 = FRONT + inset, BACK - inset
-    ys = [y0 + (y1 - y0) * i / n for i in range(n + 1)]
+    ys = sorted(set([y0 + (y1 - y0) * i / n for i in range(n + 1)] + [PLANE_Y0, PLANE_Y1]))
     pts = [(y, fn(y)) for y in ys] + [(y1, z_min), (y0, z_min)]
     prof = cq.Workplane("YZ").workplane(offset=LEFT - 1).polyline(pts).close().extrude(RIGHT - LEFT + 2)
     return prof.intersect(plan(inset, z_min - 1, 60))
@@ -176,30 +188,37 @@ def build_base():
 
 # ====================================================================== lid
 def build_lid():
-    top = profile_solid(S, SPLIT - 0.0)
-    skin = profile_solid(lambda y: S(y) - SKIN, SPLIT - 0.0, inset=WALL)
-    lid = top.cut(skin)
-    lid = lid.cut(plan(0, -1, SPLIT + 1))                       # nothing below the split
-    # per-key ceiling: down to the housing top + 0.3 (SPEC 3), disc D20 under every key
+    """R23SL item 1: shell under the plane; the keyboard area is a well with one flat floor per row (1.5 mm slab under it), vertical risers half way between rows, a vertical wall
+    (1.5 mm thick) up to the plane with a R0.5 fillet on its top edge; D12 pocket + D7 hole over every stem; knobs and LED holes in the plane."""
+    full = profile_solid(S, 0.0)
+    rim = full.cut(area_rect(0, -1, 80))
+    rim_edges = [e for e in rim.edges().vals() if e.BoundingBox().zmin > 15.0 and AREA[0] - 0.2 < e.Center().x < AREA[2] + 0.2 and AREA[1] - 0.2 < e.Center().y < AREA[3] + 0.2]
+    outer = rim.newObject(rim_edges).fillet(EDGE_R)
+    skin = profile_solid(lambda y: S(y) - SKIN, SPLIT, inset=WALL)
+    lid = outer.cut(skin).cut(plan(0, -1, SPLIT + 1))                      # nothing below the split
+    for r in range(4):                                                       # floor slab (1.5 under the floor) and the wall ring of this band
+        lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r]).intersect(band_box(r)))
+        ring = area_rect(SKIN, TREAD[r] - SKIN, 60).cut(area_rect(0, TREAD[r] - SKIN - 1, 61))
+        lid = lid.union(ring.intersect(band_box(r)).intersect(outer))
+    for r in range(3):                                                       # riser: face at the midline between the rows, backed by 1.5 mm of the upper band
+        lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r + 1]).intersect(box(-300, RISER_Y[r], -10, 400, RISER_Y[r] + SKIN, 100)))
+    # per-key ceiling: down to the housing top + 0.3 (SPEC 3), disc D20 under every key, clipped to its own band
     for r, k, x, y in key_xy():
-        ceil = L.HOUSING_TOP[r] + 0.3
-        lid = lid.union(cyl(x, y, ceil, S(y) - SKIN + 0.05, 20.0))
-    # R17SL/A8: the lid is FLAT at the knobs (no platform, no well, the front-left is plain again).  Both parts (SRBV170501 and RK09L1140A2U) have a M9 x 0.75 bushing 7 mm tall
-    # (z 15.5..22.5) that passes through a hole D10.4 in the lid (0.7 mm radial: MJF +-0.3 and board-to-lid alignment +-0.4, soft-summed 0.57); no nut: the part stays on the main board and
-    # the lid lifts off it.  The bushing's top (22.5) stands 0.7..0.9 mm above the lid's top (21.6..21.8); the knob (bottom z 23.0) covers it.
+        lid = lid.union(cyl(x, y, L.HOUSING_TOP[r] + 0.3, TREAD[r] - SKIN + 0.05, 20.0).intersect(band_box(r)))
+    for r, k, x, y in key_xy():
+        lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, L.STEM_TOP[r] + L.POCKET_ABOVE, L.KEY_POCKET_D))      # pocket over the stem (9.4 x 6.5): lid underside 0.2 above it
+        lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, TREAD[r] + 3, KEY_HOLE_D))                            # D7 hole for the button's D6 neck
+    # knobs: the plane is horizontal at y 48.06 (z 23.65); both parts have a M9 bushing (z ..22.5) that passes through a hole in the lid; the knob (bottom z 24.15) covers it
     lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
     lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, S(VOL[1]) + 5, VOL_HOLE_D))
-    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # A11: one simple LED: a D3.0 window with a light pipe (the C-shaped ring slot and its bridge are gone)
+    lid = lid.cut(cyl(VOL[0], VOL[1], S(VOL[1]) - VOL_RECESS[1], S(VOL[1]) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (RK117's 0.5 mm push)
+    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # one simple LED: a D3.0 window with a light pipe
     for (tx0, ty0, tx1, ty1, tw, ang) in marks():
         zt = S((ty0 + ty1) / 2)
         tk = box(-(((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, -tw / 2, zt - MARK_DEPTH, (((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, tw / 2, zt + 1.0)
         tk = tk.rotate((0, 0, 0), (0, 0, 1), ang).translate(((tx0 + tx1) / 2, (ty0 + ty1) / 2, 0))
         lid = lid.cut(tk)
-    # key holes (R5SL): D11 straight through, no counterbore
-    for r, k, x, y in key_xy():
-        lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, S(y) + 3, KEY_HOLE_D))
-    ring_slot = None
-    return lid, ring_slot
+    return lid, None
 
 
 MARK_DEPTH, MARK_W = 0.3, 0.5                              # recess for the paint: 0.3 deep x 0.5 wide (what MJF prints, like the 0.18 mm C/F dots of the buttons)
@@ -251,8 +270,8 @@ def main():
     export("tampo", lid)
     export("luz_led", ring)
     nums = {"planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
-            "tampo_z_centro_fileira": [round(S(y), 3) for y in L.ROW_Y], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
-            "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
+            "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
+            "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
             "recesso_piso": list(RECESS), "grampo_fios": list(TIE), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),

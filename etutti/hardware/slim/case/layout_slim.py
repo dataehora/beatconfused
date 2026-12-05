@@ -23,6 +23,15 @@ NOTES = [["A3", "C4", "D#4", "F#4", "A4", "C5", "D#5", "F#5"],
          ["F#3", "A3", "C4", "D#4", "F#4", "A4", "C5", "D#5"]]
 MIDI = [[57, 60, 63, 66, 69, 72, 75, 78], [55, 58, 61, 64, 67, 70, 73, 76], [56, 59, 62, 65, 68, 71, 74, 77], [54, 57, 60, 63, 66, 69, 72, 75]]
 HOUSING_TOP = [10.85, 12.85, 14.85, 17.85]          # top of the KS-33D housing, rows 1..4 (SPEC 3: steps 2, 2, 3)
+STEM_ABOVE = 3.5                                    # R23SL: switch stem top above the housing top at rest (KS-33D stem 9.4 x 6.5, SPEC 2)
+STEM_TOP = [h + STEM_ABOVE for h in HOUSING_TOP]    # 14.35 / 16.35 / 18.35 / 21.35 (rest)
+LID_SKIN = 1.5                                      # shell under the lid's floors
+POCKET_ABOVE = 0.2                                  # R23SL item 2: the lid's underside is 0.2 above the stem top at rest
+TREAD = [round(z + POCKET_ABOVE + LID_SKIN, 2) for z in STEM_TOP]   # R23SL: one FLAT floor per row, 16.05 / 18.05 / 20.05 / 23.05 (+2.04 on A11)
+BTN_TRAVEL, BTN_GAP = 3.5, 2.0                      # stroke; clear space above the floor at the bottom of the stroke
+BTN_BASE = [round(t + BTN_GAP + BTN_TRAVEL, 2) for t in TREAD]     # head base at rest 21.55 / 23.55 / 25.55 / 28.55
+NECK_D, NECK_L = 6.0, 7.2                           # button neck, stem top -> head base
+KEY_HOLE_D, KEY_POCKET_D = 7.0, 12.0                # lid hole (0.5 radial) and the pocket under the lid over the stem (diagonal of 9.4 x 6.5 = 11.4)
 PCB_TOP = [h - 5.85 for h in HOUSING_TOP]           # top of the ruler (5.0, 7.0, 9.0, 12.0)
 RULER_T = 1.2
 RULER_BOT = [t - RULER_T for t in PCB_TOP]          # 3.8, 5.8, 7.8, 10.8

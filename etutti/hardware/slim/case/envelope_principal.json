@@ -50,28 +50,28 @@
     68.1
    ],
    [
-    -92.8,
+    -97.8,
     68.1
    ],
    [
-    -95.8,
+    -100.8,
     65.3
    ],
    [
-    -95.8,
+    -100.8,
     36.2
    ],
    [
-    -80.2,
+    -85.2,
     36.2
    ],
    [
-    -80.2,
-    47.0
+    -85.2,
+    37.5
    ],
    [
     -58.5,
-    47.0
+    37.5
    ]
   ],
   "faixa": {
@@ -86,11 +86,11 @@
   },
   "pe": {
    "x": [
-    -95.8,
+    -100.8,
     -58.5
    ],
    "y": [
-    47.0,
+    37.5,
     68.1
    ]
   },
@@ -104,7 +104,7 @@
   }
  },
  "paredes_internas": {
-  "esquerda_x": -96.0,
+  "esquerda_x": -101.0,
   "tras_y": 68.6,
   "frente_y": -16.5,
   "raio_canto_interno": 4.0
@@ -113,8 +113,8 @@
   "geral": 5.2,
   "sob_o_P2_bolso": 5.8,
   "bolso_x": [
-   -96.0,
-   -81.0
+   -101.0,
+   -86.0
   ],
   "bolso_y": [
    37.5,
@@ -137,7 +137,7 @@
     63.5
    ],
    [
-    -93.0,
+    -98.0,
     52.0
    ],
    [
@@ -150,12 +150,16 @@
   "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm",
   "novos": {
    "H6": [
-    -62.0,
-    52.5
+    -62.7,
+    46.06
    ],
    "H7": [
-    -87.0,
-    50.5
+    -88.9,
+    51.06
+   ],
+   "H8": [
+    -39.7,
+    55.06
    ],
    "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)",
    "furo_placa_d": 2.2,
@@ -165,23 +169,23 @@
  },
  "baia_bateria": {
   "x": [
-   -96.0,
-   -60.0
+   -101.0,
+   -65.0
   ],
   "y": [
    -14.5,
    36.2
   ],
   "parede_direita_x": [
-   -60.0,
-   -58.8
+   -65.0,
+   -63.8
   ],
   "altura_parede_z": 7.0,
   "bateria": "VARTA 56457 201 016: 34,5 x 52,0 x 5,35 (STEP 5,36)",
   "saida_dos_fios": {
    "x": [
-    -82.0,
-    -74.0
+    -87.0,
+    -79.0
    ],
    "y": 36.2,
    "z_de": 3.0,
@@ -190,11 +194,18 @@
  },
  "knobs": {
   "revisao": "R17SL/A8: par no pe da placa, tampo PLANO; o sensor Hall e o ima sairam (R15SL)",
+  "led": {
+   "eixo": [
+    -63.8,
+    56.06
+   ],
+   "furo_d": 3.0
+  },
   "registros": {
    "peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima",
    "eixo": [
-    -51.0,
-    55.5
+    -50.7,
+    48.06
    ],
    "corpo_z_topo": 15.5,
    "bucha": {
@@ -202,20 +213,20 @@
     "topo_z": 22.5
    },
    "furo_no_tampo_d": 10.4,
-   "eixo_cortado_ponta_z": 29.1,
+   "eixo_cortado_ponta_z": 31.25,
    "knob": {
-    "d": 15.0,
+    "d": 16.0,
     "z": [
-     23.0,
-     30.5
+     24.15,
+     32.15
     ]
    }
   },
   "volume": {
    "peca": "RV401 Alps RK09L1140A2U (C470448), de furo passante, face de cima, pinos para +x",
    "eixo": [
-    -77.0,
-    53.5
+    -76.9,
+    48.06
    ],
    "corpo_z_topo": 15.45,
    "bucha": {
@@ -223,12 +234,12 @@
     "topo_z": 22.45
    },
    "furo_no_tampo_d": 10.4,
-   "eixo_cortado_ponta_z": 29.1,
+   "eixo_cortado_ponta_z": 31.25,
    "knob": {
-    "d": 15.0,
+    "d": 16.0,
     "z": [
-     23.0,
-     30.5
+     24.15,
+     32.15
     ]
    },
    "anel_led": {
@@ -237,10 +248,10 @@
     "raio_central": 11.0,
     "arco_graus": 300.0,
     "ponte_no_lado": "-x (180 graus)",
-    "led": "D401 em (-66.00; 53.50), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo"
+    "led": "D401 em (-63.80; 56.06), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo"
    }
   },
-  "tampo": "PLANO nos dois knobs (sem platô, sem poco, sem plataforma); a frente-esquerda e lisa; o tampo na face de cima: z 21.781 (registros), 21.625 (volume); face de baixo: 20.281 / 20.125",
+  "tampo": "PLANO nos dois knobs (sem platô, sem poco, sem plataforma); a frente-esquerda e lisa; o tampo na face de cima: z 23.650 (registros), 23.650 (volume); face de baixo: 22.150 / 22.150",
   "regra": "nada sobre a placa dentro de r 10,4 do eixo do volume alem do LED e do proprio pot; as abas de blindagem da USB-C saem na face de cima (pads SH x -70,32 / -61,68, y 61,08 / 65,26)"
  },
  "conectores": {
