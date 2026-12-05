@@ -7,7 +7,7 @@
   * walls as round 3 (rule: floors to the end of the keyboard area, vertical wall up to the upper plane), R0.5 edges noted only.
 Knobs: as passed in KNOBS (default = round 3), lifted to clear the plane.
 
-    python etutti/hardware/slim/conceito/scripts/r23_tampo_degraus_d.py [vol_x reg_x led_x [tag]]
+    python etutti/hardware/slim/conceito/scripts/r23_tampo_degraus_d.py [vol_x reg_x led_x [tag [led_y]]]
 
 Writes conceito/img/r23d[_tag]_{iso,iso_sem,perto,corte}.png and r23d[_tag].json.  Concept only.
 """
@@ -41,7 +41,8 @@ P = B.P
 def knobs_from_argv():
     if len(sys.argv) >= 4:
         vx, rx, lx = (float(a) for a in sys.argv[1:4])
-        return (vx, L.ROW_Y[3]), (rx, L.ROW_Y[3]), (lx, L.ROW_Y[3]), (sys.argv[4] if len(sys.argv) > 4 else "")
+        ly = float(sys.argv[5]) if len(sys.argv) > 5 else L.ROW_Y[3]
+        return (vx, L.ROW_Y[3]), (rx, L.ROW_Y[3]), (lx, ly), (sys.argv[4] if len(sys.argv) > 4 else "")
     return B.VOL, B.REG, B.LED, ""
 
 
@@ -130,7 +131,8 @@ def main():
     iso = [(-175, -150, 165), (30, 28, 8), (0, 0, 1)]
     lab = "R23SL rodada 4: pescoco D6, pisos +%.2f, botoes 2,0 acima do piso no fim do curso%s" % (RAISE, (" | knobs " + tag) if tag else "")
     files = []
-    for nm, wb, cam in (("iso", True, iso), ("iso_sem", False, iso), ("perto", True, [(-20, -95, 72), (10, 25, 17), (0, 0, 1)])):
+    for nm, wb, cam in (("iso", True, iso), ("iso_sem", False, iso), ("perto", True, [(-20, -95, 72), (10, 25, 17), (0, 0, 1)]),
+                       ("interface", True, [(-55, -40, 140), (-50, 40, 20), (0, 0, 1)])):
         f = os.path.join(OUT, "r23d%s_%s.png" % (sfx, nm))
         RC.shot(scene(lid_m, dark_m, pipe_m, vol, reg, led, lift, wb), f, cam, lab)
         files.append(f)
