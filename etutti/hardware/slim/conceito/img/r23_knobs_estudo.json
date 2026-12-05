@@ -1,0 +1,74 @@
+{
+ "K1": {
+  "posicoes": {
+   "volume": -73.0,
+   "registros": -47.0,
+   "led": -34.0,
+   "y": 48.064409910036346
+  },
+  "folgas_mm": {
+   "RT1062 (BGA)": -0.8,
+   "zona de escape do BGA": -0.8,
+   "tomada P2 J301": -0.59,
+   "USB-C J201": 4.59,
+   "pilares (D6,4)": 2.6,
+   "ponto de amarração (-66; 40)": 2.21,
+   "placa: menor y de pad": 38.11,
+   "baia da bateria (fim y 36,2)": 1.91,
+   "LED dentro da placa": -3.95,
+   "LED x escalas (mm)": 0.5,
+   "entre as escalas (mm, <0 = se cruzam)": 4.5,
+   "pad mais à direita x (faixa até -36,3)": 1.2,
+   "centro do par (x)": -60.0,
+   "desvio do centro da interface (mm)": 0.0
+  }
+ },
+ "KA": {
+  "posicoes": {
+   "volume": -71.9,
+   "registros": -45.9,
+   "led": -58.9,
+   "y": 48.064409910036346
+  },
+  "folgas_mm": {
+   "RT1062 (BGA)": -0.8,
+   "zona de escape do BGA": -0.8,
+   "tomada P2 J301": 0.51,
+   "USB-C J201": 4.4,
+   "pilares (D6,4)": 2.35,
+   "ponto de amarração (-66; 40)": 2.32,
+   "placa: menor y de pad": 38.11,
+   "baia da bateria (fim y 36,2)": 1.91,
+   "LED dentro da placa": 9.9,
+   "LED x escalas (mm)": 0.5,
+   "entre as escalas (mm, <0 = se cruzam)": 4.5,
+   "pad mais à direita x (faixa até -36,3)": 0.1,
+   "centro do par (x)": -58.9,
+   "desvio do centro da interface (mm)": 1.1
+  }
+ },
+ "KB": {
+  "posicoes": {
+   "volume": -50.5,
+   "registros": -71.0,
+   "led": -38.0,
+   "y": 48.064409910036346
+  },
+  "folgas_mm": {
+   "RT1062 (BGA)": 2.46,
+   "zona de escape do BGA": 0.11,
+   "tomada P2 J301": 1.14,
+   "USB-C J201": 0.88,
+   "pilares (D6,4)": 2.86,
+   "ponto de amarração (-66; 40)": -2.21,
+   "placa: menor y de pad": 38.11,
+   "baia da bateria (fim y 36,2)": 1.91,
+   "LED dentro da placa": 0.05,
+   "LED x escalas (mm)": 0.5,
+   "entre as escalas (mm, <0 = se cruzam)": -1.0,
+   "pad mais à direita x (faixa até -36,3)": 6.35,
+   "centro do par (x)": -60.75,
+   "desvio do centro da interface (mm)": -0.75
+  }
+ }
+}
