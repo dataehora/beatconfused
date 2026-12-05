@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R24SL
+# eTutti Slim — SPEC R25SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,32 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R24SL (5 dez 2026)
+
+Resposta à A13 retomada (PR #269, mesclado) e revisão do case com o J. Conceitos do Chat: PRs #274 (fixações, `conceito/scripts/r25_fixacao.py`) e #275 (casca e bandeja, `conceito/scripts/r26_case_casca.py`; desenhos `conceito/img/r26_desenho_{planta,frontal,cortes}.png`). O J aprovou:
+
+1. **Case superior em CASCA até o fundo:** as paredes do case superior descem até z 0. **Nenhuma emenda visível de lado ou de frente.** Os furos da tomada (Ø6,2, parede esquerda, y 42, z 4,0) e da USB-C (parede de trás, x −66) passam para a casca.
+2. **Case inferior em BANDEJA por dentro da casca:** planta = interior da casca menos **0,15 mm** por lado, fundo rente ao da casca (z 0); **aba de 1,2 × 4,0 mm** encostada por dentro na parede da casca (rigidez e posição); **chanfro de 0,4 mm** na borda de baixo da bandeja (a emenda fica só no fundo, como uma linha de sombra). Tudo o que a base tem por dentro (pilares, guias, porcas, baia, rebaixos, ponto de amarração, nervuras) fica na bandeja.
+3. **Arestas externas arredondadas:** cantos verticais **R6** (como hoje); aresta de cima nas pontas esquerda e direita **R1,5** (frente e trás mantêm o perfil curvo); **aresta de baixo em todo o contorno R1,5**. A R0,5 da borda do teclado continua.
+4. **Fixação do tampo (casca) à bandeja — 6 parafusos M2 de baixo, escareados na bandeja:**
+   - **5 × T** em torres Ø5 da casca, que descem do tampo até o piso da bandeja: (−62,0; −14,0), (60,0; −14,0), (145,0; −14,0), (145,0; 65,0), (60,0; 64,0) (posições do conceito; o Code ajusta para fugir de peças, réguas e bateria e diz quanto);
+   - **1 × T+P no pilar H5 (−98,0; 52,0)**: de baixo, pelo pilar e pela placa, até uma torre da casca sobre a placa. **É o único ponto que prende bandeja, placa e casca juntos**; substitui o parafuso de cima do H5.
+   - A regra "nenhum furo no piso" da §3 continua valendo para o apoio das réguas; **os 6 furos escareados destes parafusos são a exceção aprovada**. Onde der, as cabeças ficam sob os pés de silicone.
+5. **Placa → bandeja: 8 pilares, só 5 parafusos.**
+   - **Com parafuso:** H5 (agora o T+P), H7, (−75,0; 64,0), H8 e o da frente da faixa (−55,5; −7,0).
+   - **Só apoio, sem furo na placa:** H2 (−40,5; 8,5), (−40,0; 63,5) e H6.
+   - O Code confirma pelo cálculo: 10 N para baixo em cada knob (≤ 0,1 mm), 20 N para cima puxando cada knob, 20 N em cada plugue (USB-C, fone) e o encaixe das FFC. **Se algum caso passar, aquele pilar volta a ter parafuso** e o Code diz qual.
+6. **Ordem de montagem:** tudo sobre a bandeja (bateria, placa, réguas, grades, switches) → a casca entra → 6 parafusos por baixo → 32 botões e 2 knobs. Para abrir, o inverso (a placa e as réguas ficam presas na bandeja).
+7. **Encaixe da casca com a tomada e a USB-C (pedido do J):** a tomada fica na parede esquerda e a USB-C na de trás. Se algum conector entra no furo da parede (ou passa da face de dentro), a casca não desce na vertical: bate nos terminais. Se os dois estivessem na mesma lateral, a bandeja poderia entrar inclinada pelos conectores e depois girar até a posição. O Code estuda e traz as opções com números, sem aplicar mudança de conector sem o J:
+   - (a) os conectores ficam atrás da face de dentro da parede e a casca desce na vertical: conferir o encaixe do plugue (profundidade útil e a capa do plugue que passa pelo furo);
+   - (b) aberturas da casca **abertas para baixo** (em U) nos dois conectores, fechadas por baixo por **línguas da bandeja** (solução da Student V2): a casca desce na vertical sem tocar nos terminais;
+   - (c) tomada e USB-C **na mesma lateral** (por exemplo, os dois na parede esquerda ou os dois na de trás), com a bandeja entrando inclinada e girando: o que muda na placa e no roteamento;
+   - recomendação do Code com o caminho de montagem desenhado (cortes).
+8. **Renders do Code com as cabeças dos botões:** `vistas.py` e `montagem.py` passam a desenhar os 32 botões (não só as hastes).
+9. **Sequência:** só a sessão A14 (§8.17). Depois, o B2 (§8.14), sobre a placa com os furos novos.
+
+---
 
 ## Mudanças desde a R23SL (5 dez 2026)
 
@@ -947,3 +973,15 @@ Continue na branch `slim-a13` (PR #269). Uma etapa por vez, tudo pelo `rodar_ver
 3. **Design, fechamento:** fit check completo (0 interferências), flecha dos pilares, `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md` e "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta, vista frontal e corte (pelo eixo do volume e pela linha dos knobs), além das renders.
 4. Se algo não fechar, pare e traga opções com números; **não mova os knobs**. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
 5. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.17 Sessão A14 — casca e bandeja, fixações, encaixe dos conectores [Design + Eletrônica]
+
+Branch nova `slim-a14` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py` (regra da R13SL). Referência de geometria do Chat: `conceito/scripts/r26_case_casca.py` (o modelo oficial continua em `case/`).
+
+1. **Encaixe dos conectores (item 7 da R25SL), primeiro:** estudo das opções (a), (b) e (c) com números e cortes do caminho de montagem. Se a opção recomendada for a (a) ou a (b), aplique e siga. **Se for a (c)** (mudar conector de lado), **pare aqui** e traga as opções ao J.
+2. **Design, case:** casca até o fundo, bandeja por dentro, arestas R6 / R1,5 / R1,5, aba e chanfro da bandeja, furos da tomada e da USB-C na casca, 5 torres T, torre do T+P, furos escareados e posição dos pés (cabeças cobertas onde der). Fit check completo (0 interferências), inclusive a casca descendo sobre a bandeja montada.
+3. **Eletrônica, placa:** furo de parafuso só nos 5 pilares do item 5; tirar o furo dos 3 de apoio; o T+P passa pela placa em H5. DRC 0/0, paridade 0, `check_placa.py`.
+4. **Rigidez:** os casos do item 5 (knobs 10 N para baixo e 20 N para cima, plugues 20 N, FFC) e a flecha da bandeja sem as paredes (réguas e botões apertados). Diga cada número; se algum passar, o pilar volta a ter parafuso.
+5. **Fechamento:** `vistas.py` e `montagem.py` com as cabeças dos botões e a montagem nova (bandeja → casca → parafusos por baixo → botões e knobs), `RESTRICOES_CASE.md`, "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta (de cima e de baixo), vista frontal e cortes (pelo T+P, por um T, pela tomada e pela USB-C).
+6. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
