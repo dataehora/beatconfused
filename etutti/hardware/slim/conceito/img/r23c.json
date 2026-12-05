@@ -1,0 +1,29 @@
+{
+ "parede_lateral_mm_inicio_fim_de_cada_piso": {
+  "fileira1": [
+   0.6,
+   3.21
+  ],
+  "fileira2": [
+   1.21,
+   3.4
+  ],
+  "fileira3": [
+   1.4,
+   3.6
+  ],
+  "fileira4": [
+   0.6,
+   0.6
+  ]
+ },
+ "parede_frente_mm": 0.6,
+ "parede_tras_mm": 0.6,
+ "plano": {
+  "z_frente": 14.61,
+  "z_horizontal": 21.61,
+  "sobe_ate_y": 40.05367492503029
+ },
+ "tampo_valido": true,
+ "tampo_solidos": 1
+}
