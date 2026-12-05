@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R23SL
+# eTutti Slim — SPEC R24SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,25 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R23SL (5 dez 2026)
+
+Resposta à sessão A13 (PR #269, aberto: o Code parou na etapa 3 porque o ressalto MP do SRBV caía no conector J604, da FFC da fileira 4, na KA). Conceitos do Chat: PRs #270 e #271 (`conceito/scripts/r24_largura.py`; desenhos `conceito/img/r24_desenho_{planta,frontal,cortes}.png`). O J aprovou:
+
+1. **Case 5 mm mais largo à esquerda:** x **−103,0 a 149,0**, planta **252,0 × 89,1**. Tudo o que está preso à parede esquerda anda −5,0 mm em x junto com ela: a tomada J301 e o furo dela (y 42 continua), a baia e o rebaixo da bateria, o bolso da P2, o ponto de amarração, o pilar H5 e o pé da placa (borda esquerda). A faixa da placa, o RT1062 (salvo o item 3), as réguas, o teclado e a USB-C (x −66) **não** mudam. Registrar no `RESTRICOES_CASE.md` (R38): a mesa FDM de 250 mm deixa de servir (256 mm serve; MJF sem mudança).
+2. **Knobs na linha da fileira 4 (substitui o item 3 da R23SL):**
+   - **volume RK117 em (−76,9; 48,06)** (a mesma folga de 0,51 à tomada, que andou junto);
+   - **registros SRBV em (−50,7; 48,06)** (primeiro x livre do J604, estudo da A13);
+   - **LED em (−63,8; 56,06)**, no meio da tangente superior dos knobs;
+   - 26,2 mm entre os eixos, vão de 10,2 mm entre os knobs, 4,7 mm entre as escalas (nenhuma marca encurtada), LED a 2,6 / 2,9 mm das escalas; par centrado 1,3 mm à esquerda do centro da interface (−62,5).
+3. **RT1062:** o bloco desce os ~3,7 mm já estudados na A13 (zona de escape y 20,8…37,8; folga ao anel da frente do SRBV ≥ 0,3).
+4. **Knob real A9 Ø16 × 8,0:** base 24,15 (0,5 sobre o plano 23,65), topo **32,15** (0,2 abaixo dos botões da fileira 4, 32,35). Os dois knobs na mesma altura.
+5. **Rebaixo Ø19 × 0,6 no plano superior, centrado no volume** (para a chave de pressão de 0,5 mm do RK117): folga do knob ao fundo do rebaixo 1,10 em repouso e **0,60 apertado**; o tampo fica com 0,9 mm ali. Sem rebaixo no registros.
+6. **Frente do tampo:** a inclinação do plano continua à frente de y −11 até a borda (borda ~15,07, como a A13 fez para o raio de 0,5): aceito.
+7. **Pilares:** H6/H7 recalculados para as posições novas, com **flecha ≤ 0,1 mm a 10 N em cada knob**; o registros pede **um pilar a mais** (0,130 mm no estudo da A13). J202 e ponto de amarração onde a placa nova pedir.
+8. **Sequência:** retomar a sessão A13 (§8.16) na mesma branch `slim-a13`. Depois o B2 (§8.14).
+
+---
 
 ## Mudanças desde a R22SL (5 dez 2026)
 
@@ -918,3 +937,13 @@ Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_veri
 4. **Design, fechamento:** `vistas.py`, `montagem.py` regenerada, `RESTRICOES_CASE.md` e "Resumo dos limitantes" atualizados (lado de fora: altura dos botões +1,35, plano superior e traseira, posição dos knobs e do LED).
 5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.16 Sessão A13 (retomada) — case +5 mm, knobs nas posições da R24SL, placa e fechamento [Design + Eletrônica]
+
+Continue na branch `slim-a13` (PR #269). Uma etapa por vez, tudo pelo `rodar_verificado.py` (regra da R13SL).
+
+1. **Design, case:** `case.py` com x −103 a 149 e o que anda junto com a parede esquerda (item 1 da R24SL); furos, marcações, LED e tubo de luz nas posições do item 2; rebaixo Ø19 × 0,6 sob o volume (item 5); knob A9 com base 24,15; eixos cortados de acordo. O botão e o tampo em degraus da etapa 1–2 da A13 ficam como estão.
+2. **Eletrônica, placa:** reposicionar com SW401, RV401 e D401 **fixos** nas posições do item 2, a tomada e o pé andando −5 mm, o bloco do RT1062 ~3,7 mm à frente, o pé crescido até cobrir os pads dos potenciômetros, H6/H7 e o pilar extra, J202 e o ponto de amarração. DRC 0/0, paridade 0, `check_placa.py`. Folgas finais: zona de escape × SRBV, J604 × SRBV, volume × tomada, SRBV × borda da faixa, LED × USB-C. Leia a saída inteira do `posiciona_principal.py`.
+3. **Design, fechamento:** fit check completo (0 interferências), flecha dos pilares, `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md` e "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta, vista frontal e corte (pelo eixo do volume e pela linha dos knobs), além das renders.
+4. Se algo não fechar, pare e traga opções com números; **não mova os knobs**. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+5. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
