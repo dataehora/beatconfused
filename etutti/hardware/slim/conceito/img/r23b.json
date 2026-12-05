@@ -1,0 +1,45 @@
+{
+ "friso_mm": 0.6,
+ "piso_z": [
+  14.01,
+  16.009999999999998,
+  18.009999999999998,
+  21.01
+ ],
+ "plano_interface": {
+  "z_frente": 14.61,
+  "z_tras": 21.610000000000003,
+  "sobe_de_y": -11.0,
+  "ate_y": 40.05367492503029,
+  "inclinacao_graus": 7.81
+ },
+ "degrau_maximo_plano_vs_friso_mm": 3.0,
+ "tampo_max_z": 21.61,
+ "A11_max_z": 22.0,
+ "area_interface_x": [
+  -98.0,
+  -22.0
+ ],
+ "centro_interface_x": -60.0,
+ "volume": [
+  -73.0,
+  48.064409910036346
+ ],
+ "registros": [
+  -47.0,
+  48.064409910036346
+ ],
+ "led": [
+  -34.0,
+  48.064409910036346
+ ],
+ "plano_z_knobs": 21.61,
+ "bucha_SRBV_topo": 22.5,
+ "bucha_RK117_topo": 21.5,
+ "knob_z": [
+  23.0,
+  30.5
+ ],
+ "tampo_valido": true,
+ "tampo_solidos": 1
+}
