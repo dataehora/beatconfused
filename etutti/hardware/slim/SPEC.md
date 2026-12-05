@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R25SL
+# eTutti Slim — SPEC R26SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,23 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R25SL (5 dez 2026)
+
+Resposta à sessão A14 (PR #277, mesclado). O J aprovou:
+
+1. **USB-C: o plugue tem de entrar inteiro.** Hoje a boca fica 3,8 mm atrás da face de fora e só 2,85 mm do plugue entram (a capa do cabo bate na parede, e a placa passa 1,3 mm da boca). As duas correções da A14 (rebaixo de 1,2 mm: 4,05; conector +1,6 mm: 4,45) **não bastam**. Fica assim:
+   - **(a)** a USB-C anda para trás (+y) até a boca ficar **~0,3 mm atrás da face de dentro** da parede (a casca continua descendo na vertical sem tocar nela);
+   - **(b)** a **borda da placa termina na boca** da USB-C nesse trecho (recorte local do contorno), para a capa do cabo não bater na placa;
+   - **(c)** a abertura na casca passa a ser **oblonga, do tamanho da capa do cabo**: a especificação USB-C recomenda capa até **12,35 × 6,5 mm**; o Design propõe a abertura com folga (ponto de partida **13,0 × 7,2, raio 3,6**) e confere com 3 ou 4 cabos comuns (capas de catálogo);
+   - **(d)** a capa entra na abertura até a boca: conferir que ela não bate no piso da bandeja, na aba (entalhe) nem em peças de baixo da placa;
+   - **(e)** mesma conta para o **fone**: confirmar com um plugue de 3,5 mm de catálogo que ele entra inteiro (boca 2,39 mm atrás da face de fora). Se não entrar, propor a correção.
+2. **Bandeja: resolver agora.** Refazer a conta com o apoio real: **casca parafusada pelos 6 parafusos** (5 T + T+P) e **os 6 pés apoiados na mesa**, com a aba, as réguas (FR-4) e os trilhos. **Metas: ≤ 0,1 mm numa tecla a 3 N e ≤ 0,3 mm num acorde de 8 teclas** (informar também as 32). Primeiro com **nervuras** na bandeja (fora das réguas, da bateria e das peças); se não bastar, **piso de 2,4 mm** (informar quanto a altura total muda). Se for preciso mudar ou acrescentar pés, dizer onde.
+3. **Aceitos como estão:** knobs puxados 20 N para cima (0,47 / 0,31 mm, elástico) e o fone com 20 N (a carga vai para o furo da casca). **Acrescentar 2 pilares só de apoio** (sem parafuso, sem furo na placa) sob as abas das FFC **J601 e J603** (hoje 0,84 / 0,81 mm a 5 N); dizer o número novo.
+4. **Parafusos aprovados:** M2 × 8 nos 5 T, M2 × 14 no T+P.
+5. **Sequência:** só a sessão A15 (§8.18). Depois, o B2 (§8.14), sobre a placa com a USB-C nova.
+
+---
 
 ## Mudanças desde a R24SL (5 dez 2026)
 
@@ -984,4 +1001,16 @@ Branch nova `slim-a14` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_v
 4. **Rigidez:** os casos do item 5 (knobs 10 N para baixo e 20 N para cima, plugues 20 N, FFC) e a flecha da bandeja sem as paredes (réguas e botões apertados). Diga cada número; se algum passar, o pilar volta a ter parafuso.
 5. **Fechamento:** `vistas.py` e `montagem.py` com as cabeças dos botões e a montagem nova (bandeja → casca → parafusos por baixo → botões e knobs), `RESTRICOES_CASE.md`, "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta (de cima e de baixo), vista frontal e cortes (pelo T+P, por um T, pela tomada e pela USB-C).
 6. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.18 Sessão A15 — USB-C e fone, rigidez da bandeja, apoios das FFC [Design + Eletrônica]
+
+Branch nova `slim-a15` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py` (regra da R13SL).
+
+1. **Eletrônica, USB-C:** mover a J201 até a boca ficar ~0,3 mm atrás da face de dentro da parede de trás; recortar o contorno da placa na boca; pilares de apoio sob J601 e J603 (sem furo). Posicionamento novo (leia a saída inteira do `posiciona_principal.py`), DRC 0/0, paridade 0, `check_placa.py`. Dizer o deslocamento e o que mais mudou de lugar.
+2. **Design, conectores:** abertura oblonga para a capa do cabo (item 1c), entalhe da aba ajustado; cortes do encaixe com capas de catálogo (USB-C e fone): quanto do plugue entra, folga da capa à abertura, ao piso, à aba e à placa. A casca continua descendo na vertical (conferir).
+3. **Rigidez da bandeja (item 2):** modelo com a casca parafusada, os pés na mesa, aba, réguas e trilhos; nervuras primeiro, piso 2,4 só se preciso; 1 tecla 3 N, acorde de 8, 32 teclas; com e sem pés na mesa (instrumento no colo). Figura com a deformação. Dizer o que foi aplicado e o efeito na altura e no peso.
+4. **Rigidez das FFC:** J601/J603 a 5 N com os pilares novos.
+5. **Fechamento:** fit check completo (0 interferências), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md`, "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta (de cima e de baixo), vista frontal, vista de trás (a abertura da USB-C), cortes pela USB-C e pelo fone com o plugue, e o corte da bandeja com as nervuras.
+6. Se algo não fechar, pare e traga opções com números. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
 7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
