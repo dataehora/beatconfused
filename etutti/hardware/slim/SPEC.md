@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R27SL
+# eTutti Slim — SPEC R28SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R27SL (5 dez 2026)
+
+Resposta à sessão A16 (parada no fone; branch `slim-a16`, commit 1d9adca, sem PR). O J decidiu:
+
+1. **Fone: opção O1.** Furo escalonado Ø8,6 (2,4 mm de fora até a boca) em z 4,0, **aberto por baixo em "U"** na borda da casca (abertura ~3,2 mm em z 0), e recorte de 9 mm de largura no piso/aba da bandeja na frente da boca. A placa não muda. O plugue Ø8 × 14 tem de entrar inteiro.
+2. **Bandeja: a prioridade é tocar na mesa.** Fica **PA12 1,6** (sem FR-4), com os **16 pés** e as **28 travessas** da A16 (na mesa: 0,062 mm numa tecla, 0,210 no acorde de 5). **O colo não é meta nesta fase:** registrar os números (0,278 / 1,10) como risco, a testar no primeiro protótipo. FR-4 1,6 fica anotado como correção se o protótipo pedir.
+3. **Pilares: não fazer.** Os 14 pontos ficam só mapeados na figura da A16.
+4. **Rigidez do pé (150 N/mm) é hipótese**, aceita como está; conferir no protótipo (registrar em `RESTRICOES_CASE.md` como risco).
+5. **USB-C:** aplicar a abertura 10,6 × 5,6 R1,0 do estudo da A16.
+6. **Sequência:** retomar a A16 na mesma branch (§8.20). Depois, o B2 (§8.14).
+
+---
 
 ## Mudanças desde a R26SL (5 dez 2026)
 
@@ -1040,4 +1053,15 @@ Branch nova `slim-a16` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_v
 3. **Conectores:** furo escalonado do fone (Ø8,6 até a boca) e abertura da USB-C 10,6 × 5,6 R1,0. Cortes com o plugue de colar Ø8,0 × 14 mm e a capa 10 × 5: quanto entra, folgas a borda, aba, piso, placa e bateria. Se o fone não couber em z 4,0, **pare** e traga opções com números.
 4. **Fechamento:** fit check completo (0 interferências, inclusive casca descendo sobre a bandeja com travessas e pilares), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md`, "Resumo dos limitantes", peso e altura total. **Desenhos esquemáticos obrigatórios:** planta de cima e de baixo (pés, travessas, pilares), vista frontal, vista de trás e vista esquerda (aberturas), cortes pela USB-C e pelo fone com o plugue, corte transversal da bandeja por uma régua (travessa encostando) e por um pilar (encosto no tampo).
 5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.20 Sessão A16 (retomada) — aplicar bandeja, fone O1 e USB-C; fechamento [Design]
+
+Continue na branch `slim-a16` (commit 1d9adca). Uma etapa por vez, tudo pelo `rodar_verificado.py`. Itens da R28SL.
+
+1. **Aplicar no modelo (`case/`):** 28 travessas (4,0 mm, até 0,1 mm abaixo da régua), 16 pés D8 × 1,5 com rebaixos, piso PA12 1,6; furo do fone O1 (Ø8,6 escalonado, aberto por baixo) e recorte de 9 mm na bandeja; abertura da USB-C 10,6 × 5,6 R1,0 e entalhe da aba ajustado. Sem pilares, sem FR-4, placa igual.
+2. **Rigidez com o modelo aplicado:** refazer na mesa (1 tecla, acorde de 5, 32 teclas) e no colo (só registrar). Figura da deformação na mesa e no colo.
+3. **Conectores:** confirmar no modelo que o plugue Ø8 × 14 e a capa 10 × 5 entram inteiros até a boca, com as folgas.
+4. **Fechamento:** fit check completo (0 interferências, inclusive a casca descendo na vertical sobre a bandeja com travessas), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md` (riscos: colo, pé 150 N/mm), "Resumo dos limitantes", peso e altura total. **Desenhos esquemáticos obrigatórios:** planta de cima e de baixo (pés, travessas), vista frontal, vista de trás e vista esquerda (aberturas), cortes pela USB-C e pelo fone com o plugue, corte transversal da bandeja por uma régua (travessa).
+5. Se algo não fechar, pare e traga opções com números. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare. **Não comece o B2.**
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
