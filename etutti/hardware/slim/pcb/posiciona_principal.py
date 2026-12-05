@@ -727,6 +727,22 @@ def main():
 
     moved = []                                           # the five posts of the Design's contract stay where they are (the SRBV left the front: H2 goes back to its contract spot)
     new_posts = [rank["registros"]["melhor"], rank["volume"]["melhor"]]
+    # R24SL item 7: the registers ask for ONE MORE pillar (0.130 mm at 10 N with one): the best third candidate beside the registers, with H6 and H7 in place
+    if FIXED:
+        from pilares_a8 import add_support as _add, F as _F
+        _pl = RK.plate
+        _Gb = _add(_add(RK.G0, _pl.node(new_posts[0])), _pl.node(new_posts[1]))
+        _ns, _nr = _pl.node((sx, sy)), _pl.node((rx, ry))
+        _r3 = RK._best(_Gb, _ns, cs, avoid=new_posts)
+        if not _r3:
+            V.falha("no spot for the extra pillar of the registers: NOTHING was written", 2)
+        _p3 = _r3[0][1]
+        _G3 = _add(_Gb, _pl.node(_p3))
+        new_posts.append(_p3)
+        rank["registros"]["com3"] = _F * _G3[_ns, _ns]
+        rank["volume"]["com3"] = _F * _G3[_nr, _nr]
+        rank["registros"]["alternativas3"] = [(round(v, 4), c) for v, c in _r3[:6]]
+        print("extra pillar H8 for the registers at (%.1f, %.1f): sag at 10 N registers %.3f (with H6+H7: %.3f), volume %.3f mm" % (_p3[0], _p3[1], rank["registros"]["com3"], rank["registros"]["com"], rank["volume"]["com3"]))
     print("new-pillar candidates: registers %d, volume %d" % (ncs, ncr))
     print("sag at 10 N, mm: registers %.3f -> %.3f with a pillar at (%.1f, %.1f); volume %.3f -> %.3f with a pillar at (%.1f, %.1f)" % (
         rank["registros"]["sem"], rank["registros"]["com"], new_posts[0][0], new_posts[0][1], rank["volume"]["sem"], rank["volume"]["com"], new_posts[1][0], new_posts[1][1]))
@@ -775,8 +791,8 @@ def main():
     halos = {r for r in big if r[0] in "UJYL"}                               # ICs, connectors, crystals, inductors (not the SOT-23s)
     # ---- occupancy raster (0.25 mm): a fast PRE-filter (outside the board / 0.3 mm from its edge, keep-outs, placed parts); the exact `free()` still decides every candidate it lets through
     import numpy as np
-    RES, GX0, GY0 = 0.25, -98.0, -11.0
-    NX, NY = int(74.0 / RES) + 1, int(82.0 / RES) + 1
+    RES, GX0, GY0 = 0.25, -103.0, -11.0
+    NX, NY = int(79.0 / RES) + 1, int(82.0 / RES) + 1
     GXs = GX0 + (np.arange(NX) + 0.5) * RES
     GYs = GY0 + (np.arange(NY) + 0.5) * RES
     MX, MY = np.meshgrid(GXs, GYs, indexing="ij")
@@ -869,7 +885,7 @@ def main():
             print('  slow part %s: %.0f s, spot (%.1f, %.1f), %.1f mm from its anchor' % (ref, _t.time() - _t0, best[1], best[2], math.hypot(best[1] - ax, best[2] - ay)), flush=True)
 
     # ---------------------------------------------------------------- 4. holes, keep-outs, silk
-    for k, (px, py) in enumerate(POSTS):
+    for k, (px, py) in enumerate(POSTS + (new_posts if FIXED else [])):      # R24SL: the new pillars (H6, H7, H8) get their M2 hole too: the case's posts are screwed like the others
         fp = pcbnew.FootprintLoad(KICAD_FP + "/MountingHole.pretty", "MountingHole_2.2mm_M2")
         fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_2.2mm_M2"))
         fp.SetReference("H%d" % (k + 1))
@@ -918,8 +934,8 @@ def main():
               "C_0402": 0.55, "Rotary_Alps_SRBV": 7.5, "Pot_Alps_RK09L": 7.45, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
     rec = {"revisao": "R4SL", "quadro": "instrumento (x direita, y TRAS); no KiCad: X = 200 + x, Y = 100 - y", "pecas": {}, "pads": [], "orientacao": {"bga_rot": rot_bga, "ffc": {r["ref"]: r["rot"] for r in rows}},
            "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved,
-                                                                                  "novos_reservados": {"registros": list(new_posts[0]), "volume": list(new_posts[1])},
-                                                                                  "flecha_10N_mm": {k_: {"sem": round(v_["sem"], 4), "com": round(v_["com"], 4), "alternativas": [[a_, list(c_)] for a_, c_ in v_["alternativas"]]} for k_, v_ in rank.items()},
+                                                                                  "novos_reservados": dict({"registros": list(new_posts[0]), "volume": list(new_posts[1])}, **({"registros_extra": list(new_posts[2])} if len(new_posts) > 2 else {})),
+                                                                                  "flecha_10N_mm": {k_: {"sem": round(v_["sem"], 4), "com": round(v_["com"], 4), "com3": (round(v_["com3"], 4) if "com3" in v_ else None), "alternativas": [[a_, list(c_)] for a_, c_ in v_["alternativas"]]} for k_, v_ in rank.items()},
                                                                                   "reserva_raio_mm": 3.4}, "knobs_passantes": thr}
     for ref, fp in fps.items():
         c = rect_i(fp)

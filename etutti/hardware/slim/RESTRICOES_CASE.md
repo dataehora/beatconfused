@@ -4,6 +4,15 @@ Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenci
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
+## A13 retomada (R24SL, 5 dez 2026): itens novos
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R89 | Case 5 mm mais largo à esquerda | x −103,0…149,0, planta 252,0 × 89,1 | tomada, baia, rebaixo do piso, bolso do P2, amarração, H5 e borda do pé andam −5,0; USB‑C, faixa, réguas e teclado não | aplicado |
+| R90 | Knobs e LED na linha da fileira 4 | volume (−76,9; 48,06), registros (−50,7; 48,06), LED (−63,8; 56,06) (entradas fixas: a placa se adapta); 26,2 mm entre eixos | a placa: RT1062 3,7 mm à frente, pé até y 37,5, H6 (−62,7; 46,06), H7 (−88,9; 51,06), **H8 (−39,7; 55,06)** | aplicado |
+| R91 | Rebaixo sob o volume | Ø19 × 0,6 no plano superior (tampo 0,9 ali); knob a 1,10 do fundo em repouso e 0,60 apertado | exterior (um disco rebaixado em volta do knob do volume) | aplicado |
+| R92 | Knob A9 | Ø16 × 8,0, base 24,15, topo 32,15 (0,2 sob os botões da fileira 4); eixos cortados em z 31,25 | exterior | aplicado |
+
 ## A11/A12 (R20SL e R21SL): itens novos e atualizados
 
 | ID | Fator | Medida | Efeito | Estado |
@@ -20,23 +29,23 @@ Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm
 
 ## Resumo dos limitantes (R10SL item 3, só registro: nenhuma otimização)
 
-Organizado por cota do case (248,0 × 89,1; botões até z 31,0; paredes de 2,0). "Ganho" é quanto a cota diminuiria se o item limitante mudasse; "custo" é o que a mudança exigiria.
+Organizado por cota do case (**A13 retomada, R24SL: 252,0 × 89,1; botões até z 32,35 (fileira 4; knobs até 32,15); plano superior z 16,65 → 23,65; paredes de 2,0**). "Ganho" é quanto a cota diminuiria se o item limitante mudasse; "custo" é o que a mudança exigiria.
 
 | Cota | Quem a define hoje (R##) | Folga atual | Ganho possível | Custo de mudar |
 |---|---|---|---|---|
-| **Comprimento, esquerda** (parede em x −98,0; interna −96,0) | A12: baia da bateria **36,0 × 50,7** (x −96,0…−60,0; y −14,5…36,2; R81), pé da principal com a orelha da tomada (x −95,8…−80,2, y 36,2…47,0; R82), faixa de 22,2 mm (R45, R46) | bateria 31,0 de largura numa baia de 36,0 (2,5 por lado); a orelha toca a parede interna a 0,2 mm | só a baia (36 → ~33 com a bateria de 31) | a bateria já foi escolhida (A11); a faixa de 22,2 mm e o pé seguem mandando |
+| **Comprimento, esquerda** (parede em x **−103,0**; interna −101,0) | R24SL: **+5,0 mm** para o par de knobs na linha da fileira 4 (26,2 mm entre eixos, escalas sem cruzar) e a tomada J301 (volume a 0,51 dela). Anda junto com a parede: tomada, baia da bateria (36,0 × 50,7, x −101,0…−65,0), rebaixo do piso (x −99,0…−67,0), bolso do P2, boss de amarração (−71,0; 40,0), H5 (−98,0; 52,0), borda esquerda do pé (x −100,8) e a orelha (x −100,8…−85,2, y 36,2…37,5). A faixa (22,2 mm), a USB‑C (x −66), o RT1062 (salvo 3,7 mm à frente), as réguas e o teclado **não** mudam | a orelha toca a parede interna a 0,2 mm; bateria 31,0 numa baia de 36,0 | só a baia (36 → ~33) | a largura de 252,0 foi decisão do J (R24SL): voltar a 247 volta a cruzar as escalas dos knobs |
 | **Comprimento, direita** (parede em x 149,0; interna 147,0) | a régua mais longa (fileiras 1 e 3) termina em x 143,65 (R27, R51) com o teclado 1,5 mm à direita (KEY_DX); tecla 8 (SPEC §1) | **3,35 mm** (fileiras 1 e 3), 12,6 (2 e 4); mínimo aceito 3,0 | 0,35 mm (até 3,0) | o teclado voltar 1,5 mm à esquerda exige uma faixa menor na principal (o posicionador não fecha) |
 | **Profundidade, frente** (parede y −18,5) | baia (R07: frente em y −14,5 + parede 2,0 + folga 2,0); frente do tampo (R32: 3,1 mm de tampo acima do corte); faixa da principal em y −9,0 | a régua da fileira 1 começa em y −7,5: 11,0 mm até a parede | até ~4 mm se a baia subisse | baia: outra bateria ou posição; tampo: mudar a frente (muda o exterior) |
 | **Profundidade, trás** (parede y 70,6) | pé da principal (y 68,1 + 0,5, R02, R03, R45); USB‑C na parede (R02); fileira 4 termina em y 55,6 | 15,0 mm entre a régua da fileira 4 e a parede; pé a 0,5 | ~14 mm se o pé e o USB‑C saíssem de trás | mover USB‑C/P2 para os lados (R02, R03: muda o exterior e a placa) |
 | **Altura: piso** (z 1,6) | A12: espessura do piso (R18: 1,0 sob o bolso dos postes; R37: bolso do P2; **R83: rebaixo de 0,6 mm sob a bateria, piso 1,0 mm**) | 1,0 mm de piso restante (mínimo do MJF) | ~0,5 mm | piso mais fino (MJF 1,0 mínimo): não |
 | **Altura: divisão base/tampo** (z 8,0) | face de cima da principal (R01: P2 ≈ 5,0 sob a face + 0,2 + bolso 0,6; R22: RT1062 ≥ 3,0) | 0,2 mm no P2 | até ~1,2 mm (subir tudo junto) com um jack mais baixo | outro P2 (R01 regra a) ou face de cima (soldado em casa) |
-| **Altura: tampo** (máx. 22,0; frente 11,1) | degraus 2/2/3 mm e inclinação 7,1° (SPEC §1), teto das teclas 0,3 (R33), rampa (R34), furos Ø11 (R31) | 0,3 sobre as carcaças | nenhum sem mudar o teclado | — |
-| **Altura: botões** (topo 24,0 / 26,0 / 28,0 / 31,0) | haste 5,85 + curso 3,5 + folga 2,0 + cabeça 3,8 (R57, R58); knobs até 26,8 (R09, R55, R60) | folga no fim do curso 2,00 (2,07 na fileira 4) | 1 mm por mm de folga cedida (1,5 de folga: instrumento 30,5) | cabeça mais perto do tampo: risco de a cabeça raspar |
-| **Altura: par de knobs (A9/A11)** (knob Ø16 × 8,0, z 23,0..31,0) | bucha do SRBV até z 22,5 (R75) e a do RK117 até z 21,5 (R84), tampo z 21,6…22,0 por cima, botão mais alto z 31,0 | knob 0,5 sobre a bucha do SRBV, **1,0 sobre o ponto mais alto do tampo (0,5 com a chave de empurrar apertada)**, 0,0 sob o botão mais alto | — | o chato do volume fica em 5,6 mm: subir o topo do knob para 31,7 daria 6,3 mm |
+| **Altura: tampo** (R23SL/A13: pisos z **16,05 / 18,05 / 20,05 / 23,05**, plano superior **16,65 → 23,65**, horizontal de y 40,05 à traseira; borda da frente 15,07) | degraus 2/2/3 mm e plano inclinado; **a inclinação continua à frente de y −11 até a borda** (aceito, R24SL item 6); teto das teclas 0,3 sobre as carcaças (R33); bolso Ø12 sob cada tecla a 0,2 do topo da haste; furos Ø7 (R31 superado) | 0,3 sobre as carcaças; 0,2 sobre a haste em repouso (0,414 apertada) | nenhum sem mudar o teclado | — |
+| **Altura: botões** (topo **25,35 / 27,35 / 29,35 / 32,35**, base da cabeça 21,55 / 23,55 / 25,55 / 28,55) | pescoço Ø6 × 7,2 do topo da haste à base da cabeça, cabeça 3,8, curso 3,5, folga 2,0 sobre o piso (R23SL) | folga no fim do curso **2,00** (as quatro fileiras); botão × tampo mín. 0,509 (apertado), 0,538 (repouso) | 1 mm por mm de folga cedida | cabeça mais perto do tampo: risco de raspar |
+| **Altura: par de knobs (R24SL)** (knob A9 Ø16 × 8,0, base z **24,15**, topo **32,15**, os dois na mesma altura) | plano z 23,65 na linha dos knobs; buchas até z 22,5 (SRBV) e 21,5 (RK117); botão mais alto (fileira 4) z 32,35 | knob **0,5 sobre o plano**, **0,2 sob os botões da fileira 4**; **rebaixo Ø19 × 0,6 centrado no volume** (tampo 0,9 ali): folga do knob ao fundo **1,10 em repouso, 0,60 com a chave de 0,5 mm apertada**; o registros não tem chave e não tem rebaixo | — | o chato do volume começa em z 24,5 (6,75 de encaixe) |
 | **Parede traseira (furo)** | USB‑C 9,0 × 3,6, centro x −66, z 5,2 (R02, R24) | 1,95 até o piso | pouco | outro conector (R02) |
-| **Parede esquerda (furo)** | **A11: P2 Ø6,2, y 42,0 (era 59,5), z 4,0** (R03 superado, R85); mudança de lado de fora aprovada na R20SL | 0,2 da parede; furo y 38,9…45,1 sobre a baia que acaba em y 37,4 | — | outro jack |
+| **Parede esquerda (furo)** | P2 Ø6,2, y 42,0, z 4,0 (R85; a parede andou −5,0 e o furo com ela) | 0,2 da parede; furo y 38,9…45,1 sobre a baia que acaba em y 37,4; volume a **0,51** do pátio da tomada | — | outro jack |
 | **Bateria na baia (A12)** | Cellevia LP803040 42,5 × 31,0 × 8,5 (folha p. 5) no rebaixo (piso 1,0): topo z 9,5 | tampo por baixo ≥ 10,7 sobre a baia: **folga 1,2 mm** (a LiPo incha ~10 % = 0,85 mm com o uso: sobram 0,35) | — | — |
-| **Fios da bateria (A12)** | 2 fios AWG26 (Ø1,3): da fenda da parede da baia (x −82…−74, z ≥ 3,0) aos pads J202 (−54; 50 / 54), 47,5 e 51,8 mm, z 4,3, amarrados no boss D5 (−66; 40) | folgas: H7 1,25, H6 3,25, peças de baixo 0,98, piso 2,05, placa 1,85, parede da fenda 0,69, J301 1,11, entre fios 0,7 | — | — |
+| **Fios da bateria (A12, refeitos na A13/R24SL)** | 2 fios AWG26 (Ø1,3): da fenda da parede da baia (**x −87…−79**, z ≥ 3,0) aos pads J202 (**−72 VBAT / −68 GND; y 55,5**), z 4,3, amarrados no boss D5 (**−71; 40**); VBAT sai pelo lado oeste (x −84, corre a y 45,6) e GND por x −82 (corre a y 43,6): não se cruzam | folgas: H7 3,69, H6 1,65, peças de baixo 0,75 (Q212), piso 2,05, placa 1,85, parede da fenda 0,69, J301 1,11, entre fios 0,70, boss 0,45 | — | — |
 | Paredes da frente e da direita | sem furo | — | — | — |
 
 ## Tabela de restrições
@@ -80,7 +89,7 @@ Organizado por cota do case (248,0 × 89,1; botões até z 31,0; paredes de 2,0)
 | R35 | R11SL · Cabeça do parafuso × flange da carcaça | a cabeça (Ø3,8 × 1,6) fica 0,45 mm antes do flange da tecla 1 (esquerda) e depois do da tecla 8 (direita) | pontas | nenhum | 0,45 | — | com o R27 | resolvido |
 | R36 | Baia: paredes `novo` | paredes de 1,2 (direita e de trás), até z 7,0, fundo no piso `[M]` | baia | interno | — | — | Design propõe | aberto |
 | R37 | Bolso do P2 `novo` | 15,0 × 9,0 × 0,6 sob o jack (x −98,5…−83,5, y 55…64) `[M]` | pé esquerdo-trás | interno | piso 1,0 sob ele | — | **J (R3SL)** | resolvido |
-| R38 | Base e tampo em uma peça cada `novo` | **247,0 × 89,1 mm** (a mesa FDM de 250 mm passa com 3,0 mm; MJF: a conferir com o fornecedor) | todo o case | exterior | — | outro processo | informativo | aberto |
+| R38 | Base e tampo em uma peça cada `novo` | **252,0 × 89,1 mm (R24SL)**: **a mesa FDM de 250 mm deixa de servir (uma mesa de 256 mm serve, com 4,0 mm de sobra)**; MJF sem mudança (a conferir com o fornecedor) | todo o case | exterior | — | outro processo | informativo | aberto |
 | R39 | Ímã e espaçamento das chaves Hall `novo` | o DRV5032ZE a 7,2 do eixo do volume e o TMAG5273 no eixo: afastados 7,2 mm | volume | nenhum | — | — | — | **superado pela R15SL** (era: aberto); mantido como histórico |
 | R40 | Modelos de knob | knob Ø16,4, topo **+4,8 sobre o centro da plataforma** (horizontal, S2); haste Ø5,0; cabeça Ø10 / Ø19 (`case/img/knobs_corte.svg`, `knobs_s123.png`) | os dois | nenhum | — | — | proposta | **superado pela R15SL** (era: aberto); mantido como histórico |
 | R41 | Furo da grade 14,00 | nominal 14,00 (+0,05/−0,02) com dog‑bone vs a tolerância de fresa da JLCPCB (±0,1): pode sair 13,9 e a carcaça (14,0) não entra | grades | nenhum | — | pedir 14,05 ou 14,10 | **risco aceito pelo J (R4SL item 4)** | aceito como risco |

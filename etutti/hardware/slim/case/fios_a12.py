@@ -2,7 +2,7 @@
 
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/fios_a12.py    -> case/out/fios_a12.json  (exit != 0 if a clearance is below the minimum)
 
-Wires: AWG26 UL1007, ~1.3 mm over the insulation (radius 0.65).  They leave the battery's PCM end (y 28.75) at x -79.0 (GND, black, runs at y 45.6, turns north at x -55.2) and x -77.0 (VBAT, red, runs at y 43.6, turns north at x -52.9: it passes south of the GND wire's turn, so they never cross), cross the slot (x -82..-74, z >= 3.0),
+Wires: AWG26 UL1007, ~1.3 mm over the insulation (radius 0.65).  They leave the battery's PCM end (y 28.75) at x -79.0 (GND, black, runs at y 45.6, turns north at x -55.2) and x -77.0 (VBAT, red, runs at y 43.6, turns north at x -52.9: it passes south of the GND wire's turn, so they never cross), cross the slot (case.WIRE_SLOT, z >= 3.0),
 run east in the open notch between the bay and the board's foot (z 4.3: 2.7 above the floor, 1.85 under the board's bottom face at 6.8 and 0.55 under the tallest part, the BGA's 1.6 mm), turn
 north under the strip and rise to the two pads (-54.0; 50.0) GND and (-54.0; 54.0) VBAT.  The wires are tied to a boss on the floor (case.TIE) with a cable tie.
 """
@@ -29,8 +29,10 @@ Y_END = C.BAY[1] + 0.75 + C.BATT[1]                          # the battery's wir
 
 # (name, net, waypoints x, y, z)
 PATHS = [
-    ("fio_GND", "GND", [(-79.0, Y_END, 5.0), (-79.0, C.BAY[3] + 1.7, Z_RUN), (-79.0, 45.6, Z_RUN), (-55.2, 45.6, Z_RUN), (-55.2, PADS["2"][1], Z_RUN), (-55.2, PADS["2"][1], BOARD_BOT - 0.05)]),
-    ("fio_VBAT", "VBAT", [(-77.0, Y_END, 5.0), (-77.0, C.BAY[3] + 1.7, Z_RUN), (-77.0, 43.6, Z_RUN), (-52.9, 43.6, Z_RUN), (-52.9, PADS["1"][1], Z_RUN), (-52.9, PADS["1"][1], BOARD_BOT - 0.05)]),
+    # R24SL / A13: the bay moved 5 mm to the left (slot x -87..-79) and J202 is now at x -72 (VBAT) / -68 (GND) on the board's foot (y 55.5): the VBAT pad is the WEST one, so VBAT leaves the slot on the west side
+    # (x -84) and runs at y 45.6 to x -72, GND leaves at x -82 and runs at y 43.6 (south of VBAT's turn) to x -68: the two never cross
+    ("fio_GND", "GND", [(-82.0, Y_END, 5.0), (-82.0, C.BAY[3] + 1.7, Z_RUN), (-82.0, 43.6, Z_RUN), (-68.0, 43.6, Z_RUN), (-68.0, PADS["2"][1], Z_RUN), (-68.0, PADS["2"][1], BOARD_BOT - 0.05)]),
+    ("fio_VBAT", "VBAT", [(-84.0, Y_END, 5.0), (-84.0, C.BAY[3] + 1.7, Z_RUN), (-84.0, 45.6, Z_RUN), (-72.0, 45.6, Z_RUN), (-72.0, PADS["1"][1], Z_RUN), (-72.0, PADS["1"][1], BOARD_BOT - 0.05)]),
 ]
 
 
@@ -87,7 +89,7 @@ def analyse():
             worst["piso"] = min(worst["piso"], p[2] - R_WIRE - fl)
             if p[2] <= Z_RUN + 0.01 and C.BAY[3] + 1.7 < p[1]:
                 worst["placa_abaixo"] = min(worst["placa_abaixo"], BOARD_BOT - (p[2] + R_WIRE))
-            # the bay's back wall (y BAY[3]..BAY[3]+1.2, up to z 7.0): the wires pass through the slot (x -82..-74, z >= 3.0)
+            # the bay's back wall (y BAY[3]..BAY[3]+1.2, up to z 7.0): the wires pass through the slot (case.WIRE_SLOT, z >= 3.0)
             if C.BAY[3] - 0.2 <= p[1] <= C.BAY[3] + 1.4:
                 dx = min(p[0] - C.WIRE_SLOT[0], C.WIRE_SLOT[1] - p[0]) - R_WIRE
                 dz = p[2] - C.WIRE_SLOT[2] - R_WIRE
