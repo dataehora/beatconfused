@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R26SL
+# eTutti Slim — SPEC R27SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,22 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R26SL (5 dez 2026)
+
+Resposta à sessão A15 (PR #280, mesclado). Aceitos: USB-C com a boca 0,3 mm atrás da face de dentro, pilares de apoio sob J601/J603 (0,044 / 0,056 mm a 5 N), USB-C puxada 20 N (0,43 mm). O J decidiu:
+
+1. **Bandeja: rigidez com apoios novos, sem material caro primeiro.** A conta da A15 tinha o teclado "no ar" entre pés nas bordas (vão ~200 mm). Agora:
+   - **(a) pés sob o teclado** (na mesa a força da tecla vai direto para a mesa); o Design escolhe quantos e onde, de preferência sob as nervuras e pilares abaixo;
+   - **(b) travessas verticais sob as réguas:** onde a face de baixo da régua é lisa (sem peças), **entre as teclas**, nervuras da bandeja sobem até tocar a régua (encosto, folga 0 a 0,1 mm), apoiando a régua perto de cada tecla;
+   - **(c) pilares entre as réguas:** nas faixas **entre fileiras** (não embaixo das réguas), pilares ligam a bandeja à casca (encosto na face de baixo do tampo em degraus). Casca e bandeja passam a trabalhar juntas, como uma caixa. Sem parafuso novo, a não ser que a conta mostre que precisa (dizer quantos e onde);
+   - **(d) carga de projeto: acorde de 5 notas**, não 8 (teclado pequeno, tocado com uma só mão). Metas: **≤ 0,1 mm numa tecla a 3 N e ≤ 0,3 mm no acorde de 5** (5 teclas vizinhas a 3 N, na pior posição). Contas **na mesa** (pés apoiados) e **no colo** (sem pés, instrumento apoiado nas bordas de baixo);
+   - **(e) ordem:** (a)+(b)+(c) com o piso atual de PA12 1,6. Se não fechar, piso de FR-4 1,6 (mesmo pedido das placas na JLCPCB, altura igual); o alumínio 1,6 só como reserva.
+2. **Fone: plugue com colar até Ø8,0.** O furo da casca passa a ser **escalonado**: Ø8,0 + folga (ponto de partida **Ø8,6**) de fora até a boca da tomada (2,4 mm), e o furo atual do corpo da tomada por dentro. O plugue tem de entrar **inteiro** (14 mm). Conferir o que o Ø8,6 encontra: borda de baixo da casca, aba da bandeja, piso, placa, bateria. Se não couber em z 4,0, propor a correção (subir a tomada, recorte local na borda de baixo ou outro), com números.
+3. **USB-C: capa máxima 10 × 5 mm, cantos arredondados.** A abertura volta a ser **justa a esse tamanho com folga** (ponto de partida **10,6 × 5,6 mm, raio 1,0**; hoje 13,0 × 7,2), centrada no conector. Conferir que a capa entra até a boca sem tocar piso, aba nem placa, e que a casca continua descendo na vertical.
+4. **Sequência:** só a sessão A16 (§8.19). A placa não muda nesta sessão (só se um pé, travessa ou pilar exigir, e então pare e traga opções). Depois, o B2 (§8.14).
+
+---
 
 ## Mudanças desde a R25SL (5 dez 2026)
 
@@ -1014,3 +1030,14 @@ Branch nova `slim-a15` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_v
 5. **Fechamento:** fit check completo (0 interferências), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md`, "Resumo dos limitantes". **Desenhos esquemáticos obrigatórios:** planta (de cima e de baixo), vista frontal, vista de trás (a abertura da USB-C), cortes pela USB-C e pelo fone com o plugue, e o corte da bandeja com as nervuras.
 6. Se algo não fechar, pare e traga opções com números. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
 7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.19 Sessão A16 — bandeja com pés, travessas e pilares; fone Ø8; USB-C 10 × 5 [Design]
+
+Branch nova `slim-a16` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py` (regra da R13SL). Itens 1 a 3 da R27SL.
+
+1. **Mapa do que é livre:** face de baixo das 4 réguas (onde não há peças, entre as teclas) e faixas entre fileiras (onde cabem pilares até o tampo). Figura em planta com as zonas livres, as travessas e os pilares propostos.
+2. **Rigidez:** casca parafusada (6 parafusos) + bandeja + travessas (encosto nas réguas) + pilares (encosto no tampo) + pés. Casos: 1 tecla 3 N (pior tecla) e acorde de 5 (pior posição), **na mesa** e **no colo**; informar também as 32 teclas. Primeiro PA12 1,6; FR-4 1,6 só se não fechar. Sanidade: conferir o modelo com um caso de viga de fórmula (como na A15) antes de relatar. Figura com a deformação nos dois apoios.
+3. **Conectores:** furo escalonado do fone (Ø8,6 até a boca) e abertura da USB-C 10,6 × 5,6 R1,0. Cortes com o plugue de colar Ø8,0 × 14 mm e a capa 10 × 5: quanto entra, folgas a borda, aba, piso, placa e bateria. Se o fone não couber em z 4,0, **pare** e traga opções com números.
+4. **Fechamento:** fit check completo (0 interferências, inclusive casca descendo sobre a bandeja com travessas e pilares), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md`, "Resumo dos limitantes", peso e altura total. **Desenhos esquemáticos obrigatórios:** planta de cima e de baixo (pés, travessas, pilares), vista frontal, vista de trás e vista esquerda (aberturas), cortes pela USB-C e pelo fone com o plugue, corte transversal da bandeja por uma régua (travessa encostando) e por um pilar (encosto no tampo).
+5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
