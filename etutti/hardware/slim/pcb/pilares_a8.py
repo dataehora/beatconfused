@@ -55,10 +55,10 @@ def ring_points(center, r0, r1, step):
 
 
 class Plate:
-    def __init__(self, poly, h=H):
+    def __init__(self, poly, h=H, x0=-96.0):
         self.poly, self.h = poly, h
         x1, y1 = max(p[0] for p in poly), max(p[1] for p in poly)
-        self.xs = np.arange(-96.0, x1 + 1e-6, h)          # the A7 mesh (case/estudo_a7.py): x from -96, y from -9, so the numbers can be compared
+        self.xs = np.arange(x0, x1 + 1e-6, h)          # the A7 mesh (case/estudo_a7.py): x from -96, y from -9, so the numbers can be compared
         self.ys = np.arange(-9.0, y1 + 1e-6, h)
         self.idx = {}
         for j, y in enumerate(self.ys):
