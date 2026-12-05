@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R22SL
+# eTutti Slim — SPEC R23SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,36 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R22SL (5 dez 2026)
+
+Revisão de design do Chat com o J, antes de rodar o B2 (PRs #261 a #267, conceitos em `conceito/scripts/r23_*.py` e `conceito/img/r23*`). Ordem do projeto, que vale daqui em diante: **teclado → switches e réguas → placa de interface com os knobs (a posição dos knobs no case vem antes da eletrônica) → case inferior → case superior**. O J autorizou reabrir o posicionamento da placa principal só no que esta revisão pede.
+
+1. **Case superior em degraus, como o teclado de um bayan** (referência geométrica: `conceito/scripts/r23_tampo_degraus_d.py`, figuras `conceito/img/r23d_corte.png` e `r23d_KA_L1_*`):
+   - **Área do teclado:** x −19,0 a 142,0, y −11,0 a 59,0, cantos R4. Dentro dela, **um piso plano por fileira**, que vai até o fim da área do teclado nos dois lados. Os **espelhos** (degraus verticais) ficam no meio entre as fileiras, em y 8,01 / 24,03 / 40,05. Os **degraus continuam 2 / 2 / 3 mm**.
+   - **Pisos:** z **16,05 / 18,05 / 20,05 / 23,05** (+2,04 sobre a A11; ver item 2). Casca de 1,5 mm sob o piso.
+   - **Plano superior do case** (tudo fora da área do teclado, interface inclusive, igual à esquerda e à direita): z = piso da fileira 1 + 0,6 (**16,65**) em y −11,0, sobe em linha reta até piso da fileira 4 + 0,6 (**23,65**) em y 40,05, e é **horizontal** daí até a traseira. Arredondamentos das bordas da frente e de trás como na A11.
+   - **Na borda da área do teclado**, uma **parede vertical** sobe do piso até o plano superior. Ela vale 0,6 mm na frente e atrás e varia ao longo de cada piso nas laterais (fileira 1: 0,6 → 3,2; 2: 1,2 → 3,4; 3: 1,4 → 3,6; 4: 0,6). **Friso de 0,6 mm** aprovado. **Raio de 0,5 mm** na aresta entre a parede e o plano.
+   - **Material:** todo o case superior imita celulóide preto (cor das renders do Code: preto; nas figuras do Chat as cores servem só para ler os planos).
+2. **Botão com pescoço fino (opção c, `conceito/img/r23_pescoco_*`):**
+   - **Pescoço Ø6**, cilíndrico, **7,2 mm** do topo da haste da switch até a base da cabeça. Pino Ø5,4 × 3,0 com a cruz fêmea, cabeça Ø15 × 3,8 e textura de C/F **iguais**. Uma peça para as 4 fileiras.
+   - **Furo do tampo Ø7** (0,5 radial). O topo da haste da switch (9,4 × 6,5) fica **sob o tampo**: sob cada tecla, um **bolso Ø12** até 0,2 mm acima do topo da haste em repouso. Por isso os pisos sobem 2,04.
+   - **Folga no fim do curso: 2,0 mm exatos sobre o piso** (com os pisos planos, a borda do furo não é mais inclinada). Base da cabeça em repouso **21,55 / 23,55 / 25,55 / 28,55**; topo **25,35 / 27,35 / 29,35 / 32,35** (+1,35 sobre a A11).
+3. **Knobs na linha da fileira 4 (opção KA, `conceito/img/r23_knobs_estudo.png`):** ordem mantida, par centrado na área de interface (x −98 a −22, centro −60):
+   - **volume RK117 em (−71,9; 48,06)**, **registros SRBV em (−45,9; 48,06)**;
+   - **LED (L1) em (−58,9; 56,06)**, no meio da linha que tangencia os dois knobs por cima; mesmo LED (face de cima) e tubo de luz Ø2,9 até o plano;
+   - furos e marcações no plano superior (z 23,65); knobs sobem 1,15 (base 24,15, topo 31,65); eixos cortados de acordo.
+4. **Placa principal (exceção aprovada à R22SL item 3, só isto):**
+   - o **bloco do RT1062** (U101, vizinhos e a zona de escape de 2,5 mm) desce **~3,7 mm** para a frente, para que os pinos da frente do SRBV (y 38,1) fiquem **fora da zona de escape** com folga ≥ 0,3;
+   - o **pé da placa** cresce para a frente até cobrir os pads dos potenciômetros (~y 37,5; a baia acaba em 36,2);
+   - **H6/H7** recalculados (flecha ≤ 0,1 mm a 10 N no eixo de cada knob), **ponto de amarração** dos fios e **pads da bateria J202** mudam se a nova posição pedir;
+   - folgas justas a respeitar: o SRBV fica 0,1 mm da borda da faixa (x −36,3) e o volume 0,5 mm da tomada; o Code pode deslocar os registros até 0,3 mm para a esquerda (o centro do par continua a ≤ 1,5 mm do centro da interface) ou alargar a faixa, e diz qual fez.
+   - **Se o RT1062 não couber** ~3,7 mm mais à frente, o Code **não move os knobs**: para e traz as opções.
+5. **B2 adiado:** roda depois desta sessão, sobre a placa nova (a §8.14 continua valendo; o passo 1 dela já refaz a base sobre o `main`).
+6. **Regras mantidas:** troca que tira tipo Extended sem perder função está aprovada; nada é comprado nem cotado; uma sessão do Code por vez; toda resposta termina com o bloco "PARA COLAR NO CHAT".
+7. **Sequência:** só a sessão A13 (§8.15). Depois, o B2 (§8.14).
+
+---
 
 ## Mudanças desde a R21SL (2 dez 2026)
 
@@ -877,3 +907,14 @@ Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_veri
 3. **Avaliação curta:** se o plano parece fechar com o método previsto (`bga_fanout.py` do KiCadRoutingTools ou outro melhor), os riscos e o que o B3 vai fazer.
 4. Estado em `slim/pcb/principal/rota/estado.json` (B1 refeito, B2 feito), `ROTEAMENTO.md` atualizado. Nada de rota além do plano. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B3.**
 5. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.15 Sessão A13 — case superior em degraus, botão Ø6 e knobs na fileira 4 [Design + Eletrônica]
+
+Uma sessão, uma etapa por vez, sem nada em paralelo. Rode tudo pelo `rodar_verificado.py` (regra da R13SL). Os scripts `conceito/scripts/r23_*.py` do Chat são **referência de geometria**, não código de produção: o modelo oficial continua em `case/`, `estudos/botao/` e `pcb/`.
+
+1. **Design, botão:** `estudos/botao/botao.py` com o pescoço Ø6 × 7,2 (item 2 da R23SL); STEP/STL liso e com textura; `botao.json` com as alturas novas por fileira. Conferir espessura mínima e resistência do pescoço impresso (SLA) com 5 N de lado na borda da cabeça.
+2. **Design, tampo:** `case/case.py` com o tampo em degraus (item 1), bolsos Ø12, furos Ø7, raio 0,5 nas arestas parede/plano, furos e marcações dos knobs e do LED nas posições do item 3, tubo de luz até o plano. `layout_slim.py`/envelopes atualizados (pisos, plano, alturas). Fit check completo: bolso × haste da switch em repouso e no fundo do curso, botão × furo no curso inteiro (folga 2,0 no fim), tampo × réguas, grade, FFC, peças da placa, knobs e eixos. Altura total do instrumento.
+3. **Eletrônica, placa:** reposicionar a placa principal com SW401, RV401 e D401 **fixos** nas posições do item 3 (contrato `envelope_principal.json`), o bloco do RT1062 ~3,7 mm à frente, o pé crescido, H6/H7, J202 e o ponto de amarração (item 4). DRC 0/0, paridade 0, `etutti/firmware/slim/check_placa.py`. Dizer a folga final da zona de escape ao SRBV, à tomada e à borda da faixa.
+4. **Design, fechamento:** `vistas.py`, `montagem.py` regenerada, `RESTRICOES_CASE.md` e "Resumo dos limitantes" atualizados (lado de fora: altura dos botões +1,35, plano superior e traseira, posição dos knobs e do LED).
+5. Nada é comprado nem cotado. Envie a branch antes de relatar. Commit → PR → merge. Pare. **Não comece o B2.**
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
