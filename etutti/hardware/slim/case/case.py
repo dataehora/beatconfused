@@ -54,11 +54,13 @@ RING_OD, RING_ID, RING_H = 23.2, 20.8, 1.5
 BRIDGE_DEG = 60.0                                            # R17SL: the lid bridge in the LED ring's slot (on the side away from the LED)
 S2_RISE_VOL = 1.0                                            # R4SL item 3: S2 = lid + 1.0 on both knobs
 MAG_UNDER = 12.31                                            # underside of the lid under a knob: magnet top 11.0 + 0.5 skin + 0.8 axial play
-USB = (-66.0, 5.2, 13.0, 7.2)                                # x, z, width, height (back wall): R26SL item 1c, an OBLONG opening for the cable's over-mould (USB-C spec: up to 12.35 x 6.5)
+USB = (-66.0, 5.6, 10.6, 5.6)                                # x, z, width, height (back wall): R27SL item 3 / A16: 10.6 x 5.6 R1.0 centred on the connector (z 3.55..7.65), for a cover of at most 10 x 5 mm
 USB_R = 1.0                                                  # corner radius of the opening (3.6 = full stadium; see case/estudo_conectores_a15.py for what each radius admits)
 USB_MOUTH_BEHIND = 0.3                                       # R26SL/A15: the USB-C's mouth sits this far behind the wall's INNER face (the shell still comes down vertically)
 USB_MOUTH_Y = BACK - WALL - USB_MOUTH_BEHIND                 # 68.3
-P2 = (42.0, 4.0, 6.2)                                       # y, z, diameter (left wall)
+P2 = (42.0, 4.0, 8.6)                                       # y, z, diameter (left wall): R28SL item 1 (option O1): D8.6 (collar D8.0 + 0.6) from the outside to the jack's mouth (2.4 mm), OPEN AT THE BOTTOM (the circle reaches z -0.3: a U, 3.16 mm wide at z 0)
+P2_MOUTH = 2.4                                               # outside face -> the jack's mouth
+P2_TRAY_CUT = (37.5, 46.5)                                   # y range (9 mm) of the cut in the tray's floor in front of the mouth
 P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
 BAY = (-101.0, -14.5, -65.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
@@ -93,7 +95,22 @@ TP = (-98.0, 52.0)                                           # T+P: M2 from belo
 FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]               # R26SL/A15: two support-only pillars under the tabs of J601 and J603 (6.4 mm disc clear of the connectors' courtyards, x -30.94)
 POSTS = POSTS + FFC_SUPPORTS
 SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)] + FFC_SUPPORTS   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6, the two under the FFC tabs
-TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 1.5                          # stick-on silicone feet under the screw heads
+TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 1.5                          # stick-on silicone feet
+FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
+FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (-60.0, 24.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)]   # A16: 16 feet (5 T, T+P, 10 under the keyboard)
+CB_W, CB_GAP, CB_V = 4.0, 0.1, 6.0                           # A16 crossbeams: width along x, clearance to the ruler's bottom face, half-length across (up to the rails' inner faces)
+
+
+def crossbeams():
+    """28 ribs of the tray between two keys of a row (7 per ruler), joined to both rails, up to 0.1 mm under the ruler"""
+    out = []
+    for r in range(4):
+        x0r = L.ROW_X0[r] - L.U_KEY1
+        h = L.RULER_BOT[r] - CB_GAP - L.FLOOR_T
+        for k in range(L.NKEYS - 1):
+            u = L.U_KEY1 + L.P * k + L.P / 2
+            out.append({"fileira": r + 1, "entre_teclas": [k + 1, k + 2], "x": round(x0r + u, 3), "y0": round(L.ROW_Y[r] - CB_V, 3), "y1": round(L.ROW_Y[r] + CB_V, 3), "largura_x": CB_W, "altura": round(h, 2)})
+    return out
 
 
 def S(y):
@@ -174,6 +191,8 @@ def build_base():
         # R12SL: relief on the face of the LEFT guide that looks at U9: a flat at 2.65 from the axis (the guide's radius is 3.0), so the guide stays >= 0.5 mm from U9's courtyard
         # (U9 ends at u 9.95, the flat is at u 10.45); the wall to the nut's pocket flat (2.035 from the axis) is then 0.615 mm
         base = base.cut(box(xa - 3.2, L.ROW_Y[r] - 3.2, L.FLOOR_T - 0.05, xa - L.GUIDE_FLAT, L.ROW_Y[r] + 3.2, zb + 0.01))
+    for c in crossbeams():                                       # A16: crossbeams between the keys (the ruler's underside is bare there: pegs at +-5.08, TMAG/caps near the keys)
+        base = base.union(box(c["x"] - c["largura_x"] / 2, c["y0"], L.FLOOR_T - 0.05, c["x"] + c["largura_x"] / 2, c["y1"], L.FLOOR_T + c["altura"]))
     # pockets under the posts of row 1 (the post reaches z 1.3; floor under the pocket >= 1.0)
     for r, k, x, y in key_xy():
         if r == 0:
@@ -247,6 +266,8 @@ def build_lid():
     # R25SL: jack (left wall) and USB-C (back wall) go through the SHELL; towers of the 5 T and of the T+P
     lid = lid.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
     lid = lid.cut(usb_cutter())
+    for x, y in FEET:                                                        # A16: the recess D8.4 x 0.5 also cuts the shell's bottom edge where a foot at a corner (T 143;-13, 143;65) overhangs the tray
+        lid = lid.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
     for x, y in T_SCREWS:
         lid = lid.union(cyl(x, y, L.FLOOR_T + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, L.FLOOR_T + BOSS_H - 0.1, L.FLOOR_T + BOSS_H + 8.0, PILOT))
     x, y = TP
@@ -285,6 +306,9 @@ def build_tray(screws=True, rim_on=True):
         tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, -0.1), (bb.xmax + 0.5, bb.ymax + 0.5, 0.1))).chamfer(TRAY_CHAMFER)
     except Exception as e:  # noqa: BLE001
         print("chanfro da bandeja falhou:", e)
+    tray = tray.cut(box(LEFT - 1.0, P2_TRAY_CUT[0], -1.0, LEFT + P2_MOUTH + 0.1, P2_TRAY_CUT[1], 9.0))      # R28SL item 1: 9 mm cut in the floor and rim in front of the jack's mouth (the collar D8 reaches z 0)
+    for x, y in FEET:
+        tray = tray.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
     if screws:
         for x, y in T_SCREWS:
             tray = tray.union(cyl(x, y, L.FLOOR_T - 0.05, L.FLOOR_T + BOSS_H, BOSS_D))
@@ -298,8 +322,8 @@ def build_tray(screws=True, rim_on=True):
 def feet():
     """six stick-on silicone feet D8 x 1.5 under the screw heads (the T+P foot is moved 1.5 mm inwards: the shell's bottom edge is rounded there)"""
     out = None
-    for x, y in T_SCREWS + [(TP[0] + 1.5, TP[1])]:
-        f = cyl(x, y, -TUNE_FOOT_H, 0.0, TUNE_FOOT_D)
+    for x, y in FEET:
+        f = cyl(x, y, FOOT_RECESS[1] - TUNE_FOOT_H, FOOT_RECESS[1], TUNE_FOOT_D)      # top 0.5 inside the recess, bottom 1.0 below z 0
         out = f if out is None else out.union(f)
     return out
 

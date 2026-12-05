@@ -27,7 +27,7 @@ import verificacao as V  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 REN = os.path.join(HERE, "renders")
-CB_W, CB_GAP, CB_V = 4.0, 0.1, 6.0            # crossbeam: width along x, clearance to the ruler, half-length across (rail inner face)
+CB_W, CB_GAP, CB_V = C.CB_W, C.CB_GAP, C.CB_V            # crossbeam: width along x, clearance to the ruler, half-length across (rail inner face)
 PILLAR_D = 5.0
 X0, X1 = C.LEFT + C.WALL + C.GAP, C.RIGHT - C.WALL - C.GAP
 Y0, Y1 = C.FRONT + C.WALL + C.GAP, C.BACK - C.WALL - C.GAP
@@ -35,14 +35,7 @@ STEP = 0.25
 
 
 def crossbeams():
-    out = []
-    for r in range(4):
-        x0r = L.ROW_X0[r] - L.U_KEY1
-        h = L.RULER_BOT[r] - CB_GAP - L.FLOOR_T
-        for k in range(L.NKEYS - 1):
-            u = L.U_KEY1 + L.P * k + L.P / 2
-            out.append({"fileira": r + 1, "entre_teclas": [k + 1, k + 2], "x": round(x0r + u, 3), "y0": round(L.ROW_Y[r] - CB_V, 3), "y1": round(L.ROW_Y[r] + CB_V, 3), "largura_x": CB_W, "altura": round(h, 2)})
-    return out
+    return C.crossbeams()                    # the model's own list (case.py)
 
 
 def roof_z(x, y):

@@ -342,7 +342,7 @@ def feet_lattice(xs, ys):
     return [(float(x), float(y)) for y in ys for x in xs]
 
 
-FEET16 = [tuple(p) for p in C.T_SCREWS] + [(C.TP[0] + 1.5, C.TP[1])] + [(0.0, -13.0), (100.0, -13.0), (-60.0, 24.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)]
+FEET16 = list(C.FEET)                                          # the model's own list (case.py)
 
 
 def pillar_sites():
@@ -357,7 +357,7 @@ def configs():
     c["P1"] = dict(cfg=Cfg("P1: P0 + 28 travessas"), feet=A15_FEET, kfoot=K_FOOT)
     c["P1"]["cfg"].cb = cb
     c["P2"] = dict(cfg=Cfg("P2: 16 pes, sem travessas"), feet=FEET16)
-    c["P3"] = dict(cfg=Cfg("P3: 16 pes + 28 travessas (PA12 1,6)", cb=cb), feet=FEET16)
+    c["P3"] = dict(cfg=Cfg("P3: MODELO APLICADO: 16 pes + 28 travessas (PA12 1,6)", cb=cb), feet=FEET16)
     c["P3T"] = dict(cfg=Cfg("P3T: P3 + pilares AMARRADOS a um teto rigido (limite superior)", cb=cb), feet=FEET16, pillars=True)
     c["P4"] = dict(cfg=Cfg("P4: P3 com piso de FR-4 1,6", fE=E_FR4, fnu=0.15, cb=cb), feet=FEET16)
     return c
