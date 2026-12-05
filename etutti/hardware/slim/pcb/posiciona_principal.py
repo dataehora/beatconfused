@@ -312,6 +312,7 @@ def main():
         r["pino1_y_relativo"] = round(pad_xy(fp, "1")[1] - pad_xy(fp, "8")[1], 2)
         placed[r["ref"]] = grow(rect_i(fp), GAP)
 
+    USB_COURT_OVER = 1.6
     # USB-C: mouth towards +y (the back wall), centred on the hole
     ux = ENV["conectores"]["usb_c"]["x"]
     fp = fps["J201"]
@@ -332,7 +333,8 @@ def main():
             ok = rot
             break
     c = rect_i(fp)
-    dy = (ENV["paredes_internas"]["tras_y"] - 0.2) - c[3]
+    # R26SL/A15: the connector's MOUTH (body end, 1.6 mm inside the courtyard's +y edge: 66.8 vs 68.4 on the A14 board) goes to the envelope's mouth line (0.3 mm behind the wall's inner face)
+    dy = (ENV["conectores"]["usb_c"]["boca_y"] + USB_COURT_OVER) - c[3]
     set_pose(fp, ux, 60.0 + dy, ok)
     placed["J201"] = grow(rect_i(fp), GAP)
     # P2 jack: mouth towards -x (the left wall); courtyard's -x edge against the left wall - 0.2

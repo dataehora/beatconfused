@@ -1,4 +1,35 @@
-# eTutti Slim · FIT_CHECK (SPEC R25SL, sessão A14: casca até o fundo, bandeja, 6 parafusos; abaixo as sessões anteriores)
+# eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
+
+## A15 (SPEC R26SL, 5 dez 2026)
+
+**1. USB-C** (`pcb/posiciona_principal.py`, `case/estudo_conectores_a15.py` → `case/out/estudo_conectores_a15.json`). A J201 andou **+1,5 mm em y** (64,205 → 65,705): a boca (fim do corpo) está em **y 68,305, 0,295 mm atrás da face de dentro** (68,6; 2,295 da de fora). A borda da placa **termina 0,05 mm antes da boca** (y 68,25, em x −72,1…−59,9; no resto da borda a placa fica em 68,1): a capa do cabo chega à boca sem tocar a placa (folga 0,055). A casca continua descendo na vertical: folga mínima **0,30 ao J201, 0,35 à placa**. Abertura da casca **oblonga 13,0 × 7,2, R1,0** (z 1,6…8,8; centro x −66, z 5,2); o raio 3,6 da SPEC (estádio) **só admite capas totalmente oblongas** (folga −0,19 mm com cantos R2, −0,60 com R1,0, −1,01 com cantos vivos; ver o JSON); R1,0 admite até a capa de cantos vivos (folga 0,063). Aro da bandeja entalhado 13,8 de largura (x −72,9…−59,1). Pilares de só apoio novos sob as abas: **(−34,4; 0,0) e (−34,4; 32,04)**. O posicionamento reorganizou os capacitores/resistores da faixa (o espaço dos dois pilares): a lista está no commit; nada fora da faixa de x ≥ −66 mudou além da J201, R201/R202 (em volta dela) e H9/H10 renumerados. DRC **0 erros, 0 avisos, 385 não ligados** (a placa está posicionada, não roteada, como antes), paridade 0; `check_placa.py`: 23 pinos, 0 errados, 0 erros do sketch.
+
+**2. Encaixe dos plugues.** USB-C (capas de catálogo **não obtidas**: a busca não achou desenho de fabricante com a capa; usei o limite da especificação USB Type-C, 12,35 × 6,5, em quatro cantos, mais uma capa pequena hipotética 11 × 6): entra **inteira** em todas (a capa chega à boca e os 6,65 mm da casca metálica entram no conector); folgas da capa 12,35 × 6,5 de cantos vivos: **abertura 0,063 (no canto), piso 0,35, placa 0,055 em y, conector 2,75**; com cantos R1,0 ou mais: 0,325 à abertura. **Fone:** a boca está 2,395 mm atrás da face de fora (0,395 da de dentro). Com o furo Ø6,2 um plugue cujo colar passe de ~Ø6,0 para na face de fora e o barril entra **11,6 dos 14 mm** (colares até Ø6,0 entram inteiros). Para o colar entrar seria preciso Ø7,0 (z 0,5…7,5), Ø8,0 (z 0…8) ou mais: o fundo do furo cai na curva R1,5 da aresta de baixo e deixa uma lasca ou abre o fundo da casca. **Não apliquei:** é pergunta ao J (opções abaixo).
+
+**3. Rigidez da bandeja** (`case/bandeja_a15.py` → `case/out/bandeja_a15.json`). Modelo: grelha de vigas de 2 mm, seção composta (piso + trilhos + aro) com EI do conjunto, torção do piso, réguas FR-4 em paralelo, 3 N em cada tecla (metade em cada trilho). Apoios: **mesa** = os 6 pés rígidos que só empurram; **colo** = os 6 parafusos presos à casca como molas de 500 N/mm (**suposição minha** para torre + pele da casca). O peso do instrumento não foi descontado (os pés da mesa levantam para a tecla isolada; por isso a mesa dá mais que o colo em algumas linhas). Checagens que rodam sempre: viga apoiada contra FL³/48EI (igual, 93,06 mm), soma das reações = soma das cargas, e a configuração da A14 reproduzida (32 teclas **9,61 mm**, a A14 deu 9,63). A tecla isolada da A14 (1,51 mm) amostrava 1 tecla em 3; no colo, todas as 32, o modelo dá 1,19.
+
+| Configuração | 1 tecla 3 N (mesa / colo) | acorde de 8 (mesa / colo) | 32 teclas, máx (mesa / colo) |
+|---|---|---|---|
+| A14 reproduzida (PA12 1,6, trilhos soltos, sem aro, sem régua) | 2,35 / 1,19 | 6,56 / 4,57 | 9,61 / 9,72 |
+| **Como está (PA12 1,6, trilhos compostos, aro 4,0, réguas FR-4)** | 0,97 / 0,64 | 2,92 / 2,80 | 6,77 / 6,85 |
+| + aro alto 10 mm (frente, trás, direita; 6 nos lados da placa) | 0,65 / 0,63 | 2,73 / 2,74 | 6,45 / 6,49 |
+| + piso PA12 2,4 (+0,8 mm de altura, +~17 g) | 0,25 / 0,20 | 0,83 / 0,84 | 1,94 / 2,01 |
+| PA12 3,2 + aro alto (+1,6 mm, +~33 g) | 0,15 / 0,11 | 0,47 / 0,40 | 0,87 / 0,94 |
+| **PA12 4,0 + aro alto (+2,4 mm, +~50 g)** | **0,10 / 0,07** | **0,30 / 0,25** | 0,49 / 0,57 |
+| piso de FR-4 1,6 no lugar do de PA12 + aro alto (altura 0; +~28 g) | 0,12 / 0,08 | 0,36 / 0,31 | 0,65 / 0,73 |
+| **piso de alumínio 1,6 + aro alto (altura 0; +~55 g)** | **0,054 / 0,041** | **0,16 / 0,14** | 0,24 / 0,30 |
+
+(Acorde de 8 = o pior de 120 sorteios; o acorde das 8 teclas da fileira 2 dá 0,2–0,6.) Adicionar as grades FR-4 não muda nada (D1: 0,247 contra 0,253). **A meta (≤ 0,1 mm numa tecla, ≤ 0,3 mm num acorde de 8) não fecha com nervuras nem com o piso de 2,4:** os únicos lugares livres para nervura são as bordas (frente, trás, direita; o lado da placa só até z 6) e o aro alto ganha de 0,97 para 0,65 mm; sob as réguas não pode haver nervura (peças, SPEC). **Nada foi aplicado ao modelo.** O que fecha: PA12 4,0 mm + aro alto (limite), alumínio 1,6 ou, quase, FR-4 1,6. Pés na mesa (rígidos) e no colo dão números parecidos porque os apoios são os mesmos seis pontos; a mesa pode ser pior numa tecla isolada porque o pé só empurra.
+
+**4. FFC** (`pcb/rigidez_a15.py` → `pcb/principal/rigidez_a15.json`): **J601 0,044 mm e J603 0,056 mm a 5 N** (eram 0,84 / 0,81); J602 0,042, J604 0,035. A USB-C a 20 N: 0,383 mm para baixo, 0,432 para cima (limite 0,5, passa). Os casos aceitos da A14 (knobs puxados 20 N: 0,473 / 0,305 mm; tomada 20 N: 2,96 / 3,1 mm) continuam iguais; o script os marca "passou" por ter o limite de 0,1 / 0,5 e devolve parafusos nas configurações seguintes: **ignorar essas configurações, vale a primeira**.
+
+**5. Fit check completo** (`case/fit_check.py`, gravado 20:18:50): **561 pares, 0 interferências**.
+
+**6. Lado de fora:** a abertura de trás passou de 9,0 × 3,6 para 13,0 × 7,2 R1,0; nada mais mudou.
+
+**Perguntas para o design:** (1) bandeja: PA12 4,0 + aro alto, alumínio 1,6, FR-4 1,6 ou aceitar medir primeiro? (2) fone: aceitar 11,6 de 14 mm, ou furo Ø7,0 (lasca), ou subir o conector (placa)? (3) capas de catálogo reais para a USB-C e o fone.
+
+---
 
 ## A14 (SPEC R25SL, 5 dez 2026): casca até o fundo, bandeja por dentro, 6 parafusos, encaixe dos conectores
 

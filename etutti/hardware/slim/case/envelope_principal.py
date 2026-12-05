@@ -18,6 +18,7 @@ Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner 
 TAB_X1, TAB_HALF = -26.75, 5.5             # tabs for rows 1 and 3: the FFC gap is the same 5.5 mm on the four rows
 FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip; R23SL: its front edge grows to y 37.5 (the bay's back wall ends at 37.4) to cover the knobs' pads (SRBV front pins y 38.1)
 EAR_Y0, EAR_X1 = 36.2, -85.2               # A11 (option d, R20SL item 3): the foot grows DOWN along the left wall to the bay's end, so the headphone jack can sit at y ~42 (the bay is shorter: the 42.5 mm battery)
+USB_TAB = (C.USB[0] - 6.1, C.USB[0] + 6.1, round(C.USB_MOUTH_Y - 0.05, 3))   # A15: the board ends AT the USB-C's mouth (0.05 short) over the cable over-mould's width (12.2 mm), so the plug's cover never meets the board
 CORNER_CUT = (3.0, 2.8)                    # chamfer at the back-left corner (the wall's inner corner radius is 4)
 
 
@@ -25,6 +26,7 @@ def outline():
     r1, r3 = L.ROW_Y[0], L.ROW_Y[2]
     return [(STRIP_X0, Y_FRONT), (STRIP_X1, Y_FRONT), (STRIP_X1, r1 - TAB_HALF), (TAB_X1, r1 - TAB_HALF), (TAB_X1, r1 + TAB_HALF), (STRIP_X1, r1 + TAB_HALF),
             (STRIP_X1, r3 - TAB_HALF), (TAB_X1, r3 - TAB_HALF), (TAB_X1, r3 + TAB_HALF), (STRIP_X1, r3 + TAB_HALF), (STRIP_X1, Y_BACK),
+            (USB_TAB[1], Y_BACK), (USB_TAB[1], USB_TAB[2]), (USB_TAB[0], USB_TAB[2]), (USB_TAB[0], Y_BACK),
             (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1])] + ([(FOOT_X0, EAR_Y0), (EAR_X1, EAR_Y0), (EAR_X1, FOOT_Y0)] if EAR_Y0 < FOOT_Y0 - 1e-6 else [(FOOT_X0, FOOT_Y0)]) + [(STRIP_X0, FOOT_Y0)]
 
 
@@ -55,7 +57,7 @@ def main():
                                              "led": "D401 em (%.2f; %.2f), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo" % C.LED_RING}},
                      "tampo": "PLANO nos dois knobs (sem platô, sem poco, sem plataforma); a frente-esquerda e lisa; o tampo na face de cima: z %.3f (registros), %.3f (volume); face de baixo: %.3f / %.3f" % (C.S(C.REG[1]), C.S(C.VOL[1]), C.S(C.REG[1]) - C.SKIN, C.S(C.VOL[1]) - C.SKIN),
                      "regra": "nada sobre a placa dentro de r 10,4 do eixo do volume alem do LED e do proprio pot; as abas de blindagem da USB-C saem na face de cima (pads SH x -70,32 / -61,68, y 61,08 / 65,26)"},
-           "conectores": {"usb_c": {"x": C.USB[0], "parede": "tras", "z_centro": C.USB[1], "abertura": [C.USB[2], C.USB[3]]}, "p2": {"y": C.P2[0], "parede": "esquerda", "z_centro": C.P2[1], "furo_d": C.P2[2]}},
+           "conectores": {"usb_c": {"x": C.USB[0], "parede": "tras", "z_centro": C.USB[1], "abertura": [C.USB[2], C.USB[3]], "boca_y": round(C.USB_MOUTH_Y, 3), "boca_atras_da_face_de_dentro_mm": C.USB_MOUTH_BEHIND}, "p2": {"y": C.P2[0], "parede": "esquerda", "z_centro": C.P2[1], "furo_d": C.P2[2]}},
            "ffc": ffc, "cabos_ffc": "4 cabos iguais, retos; a boca da placa olha +x, a da regua olha -x",
            "alturas": {"regra": "(a) peca mais baixa, (b) face de cima soldada em casa, (c) subir o conjunto", "limite_peca_sob_a_placa_mm": round(C.BOARD_BOT - 1.6 - 0.2, 2)},
            "avisos": ["a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -58,5",
