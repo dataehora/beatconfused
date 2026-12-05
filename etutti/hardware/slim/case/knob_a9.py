@@ -21,7 +21,8 @@ import verificacao as V  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 D, H = 16.0, 8.0
-Z_BOT = 23.0                                   # knob bottom: 1.0 above the highest lid point under it (22.0) = 0.5 push travel + 0.5 margin; also 0.5 above the SRBV bushing top 22.5
+Z_BOT = 24.15                                  # R23SL: 0.5 above the plane (z 23.65); was 23.0 on the A11 lid
+Z_BOT_OLD = 23.0                                   # knob bottom: 1.0 above the highest lid point under it (22.0) = 0.5 push travel + 0.5 margin; also 0.5 above the SRBV bushing top 22.5
 Z_TOP = Z_BOT + H                              # 31.0 = the highest button (SPEC R18SL item 6)
 ROOF = 0.8                                     # the blind D-hole stops 0.8 mm under the top
 SHAFT_D, FLAT_ACROSS = 6.0, 4.5
@@ -31,9 +32,9 @@ CB_D = 6.3                                     # round counterbore
 FLUTES, FLUTE_D, FLUTE_DEEP = 36, 0.9, 0.3
 LINE_W, LINE_R0, LINE_R1, LINE_DEEP = 0.9, 2.8, 7.0, 0.4
 PUSH_TRAVEL = 0.5                              # RK117 switch travel
-LID_TOP_MAX = 22.001                           # highest point of the lid's top surface (case.S, y = 62)
-PARTS = {"volume": {"cb": 1.5, "flat_from_z": 24.5, "tip_stock": 34.5, "tip_L15": 29.5, "tip_cut": 30.1},
-         "registros": {"cb": 0.5, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 30.1}}
+LID_TOP_MAX = 23.65                           # highest point of the lid's top surface (case.S, y = 62)
+PARTS = {"volume": {"cb": 0.35, "flat_from_z": 24.5, "tip_stock": 34.5, "tip_L15": 29.5, "tip_cut": 31.25},
+         "registros": {"cb": 0.0, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 31.25}}
 
 
 def build(cb):
@@ -44,7 +45,8 @@ def build(cb):
         a = math.radians(k * 360.0 / FLUTES)
         x, y = (D / 2 + FLUTE_D / 2 - FLUTE_DEEP) * math.cos(a), (D / 2 + FLUTE_D / 2 - FLUTE_DEEP) * math.sin(a)
         body = body.cut(cq.Workplane("XY").workplane(offset=-1).center(x, y).circle(FLUTE_D / 2).extrude(H + 2))
-    body = body.cut(cq.Workplane("XY").circle(CB_D / 2).extrude(cb))
+    if cb > 0:
+        body = body.cut(cq.Workplane("XY").circle(CB_D / 2).extrude(cb))
     dh = cq.Workplane("XY").workplane(offset=cb).circle(HOLE_D / 2).extrude(H - ROOF - cb)
     dh = dh.cut(cq.Workplane("XY").workplane(offset=cb - 0.1).box(HOLE_D + 2, HOLE_D, H, centered=(True, False, False)).translate((0, -HOLE_FLAT - HOLE_D, 0)))
     body = body.cut(dh)
@@ -61,8 +63,8 @@ def export(name, wp):
 
 def main():
     T0 = V.inicio()
-    nums = {"revisao": "R18SL/A9", "estilo": "Keychron Q0 Max (so a aparencia): cilindro baixo serrilhado", "d_mm": D, "altura_mm": H, "z_base": Z_BOT, "z_topo": Z_TOP, "teto_mm": ROOF,
-            "serrilha": {"estrias": FLUTES, "d": FLUTE_D, "fundo_mm": FLUTE_DEEP}, "folga_ao_botao_mais_alto_mm": round(31.0 - Z_TOP, 2),
+    nums = {"revisao": "R23SL/A13", "estilo": "Keychron Q0 Max (so a aparencia): cilindro baixo serrilhado", "d_mm": D, "altura_mm": H, "z_base": Z_BOT, "z_topo": Z_TOP, "teto_mm": ROOF,
+            "serrilha": {"estrias": FLUTES, "d": FLUTE_D, "fundo_mm": FLUTE_DEEP}, "folga_ao_botao_mais_alto_mm": round(32.35 - Z_TOP, 2),
             "folga_ao_tampo_em_repouso_mm": round(Z_BOT - LID_TOP_MAX, 3), "folga_ao_tampo_apertado_mm": round(Z_BOT - PUSH_TRAVEL - LID_TOP_MAX, 3), "curso_da_chave_mm": PUSH_TRAVEL,
             "furo": {"d": HOLE_D, "chato_a_partir_do_eixo": HOLE_FLAT, "fundo_redondo_d": CB_D}, "pecas": {}}
     out_ok = []

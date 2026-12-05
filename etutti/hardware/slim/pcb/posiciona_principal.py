@@ -359,7 +359,8 @@ def main():
 
     # ---------------------------------------------------------------- 2. the RT1062: the orientation that minimises the wire length to the fixed parts
     U = fps["U101"]
-    bx, by = -47.25, 33.0
+    BGA_DY = float(os.environ.get("SLIM_BGA_DY", -3.7))             # R23SL item 4: the RT1062 block moves ~3.7 mm to the FRONT so the SRBV's front pins (y 38.1) fall outside the escape zone
+    bx, by = -47.25, 33.0 + BGA_DY
     tgt = {}
     for pnum, n in pins["U101"].items():
         pts = []
@@ -493,9 +494,10 @@ def main():
                 if not why and head_clear(rc_) < 2.2:
                     why = "cabeca"
                 print("  RV401 (%.1f, %.1f) rot %d: %s  | body %s" % (xx, yy, rot, why or "OK", [round(v, 2) for v in rc_]))
-    vs, vr = valid_poses("SW401"), valid_poses("RV401")
+    FIXED = bool(ENV["knobs"].get("led")) and not os.environ.get("SLIM_SEARCH_KNOBS")      # R23SL: the knob pair and the LED are INPUTS (the case decides): no search
+    vs, vr = ([], []) if FIXED else (valid_poses("SW401"), valid_poses("RV401"))
     print("valid poses on the 0.5 mm grid: SW401 %d, RV401 %d | rejected: %s" % (len(vs), len(vr), WHY), flush=True)
-    if not vs or not vr:
+    if not FIXED and (not vs or not vr):
         V.falha("no valid pose for the knob pair (SW401 %d, RV401 %d): NOTHING was written" % (len(vs), len(vr)), 2)
     import numpy as np
     import pilares_a8 as PA8
@@ -562,103 +564,167 @@ def main():
             return None
         return rcl
 
-    byy_s, byy_r = {}, {}
-    for c in vs:
-        byy_s.setdefault(round(c[1], 1), []).append(c)
-    for c in vr:
-        byy_r.setdefault(round(c[1], 1), []).append(c)
-    ys_ = sorted(set(byy_s) & set(byy_r))
-    print("lines (y) with a valid pose for BOTH knobs: %d  (%s)" % (len(ys_), ys_[:3] + ["..."] + ys_[-3:] if ys_ else "none"), flush=True)
-    if not ys_:
-        V.falha("no common y line for the two knobs: NOTHING was written", 2)
-    if os.environ.get("SLIM_DEBUG_POSES"):
-        for nm_, vv in (("SW401", vs), ("RV401", vr)):
-            xs_ = {}
-            for c in vv:
-                xs_.setdefault(int(c[0] // 4) * 4, set()).add(round(c[1]))
-            print("  %s valid by x band: %s" % (nm_, {k: (min(v), max(v), len(v)) for k, v in sorted(xs_.items())}), flush=True)
-    PREF_ROT = {0: 0.0, 180: 0.3, 90: 0.6, 270: 0.6}
-    combos = []
-    for y in ys_:
-        led_x = []
-        for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1):
-            led_x.append(ix * 0.5)
-        for (sx, sy, srot, src, shc) in byy_s[y]:
-            for (rx, ry, rrot, rrc, rhc) in byy_r[y]:
-                if abs(sx - rx) < SEP_MIN:
-                    continue
-                g = BODY_GAP
-                if (src[0] - g < rrc[2]) and (rrc[0] < src[2] + g) and (src[1] - g < rrc[3]) and (rrc[1] < src[3] + g):
-                    continue
-                combos.append((y, sx, srot, src, rx, rrot, rrc, min(shc, 8.0), min(rhc, 8.0)))
-    print("knob pairs on a common line: %d" % len(combos), flush=True)
-    if os.environ.get("SLIM_DEBUG_POSES"):
-        for y in ys_:
-            print("  y %.1f: SW401 %s | RV401 %s" % (y, sorted((c[0], c[2]) for c in byy_s[y]), sorted((c[0], c[2]) for c in byy_r[y])), flush=True)
-    if not combos:
-        V.falha("no pair of knob poses on a common line with the axes %.0f mm apart: NOTHING was written" % SEP_MIN, 2)
-    scored = []
-    LED_XS = [ix * 0.5 for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1)]
-    for (y, sx, srot, src, rx, rrot, rrc, shc, rhc) in combos:
-        # the LED: any x on the line that keeps LED_MIN from both axes; every x is a candidate (the main loop takes the first one that passes its own margins)
-        cands = sorted((v for v in LED_XS if abs(v - sx) >= LED_MIN and abs(v - rx) >= LED_MIN), key=lambda v: abs((min(sx, rx, v) + max(sx, rx, v)) / 2 - XC))
-        for lx in cands[:12]:
-            xc = (min(sx, rx, lx) + max(sx, rx, lx)) / 2
-            cost = abs(xc - XC) + 0.5 * abs(y - YB) + PREF_ROT[srot] + PREF_ROT[rrot] - 0.05 * (shc + rhc)
-            scored.append((cost, y, sx, srot, src, rx, rrot, rrc, lx))
-    scored.sort(key=lambda t: t[0])
-    print("pairs with a LED spot (before the LED's own checks): %d | best cost %.2f" % (len(scored), scored[0][0]), flush=True)
-
-    PWHY = {}
-    EDGE_OK = {}
-    best_cfg = None
-    n_try = 0
-    t0_ = _t.time()
-    for (cost, y, sx, srot, src, rx, rrot, rrc, lx) in scored:
-        if n_try >= 150 or (best_cfg is not None and best_cfg[0][0] == 0.0):
-            break
-        # the LED: the first x (cost order) that passes its own margins
-        set_pose(fps["SW401"], sx, y, srot)
-        set_pose(fps["RV401"], rx, y, rrot)
-        pads_ = pad_list("SW401") + pad_list("RV401")
-        rcl = led_ok(lx, y, [src, rrc])
+    KOFF = float(os.environ.get("SLIM_REG_DX", 0.0))              # R23SL item 4: the registers may move up to 0.3 mm to the left (negative)
+    if FIXED:
+        KN = ENV["knobs"]
+        sx, sy = KN["registros"]["eixo"]
+        rx, ry = KN["volume"]["eixo"]
+        lx, ly = KN["led"]["eixo"]
+        sx += KOFF
+        ang = 0.0
+        def reason(ref, x, y, rot, other_rect=None):
+            fp_ = fps[ref]
+            set_pose(fp_, x, y, rot)
+            why = pad_ring_ok(fp_)
+            if why:
+                return why
+            if covers_pth(rect_i(fp_)):
+                return "cobre furo passante de peca de baixo"
+            rc_ = body_rect(fp_)
+            if not rect_inside(rc_, poly, 0.3):
+                return "corpo fora da placa"
+            if head_clear(rc_) < 2.2:
+                return "corpo sobre cabeca de parafuso"
+            return None
+        poses = {}
+        for ref, (x, y), order_ in (("SW401", (sx, sy), (0, 180, 90, 270)), ("RV401", (rx, ry), (270, 90, 0, 180))):
+            ok_ = None
+            for rot in order_:
+                w_ = reason(ref, x, y, rot)
+                _m = min(dist_to_edge(I(T(pd.GetPosition().x), T(pd.GetPosition().y)), poly) - T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0 for pd in fps[ref].Pads())
+                print("    copper-to-outline (pad ring edge to the board edge): %.2f mm (needs >= 0.35)" % _m, flush=True)
+                print("  %s fixed (%.2f, %.2f) rot %d: %s" % (ref, x, y, rot, w_ or "OK"), flush=True)
+                if w_ is None and ok_ is None:
+                    ok_ = rot
+            if ok_ is None:
+                V.falha("%s does not fit at its FIXED axis (%.2f, %.2f) in any orientation: NOTHING was written (see the reasons above)" % (ref, x, y), 2)
+            poses[ref] = ok_
+        srot, rrot = poses["SW401"], poses["RV401"]
+        set_pose(fps["SW401"], sx, sy, srot)
+        set_pose(fps["RV401"], rx, ry, rrot)
+        src, rrc = body_rect(fps["SW401"]), body_rect(fps["RV401"])
+        rcl = led_ok(lx, ly, [src, rrc])
         if rcl is None:
-            continue
-        pad_clear = min(math.hypot(q[0] - min(max(q[0], rcl[0]), rcl[2]), q[1] - min(max(q[1], rcl[1]), rcl[3])) - r_ for q, r_ in pads_)
-        if pad_clear < 0.8:
-            continue
+            V.falha("the LED does not fit at its fixed spot (%.2f, %.2f): NOTHING was written" % (lx, ly), 2)
+        pads_ = pad_list("SW401") + pad_list("RV401")
         placed["D401"] = grow(rcl, GAP)
-        cs = candidates_for((sx, y), pads_, [src, rrc], rcl)
-        cr = candidates_for((rx, y), pads_, [src, rrc], rcl)
-        n_try += 1
-        if n_try % 20 == 0:
-            print("  tries %d, %.0f s, cost %.2f" % (n_try, _t.time() - t0_, cost), flush=True)
+        cs = candidates_for((sx, sy), pads_, [src, rrc], rcl)
+        cr = candidates_for((rx, ry), pads_, [src, rrc], rcl)
+        print("pillar candidates: registers %d, volume %d | rejections %s" % (len(cs), len(cr), PWHY), flush=True)
         if not cs or not cr:
-            continue
-        rk = RK.rank((sx, y), (rx, y), cs, cr)
-        if not rk["registros"]["melhor"] or not rk["volume"]["melhor"]:
-            continue
-        worst = max(rk["registros"]["com"], rk["volume"]["com"])
-        key = (0.0 if worst <= 0.085 else round(worst, 3), cost)
-        if best_cfg is None or key < best_cfg[0]:
-            best_cfg = (key, (cost, sx, y, srot, src, rx, y, rrot, rrc), (lx, y, 0.0, rcl), rk, len(cs), len(cr))
-    print("pairs tried with a LED + two pillars: %d | pillar-candidate rejections: %s" % (n_try, PWHY))
-    if best_cfg is None:
-        V.falha("no pair on a common line leaves room for the LED and a new pillar near EACH knob: NOTHING was written", 2)
-    key, (sc, sx, sy, srot, src, rx, ry, rrot, rrc), (lx, ly, ang, rcl), rank, ncs, ncr = best_cfg
-    RING = math.hypot(lx - rx, ly - ry)
-    set_pose(fps["SW401"], sx, sy, srot)
-    set_pose(fps["RV401"], rx, ry, rrot)
-    set_pose(led, lx, ly, 0)
-    placed["D401"] = grow(rect_i(led), GAP)
-    taken = [src, rrc, rect_i(led)]
-    for ref, nm in (("SW401", "registros"), ("RV401", "volume")):
-        bb = body_rect(fps[ref])
-        x_, y_ = I(T(fps[ref].GetX()), T(fps[ref].GetY()))
-        thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": [round(x_, 2), round(y_, 2)],
-                    "patio": [round(v, 2) for v in rect_i(fps[ref])]}
-        print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3]))
-    print("axes distance %.2f mm | D401 at (%.2f, %.2f), %.0f deg from the volume axis, %.1f mm" % (math.hypot(sx - rx, sy - ry), lx, ly, ang, RING))
+            V.falha("no spot for a new pillar near each knob (registers %d, volume %d): NOTHING was written" % (len(cs), len(cr)), 2)
+        rank = RK.rank((sx, sy), (rx, ry), cs, cr)
+        ncs, ncr = len(cs), len(cr)
+        sy_ = sy
+        set_pose(led, lx, ly, 0)
+        placed["D401"] = grow(rect_i(led), GAP)
+        taken = [src, rrc, rect_i(led)]
+        RING = math.hypot(lx - rx, ly - ry)
+        for ref, nm in (("SW401", "registros"), ("RV401", "volume")):
+            bb = body_rect(fps[ref])
+            x_, y_ = I(T(fps[ref].GetX()), T(fps[ref].GetY()))
+            thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": [round(x_, 2), round(y_, 2)],
+                        "patio": [round(v, 2) for v in rect_i(fps[ref])]}
+            print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3]))
+    else:
+        byy_s, byy_r = {}, {}
+        for c in vs:
+            byy_s.setdefault(round(c[1], 1), []).append(c)
+        for c in vr:
+            byy_r.setdefault(round(c[1], 1), []).append(c)
+        ys_ = sorted(set(byy_s) & set(byy_r))
+        print("lines (y) with a valid pose for BOTH knobs: %d  (%s)" % (len(ys_), ys_[:3] + ["..."] + ys_[-3:] if ys_ else "none"), flush=True)
+        if not ys_:
+            V.falha("no common y line for the two knobs: NOTHING was written", 2)
+        if os.environ.get("SLIM_DEBUG_POSES"):
+            for nm_, vv in (("SW401", vs), ("RV401", vr)):
+                xs_ = {}
+                for c in vv:
+                    xs_.setdefault(int(c[0] // 4) * 4, set()).add(round(c[1]))
+                print("  %s valid by x band: %s" % (nm_, {k: (min(v), max(v), len(v)) for k, v in sorted(xs_.items())}), flush=True)
+        PREF_ROT = {0: 0.0, 180: 0.3, 90: 0.6, 270: 0.6}
+        combos = []
+        for y in ys_:
+            led_x = []
+            for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1):
+                led_x.append(ix * 0.5)
+            for (sx, sy, srot, src, shc) in byy_s[y]:
+                for (rx, ry, rrot, rrc, rhc) in byy_r[y]:
+                    if abs(sx - rx) < SEP_MIN:
+                        continue
+                    g = BODY_GAP
+                    if (src[0] - g < rrc[2]) and (rrc[0] < src[2] + g) and (src[1] - g < rrc[3]) and (rrc[1] < src[3] + g):
+                        continue
+                    combos.append((y, sx, srot, src, rx, rrot, rrc, min(shc, 8.0), min(rhc, 8.0)))
+        print("knob pairs on a common line: %d" % len(combos), flush=True)
+        if os.environ.get("SLIM_DEBUG_POSES"):
+            for y in ys_:
+                print("  y %.1f: SW401 %s | RV401 %s" % (y, sorted((c[0], c[2]) for c in byy_s[y]), sorted((c[0], c[2]) for c in byy_r[y])), flush=True)
+        if not combos:
+            V.falha("no pair of knob poses on a common line with the axes %.0f mm apart: NOTHING was written" % SEP_MIN, 2)
+        scored = []
+        LED_XS = [ix * 0.5 for ix in range(int(-95.0 / 0.5), int(-37.0 / 0.5) + 1)]
+        for (y, sx, srot, src, rx, rrot, rrc, shc, rhc) in combos:
+            # the LED: any x on the line that keeps LED_MIN from both axes; every x is a candidate (the main loop takes the first one that passes its own margins)
+            cands = sorted((v for v in LED_XS if abs(v - sx) >= LED_MIN and abs(v - rx) >= LED_MIN), key=lambda v: abs((min(sx, rx, v) + max(sx, rx, v)) / 2 - XC))
+            for lx in cands[:12]:
+                xc = (min(sx, rx, lx) + max(sx, rx, lx)) / 2
+                cost = abs(xc - XC) + 0.5 * abs(y - YB) + PREF_ROT[srot] + PREF_ROT[rrot] - 0.05 * (shc + rhc)
+                scored.append((cost, y, sx, srot, src, rx, rrot, rrc, lx))
+        scored.sort(key=lambda t: t[0])
+        print("pairs with a LED spot (before the LED's own checks): %d | best cost %.2f" % (len(scored), scored[0][0]), flush=True)
+
+        PWHY = {}
+        EDGE_OK = {}
+        best_cfg = None
+        n_try = 0
+        t0_ = _t.time()
+        for (cost, y, sx, srot, src, rx, rrot, rrc, lx) in scored:
+            if n_try >= 150 or (best_cfg is not None and best_cfg[0][0] == 0.0):
+                break
+            # the LED: the first x (cost order) that passes its own margins
+            set_pose(fps["SW401"], sx, y, srot)
+            set_pose(fps["RV401"], rx, y, rrot)
+            pads_ = pad_list("SW401") + pad_list("RV401")
+            rcl = led_ok(lx, y, [src, rrc])
+            if rcl is None:
+                continue
+            pad_clear = min(math.hypot(q[0] - min(max(q[0], rcl[0]), rcl[2]), q[1] - min(max(q[1], rcl[1]), rcl[3])) - r_ for q, r_ in pads_)
+            if pad_clear < 0.8:
+                continue
+            placed["D401"] = grow(rcl, GAP)
+            cs = candidates_for((sx, y), pads_, [src, rrc], rcl)
+            cr = candidates_for((rx, y), pads_, [src, rrc], rcl)
+            n_try += 1
+            if n_try % 20 == 0:
+                print("  tries %d, %.0f s, cost %.2f" % (n_try, _t.time() - t0_, cost), flush=True)
+            if not cs or not cr:
+                continue
+            rk = RK.rank((sx, y), (rx, y), cs, cr)
+            if not rk["registros"]["melhor"] or not rk["volume"]["melhor"]:
+                continue
+            worst = max(rk["registros"]["com"], rk["volume"]["com"])
+            key = (0.0 if worst <= 0.085 else round(worst, 3), cost)
+            if best_cfg is None or key < best_cfg[0]:
+                best_cfg = (key, (cost, sx, y, srot, src, rx, y, rrot, rrc), (lx, y, 0.0, rcl), rk, len(cs), len(cr))
+        print("pairs tried with a LED + two pillars: %d | pillar-candidate rejections: %s" % (n_try, PWHY))
+        if best_cfg is None:
+            V.falha("no pair on a common line leaves room for the LED and a new pillar near EACH knob: NOTHING was written", 2)
+        key, (sc, sx, sy, srot, src, rx, ry, rrot, rrc), (lx, ly, ang, rcl), rank, ncs, ncr = best_cfg
+        RING = math.hypot(lx - rx, ly - ry)
+        set_pose(fps["SW401"], sx, sy, srot)
+        set_pose(fps["RV401"], rx, ry, rrot)
+        set_pose(led, lx, ly, 0)
+        placed["D401"] = grow(rect_i(led), GAP)
+        taken = [src, rrc, rect_i(led)]
+        for ref, nm in (("SW401", "registros"), ("RV401", "volume")):
+            bb = body_rect(fps[ref])
+            x_, y_ = I(T(fps[ref].GetX()), T(fps[ref].GetY()))
+            thr[ref] = {"x": round(x_, 2), "y": round(y_, 2), "rot": round(fps[ref].GetOrientationDegrees(), 1), "corpo": [round(v, 2) for v in bb], "eixo_nominal": [round(x_, 2), round(y_, 2)],
+                        "patio": [round(v, 2) for v in rect_i(fps[ref])]}
+            print("%s: origin x %.2f y %.2f rot %d | body x %.2f..%.2f y %.2f..%.2f" % (ref, x_, y_, fps[ref].GetOrientationDegrees(), bb[0], bb[2], bb[1], bb[3]))
+        print("axes distance %.2f mm | D401 at (%.2f, %.2f), %.0f deg from the volume axis, %.1f mm" % (math.hypot(sx - rx, sy - ry), lx, ly, ang, RING))
+
     moved = []                                           # the five posts of the Design's contract stay where they are (the SRBV left the front: H2 goes back to its contract spot)
     new_posts = [rank["registros"]["melhor"], rank["volume"]["melhor"]]
     print("new-pillar candidates: registers %d, volume %d" % (ncs, ncr))

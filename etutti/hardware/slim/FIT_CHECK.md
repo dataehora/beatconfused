@@ -1,5 +1,14 @@
 # eTutti Slim · FIT_CHECK (SPEC R21SL, sessão A12: rebaixo, fios da bateria, montagem)
 
+## A13 (SPEC R23SL), PARADA na etapa 3: o registros (SRBV) bate no conector da fileira 4 (J604)
+
+**Feito e verificado:** etapa 1 (botão Ø6 × 7,2: `estudos/botao/botao.py`, `botao.json`), etapa 2 (tampo em degraus: `case/case.py`, `layout_slim.py`; botões e hastes × tampo: `case/fit_botoes.py`, 0 interferências nos 128 pares, folga 2,00 no fim do curso, folga mínima botão × tampo 0,509 mm, haste × bolso 0,200 mm em repouso). `case/fit_check.py`: 366 pares, 4 interferências, todas dos knobs/eixos/SW401/RV401 na posição ANTIGA da placa (a placa não foi movida).
+
+**Bloqueio (placa):** com o registros em (−46,2; 48,06) (os −0,3 mm permitidos) o ressalto MP do SRBV (Ø3,0, furo Ø2,0) cai em (−38,2; 49,2), dentro do pátio do conector J604 (FFC da fileira 4; x −40,49…−36,50, y 44,72…51,41, pads em x −39,9 e −37,4), em qualquer das 4 rotações. A fileira 4 tem o conector na MESMA linha y 48,06 dos knobs. Varredura (registros só em x): livre só a partir de x ≤ −50,7 (rot 0), e então o LED fixo (−58,9; 56,06) cai sobre o corpo do SRBV.
+**Bloco do RT1062 3,7 mm à frente: CABE** (estudo com os knobs livres: placa fecha, zona de escape y 20,8…37,8, folga ao pino da frente do SRBV 0,31).
+Opções e números: no relatório da sessão. Nada do tampo/placa foi mesclado com a placa antiga: `pcb/kicad_principal` e `pcb/principal` ficaram como na A12.
+
+
 **Arquivos verificados (R13SL, saída inteira lida):** `case/out/{base,tampo,luz_led}.step/stl` e `numeros.json` (`case/case.py`, 1 dez 23:34:55; sólidos válidos); `case/out/fios_a12.json` (`case/fios_a12.py`, 23:35:32, código 0); `case/out/fit_check.json` (**0 interferências em 365 pares**, 23:36:42).
 
 ## A12.1 Rebaixo do piso sob a bateria (R21SL item 4)

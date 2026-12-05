@@ -1,4 +1,4 @@
-"""eTutti Slim (R5SL item 3): the accordion-style button. CadQuery + stdlib SVG.  Replaces the R4SL study (skirt D15 x 0.75 cap).
+"""eTutti Slim (R5SL item 3, R23SL item 2): the accordion-style button with the thin neck. CadQuery + stdlib SVG.  R23SL: neck D6 x 7.2 (stem top -> head base), lid hole D7, flat floors.
 
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/estudos/botao/botao.py
     -> estudos/botao/botao.{step,stl} (plain: naturals white / sharps black), botao_textura.{step,stl} (C and F), botao.json, botao_cortes_4fileiras.{svg,png}
@@ -25,29 +25,28 @@ import layout_slim as L  # noqa: E402
 
 HEAD_D, HEAD_H = 15.0, 3.8                              # R6SL: head D15 x 3.8 (R5SL had 7.5)
 WALL_H, EDGE_RX, EDGE_RZ = 1.6, 1.3, 1.15               # straight wall 1.6, quarter-ellipse edge 1.3 radial x 1.15 vertical, spherical dome up to the top
-SHANK_D, PIN_D, PIN_L = 10.0, 5.4, 3.0
+SHANK_D, PIN_D, PIN_L = L.NECK_D, 5.4, 3.0                # R23SL: neck D6 (was the D10 shank)
 WELL_D = 5.67
 CROSS_L, CROSS_W, CROSS_H = 4.00, 1.10, 3.30
 SOCK_L, SOCK_W, SOCK_DEPTH, LEAD = 4.20, 1.04, 3.0, 0.3
-HOLE_D = C.KEY_HOLE_D
-TRAVEL, GAP, STEM_ABOVE = 3.5, 2.0, 3.5                # stroke, clear space above the hole's high edge at the bottom of the stroke, stem top above the housing top at rest
+HOLE_D = L.KEY_HOLE_D
+TRAVEL, GAP, STEM_ABOVE = L.BTN_TRAVEL, L.BTN_GAP, L.STEM_ABOVE                # stroke, clear space above the hole's high edge at the bottom of the stroke, stem top above the housing top at rest
 DOT_S, DOT_DEPTH, DOT_PITCH, DOT_AREA_D = 0.5, 0.18, 1.1, 11.0   # R6SL: C and F = diagonal dotted pattern as on the V4 (0.5 mm square recesses, 0.18 deep, 45 deg grid, pitch 1.1, inside D11)
 
 
 def row_numbers():
+    """R23SL: the floors are FLAT (one z per row), so the hole's rim is the floor itself (high = low edge)."""
     rows = []
     for r in range(4):
-        y = L.ROW_Y[r]
-        ys = [y - HOLE_D / 2 + HOLE_D * i / 220 for i in range(221)]
-        rim_hi = max(C.S(v) for v in ys)
-        rim_lo = min(C.S(v) for v in ys)
-        rows.append({"fileira": r + 1, "y": round(y, 3), "topo_carcaca": L.HOUSING_TOP[r], "tampo_no_centro": round(C.S(y), 3), "borda_alta_do_furo": round(rim_hi, 3),
-                     "borda_baixa_do_furo": round(rim_lo, 3), "haste_precisa": rim_hi + GAP - L.HOUSING_TOP[r]})
+        fl = L.TREAD[r]
+        rows.append({"fileira": r + 1, "y": round(L.ROW_Y[r], 3), "topo_carcaca": L.HOUSING_TOP[r], "tampo_no_centro": fl, "borda_alta_do_furo": fl,
+                     "borda_baixa_do_furo": fl, "haste_precisa": round(L.BTN_BASE[r] - L.STEM_TOP[r], 3)})
     return rows
 
 
 ROWS = row_numbers()
-SHANK_L = math.ceil(max(r["haste_precisa"] for r in ROWS) * 20) / 20       # one shank for the four rows (to 0.05)
+SHANK_L = L.NECK_L                                                          # R23SL: the same 7.2 on all four rows (floor - stem top is constant: 1.7)
+assert all(abs(r["haste_precisa"] - SHANK_L) < 1e-6 for r in ROWS)
 
 
 ELL = [(HEAD_D / 2 - EDGE_RX + EDGE_RX * math.cos(math.pi / 2 * i / 8), WALL_H + EDGE_RZ * math.sin(math.pi / 2 * i / 8)) for i in range(0, 9)]
@@ -109,12 +108,12 @@ def main():
         cq.exporters.export(w, os.path.join(HERE, name + ".step"))
         cq.exporters.export(w, os.path.join(HERE, name + ".stl"), tolerance=0.03, angularTolerance=0.1)
     vol = plain.val().Volume()
-    out = {"revisao": "R6SL",
-           "cabeca": {"d": HEAD_D, "altura": HEAD_H, "lateral_reta": WALL_H, "borda_elipse_radial": EDGE_RX, "borda_elipse_vertical": EDGE_RZ, "raio_da_esfera_do_domo": round(DRS, 2)}, "haste_d": SHANK_D, "haste_comprimento": SHANK_L,
+    out = {"revisao": "R23SL",
+           "cabeca": {"d": HEAD_D, "altura": HEAD_H, "lateral_reta": WALL_H, "borda_elipse_radial": EDGE_RX, "borda_elipse_vertical": EDGE_RZ, "raio_da_esfera_do_domo": round(DRS, 2)}, "pescoco_d": SHANK_D, "pescoco_comprimento": SHANK_L, "haste_d": SHANK_D, "haste_comprimento": SHANK_L,
            "pino": {"d": PIN_D, "comprimento": PIN_L, "folga_radial_no_poco": round((WELL_D - PIN_D) / 2, 3)},
            "cruz_femea": {"braco": SOCK_L, "largura": SOCK_W, "profundidade": SOCK_DEPTH, "entrada_chanfro": LEAD},
            "cruz_macho_STEP": {"braco": CROSS_L, "largura": CROSS_W, "altura_min": CROSS_H}, "interferencia_largura_mm": round(CROSS_W - SOCK_W, 3),
-           "furo_do_tampo_d": HOLE_D, "folga_radial_haste_furo": (HOLE_D - SHANK_D) / 2,
+           "furo_do_tampo_d": HOLE_D, "folga_radial_haste_furo": (HOLE_D - SHANK_D) / 2, "bolso_sob_o_tampo_d": L.KEY_POCKET_D,
            "textura_C_F": {"tipo": "pontilhado diagonal (V4)", "quadrado": DOT_S, "fundo": DOT_DEPTH, "passo": DOT_PITCH, "grade_graus": 45, "area_d": DOT_AREA_D, "arquivo": "botao_textura.step"},
            "volume_cm3": round(vol / 1000, 3), "massa_g_resina_1p1": round(vol / 1000 * 1.1, 2)}
     tilt = 0.5
@@ -122,6 +121,7 @@ def main():
                                "deslocamento_na_borda_mm": round(SHANK_L * math.tan(math.radians(tilt)), 3),
                                "margem_pior_caso_mm": round((HOLE_D - 0.15 - (SHANK_D + 0.15)) / 2 - 0.20 - SHANK_L * math.tan(math.radians(tilt)), 3),
                                "nota": "jogo da haste e inclinacao sao estimativas (a Gateron nao publica); o ensaio dos 4 botoes mede; impressao SLA +-0,15 no pior caso"}
+    out["resistencia_pescoco"] = resistencia()
     per = []
     for r in ROWS:
         stem_rest = r["topo_carcaca"] + STEM_ABOVE
@@ -140,6 +140,35 @@ def main():
     print(json.dumps({"haste": SHANK_L, "linhas": per, "vol": out["volume_cm3"]}, indent=1))
 
 
+def resistencia(F=5.0):
+    """R23SL item 1: thickness and bending stress of the printed neck, 5 N sideways on the head's edge (SLA tough: yield ~40 MPa, assumed; the supplier's sheet decides).
+    Critical sections: (a) the neck above the lid's floor (D6), (b) the pin with the female cross (D5.4 minus two 4.2 x 1.04 slots), supported laterally by the stem well below.
+    Lever arm: from the section to the head's top edge (neck 7.2 + head 3.8 for the section at the stem top; the visible part is 5.5 + 3.8 above the floor)."""
+    import numpy as np
+    n = 1200
+    xs = (np.arange(n) + 0.5) / n * PIN_D - PIN_D / 2
+    X, Y = np.meshgrid(xs, xs)
+    dA = (PIN_D / n) ** 2
+    inside = X ** 2 + Y ** 2 <= (PIN_D / 2) ** 2
+    slot = ((np.abs(X) <= SOCK_L / 2) & (np.abs(Y) <= SOCK_W / 2)) | ((np.abs(Y) <= SOCK_L / 2) & (np.abs(X) <= SOCK_W / 2))
+    m = inside & ~slot
+    A_pin = m.sum() * dA
+    I_pin = (Y[m] ** 2).sum() * dA                    # about the x axis (the cross is symmetric: same for any direction)
+    c = PIN_D / 2
+    I_neck = math.pi * SHANK_D ** 4 / 64
+    arm_stem = SHANK_L + HEAD_H
+    arm_floor = (L.BTN_BASE[0] - L.TREAD[0]) + HEAD_H
+    s_neck_stem = F * arm_stem * (SHANK_D / 2) / I_neck
+    s_neck_floor = F * arm_floor * (SHANK_D / 2) / I_neck
+    s_pin = F * arm_stem * c / I_pin
+    wall_pin = (PIN_D - SOCK_L) / 2                  # material beyond the arm tip of the cross
+    return {"forca_N": F, "pescoco_d": SHANK_D, "espessura_minima_pescoco_mm": SHANK_D / 2, "espessura_minima_no_pino_mm": round(wall_pin, 3),
+            "alavanca_secao_do_topo_da_haste_mm": round(arm_stem, 2), "alavanca_secao_do_piso_mm": round(arm_floor, 2),
+            "tensao_pescoco_no_piso_MPa": round(s_neck_floor, 2), "tensao_pescoco_na_base_MPa": round(s_neck_stem, 2), "tensao_pino_com_cruz_MPa": round(s_pin, 2),
+            "area_pino_com_cruz_mm2": round(A_pin, 2), "I_pino_mm4": round(I_pin, 2), "limite_resina_MPa_suposto": 40.0, "coeficiente_pior_secao": round(40.0 / max(s_pin, s_neck_stem), 1),
+            "nota": "o pino (D5,4, fenda em cruz) fica DENTRO do poco do corpo da switch (D5,67): ali a flexao lateral e travada pelo poco; a tensao do pino e o limite superior sem esse apoio"}
+
+
 def cortes(per):
     """Dimensioned sections, rows 1-4, at rest and at the bottom of the stroke, with the real lid of each row (section through the hole axis, front on the left)."""
     S = 6.0
@@ -156,8 +185,8 @@ def cortes(per):
 
     def ln(a, b, c="#1f5fa8", w=0.8, d="4,3"):
         o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-dasharray="%s"/>' % (a[0], a[1], b[0], b[1], c, w, d))
-    T(W / 2, 26, "eTutti Slim R6SL - botao baixo (cabeca D15 x 3,8): cortes pelo eixo, fileiras 1 a 4, em repouso e apertado (fim do curso); tampo real de cada fileira; z em mm a partir do fundo do case", 15, wgt="bold")
-    T(W / 2, 46, "mesma peca nas 4 fileiras: cabeca D15 x 3,8, haste D10 x %.2f, pino D5,4 x 3,0; furo do tampo D11 sem rebaixo; frente (jogador) a esquerda" % SHANK_L, 12, c="#555")
+    T(W / 2, 26, "eTutti Slim R23SL - botao com pescoco D6 x 7,2 (cabeca D15 x 3,8): cortes pelo eixo, fileiras 1 a 4, em repouso e apertado (fim do curso); piso plano de cada fileira; z em mm a partir do fundo do case", 15, wgt="bold")
+    T(W / 2, 46, "mesma peca nas 4 fileiras: cabeca D15 x 3,8, pescoco D6 x %.1f, pino D5,4 x 3,0; furo do tampo D7, bolso D12 sob o tampo; frente (jogador) a esquerda" % SHANK_L, 12, c="#555")
     for col, p in enumerate(per):
         r = p["fileira"] - 1
         y0 = L.ROW_Y[r]
@@ -174,14 +203,13 @@ def cortes(per):
             T(ox + 4 * S, base - 6, "fileira %d - %s" % (p["fileira"], state), 13, wgt="bold")
             ht = L.HOUSING_TOP[r]
             zb = ht - 3.0
-            # lid (real S): left = front
-            ds = [i * 0.5 - 15.0 for i in range(0, 61)]
-            top = [(X(d), Z(C.S(y0 + d))) for d in ds if abs(d) >= HOLE_D / 2 or False]
-            left = [(X(d), Z(C.S(y0 + d))) for d in ds if d <= -HOLE_D / 2] + [(X(-HOLE_D / 2), Z(C.S(y0 - HOLE_D / 2)))]
-            right = [(X(HOLE_D / 2), Z(C.S(y0 + HOLE_D / 2)))] + [(X(d), Z(C.S(y0 + d))) for d in ds if d >= HOLE_D / 2]
-            lidb = ht + 0.3
-            poly(left + [(X(-HOLE_D / 2), Z(lidb)), (X(-15), Z(lidb))], "#ede4cf", "#776")
-            poly(right + [(X(15), Z(lidb)), (X(HOLE_D / 2), Z(lidb))], "#ede4cf", "#776")
+            # lid (R23SL): flat floor, hole D7, pocket D12 under it up to 0.2 above the stem top at rest
+            fl = L.TREAD[r]
+            lidb = fl - L.LID_SKIN
+            pk = L.KEY_POCKET_D / 2
+            hl = HOLE_D / 2
+            poly([(X(-15), Z(fl)), (X(-hl), Z(fl)), (X(-hl), Z(lidb)), (X(-pk), Z(lidb)), (X(-pk), Z(ht + 0.3)), (X(-10), Z(ht + 0.3)), (X(-10), Z(lidb)), (X(-15), Z(lidb))], "#cfcfcf", "#776")
+            poly([(X(15), Z(fl)), (X(hl), Z(fl)), (X(hl), Z(lidb)), (X(pk), Z(lidb)), (X(pk), Z(ht + 0.3)), (X(10), Z(ht + 0.3)), (X(10), Z(lidb)), (X(15), Z(lidb))], "#cfcfcf", "#776")
             # housing + stem
             poly([(X(-7.0), Z(ht)), (X(7.0), Z(ht)), (X(7.0), Z(zb)), (X(-7.0), Z(zb))], "#e5e5e5", "#666")
             st = ht + STEM_ABOVE - drop
@@ -197,7 +225,7 @@ def cortes(per):
             poly([(X(-0.52), Z(st - PIN_L)), (X(0.52), Z(st - PIN_L)), (X(0.52), Z(st - PIN_L + SOCK_DEPTH)), (X(-0.52), Z(st - PIN_L + SOCK_DEPTH))], "#fbfaf6", "#b3261e", 0.8)
             xr = X(9.0)
             hi = p["borda_alta_do_furo_z"]
-            for z, t, c in ((und + HEAD_H, "topo %.2f" % (und + HEAD_H), "#1f5fa8"), (und, "base da cabeca %.2f" % und, "#1f5fa8"), (hi, "borda alta do furo %.2f" % hi, "#8a6d1f"), (st, "topo da haste %.2f" % st, "#6a4e9a")):
+            for z, t, c in ((und + HEAD_H, "topo %.2f" % (und + HEAD_H), "#1f5fa8"), (und, "base da cabeca %.2f" % und, "#1f5fa8"), (hi, "piso %.2f" % hi, "#8a6d1f"), (st, "topo da haste %.2f" % st, "#6a4e9a")):
                 dy = 9 if c == "#6a4e9a" else 0
                 ln((xr - 4, Z(z)), (xr + 6, Z(z)), c)
                 T(xr + 8, Z(z) + 4 + dy, t.replace(".", ","), 10, "start", c)
