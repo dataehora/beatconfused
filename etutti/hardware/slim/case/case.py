@@ -54,7 +54,10 @@ RING_OD, RING_ID, RING_H = 23.2, 20.8, 1.5
 BRIDGE_DEG = 60.0                                            # R17SL: the lid bridge in the LED ring's slot (on the side away from the LED)
 S2_RISE_VOL = 1.0                                            # R4SL item 3: S2 = lid + 1.0 on both knobs
 MAG_UNDER = 12.31                                            # underside of the lid under a knob: magnet top 11.0 + 0.5 skin + 0.8 axial play
-USB = (-66.0, 5.2, 9.0, 3.6)                                 # x, z, width, height (back wall)
+USB = (-66.0, 5.2, 13.0, 7.2)                                # x, z, width, height (back wall): R26SL item 1c, an OBLONG opening for the cable's over-mould (USB-C spec: up to 12.35 x 6.5)
+USB_R = 1.0                                                  # corner radius of the opening (3.6 = full stadium; see case/estudo_conectores_a15.py for what each radius admits)
+USB_MOUTH_BEHIND = 0.3                                       # R26SL/A15: the USB-C's mouth sits this far behind the wall's INNER face (the shell still comes down vertically)
+USB_MOUTH_Y = BACK - WALL - USB_MOUTH_BEHIND                 # 68.3
 P2 = (42.0, 4.0, 6.2)                                       # y, z, diameter (left wall)
 P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
 BAY = (-101.0, -14.5, -65.0, 36.2)                           # R4SL bay x0, y0, x1, y1 (36.0 x 60.0): 34.5 x 52 battery + 0.75 each side, wires/PCM end at the back
@@ -87,7 +90,9 @@ TRAY_CHAMFER = 0.4
 TOWER_D, PILOT, SCREW_D, BOSS_D, BOSS_H = 5.0, 1.75, 2.2, 6.0, 1.0   # shell towers D5 (pilot D1.75, thread-forming M2), tray hole D2.2, tray boss D6 x 1.0 under every T (floor 1.6 + 1.0 = 2.6)
 T_SCREWS = [(-60.0, -13.0), (60.0, -13.0), (143.0, -13.0), (143.0, 65.0), (60.0, 64.0)]   # 5 x T (M2 from below into towers of the shell); the Chat's spots (-62;-14) (60;-14) (145;-14) (145;65) (60;64) moved 2.24 / 1.0 / 2.24 / 2.0 / 0.0 mm by torres_a14.py (clear of rulers, board, battery, rails, keys)
 TP = (-98.0, 52.0)                                           # T+P: M2 from below through post H5 and the board into a tower of the shell (the only point that holds tray, board and shell)
-SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)]   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6
+FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]               # R26SL/A15: two support-only pillars under the tabs of J601 and J603 (6.4 mm disc clear of the connectors' courtyards, x -30.94)
+POSTS = POSTS + FFC_SUPPORTS
+SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)] + FFC_SUPPORTS   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6, the two under the FFC tabs
 TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 1.5                          # stick-on silicone feet under the screw heads
 
 
@@ -195,13 +200,17 @@ def build_base():
     x0, y0, x1, y1, dp = P2_POCKET
     base = base.cut(box(x0, y0, L.FLOOR_T - dp, x1, y1, L.FLOOR_T + 0.1))
     # wall holes: USB-C (back wall) and P2 (left wall)
-    base = base.cut(box(USB[0] - USB[2] / 2, BACK - WALL - 1, USB[1] - USB[3] / 2, USB[0] + USB[2] / 2, BACK + 1, USB[1] + USB[3] / 2))
+    base = base.cut(usb_cutter())
     base = base.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
     return base
 
 
+def usb_cutter():
+    return box(USB[0] - USB[2] / 2, BACK - WALL - 1, USB[1] - USB[3] / 2, USB[0] + USB[2] / 2, BACK + 1, USB[1] + USB[3] / 2).edges("|Y").fillet(USB_R)
+
+
 # ====================================================================== lid
-NOTCHES = [((LEFT + WALL - 1.0, 37.4), (LEFT + WALL + 4.0, 46.4)), ((USB[0] - 4.7, BACK - WALL - 4.0), (USB[0] + 4.7, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (x -70.7..-61.3)
+NOTCHES = [((LEFT + WALL - 1.0, 37.4), (LEFT + WALL + 4.0, 46.4)), ((USB[0] - USB[2] / 2 - 0.4, BACK - WALL - 4.0), (USB[0] + USB[2] / 2 + 0.4, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (the opening's width + 0.4 each side)
 
 
 def build_lid():
@@ -237,7 +246,7 @@ def build_lid():
         lid = lid.cut(tk)
     # R25SL: jack (left wall) and USB-C (back wall) go through the SHELL; towers of the 5 T and of the T+P
     lid = lid.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
-    lid = lid.cut(box(USB[0] - USB[2] / 2, BACK - WALL - 1, USB[1] - USB[3] / 2, USB[0] + USB[2] / 2, BACK + 1, USB[1] + USB[3] / 2))
+    lid = lid.cut(usb_cutter())
     for x, y in T_SCREWS:
         lid = lid.union(cyl(x, y, L.FLOOR_T + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, L.FLOOR_T + BOSS_H - 0.1, L.FLOOR_T + BOSS_H + 8.0, PILOT))
     x, y = TP

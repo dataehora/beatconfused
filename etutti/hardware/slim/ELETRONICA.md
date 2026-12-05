@@ -1,3 +1,11 @@
+# eTutti Slim · Eletrônica (SPEC R26SL, sessão A15)
+
+## A15 — USB-C 1,5 mm para trás e apoios das FFC (nada comprado nem cotado)
+
+**Placa regravada** (`pcb/posiciona_principal.py`, saída inteira lida, gravada 20:06:31): J201 de y 64,205 para **65,705** (+1,5 mm); boca (fim do corpo) em y 68,305, **0,295 mm atrás da face de dentro**. Contorno: um dente de 12,2 mm (x −72,1…−59,9) leva a borda de trás a y 68,25 (0,05 antes da boca; no resto 68,1). Dois pilares de apoio novos sob as abas de J601 e J603, em (−34,4; 0,0) e (−34,4; 32,04) (sem furo na placa). Mudaram de lugar, por causa dos pilares: C103…C125, R102…R107, R601…R607, Y101/Y102, R201/R202 (em volta da J201), R205…R277, C254/C601, R409/R410 (todos pequenos, na faixa x −66…−31). **DRC 0 erros, 0 avisos, 385 não ligados (a placa não foi roteada), paridade 0** (`drc_principal.py`, `build/drc_principal_raw.json` 20:07:43); `etutti/firmware/slim/check_placa.py`: 23 pinos, 0 errados, 0 erros de sketch; par USB 49,9 / 48,6 mm. FFC a 5 N: J601 0,044, J603 0,056 mm (`pcb/rigidez_a15.py`).
+
+---
+
 # eTutti Slim · Eletrônica (SPEC R21SL, sessão A12: fechamento da opção d)
 
 **Mudança na placa: nenhuma** (o caminho dos fios cabe sem mexer nos pads J202 nem na fenda; DRC e paridade da A11 continuam valendo: `pcb/principal/build/drc_principal.json` de 1 dez 23:11:04, 0 erros / 0 avisos, paridade 0 contra o `slim_principal.kicad_sch` de 23:11:02; a placa não foi regravada).
