@@ -1,0 +1,40 @@
+{
+ "degraus_piso_z": [
+  14.01,
+  16.009999999999998,
+  18.009999999999998,
+  21.01
+ ],
+ "degraus_altura": [
+  1.9999999999999982,
+  2.0,
+  3.0000000000000036
+ ],
+ "espelhos_y": [
+  8.010734985006058,
+  24.032204955018173,
+  40.05367492503029
+ ],
+ "poco_xy": [
+  -19.0,
+  -11.0,
+  142.0,
+  59.0
+ ],
+ "borda_z_y0": 15.51,
+ "inclinacao_graus": 8.286180663151104,
+ "borda_acima_do_piso": {
+  "fileira1": 1.5,
+  "fileira2": 1.83,
+  "fileira3": 2.17,
+  "fileira4": 1.5
+ },
+ "plano_z_knobs_y55_5": 23.59,
+ "tampo_A11_z_y55_5": 21.78,
+ "borda_tras_max_z": 25.1,
+ "A11_tras_max_z": 22.0,
+ "knobs_sobem_mm": 1.09,
+ "knob_topo_z": 31.59,
+ "tampo_valido": true,
+ "tampo_solidos": 1
+}
