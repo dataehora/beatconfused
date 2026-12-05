@@ -1,0 +1,39 @@
+{
+ "DX": 5.0,
+ "case": [
+  -103.0,
+  149.0,
+  252.0
+ ],
+ "volume": [
+  -76.9,
+  48.064409910036346
+ ],
+ "registros": [
+  -50.7,
+  48.064409910036346
+ ],
+ "led": [
+  -63.800000000000004,
+  56.064409910036346
+ ],
+ "entre_eixos": 26.2,
+ "vao_entre_knobs": 10.2,
+ "folga_entre_escalas": 4.7,
+ "led_x_escalas": [
+  2.55,
+  2.85
+ ],
+ "centro_interface": -62.5,
+ "centro_par": -63.800000000000004,
+ "plano_z_knobs": 23.65,
+ "rebaixo": [
+  19.0,
+  0.6
+ ],
+ "knob_base": 24.15,
+ "knob_topo": 32.15,
+ "frente_tampo_z": 14.42,
+ "tampo_valido": true,
+ "tampo_solidos": 1
+}
