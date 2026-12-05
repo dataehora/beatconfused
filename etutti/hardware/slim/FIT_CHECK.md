@@ -1,5 +1,19 @@
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
+## A16 (SPEC R27SL/R28SL, 5 dez 2026): pés, travessas, fone O1, USB-C 10,6 × 5,6
+
+**Aplicado em `case/case.py`:** 28 travessas (`crossbeams()`), 16 pés D8 × 1,5 com rebaixo D8,4 × 0,5 (`FEET`), fone Ø8,6 aberto por baixo + recorte de 9 mm da bandeja, USB-C 10,6 × 5,6 R1,0 em z 5,6. Placa, pilares e piso (PA12 1,6) iguais. Sem pilares até o tampo, sem FR-4.
+
+**Fit check** (`case/fit_check.py`, `case/out/fit_check.json`, 5 dez 23:14:46): 561 pares, **0 interferências** (inclui a casca descendo na vertical sobre a bandeja com as travessas).
+
+**Rigidez do modelo aplicado** (`case/bandeja_a16.py`, config P3; pé 150 N/mm hipótese; 3 N por tecla): mesa: 1 tecla **0,062 mm** (fileira 1, x 20,0), acorde de 5 **0,210 mm** (teclas x 20,0 / 1,5 / 38,5 da fileira 1 e 10,8 / 29,2 da fileira 2), 32 teclas **0,278 mm**. Colo (só registro, perímetro): 0,278 / 1,096 / 3,360; só bordas longas 0,372 / 1,416 / 3,645. Checagens: faixa com 4 apoios 46,530 = 46,530 mm (FL³/48EI), pé carregado 0,0200 = 3/150, equilíbrio em todo caso.
+
+**Conectores** (`case/estudo_conectores_a16.py`): fone, colar Ø8 × 14 entra 2,4 mm (2,0 da parede + 0,4 até a boca), 11,6 mm ficam fora; furo y 37,7…46,3 (aro entalhado 37,4…46,4); 0,3 mm até a parede da baia (y 37,4); colar de z 0 a 8, 1,0 mm acima da mesa nos pés; o colar invade 0,25 mm do piso (recorte de 9 mm). USB-C: capa 10 × 5 (z 3,1…8,1) entra 2,3 mm, folga 0,3 mm em x e z, 1,5 mm ao piso da bandeja (1,2 da abertura), para na boca a 0,055 mm da borda da placa. Capas e plugues são premissas do J, não de catálogo.
+
+**Massa e altura:** travessas +7,2 cm³, rebaixos −0,44 cm³, recorte do fone ~−0,05 cm³: ~**+6,7 g** de PA12 (1,0 g/cm³); casca 75,9 cm³ + bandeja 53,7 cm³ = 129,6 cm³. Altura do pé ao topo do botão 33,85 → 33,35 mm (pés saem 1,0 em vez de 1,5).
+
+**Riscos abertos:** pé 150 N/mm (R100); colo (R102, correção anotada: piso de FR-4 1,6). **Perguntas para o design:** ver o bloco de resposta da sessão.
+
 ## A15 (SPEC R26SL, 5 dez 2026)
 
 **1. USB-C** (`pcb/posiciona_principal.py`, `case/estudo_conectores_a15.py` → `case/out/estudo_conectores_a15.json`). A J201 andou **+1,5 mm em y** (64,205 → 65,705): a boca (fim do corpo) está em **y 68,305, 0,295 mm atrás da face de dentro** (68,6; 2,295 da de fora). A borda da placa **termina 0,05 mm antes da boca** (y 68,25, em x −72,1…−59,9; no resto da borda a placa fica em 68,1): a capa do cabo chega à boca sem tocar a placa (folga 0,055). A casca continua descendo na vertical: folga mínima **0,30 ao J201, 0,35 à placa**. Abertura da casca **oblonga 13,0 × 7,2, R1,0** (z 1,6…8,8; centro x −66, z 5,2); o raio 3,6 da SPEC (estádio) **só admite capas totalmente oblongas** (folga −0,19 mm com cantos R2, −0,60 com R1,0, −1,01 com cantos vivos; ver o JSON); R1,0 admite até a capa de cantos vivos (folga 0,063). Aro da bandeja entalhado 13,8 de largura (x −72,9…−59,1). Pilares de só apoio novos sob as abas: **(−34,4; 0,0) e (−34,4; 32,04)**. O posicionamento reorganizou os capacitores/resistores da faixa (o espaço dos dois pilares): a lista está no commit; nada fora da faixa de x ≥ −66 mudou além da J201, R201/R202 (em volta dela) e H9/H10 renumerados. DRC **0 erros, 0 avisos, 385 não ligados** (a placa está posicionada, não roteada, como antes), paridade 0; `check_placa.py`: 23 pinos, 0 errados, 0 erros do sketch.

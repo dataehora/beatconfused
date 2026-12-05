@@ -4,6 +4,18 @@ Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenci
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
+## A16 (R27SL/R28SL, 5 dez 2026): pés, travessas, fone O1, USB-C 10,6 × 5,6
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R99 | Pés (16) | silicone Ø8 × 1,5 em rebaixo Ø8,4 × 0,5 na bandeja (e na borda da casca onde um pé de canto a ultrapassa): sai 1,0 mm abaixo de z 0; 5 T + T+P (−96,5; 52) + 10 sob o teclado (0;−13) (100;−13) (−60;24) (0;24) (60;24) (100;24) (143;24) (0;64) (100;64) (−60;64) | na mesa a força da tecla vai direto à mesa; altura total do pé ao topo do botão 33,85 → 33,35 mm | aplicado (`case.FEET`) |
+| R100 | **Risco: rigidez do pé** | 150 N/mm por pé é **hipótese** (silicone ~50 Shore A, fator de forma ~1,3) | 1 tecla 3 N 0,062 mm, acorde de 5 0,210 mm, 32 teclas 0,278 mm (mesa); com pé 2× mais mole os números sobem pouco, com pé duro caem | **conferir no protótipo** |
+| R101 | Travessas (28) | 7 por régua, entre as teclas, 4,0 mm em x, entre os trilhos (v −6…+6), de piso 1,6 até **0,1 mm** sob a régua (2,1 / 4,1 / 6,1 / 9,1 mm); vão livre entre pinos 6,64 mm | rigidez e apoio da régua; +7,2 cm³ de PA12 (~7 g) | aplicado (`case.crossbeams()`), fit check 0 |
+| R102 | **Risco: rigidez no colo** | só registro, apoio no perímetro / só nas bordas longas: 1 tecla 0,278 / 0,372 mm, acorde de 5 1,10 / 1,42 mm, 32 teclas 3,4 / 3,6 mm (PA12 1,6) | pode amolecer sob a mão no colo; correção anotada: piso de FR-4 1,6 (0,033 / 0,132 mm no perímetro, mesma altura) | **a testar no 1º protótipo** |
+| R103 | Pilares até o tampo | **não feitos** (decisão R28SL): entre fileiras o vão é 1,02 mm; os 14 pontos possíveis (faixas da frente e de trás, pontas das fileiras 2 e 4) ficam em `a16_zonas_livres.png`; encosto sem amarra não carrega para baixo | — | registrado |
+| R104 | Fone O1 | furo Ø8,6 escalonado (boca a 2,4 mm da face de fora) em y 42,0, z 4,0, **aberto por baixo em U** (3,16 mm de largura em z 0); recorte de 9 mm (y 37,5…46,5) no piso e na aba da bandeja até 0,1 além da boca; plugue Ø8 × 14: 2,4 mm do colar dentro do furo, 11,6 fora | colar toca z 0 (na mesa 1,0 mm de folga dos pés); furo a 0,3 mm da parede da baia (y 37,7 × 37,4) | aplicado |
+| R105 | USB-C | abertura **10,6 × 5,6 R1,0** centrada no conector (x −66,0; z 2,8…8,4); entalhe da aba acompanha (x −71,7…−60,3 mais a folga do aro); capa 10 × 5 entra 2,3 mm, folga 0,3 mm nos quatro lados, 1,5 mm ao piso, para na boca a 0,055 mm da placa | a capa é premissa do J (não de catálogo) | aplicado |
+
 ## A14 (R25SL, 5 dez 2026): casca até o fundo, bandeja por dentro, 6 parafusos
 
 | ID | Fator | Medida | Efeito | Estado |
@@ -59,6 +71,8 @@ Organizado por cota do case (**A13 retomada, R24SL: 252,0 × 89,1; botões até 
 | **Bateria na baia (A12)** | Cellevia LP803040 42,5 × 31,0 × 8,5 (folha p. 5) no rebaixo (piso 1,0): topo z 9,5 | tampo por baixo ≥ 10,7 sobre a baia: **folga 1,2 mm** (a LiPo incha ~10 % = 0,85 mm com o uso: sobram 0,35) | — | — |
 | **Fios da bateria (A12, refeitos na A13/R24SL)** | 2 fios AWG26 (Ø1,3): da fenda da parede da baia (**x −87…−79**, z ≥ 3,0) aos pads J202 (**−72 VBAT / −68 GND; y 55,5**), z 4,3, amarrados no boss D5 (**−71; 40**); VBAT sai pelo lado oeste (x −84, corre a y 45,6) e GND por x −82 (corre a y 43,6): não se cruzam | folgas: H7 3,69, H6 1,65, peças de baixo 0,75 (Q212), piso 2,05, placa 1,85, parede da fenda 0,69, J301 1,11, entre fios 0,70, boss 0,45 | — | — |
 | Paredes da frente e da direita | sem furo | — | — | — |
+
+**A16 (R28SL, 5 dez 2026) — registro:** (1) **Parede traseira (furo):** abertura 10,6 × 5,6 R1,0 em z 2,8…8,4 (R105), substitui a oblonga 13,0 × 7,2 da A15; (2) **Parede esquerda (furo):** fone Ø8,6 aberto por baixo em U (R104), substitui o Ø6,2 (R85); (3) **Altura: piso:** 16 pés (R99), travessas até 0,1 mm sob as réguas (R101), piso continua 1,6 de PA12; (4) riscos novos R100 (pé) e R102 (colo). Folgas e números: `FIT_CHECK.md` seção A16.
 
 **A15 (R26SL, 5 dez 2026) — registro:** (1) USB‑C: boca 0,3 mm atrás da face de dentro, abertura oblonga 13,0 × 7,2 R1,0, `case/estudo_conectores_a15.py`; (2) fone: continua Ø6,2 (boca 2,39 atrás da face de fora, 0,39 da de dentro): plugue com colar > Ø6,0 só entra 11,6 dos 14 mm; opções no FIT_CHECK; (3) pilares de apoio novos sob J601/J603 em (−34,4; 0,0) e (−34,4; 32,04) (12 pilares no total, 8 de apoio); (4) **bandeja: a meta de rigidez (0,1 mm numa tecla, 0,3 mm num acorde de 8) NÃO fecha com PA12 de 1,6 mm nem de 2,4 mm, nem com aro alto**: o que fecha é piso de alumínio 1,6 (0,054/0,162) ou PA12 de 4,0 + aro de 10 (0,101/0,299, +2,4 mm de altura); nada foi aplicado ao modelo, ver `case/bandeja_a15.py`.
 
