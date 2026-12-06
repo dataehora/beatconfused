@@ -37,8 +37,8 @@ PAD = 0.35            # BGA ball pad (footprint BGA-196_12x12mm_P0.8mm_RT1062)
 PITCH = 0.8
 TRACK_BGA = 0.127     # track inside the BGA shadow
 CLR = 0.127           # clearance used for routing (DRC floor stays 0.1, the footprints' own gaps)
-VIA = (0.45, 0.20)    # dog-bone via (diameter, drill); fallback VIA_ALT
-VIA_ALT = (0.50, 0.30)
+VIA = (0.50, 0.30)    # dog-bone via (diameter, drill), R13SL/B1 decision: JLCPCB standard size; VIA_ALT = reserve only
+VIA_ALT = (0.45, 0.20)
 TRACK = 0.20          # default outside the BGA
 TRACK_PWR = 0.30
 USB_W, USB_GAP = 0.24, 0.15      # 91.2 ohm differential, viaggio/pcb/build/impedance.json (same symmetric stack-up, B.Cu over In2 GND)
@@ -52,13 +52,13 @@ def checks():
     gap = PITCH - PAD
     diag = PITCH / math.sqrt(2)
     out = {"folga_entre_pads": gap, "centro_do_quadrado_ao_pad": diag}
-    for nome, (d, h) in (("via_0,45/0,20", VIA), ("via_0,50/0,30", VIA_ALT)):
+    for nome, (d, h) in (("via_0,50/0,30", VIA), ("via_0,45/0,20", VIA_ALT)):
         out[nome] = {"folga_via_pad": diag - PAD / 2 - d / 2, "anel": (d - h) / 2, "furo_a_furo_entre_vias_vizinhas": PITCH - h,
                      "folga_via_trilha_no_canal_vizinho": PITCH - d / 2 - TRACK_BGA / 2 - CLR}
     out["trilha_no_canal"] = {"largura_total_necessaria": TRACK_BGA + 2 * CLR, "folga_que_sobra": gap - (TRACK_BGA + 2 * CLR),
                               "duas_trilhas_cabem": (2 * TRACK_BGA + 3 * CLR) <= gap}
     bad = []
-    for nome in ("via_0,45/0,20", "via_0,50/0,30"):
+    for nome in ("via_0,50/0,30", "via_0,45/0,20"):
         c = out[nome]
         if c["folga_via_pad"] < CLR:
             bad.append("%s: folga via-pad %.3f < %.3f" % (nome, c["folga_via_pad"], CLR))
@@ -92,12 +92,14 @@ DRU = """(version 1)
 (rule "Trilhas: minimo 0,127; preferida 0,2"
     (condition "A.Type == 'track'")
     (constraint track_width (min 0.127mm) (opt 0.2mm)))
+# (inside the BGA shadow the 0.127 neck of the next rule applies instead: B2 escape plan, a 0.3 track does not fit between two pads)
 (rule "Potencia: trilha >= 0,3"
-    (condition "A.Type == 'track' && A.NetClass == 'Potencia'")
+    (condition "A.Type == 'track' && A.NetClass == 'Potencia' && !A.insideArea('Sombra BGA')")
     (constraint track_width (min 0.3mm) (opt 0.3mm)))
 # USB pair: 0.24 / 0.15 on B.Cu over the In2 ground plane = 91.2 ohm (viaggio/pcb/impedance.py, same symmetric stack-up).
+# Outside the BGA shadow only: the pair leaves the balls through two 0.45 mm channels as two 0.127 tracks 0.8 mm apart (B2 plan), then widens to 0.24 / 0.15.
 (rule "USB: trilha 0,24"
-    (condition "A.Type == 'track' && A.NetClass == 'USB'")
+    (condition "A.Type == 'track' && A.NetClass == 'USB' && !A.insideArea('Sombra BGA')")
     (constraint track_width (min 0.24mm) (max 0.24mm)))
 (rule "USB: vao do par 0,15"
     (condition "A.NetClass == 'USB' && A.inDiffPair('USB_D')")
@@ -114,13 +116,9 @@ DRU = """(version 1)
     (condition "A.Type == 'track' || A.Type == 'via'")
     (constraint clearance (min 0.127mm)))
 
-# Vias: 0.45 / 0.20 (inside JLCPCB's 0.25 / 0.15 minimum for 4 layers); power class 0.5 / 0.3. Through vias only.
-(rule "Vias 0,45 / furo 0,20"
-    (condition "A.Type == 'via' && A.NetClass != 'Potencia'")
-    (constraint via_diameter (min 0.45mm))
-    (constraint hole_size (min 0.2mm)))
-(rule "Vias de potencia 0,5 / furo 0,3"
-    (condition "A.Type == 'via' && A.NetClass == 'Potencia'")
+# Vias: 0.50 / 0.30 everywhere (JLCPCB standard size, no extra cost); 0.45 / 0.20 is a reserve only. Through vias only.
+(rule "Vias 0,50 / furo 0,30"
+    (condition "A.Type == 'via'")
     (constraint via_diameter (min 0.5mm))
     (constraint hole_size (min 0.3mm)))
 (rule "Anel da via >= 0,1"
@@ -142,7 +140,7 @@ pro_path = os.path.join(DST, "%s.kicad_pro" % NAME)
 shutil.copy(os.path.join(SRC, "%s.kicad_pro" % NAME), pro_path)
 d = json.load(open(pro_path, encoding="utf-8"))
 ds = d["board"]["design_settings"]
-ds["rules"].update({"min_clearance": 0.1, "min_track_width": 0.127, "min_via_diameter": 0.45, "min_through_hole_diameter": 0.2,
+ds["rules"].update({"min_clearance": 0.1, "min_track_width": 0.127, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.3,
                     "min_via_annular_width": 0.1, "min_hole_to_hole": 0.25})
 base = d["net_settings"]["classes"][0]
 base.update({"clearance": CLR, "track_width": TRACK, "via_diameter": VIA[0], "via_drill": VIA[1], "diff_pair_width": USB_W, "diff_pair_gap": USB_GAP})

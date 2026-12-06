@@ -1,7 +1,7 @@
 {
- "sessao": "B (3b-1)",
- "branch": "slim-3b1-bga",
- "base": "main e5b4fc7",
+ "sessao": "B2 (3b-2)",
+ "branch": "slim-3b2",
+ "base": "main 6fc6b99",
  "B1": {
   "feito": true,
   "script": "pcb/principal/rota/prepara_b1.py",
@@ -9,13 +9,27 @@
   "drc": {
    "erros": 0,
    "avisos": 0,
-   "nao_ligados": 380,
+   "nao_ligados": 385,
    "paridade": 0
   },
-  "correcao_J301_R259": "commit 4ca4494"
+  "correcao_J301_R259": "commit 4ca4494",
+  "refeito_no_B2": true,
+  "via": "0,50/0,30",
+  "arquivo": "pcb/principal/rota/build/drc_base_b1_raw.json"
  },
  "B2": {
-  "feito": false
+  "feito": true,
+  "scripts": [
+   "escape_dados.py",
+   "plano_escape_b2.py",
+   "img_b2.py"
+  ],
+  "saida": "pcb/principal/rota/build/plano_escape_b2.json",
+  "vias_bga": 30,
+  "vias_plano_no_bga": 18,
+  "vias_sinal_no_bga": 12,
+  "vias_zona": 8,
+  "usb": "baixo, 11-12 mm dentro do BGA"
  },
  "B3": {
   "feito": false
