@@ -36,7 +36,7 @@ mm = pcbnew.ToMM
 M = pcbnew.FromMM
 
 G = 0.05
-X0, Y0, X1, Y1 = 125.0, 30.0, 178.0, 92.0
+X0, Y0, X1, Y1 = (float(v) for v in os.environ.get("R_WIN", "125,30,178,92").split(","))      # B3b: the window can be widened (R_WIN=x0,y0,x1,y1)
 W, H = int(round((X1 - X0) / G)) + 1, int(round((Y1 - Y0) / G)) + 1
 CLR = 0.127
 EDGE = 0.25

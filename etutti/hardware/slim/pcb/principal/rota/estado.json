@@ -142,6 +142,15 @@
     },
     "impedancia": "build/impedancia_b3b.json",
     "comprimentos_mm": "build/usb_b3b.json"
+   },
+   "5_resto": {
+    "fechou": false,
+    "alternativas": {
+     "fr_a (Freerouting, 40 passes)": "28 erros, 66 avisos, 184 itens abertos",
+     "ro_a (roteador proprio)": "5 erros, 41 avisos, 105 abertos, 50-60 redes falham",
+     "fr_c (proprio + Freerouting)": "30 erros, 52 avisos, 94 abertos"
+    },
+    "placa": "kicad/slim_principal_b3b_parcial.kicad_pcb (fr_c)"
    }
   }
  }
