@@ -1,0 +1,27 @@
+{
+ "abertas": 16,
+ "redes": 15,
+ "por_rede": {
+  "GND": 1,
+  "VDD_SNVS_IN": 1,
+  "PGOOD_N": 1,
+  "VOL_ADC": 1,
+  "OUT_R2": 1,
+  "LED_R": 1,
+  "I2C_SCL": 2,
+  "BB_L2": 1,
+  "AUD_MCLK": 1,
+  "NVCC_PLL": 1,
+  "I2S_BCLK": 1,
+  "I2S_TX": 1,
+  "VBAT_S": 1,
+  "BL_TDI": 1,
+  "POR_B": 1
+ },
+ "comprimento_mm_janela_40": {
+  "F": 200.2305779475558,
+  "In1": 0.0,
+  "In2": 0.0,
+  "B": 183.5245134993306
+ }
+}

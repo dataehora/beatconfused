@@ -1,5 +1,11 @@
 # eTutti Slim · Eletrônica (SPEC R26SL, sessão A15)
 
+## B3d (SPEC R37SL §8.27, 6 dez 2026): contorno, pilar do fone, pinos; roteamento nao fechou (nada comprado nem cotado)
+
+- Contorno: recorte x -100,8..-100,2 / y 37,4..46,6 e orelha removida. DRC 0/0, paridade 0.
+- PJ-320A (desenho XKB, simbolo EasyEDA e footprint keebio concordam): TRRS de 4 polos SEM chave de ponta. Pad 2 = HP_VGND, 3 = HP_R, 4 = HP_L, 5 = luva (sem ligacao). Cobre correto; so os rotulos do simbolo ('S' no 2, 'TN' no 5) estao errados e ficaram para manter a paridade.
+- Roteamento: ver `pcb/principal/rota/ROTEAMENTO.md` (16 abertas, 6 erros).
+
 ## A18 (SPEC R36SL §8.26, 6 dez 2026): fone THT por cima, USB-C fica embaixo, novo posicionamento (nada comprado nem cotado)
 
 **Fone:** XKB PJ-320A, LCSC C2884926 (THT, chave na ponta: pino 5 TN; 5955 em estoque, US$ 0,146 a 5 un.; fora da JLCPCB, soldado em casa; corpo 6,1 × 14,2, eixo 2,5 acima do assento, STEP do fabricante). Footprint próprio `slim:Jack_3.5mm_PJ-320A_THT` (pads 2/3/4/5 + 2 pinos de Ø1,4); **a ordem anel/ponta dos pinos 3/4 está lida do desenho e deve ser conferida com a peça**. J301 foi da face de baixo para a de cima **sem mudar de lugar** (−98,455; 42,0).
