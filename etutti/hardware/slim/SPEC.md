@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R30SL
+# eTutti Slim — SPEC R31SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,18 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R30SL (6 dez 2026)
+
+Resposta à sessão A17 (PR #289, mesclado): cristais junto do RT1062 (XTALI/XTALO 8,6/8,9 mm, RTC 11,3/9,2 mm, antes 23–28), DRC 0/0, paridade 0, fit check 0, plano de escape do B2 mantido. O J aprovou:
+
+1. **As 61 peças que mudaram de lugar** ficam como estão (nada roteado ainda; conectores, pilares, RT1062, knobs, SW401 e contorno não mudaram).
+2. **Cristais a 8,6–11,3 mm** aceitos (o SW401 não sobe).
+3. **Capacitores de carga mantidos** (12 pF no Y101, 20 pF no Y102). No começo do B3, **conferir a carga nominal do Y102 (C32346)** na folha do fabricante: se for 6 ou 9 pF, trocar C122/C123 para o valor que dá essa carga com ~2,5 pF de parasita (só BOM/esquema, mesmo encapsulamento) e dizer; se a folha não disser, manter e medir no protótipo.
+4. **Atenção no B3:** as 4 trilhas dos cristais passam no corredor de ~3,4 mm entre o pad 1 do SW401 e D101/R102; guarda de GND onde couber.
+5. **Sequência:** B3 (§8.22), sessão nova do Code.
+
+---
 
 ## Mudanças desde a R29SL (6 dez 2026)
 
@@ -1100,7 +1112,7 @@ Branch nova `slim-a17` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_v
 
 ### 8.22 Sessão B3 — escape do RT1062 [Roteamento]
 
-Branch nova `slim-3b3` a partir do `main` (com a A17). Uma etapa por vez, tudo pelo `rodar_verificado.py`. Salvaguarda da R7SL mantida (B3 + uma repetição; senão, Freerouting com o J).
+Branch nova `slim-3b3` a partir do `main` (com a A17). Primeiro o item 3 da R31SL (carga do Y102). Uma etapa por vez, tudo pelo `rodar_verificado.py`. Salvaguarda da R7SL mantida (B3 + uma repetição; senão, Freerouting com o J).
 
 1. **Gravar o escape** pelo script próprio que segue o plano do B2 (como o híbrido da régua): trilhas de todas as bolas usadas até fora da sombra do BGA, vias de plano (dog-bone), 12 saídas pela F.Cu com via de retorno junto do pad de destino.
 2. **USB:** pescoço de 0,127; impedância calculada do pescoço e do trecho largo (90 Ω diferencial no trecho largo); D+ e D− com o mesmo comprimento (dizer a diferença final).
