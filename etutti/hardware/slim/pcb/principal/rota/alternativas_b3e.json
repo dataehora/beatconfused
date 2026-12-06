@@ -1,0 +1,50 @@
+[
+ {
+  "nome": "B3d (entrada)",
+  "abertas": 16,
+  "erros": 6,
+  "avisos": 32
+ },
+ {
+  "nome": "Freerouting 2.6.0 (e1)",
+  "abertas": 14,
+  "erros": 7,
+  "avisos": 37
+ },
+ {
+  "nome": "Freerouting anterior (e2)",
+  "abertas": 25,
+  "erros": 5,
+  "avisos": 32
+ },
+ {
+  "nome": "KiCadRoutingTools sem rip (k1)",
+  "abertas": 8,
+  "erros": 9,
+  "avisos": 7
+ },
+ {
+  "nome": "KiCadRoutingTools com rip (k2)",
+  "abertas": 9,
+  "erros": 9,
+  "avisos": 8
+ },
+ {
+  "nome": "laço rasga/refaz (L1)",
+  "abertas": 4,
+  "erros": 0,
+  "avisos": 10
+ },
+ {
+  "nome": "L1 + pontes de plano + limpeza (R3)",
+  "abertas": 0,
+  "erros": 0,
+  "avisos": 0
+ },
+ {
+  "nome": "final sem via em pad",
+  "abertas": 0,
+  "erros": 0,
+  "avisos": 0
+ }
+]

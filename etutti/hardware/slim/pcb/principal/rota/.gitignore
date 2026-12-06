@@ -5,3 +5,5 @@ kicad/base/*
 __pycache__/
 kicad/b3/
 kicad/b3b/
+kicad/b3e/
+kicad/*.kicad_prl

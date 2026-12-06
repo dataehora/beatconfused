@@ -2,7 +2,7 @@
 	(version 20241229)
 	(generator "slim_footprints")
 	(layer "F.Cu")
-	(descr "3.5 mm stereo jack with tip switch, through-hole, right angle, XKB PJ-320A (LCSC C2884926), soldered at home on the TOP face; 2 sleeve, 3 ring, 4 tip, 5 tip switch (NC); mouth towards -y; axis 2.5 mm above the board")
+	(descr "3.5 mm 4-pole jack (no tip switch), through-hole, right angle, XKB PJ-320A (LCSC C2884926), soldered at home on the TOP face; 4 tip, 3 ring1, 2 ring2, 5 sleeve (NC); mouth towards -y; axis 2.5 mm above the board")
 	(tags "audio jack 3.5 PJ-320A THT")
 	(property "Reference" "REF**" (at 0 -3.4 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
 	(property "Value" "Jack_3.5mm_PJ-320A_THT" (at 0 13.6 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))

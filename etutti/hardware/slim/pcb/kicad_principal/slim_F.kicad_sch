@@ -377,7 +377,7 @@
 				)
 			)
 		)
-		(property "Description" "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch"
+		(property "Description" "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -401,7 +401,7 @@
 			(pin passive line
 				(at -7.62 2.54 0)
 				(length 2.54)
-				(name "S"
+				(name "R2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -437,7 +437,7 @@
 			(pin passive line
 				(at 7.62 0.0 180)
 				(length 2.54)
-				(name "TN"
+				(name "S"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -455,7 +455,7 @@
 			(pin passive line
 				(at 7.62 -2.54 180)
 				(length 2.54)
-				(name "R"
+				(name "R1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1509,7 +1509,7 @@
 		(property "Value" "PJ-320A (XKB)" (at 254 148.59 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "slim:Jack_3.5mm_PJ-320A_THT" (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf" (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados)." (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados)." (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "F2" (at 269.24 135.89 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "LCSC" "C2884926" (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Montagem" "casa (face de cima, furo passante)" (at 261.62 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))

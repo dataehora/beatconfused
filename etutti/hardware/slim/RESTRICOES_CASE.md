@@ -4,6 +4,14 @@ Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenci
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
+## B3e (R38SL, 6 dez 2026)
+
+R111: o J aceitou a flecha de 1,49 mm com o fone puxado 20 N para cima. O colar D8 do plugue no furo D8,6 deve limitar a ~0,3 mm (suposicao): **testar no prototipo**. A B3e moveu R301, R302, C306, C207 e C209 (fit check 561 pares, 0 interferencias, 06/12/2026 20:34:30).
+
+## B3d (R37SL, 6 dez 2026): recorte do fone e pilar de apoio
+
+R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (antes 1,84); para cima 1,487 mm (antes 1,88), limite 0,5: **continua aberto para cima** (o apoio so empurra). O colar D8 do plugue no furo D8,6 deve limitar a ~0,3 mm (suposicao, a conferir no prototipo).
+
 ## A18 (R36SL, 6 dez 2026): fone XKB PJ-320A soldado por cima, novo posicionamento
 
 | ID | Fator | Medida | Efeito | Estado |

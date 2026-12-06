@@ -1,5 +1,5 @@
 {
- "revisao": "R36SL/A18",
+ "revisao": "R37SL/B3d",
  "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
  "placa": {
   "z_baixo": 6.8,
@@ -75,14 +75,14 @@
    ],
    [
     -100.8,
-    36.2
+    46.6
    ],
    [
-    -85.2,
-    36.2
+    -100.2,
+    46.6
    ],
    [
-    -85.2,
+    -100.2,
     37.5
    ],
    [
@@ -159,6 +159,10 @@
    [
     -34.4,
     32.04
+   ],
+   [
+    -96.0,
+    38.0
    ]
   ],
   "so_apoio": [
@@ -181,6 +185,10 @@
    [
     -34.4,
     32.04
+   ],
+   [
+    -96.0,
+    38.0
    ]
   ],
   "tp": [

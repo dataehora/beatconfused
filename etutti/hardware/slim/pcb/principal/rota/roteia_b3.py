@@ -41,7 +41,7 @@ W, H = int(round((X1 - X0) / G)) + 1, int(round((Y1 - Y0) / G)) + 1
 CLR = 0.127
 EDGE = 0.25
 HOLE = 0.25
-WIDTHS = (0.2, 0.24, 0.3, 0.63)      # 0.63 = the USB pair as one fat track (0.24 + 0.15 + 0.24), only for usb_b3.py
+WIDTHS = (0.127, 0.2, 0.24, 0.3, 0.63)      # 0.63 = the USB pair as one fat track (0.24 + 0.15 + 0.24), only for usb_b3.py
 CX, CY = PLAN["centro"]
 ZH = 8.5                    # escape zone, half side (6.0 body + 2.5)
 FREE, HARD = -1, -2
@@ -60,7 +60,7 @@ RETRIES = int(os.environ.get("R_RETRIES", 2))
 def width_of(net):
     if net == "USBPAIR":
         return 0.63
-    return 0.24 if net.startswith("USB_D") else (0.3 if net in POT else 0.2)
+    return 0.24 if net.startswith("USB_D") else (0.3 if net in POT else (0.127 if os.environ.get("R_NECK") else 0.2))     # B3d: R_NECK=1 = 0.127 signals (rule minimum)
 
 
 def in_zone(x, y):
@@ -232,7 +232,8 @@ class Router:
         out = []
         for li in (0, 1):
             wide = (g.T[w][li] == FREE) | (g.T[w][li] == nid)
-            narrow = (g.T[0.2][li] == FREE) | (g.T[0.2][li] == nid)
+            nw = 0.127 if os.environ.get("R_NECK") else 0.2
+            narrow = (g.T[nw][li] == FREE) | (g.T[nw][li] == nid)
             out.append(np.where(g.IZ, narrow, wide))
         v = ((g.V[0] == FREE) | (g.V[0] == nid)) & ((g.V[1] == FREE) | (g.V[1] == nid)) & ~g.NOVIA & out[0] & out[1]
         return out, v
@@ -408,7 +409,7 @@ class Router:
             if abs(mx - CX) < 6.2 and abs(my - CY) < 6.2 and not net.startswith("USB_D"):
                 w = 0.127          # inside the BGA shadow every track, on any layer, is 0.127 (rule "Sombra do BGA")
             else:
-                w = 0.2 if (in_zone(mx, my) and not net.startswith("USB_D")) else wn
+                w = min(0.2, wn) if (in_zone(mx, my) and not net.startswith("USB_D")) else wn
             self.tracks.append((net, li, p, q, w))
             self.g.segment(li, p[0], p[1], q[0], q[1], w, self.nets[net])
             n = max(1, int(round(max(abs(q[0] - p[0]), abs(q[1] - p[1])) / G)))

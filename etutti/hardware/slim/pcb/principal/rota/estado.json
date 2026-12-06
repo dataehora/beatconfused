@@ -1,6 +1,6 @@
 {
- "sessao": "B3b (3b-3b)",
- "branch": "slim-3b3b",
+ "sessao": "B3e",
+ "branch": "slim-3b3d",
  "base": "main 690518d",
  "B1": {
   "feito": true,
@@ -195,5 +195,36 @@
   "travados": "IGUAIS apos cada execucao (USB, cristais)",
   "placa_mais_recente": "kicad/slim_principal_b3c_parcial.kicad_pcb (e+d)",
   "achados": "Freerouting estaciona em ~90 abertas (89 na passada 1, depois 100-114) com 1249 violacoes 'fixas' (vias do escape dentro de keepouts); corredor de 13 mm nao mudou o resultado; (b) nao feito"
+ },
+ "B3d": {
+  "feito": true,
+  "fechou": false,
+  "referencia": "kicad/ref_b3d.kicad_pcb",
+  "placa": "kicad/slim_principal_b3d_parcial.kicad_pcb",
+  "drc": {
+   "erros": 6,
+   "avisos": 32,
+   "nao_ligados": 16,
+   "paridade": 0
+  },
+  "vias": 381,
+  "trilhas": 2226,
+  "travados": "IGUAIS",
+  "causa_bloqueio": "areas de regra do DRC exportadas como keepout no DSN"
+ },
+ "B3e": {
+  "feito": true,
+  "fechou": true,
+  "placa": "pcb/principal/rota/kicad/slim_principal_roteada.kicad_pcb",
+  "drc": {
+   "erros": 0,
+   "avisos": 0,
+   "nao_ligados": 0,
+   "paridade": 0
+  },
+  "vias": 457,
+  "vias_em_pad_fora_U301": 0,
+  "referencia": "pcb/principal/rota/kicad/ref_b3e.kicad_pcb",
+  "arquivo": "pcb/principal/rota/build/drc_aceite_b3e.json"
  }
 }

@@ -17,7 +17,7 @@ STRIP_X0, STRIP_X1 = float(os.environ.get("SLIM_STRIP_X0", -66.3)), float(os.env
 Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner face (68.6)
 TAB_X1, TAB_HALF = -26.75, 5.5             # tabs for rows 1 and 3: the FFC gap is the same 5.5 mm on the four rows
 FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip; R23SL: its front edge grows to y 37.5 (the bay's back wall ends at 37.4) to cover the knobs' pads (SRBV front pins y 38.1)
-EAR_Y0, EAR_X1 = 36.2, -85.2               # A11 (option d, R20SL item 3): the foot grows DOWN along the left wall to the bay's end, so the headphone jack can sit at y ~42 (the bay is shorter: the 42.5 mm battery)
+JACK_NOTCH = (-100.2, 37.4, 46.6)          # B3d (R37SL item 1): recess 0.6 deep in the left edge in front of the P2 mouth (x end, y from, y to) so the D8 plug collar does not touch the board; the A11 "ear" (y 36.2..37.5) is gone (R37SL item 4)
 USB_TAB = (C.USB[0] - 6.1, C.USB[0] + 6.1, round(C.USB_MOUTH_Y - 0.05, 3))   # A15: the board ends AT the USB-C's mouth (0.05 short) over the cable over-mould's width (12.2 mm), so the plug's cover never meets the board
 CORNER_CUT = (3.0, 2.8)                    # chamfer at the back-left corner (the wall's inner corner radius is 4)
 
@@ -27,7 +27,7 @@ def outline():
     return [(STRIP_X0, Y_FRONT), (STRIP_X1, Y_FRONT), (STRIP_X1, r1 - TAB_HALF), (TAB_X1, r1 - TAB_HALF), (TAB_X1, r1 + TAB_HALF), (STRIP_X1, r1 + TAB_HALF),
             (STRIP_X1, r3 - TAB_HALF), (TAB_X1, r3 - TAB_HALF), (TAB_X1, r3 + TAB_HALF), (STRIP_X1, r3 + TAB_HALF), (STRIP_X1, Y_BACK),
             (USB_TAB[1], Y_BACK), (USB_TAB[1], USB_TAB[2]), (USB_TAB[0], USB_TAB[2]), (USB_TAB[0], Y_BACK),
-            (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1])] + ([(FOOT_X0, EAR_Y0), (EAR_X1, EAR_Y0), (EAR_X1, FOOT_Y0)] if EAR_Y0 < FOOT_Y0 - 1e-6 else [(FOOT_X0, FOOT_Y0)]) + [(STRIP_X0, FOOT_Y0)]
+            (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1])] + [(FOOT_X0, JACK_NOTCH[2]), (JACK_NOTCH[0], JACK_NOTCH[2]), (JACK_NOTCH[0], FOOT_Y0)] + [(STRIP_X0, FOOT_Y0)]
 
 
 def main():
@@ -37,7 +37,7 @@ def main():
         x_ruler = L.ROW_X0[r] - L.U_KEY1
         ffc.append({"fileira": r + 1, "ref": "J60%d" % (r + 1), "y": round(L.ROW_Y[r], 3), "x_borda_placa": x_edge, "boca": "+x", "x_regua_esquerda": round(x_ruler, 3),
                     "folga_horizontal_mm": round(x_ruler - x_edge, 2), "z_regua_baixo": round(L.RULER_BOT[r], 2), "dz_ate_placa_mm": round(L.RULER_BOT[r] - 6.8, 2)})
-    env = {"revisao": "R36SL/A18", "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
+    env = {"revisao": "R37SL/B3d", "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
            "placa": {"z_baixo": C.BOARD_BOT, "espessura": C.BOARD_T, "contorno": [(round(x, 3), round(y, 3)) for x, y in outline()],
                      "faixa": {"x": [STRIP_X0, STRIP_X1], "y": [Y_FRONT, Y_BACK]}, "pe": {"x": [FOOT_X0, STRIP_X0], "y": [FOOT_Y0, Y_BACK]},
                      "abas_ffc": {"x_ate": TAB_X1, "meia_largura": TAB_HALF, "fileiras": [1, 3]}},

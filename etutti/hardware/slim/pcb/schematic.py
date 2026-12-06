@@ -175,9 +175,9 @@ def rt1062_symbol():
 
 
 def jack_symbol():
-    return box_symbol("PJ-320A", "J", [([("2", "S", "passive")],
-                                        [("4", "T", "passive"), ("5", "TN", "passive"), ("3", "R", "passive")])],
-                      "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
+    return box_symbol("PJ-320A", "J", [([("2", "R2", "passive")],
+                                        [("4", "T", "passive"), ("5", "S", "passive"), ("3", "R1", "passive")])],
+                      "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)")
 
 
 def led_pins(s):
@@ -607,8 +607,8 @@ part("J301", "PJ-320A", "PJ-320A (XKB)",
      {"2": "HP_VGND", "3": "HP_R", "4": "HP_L", "5": "NC"}, "F2",
      fp="slim:Jack_3.5mm_PJ-320A_THT", lcsc="C2884926", cls="fora da JLCPCB", price=0.15, status="conferir", mount="casa (face de cima, furo passante)",
      note="A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, "
-          "rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA "
-          "(manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).",
+          "rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, "
+          "no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).",
      datasheet="https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 
 # ---------------------------------------------------------------- I: interface
