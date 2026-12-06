@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R34SL
+# eTutti Slim — SPEC R35SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -15,6 +15,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R34SL (6 dez 2026)
+
+A B3c parou como pedido (branch `slim-3b3b`, commit 982d3a7): `confere_travados` feito (com `restaura`), mapa do gargalo feito (ponto de partida: 256 abertas em 91 redes, a maior parte alimentação: GND 68, +3V3 18, VBUS 7, VBAT 7, VSYS 6, VDD_SOC 6), nenhuma alternativa terminou. Dois achados entram na §8.25:
+
+1. **O DSN do Freerouting estava com as regras erradas** (folga 0,2 e via 0,6/0,3 contra a regra da placa 0,127): pode explicar boa parte das 94 abertas da B3b. Daqui em diante o DSN sai **com as regras da placa** (folga 0,13; via conforme a regra, 0,45/0,20 onde o DRC liberar) e isso é **conferido** antes de cada execução.
+2. **O Freerouting acrescentou trilhas extras ao USB** na B3b sem ninguém notar. `restaura` roda depois de **toda** execução, e o resultado do `confere_travados` vai na resposta.
+3. **Alimentação:** o Freerouting não liga pads SMD aos planos (lição da Student V4). Antes dele, **fan-out próprio** de todos os pads de GND, +3V3, VDD_SOC e demais redes de plano (via curta ao plano), como o `fanout.py` da V4; depois, costura e enchimento dos planos.
+
+---
 
 ## Mudanças desde a R33SL (6 dez 2026)
 
@@ -1203,4 +1213,5 @@ Continue na branch `slim-3b3b` (do ponto em que a B3c parou). Uma etapa por vez,
 1. **Design:** bateria à esquerda, parede da baia e rebaixo do piso deslocados, contorno da faixa até ~x −66,8 (item 1 da R34SL). Fit check (0 interferências), fios da bateria, `envelope_principal.json`, `RESTRICOES_CASE.md`. Desenhos esquemáticos: planta de cima e de baixo e um corte em y ≈ 29 (bateria, parede, placa, RT1062).
 2. **Eletrônica:** só o contorno muda (sem posicionador geral); DRC 0/0, paridade 0, `check_placa.py`. Escape, USB e cristais iguais aos travados (`confere_travados`).
 3. **Roteamento com o corredor novo** (alternativa (e)); se não fechar, (e)+(a), (e)+(d), e só então (b). Mesmas medidas e imagens da §8.24 (incluindo o mapa do gargalo antes e depois).
-4. Aceite, pós-processamento, 6 camadas como último recurso, arquivo no git e resposta: como na §8.24.
+4. Antes de cada execução do Freerouting: DSN com as regras da placa (conferir) e fan-out próprio das redes de plano (itens 1 e 3 da R35SL); depois: `restaura` + `confere_travados` (item 2).
+5. Aceite, pós-processamento, 6 camadas como último recurso, arquivo no git e resposta: como na §8.24.
