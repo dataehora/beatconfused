@@ -26,6 +26,7 @@ ENV = json.load(open(os.path.join(SLIM, "case", "envelope_principal.json"), enco
 LIM_DEFL, LIM_PULL = 0.1, 50.0
 SUPPORT_ONLY = [tuple(p) for p in ENV["pilares"]["so_apoio"]]
 ALL = [tuple(p) for p in POS["pilares"]["usados"]] + [tuple(p) for p in (POS["pilares"]["novos_reservados"]["registros"], POS["pilares"]["novos_reservados"]["volume"], POS["pilares"]["novos_reservados"]["registros_extra"])]
+ALL += [p for p in SUPPORT_ONLY if not any(abs(p[0] - q[0]) < 0.25 and abs(p[1] - q[1]) < 0.25 for q in ALL)]      # B3d: support pillars added after the placement (the jack one)
 NAMES = {}
 
 
@@ -106,7 +107,7 @@ def solve_spread(plate, pillars, load_nodes, force, extra):
 
 def main():
     T0 = V.inicio()
-    poly = [tuple(p) for p in POS["placa"]["contorno"]]
+    poly = [tuple(p) for p in ENV["placa"]["contorno"]]
     plate = PA.Plate(poly, x0=-101.0)
     pil = ALL
     kn = POS["knobs_passantes"]

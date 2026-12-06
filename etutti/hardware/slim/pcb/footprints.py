@@ -128,6 +128,9 @@ def jack():
 # Pads from the EasyEDA footprint of C2884926 (AUDIO-TH_XKB_PJ-320A), turned so that the mouth looks towards -y like the PJ-327A's: three reed tails in a row along the long axis
 # (2 sleeve at the mouth, 3 ring, 4 tip), the tip-switch tail 5 on the other side; two 0.76 mm pegs 7.0 mm apart on the axis go into D1.4 holes. Origin: axis at the mouth plane + 2.0
 # (same as the PJ-327A footprint: mouth y = -2.0, body y 0 .. 12.2). STEP (EasyEDA): body z +-2.5 round the axis, pegs 0.5 mm below the seat, tails 1.7 mm below the seat.
+# B3d (R37SL item 5) pin check: the XKB PJ-320A is a 4-pole (TRRS) jack with NO tip switch. Real contacts of these pad numbers: 2 = ring2 (ground of a TRS plug / CTIA headset),
+# 3 = ring1 (right), 4 = tip (left), 5 = jack sleeve (left unconnected). Sources: XKB drawing, EasyEDA symbol C2884926, keebio TRRS-PJ-320A.kicad_mod. The copper is right; the
+# symbol's names (2 'S', 5 'TN') are wrong labels, kept so that the schematic/board parity does not change.
 JACK320_PADS = {"2": (2.4, 3.2), "3": (2.4, 6.2), "4": (2.4, 10.2), "5": (-2.4, 11.2)}
 
 
