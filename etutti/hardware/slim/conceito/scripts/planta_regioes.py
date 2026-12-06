@@ -19,10 +19,10 @@ def _bat():
 _B = _bat(); BAT = _B[:4]
 GRP={'P':('#ffb74d','Processador: RT1062, MKL02, flash, cristais'),
      'E':('#81c784','Energia e USB: USB-C, carregador, conversor, trava de liga/desliga, bateria'),
-     'F':('#64b5f6','Áudio: codec, amplificador, fone'),
+     'F':('#64b5f6','Áudio: codec, regulador 1,8 V, fone (só fone, sem alto-falante)'),
      'I':('#ba68c8','Interface: knobs, LED, botão'),
      'R':('#e57373','Réguas: conectores das fitas (FFC)')}
-NAMES={'U101':'RT1062','U102':'MKL02','U103':'Flash','Y101':'Y101 24M','Y102':'Y102 32k','J201':'USB-C','U201':'Carregador','U204':'Conversor','L201':'L201','J202':'Bateria (con.)','U301':'Codec','U302':'Amplif.','J301':'Fone','SW401':'Registros','RV401':'Volume','D401':'LED','SW403':'Botão','J601':'FFC 1','J602':'FFC 2','J603':'FFC 3','J604':'FFC 4','U202':'U202'}
+NAMES={'U101':'RT1062','U102':'MKL02','U103':'Flash','Y101':'Y101 24M','Y102':'Y102 32k','J201':'USB-C','U201':'Carregador','U204':'Conversor','L201':'L201','J202':'Bateria (con.)','U301':'Codec','U302':'LDO 1,8 V','J301':'Fone','SW401':'Registros','RV401':'Volume','D401':'LED','SW403':'Botão','J601':'FFC 1','J602':'FFC 2','J603':'FFC 3','J604':'FFC 4','U202':'U202'}
 def hull(pts):
     pts=sorted(set(pts))
     def cr(o,a,b): return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
