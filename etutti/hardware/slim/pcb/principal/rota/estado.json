@@ -1,7 +1,7 @@
 {
- "sessao": "B3 (3b-3)",
- "branch": "slim-3b3",
- "base": "main 50f061b",
+ "sessao": "B3b (3b-3b)",
+ "branch": "slim-3b3b",
+ "base": "main 690518d",
  "B1": {
   "feito": true,
   "script": "pcb/principal/rota/prepara_b1.py",
@@ -108,5 +108,41 @@
    "RTC_XTALO": 9.2
   },
   "imagem": "pcb/principal/img/a17_cristais_antes_depois.png"
+ },
+ "B3b": {
+  "passos": {
+   "1_ponto_de_partida": {
+    "feito": true,
+    "placa": "kicad/b3/escape_b3.kicad_pcb (escape_b3.py)",
+    "drc": {
+     "erros": 1,
+     "erros_tipos": "skew_out_of_range (par USB ainda nao roteado)",
+     "avisos": 81,
+     "avisos_tipos": "via/track dangling (pontas do escape)",
+     "nao_ligados": 365,
+     "paridade": 0
+    },
+    "arquivo": "build/drc_escape_b3.json"
+   },
+   "2_y102": {
+    "feito": true,
+    "carga_nominal_pF": 12.5,
+    "fonte": "LCSC C32346 = EPSON Q13FC13500004 (FC-135): Load Capacitance 12.5 pF (pagina do produto, wmsc.lcsc.com/ftps/wm/product/detail?productCode=C32346; datasheet https://datasheet.lcsc.com/datasheet/pdf/d4d1bd2e87b2e72a8e8e7fe7d590f4c0.pdf)",
+    "c122_c123": "mantidos 20 pF (10 pF em serie + ~2,5 pF = 12,5 pF)"
+   },
+   "3_usb": {
+    "feito": true,
+    "script": "usb_b3b.py",
+    "placa": "kicad/b3b/usb_b3b.kicad_pcb (gitignored; regenerar)",
+    "drc": {
+     "erros": 0,
+     "avisos": 79,
+     "nao_ligados": 357,
+     "paridade": 0
+    },
+    "impedancia": "build/impedancia_b3b.json",
+    "comprimentos_mm": "build/usb_b3b.json"
+   }
+  }
  }
 }
