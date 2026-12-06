@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R32SL
+# eTutti Slim — SPEC R33SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -15,6 +15,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R32SL (6 dez 2026)
+
+Resposta à sessão B3b (branch `slim-3b3b`, commit ead2af9, **sem PR**: não fechou). Feito e travado: USB (skew 0,000 mm, DRC 0, impedância em `build/impedancia_b3b.json`) e cristais (10,99 / 9,06 / 11,09 / 9,30 mm); Y102 conferido. Resto da placa: fr_a 28 erros / 66 avisos / 184 abertos; ro_a 5 / 41 / 105; **fr_c 30 / 52 / 94** (melhor, `kicad/slim_principal_b3b_parcial.kicad_pcb`). O gargalo é o corredor em volta do RT1062 (faixa de 22 mm, ~5 mm de cada lado; só F.Cu e B.Cu levam sinal). A resposta veio fora do formato e sem imagens, e não conferiu USB/cristais depois do Freerouting. O J decidiu:
+
+1. **Sessão B3c (§8.24)**, continuando a `slim-3b3b`, testando como alternativas, sozinhas e combinadas, e guardando a melhor:
+   - **(a)** via de reserva 0,45/0,20 onde ajudar + janela maior do roteador próprio;
+   - **(d)** **In1 como camada mista**: trilhas de sinal no corredor do RT1062, +3V3 e VDD_SOC como zonas em volta delas (com folga e largura de alimentação conferidas). **In2 continua GND inteira** (referência do USB e dos cristais: nada roteado em In2 sob eles);
+   - **(b)** só se (a)+(d) não bastarem: mover **no máximo 4 passivos** perto do BGA (desacoplamentos/flash), sem mexer em conectores, pilares, RT1062, knobs, SW401, contorno ou case.
+2. **6 camadas: só se nada fechar.** Nesse caso o Code **para** e traz o custo estimado (calculadora pública da JLCPCB, sem cotar nem pedir), o stack-up proposto e o que muda.
+3. **Obrigatório nesta sessão:** conferir que USB e cristais ficaram **idênticos** aos travados depois de cada execução do Freerouting; imagens mesmo se não fechar (mapa das ligações abertas); resposta no formato da regra permanente.
+
+---
 
 ## Mudanças desde a R31SL (6 dez 2026)
 
@@ -1153,3 +1166,17 @@ Branch nova `slim-3b3b` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_
 8. **Imagens:** placa inteira F.Cu e B.Cu, região do BGA, par USB com medidas, cristais, planos In1/In2, e a comparação das alternativas.
 9. O arquivo final da placa vai no git (o J precisa poder abrir). `ROTEAMENTO.md` atualizado. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare.
 10. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.24 Sessão B3c — fechar o corredor do RT1062 [Roteamento + Eletrônica]
+
+Continue na branch `slim-3b3b` (commit ead2af9). Uma etapa por vez, tudo pelo `rodar_verificado.py`; etapas idempotentes, estado em `rota/estado.json`, um commit por etapa; etapas longas em segundo plano. Regra permanente do roteamento (topo da SPEC).
+
+1. **Ponto de partida:** escape do B3 + USB + cristais travados. Conferir DRC, paridade, abertas. **Implementar `confere_travados`** (USB e cristais idênticos, trilha a trilha) e rodá-lo depois de toda execução do Freerouting ou do roteador.
+2. **Mapa do gargalo:** onde estão as ligações abertas (imagem com o corredor, as redes que falham e a ocupação de cada camada).
+3. **Alternativas (item 1 da R33SL):** (a), (d), (a)+(d); várias execuções do Freerouting onde variar. Para cada uma: erros, avisos, abertas, vias, tempo. Se nenhuma fechar, (b) com no máximo 4 passivos (dizer quais, de onde para onde, por quê) e repetir as melhores.
+4. **Pós-processamento** na melhor: pescoços abaixo da largura mínima, pontas e vias soltas, costura e enchimento dos planos, alimentação na largura da regra, zonas de In1 sem ilhas.
+5. **Aceite:** DRC 0 erros e 0 avisos, paridade 0, **0 ligações abertas**, sem pontas soltas nem ilhas; USB e cristais idênticos aos travados; guarda de GND dos cristais cheia e ligada; corredor SW401–D101 conferido; `check_placa.py`; fit check do case.
+6. Se nada fechar: **pare** com o custo estimado das 6 camadas (item 2 da R33SL) e as opções.
+7. **Imagens (sempre, fechando ou não):** placa inteira F.Cu, In1, In2, B.Cu; região do BGA; par USB com medidas; cristais; mapa do gargalo; comparação das alternativas.
+8. Arquivo final da placa no git. `ROTEAMENTO.md` atualizado. Nada é comprado nem cotado. Fechando: envie a branch, commit → PR → merge. Não fechando: envie a branch, sem merge. Pare.
+9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
