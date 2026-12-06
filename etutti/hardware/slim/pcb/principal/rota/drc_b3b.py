@@ -37,6 +37,8 @@ def drc(board, out=None, quiet=False):
             if os.path.exists(cand) and os.path.abspath(cand) != os.path.abspath(os.path.join(d, "slim_principal" + ext)):
                 shutil.copy2(cand, os.path.join(d, "slim_principal" + ext))
                 break
+    if os.environ.get("DRU_C"):
+        shutil.copy2(os.path.join(HERE, "kicad", "b3b", "slim_principal_c.kicad_dru"), os.path.join(d, "slim_principal.kicad_dru"))
     pcb = os.path.join(d, "slim_principal.kicad_pcb")
     shutil.copy2(board, pcb)
     out = out or os.path.join(HERE, "build", "drc_%s.json" % name)
