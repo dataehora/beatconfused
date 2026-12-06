@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "filename": "slim_principal.kicad_pro",
-    "version": 3
-  },
   "board": {
     "design_settings": {
       "rules": {
@@ -24,6 +20,27 @@
         "silk_edge_clearance": "ignore"
       }
     }
+  },
+  "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "slim_principal.kicad_pro",
+    "version": 3
   },
   "net_settings": {
     "classes": [
@@ -51,5 +68,36 @@
     "net_colors": null,
     "netclass_assignments": null,
     "netclass_patterns": []
+  },
+  "pcbnew": {
+    "last_paths": {
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "bus_aliases": {},
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "slim_principal.kicad_sch",
+        "name": "slim_principal",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  },
+  "sheets": [],
+  "text_variables": {},
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": []
   }
 }

@@ -197,7 +197,7 @@ def main():
             netinfo[name] = ni
         return netinfo[name]
 
-    TOP_FACE = {"D401", "SW401", "RV401"}   # R5SL item 6: the ring LED is soldered at home on the TOP face; R15SL: the two commercial knobs (through-hole, soldered at home) too
+    TOP_FACE = {"D401", "SW401", "RV401", "J301"}   # A18/R36SL: the headphone jack too (XKB PJ-320A, through-hole, soldered at home); R5SL item 6: the ring LED is soldered at home on the TOP face; R15SL: the two commercial knobs (through-hole, soldered at home) too
     fps = {}
     for ref, c in sorted(comps.items()):
         fp = load_fp(c["fp"])
@@ -256,7 +256,7 @@ def main():
                 continue
             pts = []
             for r2, p2 in nets[n]:
-                if r2 == ref or (r2 not in placed and r2 not in thr):      # thr: the through-hole knobs (not in `placed`: their body is on the top face)
+                if r2 == ref or (r2 not in placed and r2 not in thr and r2 not in TOPTH):      # thr: the through-hole knobs (not in `placed`: their body is on the top face)
                     continue
                 if n in BIG and r2 != anchor_ref:
                     continue
@@ -337,7 +337,7 @@ def main():
     dy = (ENV["conectores"]["usb_c"]["boca_y"] + USB_COURT_OVER) - c[3]
     set_pose(fp, ux, 60.0 + dy, ok)
     placed["J201"] = grow(rect_i(fp), GAP)
-    # P2 jack: mouth towards -x (the left wall); courtyard's -x edge against the left wall - 0.2
+    # P2 jack (A18/R36SL: XKB PJ-320A, THT, TOP face, soldered at home): mouth towards -x (the left wall); courtyard's -x edge against the left wall + 0.2
     fp = fps["J301"]
     jy = ENV["conectores"]["p2"]["y"]
     okj = None
@@ -345,8 +345,8 @@ def main():
         set_pose(fp, -90.0, jy, rot)
         c = rect_i(fp)
         if (c[2] - c[0]) > (c[3] - c[1]):    # long axis along x
-            p1, p5 = pad_xy(fp, "2"), pad_xy(fp, "3")      # the same two physical pads as the old 1 / 5 (R13SL/B1: XUNPU numbering)
-            if p1[0] < p5[0]:                # pad 2 (old 1) sits at the mouth end (STEP: bore entrance at the footprint's y-min end): mouth towards -x
+            p2_, p4_ = pad_xy(fp, "2"), pad_xy(fp, "4")      # 2 = sleeve at the mouth end, 4 = tip at the far end
+            if p2_[0] < p4_[0]:
                 okj = rot
                 break
     if okj is None:
@@ -354,7 +354,9 @@ def main():
     set_pose(fp, -90.0, jy, okj)
     c = rect_i(fp)
     set_pose(fp, -90.0 + ((ENV["paredes_internas"]["esquerda_x"] + 0.2) - c[0]), jy + (jy - (c[1] + c[3]) / 2), okj)
-    placed["J301"] = grow(rect_i(fp), GAP)
+    cj = rect_i(fp)
+    placed["J301"] = grow((cj[0] + 0.5, cj[1] + 0.5, cj[2] - 0.5, cj[3] - 0.5), GAP)       # A18: the BODY (top face) stays 0.5 mm inside the courtyard (3.05 half width, 14.2 long)
+    TOPTH = {"J301"}                                         # through-hole parts on the TOP face: the body does not block the bottom parts, only its holes do (keep-outs added before section 3)
     if os.environ.get("SLIM_J301_RECT"):                    # study hook (A10): the jack's courtyard somewhere else (x0,y0,x1,y1 in the instrument frame); STUDY ONLY, needs SLIM_DROP_FIXED-style exit below
         placed["J301"] = tuple(float(v) for v in os.environ["SLIM_J301_RECT"].split(","))
     fixed = ["J601", "J602", "J603", "J604", "J201", "J301"]      # A8: D401 is placed after the knob pair (it follows the volume axis)
@@ -386,6 +388,28 @@ def main():
     keepouts.append((esc, "zona de escape do BGA"))
     del placed["U101"]
     placed["U101"] = grow(rect_i(U), GAP)
+
+    # ---- A18 (R36SL item 5): what B3 locked stays where it was: the parts on the USB pair and the four crystal nets (their copper is locked in the routing stage) take their poses from the
+    # placed board of B3c (pcb/principal/poses_b3c.json, written by poses_a18.py); RT1062 + escape do not move either (same BGA pose, checked at the end).  SLIM_NO_LOCK=1 turns it off (study).
+    LOCKED = []
+    lock_path = os.environ.get("SLIM_LOCK_POSES") or os.path.join(OUTD, "poses_b3c.json")
+    if os.path.exists(lock_path) and not os.environ.get("SLIM_NO_LOCK"):
+        LP = json.load(open(lock_path, encoding="utf-8"))
+        lock_refs = sorted({r_ for n_ in ("USB_DP", "USB_DN", "XTALI", "XTALO", "XTAL_B", "RTC_XTALI", "RTC_XTALO") for r_, _ in nets.get(n_, [])} - {"J201", "U101", "J301"})
+        for r_ in lock_refs:
+            q_ = LP[r_]
+            set_pose(fps[r_], q_["x"], q_["y"], q_["rot"])
+            placed[r_] = grow(rect_i(fps[r_]), GAP)
+            LOCKED.append(r_)
+        print("locked from %s: %s" % (os.path.basename(lock_path), " ".join(LOCKED)), flush=True)
+    # routing channel round the BGA's escape zone (A18): no OTHER part inside a band of this width on the left / right / front / back of the zone (SLIM_CHANNEL="l,r,f,b" in mm)
+    CH = [float(v) for v in (os.environ.get("SLIM_CHANNEL") or "0,0,0,0").split(",")]
+    if any(v > 0 for v in CH):
+        keepouts.append(((esc[0] - CH[0], esc[1], esc[0], esc[3]), "canal esquerdo do RT1062"))
+        keepouts.append(((esc[2], esc[1], esc[2] + CH[1], esc[3]), "canal direito do RT1062"))
+        keepouts.append(((esc[0], esc[1] - CH[2], esc[2], esc[1]), "canal da frente do RT1062"))
+        keepouts.append(((esc[0], esc[3], esc[2], esc[3] + CH[3]), "canal de tras do RT1062"))
+        print("channel round the escape zone (l, r, front, back): %s mm" % CH, flush=True)
 
     # ---- R17SL / A8: the PAIR of through-hole knobs at the FOOT of the board (top face; their pins cross the board). The Design's envelope has no axis points for this spot (the A7 study found 2 714 valid
     # plan positions with the bodies alone): the pair is searched here, on a 0.5 mm grid, against the REAL bottom parts already placed (FFC, USB-C, P2 jack, RT1062 + its escape zone), the board
@@ -759,6 +783,12 @@ def main():
             keepouts.append(((q[0] - r_, q[1] - r_, q[0] + r_, q[1] + r_), "furo passante " + ref))
     for (px, py) in new_posts:                           # the reserved discs of the two new pillars (free of bottom parts and copper, like a Design post)
         keepouts.append(((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar novo"))
+    for pd in fps["J301"].Pads():                        # A18: the jack's holes (reed slots and pegs) are no-go areas for the bottom parts, grown by 0.5 mm like the knobs' pins
+        bb_ = pd.GetBoundingBox()
+        q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
+        hx_, hy_ = T(bb_.GetWidth()) / 2.0 + 0.5, T(bb_.GetHeight()) / 2.0 + 0.5
+        keepouts.append(((q[0] - hx_, q[1] - hy_, q[0] + hx_, q[1] + hy_), "furo passante J301"))
+    JACK_TOP_RECT = placed.pop("J301")                   # the courtyard (top face) stays only as the reference for the report
     keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
 
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
@@ -766,7 +796,7 @@ def main():
               "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
     HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
             "U103": (-50.0, 14.0), "Y101": (-45.0, 40.8), "Y102": (-51.0, 40.8)}
-    todo = [r for r in comps if r not in placed and r not in thr]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
+    todo = [r for r in comps if r not in placed and r not in thr and r not in TOPTH]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
     off = {}                                                               # courtyard rectangle of every part at the origin, for each rotation (the pose only shifts it)
     for r in todo:
@@ -844,7 +874,7 @@ def main():
         code = comps[ref]["fields"].get("Codigo", "")
         anchor_ref = ANCHOR.get(code, "U101")
         anchor_ref = {"C120": "Y101", "C121": "Y101", "R102": "Y101", "R103": "Y101", "C122": "Y102", "C123": "Y102"}.get(ref, anchor_ref)   # A17: load caps and bias resistors follow their crystal
-        if anchor_ref not in placed and anchor_ref not in thr:
+        if anchor_ref not in placed and anchor_ref not in thr and anchor_ref not in TOPTH:
             anchor_ref = "U101"
         if ref in HOME:
             ax, ay = HOME[ref]
@@ -943,7 +973,7 @@ def main():
            "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved,
                                                                                   "novos_reservados": dict({"registros": list(new_posts[0]), "volume": list(new_posts[1])}, **({"registros_extra": list(new_posts[2])} if len(new_posts) > 2 else {})),
                                                                                   "flecha_10N_mm": {k_: {"sem": round(v_["sem"], 4), "com": round(v_["com"], 4), "com3": (round(v_["com3"], 4) if "com3" in v_ else None), "alternativas": [[a_, list(c_)] for a_, c_ in v_["alternativas"]]} for k_, v_ in rank.items()},
-                                                                                  "reserva_raio_mm": 3.4}, "knobs_passantes": thr}
+                                                                                  "reserva_raio_mm": 3.4}, "knobs_passantes": thr, "travados_b3c": LOCKED, "canal_mm": CH}
     for ref, fp in fps.items():
         c = rect_i(fp)
         h = ""

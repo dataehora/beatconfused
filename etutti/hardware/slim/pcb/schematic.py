@@ -175,9 +175,9 @@ def rt1062_symbol():
 
 
 def jack_symbol():
-    return box_symbol("PJ-327A", "J", [([("2", "S", "passive"), ("5", "S2", "passive")],
-                                        [("4", "T", "passive"), ("3", "TN", "passive"), ("6", "R", "passive")])],
-                      "3.5 mm stereo jack XUNPU PJ-327A: 2/5 sleeve, 6 ring, 4 tip, 3 tip switch")
+    return box_symbol("PJ-320A", "J", [([("2", "S", "passive")],
+                                        [("4", "T", "passive"), ("5", "TN", "passive"), ("3", "R", "passive")])],
+                      "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
 
 
 def led_pins(s):
@@ -602,12 +602,14 @@ C("C306", "2.2uF", "SGTL_VDDD", "GND", "F1")
 C("C307", "100nF", "SGTL_VAG", "GND", "F1", note="datasheet do SGTL5000: VAG = 0,1 uF (o Viaggio tinha 0,15)")
 R("R301", "2.2k", "+3V3", "I2C_SDA", "F1")
 R("R302", "2.2k", "+3V3", "I2C_SCL", "F1")
-sym("PJ-327A", "custom", jack_symbol)
-part("J301", "PJ-327A", "PJ-327A (XUNPU)",
-     {"2": "HP_VGND", "5": "HP_VGND", "6": "HP_R", "4": "HP_L", "3": "NC"}, "F2",
-     fp="slim:Jack_3.5mm_PJ-327A_SMD", lcsc="C49284723", cls="estendida", price=0.15, status="conferir",
-     note="XUNPU PJ-327A (a mesma da V4), face de baixo, parede esquerda; pads 2/5 manga (HP_VGND, nunca no GND), 6 anel, 4 ponta, 3 contato da ponta (nao usado); "
-          "footprint do esquema e o do PJ-327A SHOU HAN, so placeholder (pads reais, do EasyEDA, no passo 2)")
+sym("PJ-320A", "custom", jack_symbol)
+part("J301", "PJ-320A", "PJ-320A (XKB)",
+     {"2": "HP_VGND", "3": "HP_R", "4": "HP_L", "5": "NC"}, "F2",
+     fp="slim:Jack_3.5mm_PJ-320A_THT", lcsc="C2884926", cls="fora da JLCPCB", price=0.15, status="conferir", mount="casa (face de cima, furo passante)",
+     note="A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, "
+          "rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA "
+          "(manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 
 # ---------------------------------------------------------------- I: interface
 CUR[0] = "I"

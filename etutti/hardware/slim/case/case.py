@@ -6,7 +6,7 @@ Frame (SPEC 1): x right, y towards the BACK, z up from the bottom of the base (r
 and case/out/numeros.json (volumes, heights). Decisions applied (SPEC R3SL):
   * R4SL: the battery is the VARTA 56457 201 016 (LPP 523450, 34.5 x 52 x 5.35): bay 36.0 x 60.0, case +8.0 mm to the LEFT (x -98.0 .. 149, plan 247.0 x 89.1);
   * R4SL: platforms follow the lid (S2): top = lid + 1.0 (registers) / + 0 (volume), HORIZONTAL well floor, vertical bore, flat horizontal knob top;
-  * main board bottom face z 6.8 (the P2 sets it) + a 0.6 mm pocket in the floor under the P2; USB-C hole (back wall, x -66, z 5.2), P2 hole (left wall, y 59.5, z 4.0);
+  * main board bottom face z 6.8 (set by the old bottom jack; A18 jack is on top) ; USB-C hole (back wall, x -66, z 5.2), jack hole (left wall, y 42, z 10.5);
   * registers platform +1.0 mm (the keys do not change); volume platform on the surface; wells D19.0 (R5SL: skirt D18.4); bearing collar; translucent LED ring D23.2/D20.8 x 1.5;
   * ruler support: two continuous rails per row (1.5 mm wide at |v| = 6.0..7.5), same type on the four rows, no holes in the floor, a pocket under each post of row 1.
 Simplified on purpose: the walls are 2.0 mm, the lid skirt starts at the split z 8.0, the main board's own posts and the battery's pillars come with the main board (2b).
@@ -58,10 +58,8 @@ USB = (-66.0, 5.6, 10.6, 5.6)                                # x, z, width, heig
 USB_R = 1.0                                                  # corner radius of the opening (3.6 = full stadium; see case/estudo_conectores_a15.py for what each radius admits)
 USB_MOUTH_BEHIND = 0.3                                       # R26SL/A15: the USB-C's mouth sits this far behind the wall's INNER face (the shell still comes down vertically)
 USB_MOUTH_Y = BACK - WALL - USB_MOUTH_BEHIND                 # 68.3
-P2 = (42.0, 4.0, 8.6)                                       # y, z, diameter (left wall): R28SL item 1 (option O1): D8.6 (collar D8.0 + 0.6) from the outside to the jack's mouth (2.4 mm), OPEN AT THE BOTTOM (the circle reaches z -0.3: a U, 3.16 mm wide at z 0)
+P2 = (42.0, 10.5, 8.6)                                       # y, z, diameter (left wall): A18: the PJ-320A is soldered on the board's TOP face (axis z 10.5); D8.6 hole through the shell wall, CLOSED below (z 6.2..14.8, wall under it)
 P2_MOUTH = 2.4                                               # outside face -> the jack's mouth
-P2_TRAY_CUT = (37.5, 46.5)                                   # y range (9 mm) of the cut in the tray's floor in front of the mouth
-P2_POCKET = (LEFT + 2.0, 37.5, LEFT + 2.0 + 15.0, 46.5, 0.6)       # x0, y0, x1, y1, depth: under the P2
 BAY = (-101.0, -14.5, -68.0, 36.2)                           # R4SL bay x0, y0, x1, y1; R36SL/B3c (R34SL item 1): the battery (31.0 wide) leans on the LEFT and the right wall came 3.0 mm to the left: wall x -68.0..-66.8
 BATT_Y0 = -13.0                                              # battery's front edge: the tray rim's R2.65 inner corner (centre -97; -12.5) would cut a 0.15 mm corner of the battery at y -13.75
 BATT_X0 = -99.5                                              # battery's left edge: 0.15 mm from the tray rim's inner face (-99.65; the rim is 1.2 thick, 0.15 inside the shell wall at -101), 1.5 mm from the wall (R34SL asked 0.75: the rim is in the way); right edge -68.5
@@ -70,7 +68,7 @@ RECESS = (-99.65, -13.5, -68.25, 29.75, 0.6)                   # A12 (R21SL item
 TIE = (-71.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
 WIRE_SLOT = (-87.0, -79.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
 POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-98.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
-NEW_POSTS = [(-62.7, 46.06), (-88.9, 51.06), (-39.7, 55.06)]                   # R17SL item 5 / A8, R24SL item 7: one more post beside each knob (H6 registers side, H7 volume side) + H8 (second one for the registers), screwed like the others; positions from pcb/posiciona_principal.py (A13)
+NEW_POSTS = [(-62.7, 46.06), (-88.9, 49.06), (-39.7, 55.06)]                   # R17SL item 5 / A8, R24SL item 7: one more post beside each knob (H6 registers side, H7 volume side) + H8 (second one for the registers), screwed like the others; positions from pcb/posiciona_principal.py (A13)
 
 # ---- the lid's top surface (R23SL): FLAT floor per row inside the keyboard area, one inclined plane outside it (SPEC R23SL item 1)
 ROWZ = [10.6, 12.6, 14.6, 17.6]                              # legacy (A11 ramp), only the old study scripts read these
@@ -218,8 +216,7 @@ def build_base():
     boss = cyl(tx, ty, L.FLOOR_T - 0.05, tz, td).cut(box(tx - 1.35, ty - td, 2.4, tx + 1.35, ty + td, 3.8))
     base = base.union(boss)
     # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
-    x0, y0, x1, y1, dp = P2_POCKET
-    base = base.cut(box(x0, y0, L.FLOOR_T - dp, x1, y1, L.FLOOR_T + 0.1))
+    # A18: no pocket under the jack (it is soldered on the board's top face, mouth at z 10.5, wall closed below)
     # wall holes: USB-C (back wall) and P2 (left wall)
     base = base.cut(usb_cutter())
     base = base.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
@@ -231,7 +228,7 @@ def usb_cutter():
 
 
 # ====================================================================== lid
-NOTCHES = [((LEFT + WALL - 1.0, 37.4), (LEFT + WALL + 4.0, 46.4)), ((USB[0] - USB[2] / 2 - 0.4, BACK - WALL - 4.0), (USB[0] + USB[2] / 2 + 0.4, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (the opening's width + 0.4 each side)
+NOTCHES = [((USB[0] - USB[2] / 2 - 0.4, BACK - WALL - 4.0), (USB[0] + USB[2] / 2 + 0.4, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (the opening's width + 0.4 each side)
 
 
 def build_lid():
@@ -308,7 +305,7 @@ def build_tray(screws=True, rim_on=True):
         tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, -0.1), (bb.xmax + 0.5, bb.ymax + 0.5, 0.1))).chamfer(TRAY_CHAMFER)
     except Exception as e:  # noqa: BLE001
         print("chanfro da bandeja falhou:", e)
-    tray = tray.cut(box(LEFT - 1.0, P2_TRAY_CUT[0], -1.0, LEFT + P2_MOUTH + 0.1, P2_TRAY_CUT[1], 9.0))      # R28SL item 1: 9 mm cut in the floor and rim in front of the jack's mouth (the collar D8 reaches z 0)
+    # A18: no cut in the tray in front of the jack (the jack hole is closed below, z 6.2..14.8)
     for x, y in FEET:
         tray = tray.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
     if screws:

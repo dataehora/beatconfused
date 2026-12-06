@@ -6,7 +6,7 @@
 Run first: case.py, cena_principal.py's inputs (pcb/principal/posicao_principal.json), pcb/regua/posiciona_regua.py (positions).
 Steps (the order is justified in FIT_CHECK.md):
   1  the base with the 8 nuts in their pockets (one per guide)
-  2  the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
+  2  (A18) FIRST, at the bench: the headphone jack J301 (XKB PJ-320A, through-hole, top face) is soldered to the main board by hand, with the LED ring D401, the knobs' pots and the switch; then the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys

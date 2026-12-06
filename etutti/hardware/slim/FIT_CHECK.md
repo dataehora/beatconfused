@@ -1,5 +1,22 @@
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
+## A18 (SPEC R36SL §8.26, 6 dez 2026): fone soldado por cima, furo fechado por baixo
+
+**Aplicado em `case/case.py`:** `P2 = (42,0; 10,5; Ø8,6)` (furo da parede esquerda, 6,2…14,8, **fechado por baixo**: 6,2 mm de parede sob o furo); removidos o "U" aberto, o recorte do piso e do aro (`P2_TRAY_CUT`), o bolso de 0,6 mm sob o jack (`P2_POCKET`) e o entalhe do aro no fone (`NOTCHES` só tem o da USB-C); `NEW_POSTS` H9 (−88,9; 49,06) segue a placa. `envelope_principal.json` regravado (2026-12-06 17:37:21; `conectores.p2` com a peça nova, `bateria` incluída, sem bolso). USB-C: abertura 10,6 × 5,6 R1,0 **não mudou** (a peça fica embaixo).
+
+**Fit check** (`case/fit_check.py`, `case/out/fit_check.json`, 2026-12-06 17:40:57): 561 pares, **0 interferências**. Casca na vertical: o corpo do fone (x −100,45…−86,26) fica a 0,55 mm da face interna da parede (x −101,0), então a casca desce sem tocá-lo; o fone está na cena como STEP do fabricante (`modelos/baixados/jack_PJ-320A_XKB_C2884926.step`, eixo z 10,5, topo 13,0, pernas até z 6,2).
+
+**Rigidez das tomadas, 20 N na vertical (conservador)** (`pcb/rigidez_a15.py`, `pcb/principal/rigidez_a15.json`, 17:41:28): fone **1,84 mm para baixo / 1,88 para cima** (A16: 2,96 / 3,11), limite 0,5 → **não fecha**; USB-C 0,349 / 0,385 mm (limite 0,5: ok). Com a placa de A18 os knobs a 20 N para cima continuam como antes (0,378 / 0,217 mm na configuração de 5 parafusos; a rotina devolve parafusos de apoio e chega a 0,105 / 0,091 mm).
+
+**Achado (R110):** o colar Ø8 do plugue (z 6,5…14,5) termina na boca do fone (x −100,45) e a borda da placa está em x −100,8 (z 6,8…8,0): 0,35 mm de sobreposição. Resolve com um recorte de 0,6 × 9,2 mm no contorno da placa (x −100,8…−100,2, y 37,4…46,6) ou deslocando o fone; não aplicado (muda o contorno que o J aprovou).
+
+**Desenhos** (`case/desenhos_a18.py`, 17:44): `a18_desenho_{planta_cima,planta_baixo,frontal,esquerda,traseira,corte_fone,corte_usb,corte_TP,corte_T,corte_bandeja,bandeja_flecha}.png`; vistas (`case/vistas.py planta|iso`), `montagem.py` (passo 2: fone soldado em casa), `cena_principal.py` (STEP do XKB).
+
+**Perguntas para o design**
+1. Recorte de 0,6 × 9,2 mm no contorno da placa diante do fone (R110)? Recomendação: sim.
+2. Pilar de apoio sob a placa perto do fone (por exemplo em x −96, y 37) para trazer a flecha de 1,84 mm para ≤ 0,5 mm?
+3. Descer a placa (z 6,8): a peça de baixo mais alta já não é o P2.
+
 ## A16 (SPEC R27SL/R28SL, 5 dez 2026): pés, travessas, fone O1, USB-C 10,6 × 5,6
 
 **Aplicado em `case/case.py`:** 28 travessas (`crossbeams()`), 16 pés D8 × 1,5 com rebaixo D8,4 × 0,5 (`FEET`), fone Ø8,6 aberto por baixo + recorte de 9 mm da bandeja, USB-C 10,6 × 5,6 R1,0 em z 5,6. Placa, pilares e piso (PA12 1,6) iguais. Sem pilares até o tampo, sem FR-4.

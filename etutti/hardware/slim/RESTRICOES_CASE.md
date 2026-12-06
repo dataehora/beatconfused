@@ -4,6 +4,17 @@ Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenci
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
+## A18 (R36SL, 6 dez 2026): fone XKB PJ-320A soldado por cima, novo posicionamento
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R106 | Fone na face de CIMA | XKB PJ-320A (C2884926), THT, 6,1 × 14,2, eixo 2,5 acima do assento (STEP), boca em x −100,45; placa em z 6,8…8,0 → eixo z **10,5**, topo do corpo 13,0, pernas 0,6 mm abaixo da face de baixo | soldado **em casa**; a casca desce na vertical (corpo a 0,55 da parede interna) | fechado |
+| R107 | Furo da parede esquerda | Ø8,6, centro y 42,0, **z 10,5** (6,2…14,8), **fechado por baixo** (parede de 6,2 mm sob o furo) | o "U" aberto (A16) acabou; sem recorte do piso e do aro, sem bolso de 0,6 sob o jack, sem entalhe do aro | fechado |
+| R108 | Altura da placa (z 6,8) | era ditada pelo P2 XUNPU embaixo; agora a peça de baixo mais alta é outra | **pergunta ao J**: descer a placa | aberto |
+| R109 | Pilar H9 (placa) | (−88,9; 51,06) → **(−88,9; 49,06)** (segue o novo posicionamento) | `case.NEW_POSTS`, `envelope_principal.json` | fechado |
+| R110 | **Risco: colar do plugue × borda da placa** | colar Ø8 do plugue (z 6,5…14,5) termina na boca do fone (x −100,45); a borda da placa está em x −100,8 (z 6,8…8,0) → 0,35 mm de sobreposição na borda | recorte de 0,6 × 9,2 mm no contorno da placa (x −100,8…−100,2, y 37,4…46,6) resolve; **pergunta ao J** | aberto |
+| R111 | Tomada a 20 N (vertical, conservador) | flecha 1,84 / 1,88 mm (A16: 2,96 / 3,11), limite 0,5 | melhorou, **não fecha**; falta pilar de apoio perto do fone | aberto (pergunta) |
+
 ## A16 (R27SL/R28SL, 5 dez 2026): pés, travessas, fone O1, USB-C 10,6 × 5,6
 
 | ID | Fator | Medida | Efeito | Estado |

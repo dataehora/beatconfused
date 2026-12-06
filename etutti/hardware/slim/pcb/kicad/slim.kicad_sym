@@ -7009,7 +7009,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "PJ-327A"
+	(symbol "PJ-320A"
 		(pin_names
 			(offset 1.016)
 		)
@@ -7024,7 +7024,7 @@
 				)
 			)
 		)
-		(property "Value" "PJ-327A"
+		(property "Value" "PJ-320A"
 			(at 0 -8.89 0)
 			(effects
 				(font
@@ -7050,7 +7050,7 @@
 				)
 			)
 		)
-		(property "Description" "3.5 mm stereo jack XUNPU PJ-327A: 2/5 sleeve, 6 ring, 4 tip, 3 tip switch"
+		(property "Description" "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -7059,7 +7059,7 @@
 				)
 			)
 		)
-		(symbol "PJ-327A_1_1"
+		(symbol "PJ-320A_1_1"
 			(rectangle
 				(start -5.08 5.08)
 				(end 5.08 -5.08)
@@ -7082,24 +7082,6 @@
 					)
 				)
 				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -7.62 0.0 0)
-				(length 2.54)
-				(name "S2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7135,7 +7117,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7153,7 +7135,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
