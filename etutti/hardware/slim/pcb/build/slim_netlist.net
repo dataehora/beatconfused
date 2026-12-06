@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-06T17:28:43")
+		(date "2026-12-06T20:30:09")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -7464,7 +7464,7 @@
 			(value "PJ-320A (XKB)")
 			(footprint "slim:Jack_3.5mm_PJ-320A_THT")
 			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
-			(description "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
+			(description "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			(fields
 				(field
 					(name "Codigo") "F2")
@@ -7477,12 +7477,12 @@
 				(field
 					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 				(field
-					(name "Description") "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
+					(name "Description") "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			)
 			(libsource
 				(lib "slim")
 				(part "PJ-320A")
-				(description "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
+				(description "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)")
 			)
 			(property
 				(name "Codigo")
@@ -11932,7 +11932,7 @@
 		(libpart
 			(lib "slim")
 			(part "PJ-320A")
-			(description "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
+			(description "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)")
 			(fields
 				(field
 					(name "Reference") "J")
@@ -11945,17 +11945,17 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
+					(name "Description") "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)")
 			)
 			(pins
 				(pin
 					(num "2")
-					(name "S")
+					(name "R2")
 					(type "passive")
 				)
 				(pin
 					(num "3")
-					(name "R")
+					(name "R1")
 					(type "passive")
 				)
 				(pin
@@ -11965,7 +11965,7 @@
 				)
 				(pin
 					(num "5")
-					(name "TN")
+					(name "S")
 					(type "passive")
 				)
 			)
@@ -14245,7 +14245,7 @@
 			(node
 				(ref "J301")
 				(pin "3")
-				(pinfunction "R_3")
+				(pinfunction "R1_3")
 				(pintype "passive")
 			)
 			(node
@@ -14262,7 +14262,7 @@
 			(node
 				(ref "J301")
 				(pin "2")
-				(pinfunction "S_2")
+				(pinfunction "R2_2")
 				(pintype "passive")
 			)
 			(node
@@ -15813,12 +15813,12 @@
 		)
 		(net
 			(code "101")
-			(name "unconnected-(J301-TN-Pad5)")
+			(name "unconnected-(J301-S-Pad5)")
 			(class "Default")
 			(node
 				(ref "J301")
 				(pin "5")
-				(pinfunction "TN_5")
+				(pinfunction "S_5")
 				(pintype "passive+no_connect")
 			)
 		)

@@ -7050,7 +7050,7 @@
 				)
 			)
 		)
-		(property "Description" "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch"
+		(property "Description" "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -7074,7 +7074,7 @@
 			(pin passive line
 				(at -7.62 2.54 0)
 				(length 2.54)
-				(name "S"
+				(name "R2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7110,7 +7110,7 @@
 			(pin passive line
 				(at 7.62 0.0 180)
 				(length 2.54)
-				(name "TN"
+				(name "S"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7128,7 +7128,7 @@
 			(pin passive line
 				(at 7.62 -2.54 180)
 				(length 2.54)
-				(name "R"
+				(name "R1"
 					(effects
 						(font
 							(size 1.27 1.27)

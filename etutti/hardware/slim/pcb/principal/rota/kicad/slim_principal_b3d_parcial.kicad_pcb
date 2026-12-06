@@ -191,7 +191,7 @@
 				)
 			)
 		)
-		(property "Description" "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados)."
+		(property "Description" "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados)."
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -325,6 +325,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HP_VGND")
+			(pinfunction "R2")
 			(uuid "020321e2-8846-4e70-a16c-2b7e3be7f362")
 		)
 		(pad "3" thru_hole oval
@@ -334,6 +335,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HP_R")
+			(pinfunction "R1")
 			(uuid "f443975f-9081-4c01-a233-8bfc76b028c2")
 		)
 		(pad "4" thru_hole oval
@@ -343,6 +345,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HP_L")
+			(pinfunction "T")
 			(uuid "dbc7f83f-d707-4702-8b86-352575869c04")
 		)
 		(pad "5" thru_hole oval
@@ -351,7 +354,8 @@
 			(drill oval 0.5 1.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(J301-TN-Pad5)")
+			(net "unconnected-(J301-S-Pad5)")
+			(pinfunction "S")
 			(uuid "16d8f94b-8dc2-435c-aa7c-434e0fcd1afc")
 		)
 		(embedded_fonts no)
