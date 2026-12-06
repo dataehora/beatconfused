@@ -36,5 +36,28 @@
  },
  "B4": {
   "feito": false
+ },
+ "A17": {
+  "feito": true,
+  "branch": "slim-a17",
+  "base": "main 761bc5d",
+  "mudanca": "posiciona_principal.py: HOME de Y101/Y102 na borda de cima do RT1062 (y~41) e C120/C121/R102/R103 e C122/C123 ancorados no cristal; nenhuma outra peca fixa mudou de proposito (o posicionador reconstroi a placa toda: ver relatorio)",
+  "drc": {
+   "erros": 0,
+   "avisos": 0,
+   "nao_ligados": 385,
+   "paridade": 0
+  },
+  "fit_check": {
+   "pares": 561,
+   "interferencias": 0
+  },
+  "cristais_total_mm": {
+   "XTALO": 8.9,
+   "XTALI": 8.6,
+   "RTC_XTALI": 11.3,
+   "RTC_XTALO": 9.2
+  },
+  "imagem": "pcb/principal/img/a17_cristais_antes_depois.png"
  }
 }

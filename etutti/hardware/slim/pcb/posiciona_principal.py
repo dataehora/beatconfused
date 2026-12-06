@@ -765,7 +765,7 @@ def main():
     ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
               "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
     HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
-            "U103": (-50.0, 14.0), "Y101": (-44.0, 20.0), "Y102": (-52.0, 20.0)}
+            "U103": (-50.0, 14.0), "Y101": (-45.0, 40.8), "Y102": (-51.0, 40.8)}
     todo = [r for r in comps if r not in placed and r not in thr]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
     off = {}                                                               # courtyard rectangle of every part at the origin, for each rotation (the pose only shifts it)
@@ -843,6 +843,7 @@ def main():
                 mark(r_)
         code = comps[ref]["fields"].get("Codigo", "")
         anchor_ref = ANCHOR.get(code, "U101")
+        anchor_ref = {"C120": "Y101", "C121": "Y101", "R102": "Y101", "R103": "Y101", "C122": "Y102", "C123": "Y102"}.get(ref, anchor_ref)   # A17: load caps and bias resistors follow their crystal
         if anchor_ref not in placed and anchor_ref not in thr:
             anchor_ref = "U101"
         if ref in HOME:
