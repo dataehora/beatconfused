@@ -1,7 +1,7 @@
 {
- "sessao": "B3 (3b-3)",
- "branch": "slim-3b3",
- "base": "main 50f061b",
+ "sessao": "B3b (3b-3b)",
+ "branch": "slim-3b3b",
+ "base": "main 690518d",
  "B1": {
   "feito": true,
   "script": "pcb/principal/rota/prepara_b1.py",
@@ -108,5 +108,92 @@
    "RTC_XTALO": 9.2
   },
   "imagem": "pcb/principal/img/a17_cristais_antes_depois.png"
+ },
+ "B3b": {
+  "passos": {
+   "1_ponto_de_partida": {
+    "feito": true,
+    "placa": "kicad/b3/escape_b3.kicad_pcb (escape_b3.py)",
+    "drc": {
+     "erros": 1,
+     "erros_tipos": "skew_out_of_range (par USB ainda nao roteado)",
+     "avisos": 81,
+     "avisos_tipos": "via/track dangling (pontas do escape)",
+     "nao_ligados": 365,
+     "paridade": 0
+    },
+    "arquivo": "build/drc_escape_b3.json"
+   },
+   "2_y102": {
+    "feito": true,
+    "carga_nominal_pF": 12.5,
+    "fonte": "LCSC C32346 = EPSON Q13FC13500004 (FC-135): Load Capacitance 12.5 pF (pagina do produto, wmsc.lcsc.com/ftps/wm/product/detail?productCode=C32346; datasheet https://datasheet.lcsc.com/datasheet/pdf/d4d1bd2e87b2e72a8e8e7fe7d590f4c0.pdf)",
+    "c122_c123": "mantidos 20 pF (10 pF em serie + ~2,5 pF = 12,5 pF)"
+   },
+   "3_usb": {
+    "feito": true,
+    "script": "usb_b3b.py",
+    "placa": "kicad/b3b/usb_b3b.kicad_pcb (gitignored; regenerar)",
+    "drc": {
+     "erros": 0,
+     "avisos": 79,
+     "nao_ligados": 357,
+     "paridade": 0
+    },
+    "impedancia": "build/impedancia_b3b.json",
+    "comprimentos_mm": "build/usb_b3b.json"
+   },
+   "5_resto": {
+    "fechou": false,
+    "alternativas": {
+     "fr_a (Freerouting, 40 passes)": "28 erros, 66 avisos, 184 itens abertos",
+     "ro_a (roteador proprio)": "5 erros, 41 avisos, 105 abertos, 50-60 redes falham",
+     "fr_c (proprio + Freerouting)": "30 erros, 52 avisos, 94 abertos"
+    },
+    "placa": "kicad/slim_principal_b3b_parcial.kicad_pcb (fr_c)"
+   }
+  }
+ },
+ "B3c": {
+  "sessao": "B3c retomada (R35SL 8.25)",
+  "parou_em": "nao fechou: melhor (e)+(d) = 91 abertas, 10 erros, 57 avisos",
+  "commit_base": "982d3a7",
+  "design": {
+   "bateria_x": [
+    -99.5,
+    -68.5
+   ],
+   "bateria_y": [
+    -13.0,
+    29.5
+   ],
+   "parede_baia_x": [
+    -68.0,
+    -66.8
+   ],
+   "rebaixo": [
+    -99.65,
+    -13.5,
+    -68.25,
+    29.75,
+    0.6
+   ],
+   "faixa_x0": -66.3,
+   "fit_check": "561 pares, 0 interferencias (case/out/fit_check.json 2026-12-06 15:25:07)"
+  },
+  "eletronica": {
+   "so_contorno": true,
+   "drc": "0/0 paridade 0",
+   "check_placa": "0 erros"
+  },
+  "alternativas": {
+   "e (fan-out + Freerouting, keepout 6,2)": "9 erros, 56 avisos, 96 abertas, 27 min",
+   "e (keepout 5,9)": "9 erros, 56 avisos, 96 abertas, 30 min (igual: o keepout nao era a causa)",
+   "e+d": "10 erros, 57 avisos, 91 abertas, 42 min"
+  },
+  "fanout": "93 vias de plano (0,45/0,20) fora do raio 18 do RT1062, 1 falha (U301 pino 21 GND); abertas 256 -> 171 antes do Freerouting",
+  "travados": "IGUAIS apos cada execucao (USB, cristais)",
+  "placa_mais_recente": "kicad/slim_principal_b3c_parcial.kicad_pcb (e+d)",
+  "achados": "Freerouting estaciona em ~90 abertas (89 na passada 1, depois 100-114) com 1249 violacoes 'fixas' (vias do escape dentro de keepouts); corredor de 13 mm nao mudou o resultado; (b) nao feito"
  }
 }

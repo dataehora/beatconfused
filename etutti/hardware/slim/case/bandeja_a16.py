@@ -64,8 +64,8 @@ def rim_rects(h):
     if not h:
         return [], []
     xr, yr = [], []
-    (jx0, jy0), (jx1, jy1) = C.NOTCHES[0]
-    (ux0, uy0), (ux1, uy1) = C.NOTCHES[1]
+    (jx0, jy0), (jx1, jy1) = ((0.0, 0.0), (0.0, 0.0))        # A18: no rim notch at the jack any more (it is on the board's top face, the hole in the shell is closed below)
+    (ux0, uy0), (ux1, uy1) = C.NOTCHES[-1]
 
     def cut_x(a, b, cuts):
         segs = [(a, b)]

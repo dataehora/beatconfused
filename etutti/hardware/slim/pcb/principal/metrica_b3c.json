@@ -1,0 +1,42 @@
+{
+ "bga_centro": [
+  -47.25,
+  29.3
+ ],
+ "zona": [
+  -55.75,
+  20.8,
+  -38.75,
+  37.8
+ ],
+ "lados": {
+  "esquerda": {
+   "livre_mm": 0.25,
+   "peca": "C112",
+   "borda_mm": 10.55
+  },
+  "direita": {
+   "livre_mm": 0.24,
+   "peca": "R104",
+   "borda_mm": 12.0
+  },
+  "frente": {
+   "livre_mm": 0.52,
+   "peca": "C105",
+   "borda_mm": 29.8
+  },
+  "tras": {
+   "livre_mm": 0.19,
+   "peca": "R101",
+   "borda_mm": 30.3
+  }
+ },
+ "pecas_dentro_da_zona": [],
+ "anel_6mm": {
+  "area_mm2": 349.3,
+  "livre_mm2": 185.8,
+  "livre_pct": 53.2
+ },
+ "hpwl_mm": 2509.0,
+ "hpwl_redes": 94
+}

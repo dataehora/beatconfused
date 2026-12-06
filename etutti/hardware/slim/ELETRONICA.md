@@ -1,5 +1,15 @@
 # eTutti Slim · Eletrônica (SPEC R26SL, sessão A15)
 
+## A18 (SPEC R36SL §8.26, 6 dez 2026): fone THT por cima, USB-C fica embaixo, novo posicionamento (nada comprado nem cotado)
+
+**Fone:** XKB PJ-320A, LCSC C2884926 (THT, chave na ponta: pino 5 TN; 5955 em estoque, US$ 0,146 a 5 un.; fora da JLCPCB, soldado em casa; corpo 6,1 × 14,2, eixo 2,5 acima do assento, STEP do fabricante). Footprint próprio `slim:Jack_3.5mm_PJ-320A_THT` (pads 2/3/4/5 + 2 pinos de Ø1,4); **a ordem anel/ponta dos pinos 3/4 está lida do desenho e deve ser conferida com a peça**. J301 foi da face de baixo para a de cima **sem mudar de lugar** (−98,455; 42,0).
+
+**USB-C:** a atual (HRO TYPE-C-31-M-12, C165948) é Extended. Não há alternativa com pinos passantes ou passo ≥ 1,0 mm com STEP e pinagem confirmados (a TYPE-C-613-WDR, C25011962, não tem footprint nem STEP no EasyEDA: erro 404). **Fica embaixo**; taxa Extended poupada: US$ 0 (o fone, que era Extended, sai da montagem: US$ 3,09 por tipo, se nenhuma outra peça usar o mesmo código).
+
+**Posicionamento** (`pcb/posiciona_principal.py`, `pcb/kicad_principal/slim_principal.kicad_pcb`, 2026-12-06 17:35:00; DRC `pcb/principal/build/drc_principal.json` 17:35:02: **0 erros, 0 avisos, paridade 0**; `etutti/firmware/slim/check_placa.py` 17:44:47: 23 pinos conferidos, 0 errados, sketch × placa 0 erros). Travados da B3b (RT1062, Y101/Y102, C120–C123, R102, R103, U201, J201): **0 peças diferentes** (`pcb/poses_a18.py diff`), então o escape, os cristais e o par USB não precisam ser refeitos. Folga livre em volta do RT1062 (zona do centro ±8,5 mm, `pcb/metrica_a18.py`): esquerda 0,25 → 6,25 mm, direita 0,24 → 4,29, frente 0,52 → 1,43 (limitada pelo J602, que é fixo), trás 0,19 → 2,23; anel de 6 mm livre 53,2 % → 67,5 %; comprimento estimado das redes 2509 → 2554,5 mm. 78 peças mudaram de lugar (quase todas passivas).
+
+**Perguntas:** (1) o pé da placa tem um "ouvido" (y 36,2…37,5) que já não é necessário; (2) a face de baixo em z 6,8 vinha do P2: pode descer; (3) a ordem anel/ponta do PJ-320A.
+
 ## A15 — USB-C 1,5 mm para trás e apoios das FFC (nada comprado nem cotado)
 
 **Placa regravada** (`pcb/posiciona_principal.py`, saída inteira lida, gravada 20:06:31): J201 de y 64,205 para **65,705** (+1,5 mm); boca (fim do corpo) em y 68,305, **0,295 mm atrás da face de dentro**. Contorno: um dente de 12,2 mm (x −72,1…−59,9) leva a borda de trás a y 68,25 (0,05 antes da boca; no resto 68,1). Dois pilares de apoio novos sob as abas de J601 e J603, em (−34,4; 0,0) e (−34,4; 32,04) (sem furo na placa). Mudaram de lugar, por causa dos pilares: C103…C125, R102…R107, R601…R607, Y101/Y102, R201/R202 (em volta da J201), R205…R277, C254/C601, R409/R410 (todos pequenos, na faixa x −66…−31). **DRC 0 erros, 0 avisos, 385 não ligados (a placa não foi roteada), paridade 0** (`drc_principal.py`, `build/drc_principal_raw.json` 20:07:43); `etutti/firmware/slim/check_placa.py`: 23 pinos, 0 errados, 0 erros de sketch; par USB 49,9 / 48,6 mm. FFC a 5 N: J601 0,044, J603 0,056 mm (`pcb/rigidez_a15.py`).

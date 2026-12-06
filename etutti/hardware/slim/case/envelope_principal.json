@@ -1,12 +1,12 @@
 {
- "revisao": "R20SL/A11",
+ "revisao": "R36SL/A18",
  "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,8, 1,2 mm, pecas SO na face de baixo",
  "placa": {
   "z_baixo": 6.8,
   "espessura": 1.2,
   "contorno": [
    [
-    -58.5,
+    -66.3,
     -9.0
    ],
    [
@@ -86,13 +86,13 @@
     37.5
    ],
    [
-    -58.5,
+    -66.3,
     37.5
    ]
   ],
   "faixa": {
    "x": [
-    -58.5,
+    -66.3,
     -36.3
    ],
    "y": [
@@ -103,7 +103,7 @@
   "pe": {
    "x": [
     -100.8,
-    -58.5
+    -66.3
    ],
    "y": [
     37.5,
@@ -127,15 +127,7 @@
  },
  "folga_sob_a_placa_mm": {
   "geral": 5.2,
-  "sob_o_P2_bolso": 5.8,
-  "bolso_x": [
-   -101.0,
-   -86.0
-  ],
-  "bolso_y": [
-   37.5,
-   46.5
-  ]
+  "nota_a18": "sem bolso sob o fone: o fone e soldado na face de CIMA (PJ-320A), a parede da caixa fecha o furo por baixo"
  },
  "pilares": {
   "d": 6.0,
@@ -206,7 +198,7 @@
    ],
    "H7": [
     -88.9,
-    51.06
+    49.06
    ],
    "H8": [
     -39.7,
@@ -218,18 +210,30 @@
    "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"
   }
  },
+ "bateria": {
+  "x": [
+   -99.5,
+   -68.5
+  ],
+  "y": [
+   -13.0,
+   29.5
+  ],
+  "nome": "Cellevia LP803040",
+  "dim": "31.0 x 42.5 x 8.5"
+ },
  "baia_bateria": {
   "x": [
    -101.0,
-   -65.0
+   -68.0
   ],
   "y": [
    -14.5,
    36.2
   ],
   "parede_direita_x": [
-   -65.0,
-   -63.8
+   -68.0,
+   -66.8
   ],
   "altura_parede_z": 7.0,
   "bateria": "VARTA 56457 201 016: 34,5 x 52,0 x 5,35 (STEP 5,36)",
@@ -309,10 +313,10 @@
   "usb_c": {
    "x": -66.0,
    "parede": "tras",
-   "z_centro": 5.2,
+   "z_centro": 5.6,
    "abertura": [
-    9.0,
-    3.6
+    10.6,
+    5.6
    ],
    "boca_y": 68.3,
    "boca_atras_da_face_de_dentro_mm": 0.3
@@ -320,8 +324,10 @@
   "p2": {
    "y": 42.0,
    "parede": "esquerda",
-   "z_centro": 4.0,
-   "furo_d": 6.2
+   "z_centro": 10.5,
+   "furo_d": 8.6,
+   "peca": "J301 XKB PJ-320A (C2884926), face de CIMA, soldado em casa, boca para -x",
+   "furo_fechado_por_baixo": true
   }
  },
  "ffc": [
@@ -376,7 +382,7 @@
   "limite_peca_sob_a_placa_mm": 5.0
  },
  "avisos": [
-  "a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -58,5",
+  "a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -66,3 (R34SL: a parede da baia agora esta em x -68,0..-66,8, 0,5 mm de folga)",
   "R17SL/A8: o LED do anel (D401) esta na face de CIMA da placa; o anel de luz do tampo e um arco de 300 graus (ponte de 60 graus no lado -x) com tubo de luz D2,8 ate o LED"
  ]
 }

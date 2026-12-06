@@ -25,7 +25,7 @@ BOARD_BOT = C.BOARD_BOT
 MIN_CLEAR = 0.5                                              # mm, to a post, a part, the floor, a wall
 POS = json.load(open(os.path.join(HERE, "..", "pcb", "principal", "posicao_principal.json"), encoding="utf-8"))
 PADS = {p["n"]: (p["x"], p["y"]) for p in POS["pads"] if p["ref"] == "J202"}      # 1 = VBAT, 2 = GND
-Y_END = C.BAY[1] + 0.75 + C.BATT[1]                          # the battery's wire end (y 28.75)
+Y_END = C.BATT_Y0 + C.BATT[1]                          # the battery's wire end (y 28.75)
 
 # (name, net, waypoints x, y, z)
 PATHS = [

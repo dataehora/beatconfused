@@ -16,6 +16,7 @@ library always matches the schematic. Writes pcb/kicad/slim.pretty/:
       5 SMD pads 3 x 2 mm + 2 locating holes 1.0 mm (drawing "PJ-327A 5JJ",
       PCB view). Pads: 1, 2 sleeve; 3 ring; 4 tip; 5 tip switch (normally
       closed against 4, opens when a plug is in). Mouth towards -y.
+  Jack_3.5mm_PJ-320A_THT          F2 (A18/R36SL), XKB PJ-320A (LCSC C2884926), through-hole, TOP face, soldered at home; 2 sleeve, 3 ring, 4 tip, 5 tip switch.
   LED_0805_RG_4pad                I3, XINGLIGHT XL-2012SURUGC (C965845),
       recommended pad layout 2.6 x 1.6: pads 0.85 x 0.55. Pads: 1 red
       anode, 2 red cathode, 3 green anode, 4 green cathode (datasheet
@@ -119,6 +120,29 @@ def jack():
         L.append('\t(pad "%s" smd rect (at %s %s) (size 3 2) (layers "F.Cu" "F.Paste" "F.Mask"))' % (num, f(x), f(y)))
     for y in (3.0, 9.0):
         L.append('\t(pad "" np_thru_hole circle (at 0 %s) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))' % f(y))
+    write(name, L)
+    return name
+
+
+# A18 (R36SL): the headphone jack moves to the TOP face, soldered at home: XKB PJ-320A (LCSC C2884926, through-hole, 14.2 x 6.1, axis 2.5 above the seat).
+# Pads from the EasyEDA footprint of C2884926 (AUDIO-TH_XKB_PJ-320A), turned so that the mouth looks towards -y like the PJ-327A's: three reed tails in a row along the long axis
+# (2 sleeve at the mouth, 3 ring, 4 tip), the tip-switch tail 5 on the other side; two 0.76 mm pegs 7.0 mm apart on the axis go into D1.4 holes. Origin: axis at the mouth plane + 2.0
+# (same as the PJ-327A footprint: mouth y = -2.0, body y 0 .. 12.2). STEP (EasyEDA): body z +-2.5 round the axis, pegs 0.5 mm below the seat, tails 1.7 mm below the seat.
+JACK320_PADS = {"2": (2.4, 3.2), "3": (2.4, 6.2), "4": (2.4, 10.2), "5": (-2.4, 11.2)}
+
+
+def jack320():
+    name = "Jack_3.5mm_PJ-320A_THT"
+    L = head(name, "3.5 mm stereo jack with tip switch, through-hole, right angle, XKB PJ-320A (LCSC C2884926), soldered at home on the TOP face; "
+                   "2 sleeve, 3 ring, 4 tip, 5 tip switch (NC); mouth towards -y; axis 2.5 mm above the board",
+             "audio jack 3.5 PJ-320A THT", attr="through_hole", ref_y=-3.4, val_y=13.6)
+    L += [rect(-3.05, 0.0, 3.05, 12.2, "F.Fab", 0.1), rect(-2.5, -2.0, 2.5, 0.0, "F.Fab", 0.1),
+          rect(-3.55, -2.3, 3.55, 12.7, "F.CrtYd", 0.05),
+          line(-3.2, 0.0, -3.2, 12.2, "F.SilkS", 0.12), line(3.2, 0.0, 3.2, 12.2, "F.SilkS", 0.12), line(-2.6, -2.1, 2.6, -2.1, "F.SilkS", 0.12)]
+    for num, (x, y) in JACK320_PADS.items():
+        L.append('	(pad "%s" thru_hole oval (at %s %s) (size 1.2 2.2) (drill oval 0.5 1.5) (layers "*.Cu" "*.Mask"))' % (num, f(x), f(y)))
+    for y in (1.6, 8.6):
+        L.append('	(pad "" np_thru_hole circle (at 0 %s) (size 1.4 1.4) (drill 1.4) (layers "*.Cu" "*.Mask"))' % f(y))
     write(name, L)
     return name
 
@@ -299,7 +323,7 @@ def check_bga():
 
 
 def write_all():
-    names = [bga(), jack(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()]
+    names = [bga(), jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()]
     n = check_bga()
     return names, n
 

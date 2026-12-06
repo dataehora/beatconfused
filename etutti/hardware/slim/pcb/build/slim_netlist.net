@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-01T23:10:11")
+		(date "2026-12-06T17:28:43")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -7461,28 +7461,28 @@
 		)
 		(comp
 			(ref "J301")
-			(value "PJ-327A (XUNPU)")
-			(footprint "slim:Jack_3.5mm_PJ-327A_SMD")
-			(description "XUNPU PJ-327A (a mesma da V4), face de baixo, parede esquerda; pads 2/5 manga (HP_VGND, nunca no GND), 6 anel, 4 ponta, 3 contato da ponta (nao usado); footprint do esquema e o do PJ-327A SHOU HAN, so placeholder (pads reais, do EasyEDA, no passo 2)")
+			(value "PJ-320A (XKB)")
+			(footprint "slim:Jack_3.5mm_PJ-320A_THT")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
+			(description "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			(fields
 				(field
 					(name "Codigo") "F2")
 				(field
-					(name "LCSC") "C49284723")
+					(name "LCSC") "C2884926")
 				(field
-					(name "Montagem") "JLC")
+					(name "Montagem") "casa (face de cima, furo passante)")
 				(field
-					(name "Footprint") "slim:Jack_3.5mm_PJ-327A_SMD")
+					(name "Footprint") "slim:Jack_3.5mm_PJ-320A_THT")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 				(field
-					(name "Description") "XUNPU PJ-327A (a mesma da V4), face de baixo, parede esquerda; pads 2/5 manga (HP_VGND, nunca no GND), 6 anel, 4 ponta, 3 contato da ponta (nao usado); footprint do esquema e o do PJ-327A SHOU HAN, so placeholder (pads reais, do EasyEDA, no passo 2)")
+					(name "Description") "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). Pino 2 manga (HP_VGND, nunca no GND), 3 anel, 4 ponta, 5 contato da ponta (nao usado). Ordem lida da geometria do STEP do EasyEDA (manga na boca, anel no meio, ponta no fundo) e do esquema do fabricante; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			)
 			(libsource
 				(lib "slim")
-				(part "PJ-327A")
-				(description "3.5 mm stereo jack XUNPU PJ-327A: 2/5 sleeve, 6 ring, 4 tip, 3 tip switch")
+				(part "PJ-320A")
+				(description "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
 			)
 			(property
 				(name "Codigo")
@@ -7490,11 +7490,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C49284723")
+				(value "C2884926")
 			)
 			(property
 				(name "Montagem")
-				(value "JLC")
+				(value "casa (face de cima, furo passante)")
 			)
 			(property
 				(name "Sheetname")
@@ -7517,16 +7517,13 @@
 							(num "2")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
 							(num "4")
 						)
 						(pin
-							(num "3")
+							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "3")
 						)
 					)
 				)
@@ -11934,13 +11931,13 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "PJ-327A")
-			(description "3.5 mm stereo jack XUNPU PJ-327A: 2/5 sleeve, 6 ring, 4 tip, 3 tip switch")
+			(part "PJ-320A")
+			(description "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
 			(fields
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "PJ-327A")
+					(name "Value") "PJ-320A")
 				(field
 					(name "Footprint")
 				)
@@ -11948,7 +11945,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "3.5 mm stereo jack XUNPU PJ-327A: 2/5 sleeve, 6 ring, 4 tip, 3 tip switch")
+					(name "Description") "3.5 mm stereo jack XKB PJ-320A (A18): 2 sleeve, 3 ring, 4 tip, 5 tip switch")
 			)
 			(pins
 				(pin
@@ -11958,7 +11955,7 @@
 				)
 				(pin
 					(num "3")
-					(name "TN")
+					(name "R")
 					(type "passive")
 				)
 				(pin
@@ -11968,12 +11965,7 @@
 				)
 				(pin
 					(num "5")
-					(name "S2")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "R")
+					(name "TN")
 					(type "passive")
 				)
 			)
@@ -14252,8 +14244,8 @@
 			(class "Default")
 			(node
 				(ref "J301")
-				(pin "6")
-				(pinfunction "R_6")
+				(pin "3")
+				(pinfunction "R_3")
 				(pintype "passive")
 			)
 			(node
@@ -14271,12 +14263,6 @@
 				(ref "J301")
 				(pin "2")
 				(pinfunction "S_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J301")
-				(pin "5")
-				(pinfunction "S2_5")
 				(pintype "passive")
 			)
 			(node
@@ -15827,12 +15813,12 @@
 		)
 		(net
 			(code "101")
-			(name "unconnected-(J301-TN-Pad3)")
+			(name "unconnected-(J301-TN-Pad5)")
 			(class "Default")
 			(node
 				(ref "J301")
-				(pin "3")
-				(pinfunction "TN_3")
+				(pin "5")
+				(pinfunction "TN_5")
 				(pintype "passive+no_connect")
 			)
 		)

@@ -36,7 +36,7 @@ mm = pcbnew.ToMM
 M = pcbnew.FromMM
 
 G = 0.05
-X0, Y0, X1, Y1 = 125.0, 30.0, 178.0, 92.0
+X0, Y0, X1, Y1 = (float(v) for v in os.environ.get("R_WIN", "125,30,178,92").split(","))      # B3b: the window can be widened (R_WIN=x0,y0,x1,y1)
 W, H = int(round((X1 - X0) / G)) + 1, int(round((Y1 - Y0) / G)) + 1
 CLR = 0.127
 EDGE = 0.25
@@ -416,7 +416,7 @@ class Router:
                 self.tree.setdefault(net, set()).add((li, *self.g.cell(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n)))
 
     def add_via(self, net, x, y):
-        zi = in_zone(x, y)
+        zi = in_zone(x, y) or bool(os.environ.get("R_VIA45"))     # B3c (a): R_VIA45=1 = the 0.45/0.20 via everywhere
         d, dr = (0.45, 0.2) if zi else (0.5, 0.3)
         self.vias.append((net, x, y, d, dr))
         self.g.circle([0, 1], x, y, d / 2, self.nets[net], novia=d / 2 + 0.35)
@@ -491,7 +491,12 @@ def plane_vias(ctx, R, log):
     for p in sorted(pads, key=lambda q: (q["ref"], q["num"])):
         if p["net"] not in PLANE or p["ref"] == "U101":
             continue
-        if math.hypot(p["x"] - CX, p["y"] - CY) > 18.0 or p["pth"] and p["ref"].startswith("J"):
+        if math.hypot(p["x"] - CX, p["y"] - CY) > float(os.environ.get("R_PLANE_R", 18.0)) or p["pth"] and p["ref"].startswith("J"):      # B3c: R_PLANE_R=1e9 = every plane pad of the board (own fan-out, R35SL item 3)
+            continue
+        if math.hypot(p["x"] - CX, p["y"] - CY) < float(os.environ.get("R_PLANE_MIN", 0.0)):
+            continue                                  # B3c: already served by the B3 run (radius 18)
+        own = os.environ.get("R_OWN")                 # B3c: "x0,x1" = only the pads whose centre lies in this strip (windows overlap, pads are done once)
+        if own and not (float(own.split(",")[0]) <= p["x"] < float(own.split(",")[1])):
             continue
         cells = [(li, *g.cell(p["x"], p["y"])) for li in p["layers"]]
         path, n = R.search_via(p["net"], cells, [1.0, 1.0])

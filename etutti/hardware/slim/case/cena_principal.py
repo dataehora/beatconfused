@@ -56,7 +56,7 @@ for _f in glob.glob(BX + "/*_C*.step"):                      # R12SL: every Easy
         STEP_BY_LCSC.setdefault(_code, _f)
 KICAD_PASSIVE = {"C_0402": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step", "C_0603": "Capacitor_SMD.3dshapes/C_0603_1608Metric.step", "C_0805": "Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
                  "R_0402": "Resistor_SMD.3dshapes/R_0402_1005Metric.step", "R_0603": "Resistor_SMD.3dshapes/R_0603_1608Metric.step"}
-CENTER = {"FFC_8P_0.5_KH-H1.0": (0.0, 0.45)}
+CENTER = {"FFC_8P_0.5_KH-H1.0": (0.0, 0.45), "Jack_3.5mm_PJ-320A_THT": (0.0, -5.1)}      # A18: the XKB STEP is centred on its body (mouth at y -7.1); the footprint has its origin on pad row 1 (collar y -2..0): x mirrors, y + 5.1
 BOXES = []                                       # parts drawn as boxes (reported)
 
 
@@ -111,11 +111,11 @@ def affine_for(ref):
     return None
 
 
-Z_OFF = {"C49284723": 2.8, "C470376": 0.5, "C470375": 0.5, "C470448": 4.95}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
+Z_OFF = {"C49284723": 2.8, "C2884926": 2.5, "C470376": 0.5, "C470375": 0.5, "C470448": 4.95}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
 
 
-YFLIP = {"C470376", "C470375", "C470448"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
-PRE_ROT = {"C49284723": 90.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
+YFLIP = {"C2884926", "C470376", "C470375", "C470448"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
+PRE_ROT = {"C49284723": 90.0, "C2884926": 180.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
 
 
 def place(mesh, A, center_fp=(0, 0), yflip=False, top=False, zoff=0.0, prerot=0.0):
@@ -179,8 +179,8 @@ def led_ring():
 def battery():
     """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
     w, l, t = C.BATT
-    bx = (C.BAY[0] + C.BAY[2]) / 2
-    y0 = C.BAY[1] + 0.75
+    bx = C.BATT_X0 + C.BATT[0] / 2                  # R34SL: leaning on the left wall
+    y0 = C.BATT_Y0
     box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, C.L.FLOOR_T - C.RECESS[4]))
     return CR.stl_mesh(box, "bateria_full")
 

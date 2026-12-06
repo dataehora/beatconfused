@@ -7,7 +7,16 @@ OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(SLIM,'conceito','img','plan
 env=json.load(open(os.path.join(SLIM,'case','envelope_principal.json'))); reg=json.load(open(os.path.join(SLIM,'case','envelope_regua.json')))
 pec=json.load(open(os.path.join(SLIM,'pcb','principal','posicao_principal.json')))['pecas']
 LEFT,RIGHT,FRONT,BACK=-103.0,149.0,-18.5,70.6
-BAT=(-99.5,-13.0,-68.5,29.5)
+def _bat():
+    # A18: the battery comes from the model (envelope 'bateria', else case.py's constants), not a typed number
+    b = env.get('bateria')
+    if b:
+        return (b['x'][0], b['y'][0], b['x'][1], b['y'][1], b.get('nome', 'Bateria'), b.get('dim', ''))
+    sys.path.insert(0, os.path.join(SLIM, 'case'))
+    import case as C
+    w, l, t = C.BATT
+    return (C.BATT_X0, C.BATT_Y0, C.BATT_X0 + w, C.BATT_Y0 + l, 'Cellevia LP803040', '%.1f x %.1f x %.1f' % (w, l, t))
+_B = _bat(); BAT = _B[:4]
 GRP={'P':('#ffb74d','Processador: RT1062, MKL02, flash, cristais'),
      'E':('#81c784','Energia e USB: USB-C, carregador, conversor, trava de liga/desliga, bateria'),
      'F':('#64b5f6','Áudio: codec, amplificador, fone'),
@@ -46,7 +55,7 @@ def draw(ax, full):
     b=env['baia_bateria']
     ax.add_patch(Rectangle((b['parede_direita_x'][0],b['y'][0]),1.2,b['y'][1]-b['y'][0]+1.2,fc='#6d4c41',zorder=2))
     ax.add_patch(Rectangle((BAT[0],BAT[1]),BAT[2]-BAT[0],BAT[3]-BAT[1],fc='#f4c7a1',ec='#b5651d',lw=1,zorder=2))
-    ax.text((BAT[0]+BAT[2])/2,(BAT[1]+BAT[3])/2,'Bateria\nCellevia LP803040\n31 × 42,5 × 8,5',ha='center',va='center',fontsize=8,zorder=3)
+    ax.text((BAT[0]+BAT[2])/2,(BAT[1]+BAT[3])/2,'Bateria\n%s\n%s' % (_B[4], _B[5].replace('.', ',').replace(' x ', ' × ')),ha='center',va='center',fontsize=8,zorder=3)
     # pcb
     ax.add_patch(Polygon(env['placa']['contorno'],closed=True,fc='#eaf4ea',ec='#1b5e20',lw=1.4,zorder=2))
     # regions: hull per group
@@ -87,7 +96,7 @@ def main():
     dim(ax,-19,-14.5,142,-14.5,'área do teclado 161,0',fs=8)
     dim(ax,-21.25,63.5,143.65,63.5,'régua R8 164,9 (fileiras 1 e 3)',fs=8)
     dim(ax,-100.8,74.5,-26.75,74.5,'placa principal 74,1',fs=8,c='#1b5e20')
-    dim(ax,-106.5,BAT[1],-106.5,BAT[3],'42,5',fs=7,rot=90,c='#b5651d')
+    dim(ax,-106.5,BAT[1],-106.5,BAT[3],('%.1f' % (BAT[3]-BAT[1])).replace('.', ','),fs=7,rot=90,c='#b5651d')
     ax.set_title('eTutti Slim — planta baixa esquemática (vista de cima; peças da placa estão na face de baixo, vistas por transparência). Gerado de case/ e pcb/principal/.',fontsize=11)
     import matplotlib.patches as mp
     hs=[mp.Patch(fc=c,ec='#333',label=t) for c,t in GRP.values()]+[mp.Patch(fc='#f4c7a1',ec='#b5651d',label='Bateria'),
@@ -104,7 +113,7 @@ def main():
     dim(ax2,-100.8,71,-36.3,71,'pé da placa 64,5',fs=8,c='#1b5e20')
     dim(ax2,-103,36.2-4,-100.8,36.2-4,'',fs=6)
     dim(ax2,-29,-9,-29,68.1,'77,1',fs=8,rot=90,c='#1b5e20')
-    dim(ax2,BAT[0],-16.5,BAT[2],-16.5,'31,0',fs=7,c='#b5651d')
+    dim(ax2,BAT[0],-16.5,BAT[2],-16.5,('%.1f' % (BAT[2]-BAT[0])).replace('.', ','),fs=7,c='#b5651d')
     ax3=fig.add_axes([0.66,0.06,0.32,0.42]); ax3.axis('off'); ax3.legend(handles=hs,loc='upper left',fontsize=10,frameon=False)
     ax3.text(0,0.18,'Medidas em mm. Coordenadas do modelo: x para a direita, y para trás.\nCase −103…149 × −18,5…70,6. Teclado: 32 botões em 4 fileiras (y 0 / 16 / 32 / 48).\nRT1062 12 × 12 mm (BGA 196 bolas) em (−47,25; 29,3).',fontsize=9,transform=ax3.transAxes,va='top')
     fig.savefig(OUT,dpi=140); print('gravado',OUT)

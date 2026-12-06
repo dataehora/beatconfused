@@ -4,3 +4,4 @@ kicad/base/*
 !kicad/base/*.kicad_pro
 __pycache__/
 kicad/b3/
+kicad/b3b/
