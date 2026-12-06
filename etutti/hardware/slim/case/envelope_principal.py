@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 import case as C  # noqa: E402
 import layout_slim as L  # noqa: E402
 
-STRIP_X0, STRIP_X1 = -58.5, float(os.environ.get("SLIM_STRIP_X1", -36.3))          # the strip under the knobs (the bay's right wall ends at -58.8)
+STRIP_X0, STRIP_X1 = float(os.environ.get("SLIM_STRIP_X0", -66.3)), float(os.environ.get("SLIM_STRIP_X1", -36.3))          # the strip under the knobs (the bay's right wall ends at -58.8)
 Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner face (68.6)
 TAB_X1, TAB_HALF = -26.75, 5.5             # tabs for rows 1 and 3: the FFC gap is the same 5.5 mm on the four rows
 FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip; R23SL: its front edge grows to y 37.5 (the bay's back wall ends at 37.4) to cover the knobs' pads (SRBV front pins y 38.1)
@@ -60,7 +60,7 @@ def main():
            "conectores": {"usb_c": {"x": C.USB[0], "parede": "tras", "z_centro": C.USB[1], "abertura": [C.USB[2], C.USB[3]], "boca_y": round(C.USB_MOUTH_Y, 3), "boca_atras_da_face_de_dentro_mm": C.USB_MOUTH_BEHIND}, "p2": {"y": C.P2[0], "parede": "esquerda", "z_centro": C.P2[1], "furo_d": C.P2[2]}},
            "ffc": ffc, "cabos_ffc": "4 cabos iguais, retos; a boca da placa olha +x, a da regua olha -x",
            "alturas": {"regra": "(a) peca mais baixa, (b) face de cima soldada em casa, (c) subir o conjunto", "limite_peca_sob_a_placa_mm": round(C.BOARD_BOT - 1.6 - 0.2, 2)},
-           "avisos": ["a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -58,5",
+           "avisos": ["a bateria (z 1,6-6,95) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -66,3 (R34SL: a parede da baia agora esta em x -68,0..-66,8, 0,5 mm de folga)",
                       "R17SL/A8: o LED do anel (D401) esta na face de CIMA da placa; o anel de luz do tampo e um arco de 300 graus (ponte de 60 graus no lado -x) com tubo de luz D2,8 ate o LED"]}
     saida = os.environ.get("SLIM_ENV_OUT") or os.path.join(HERE, "envelope_principal.json")   # SLIM_STRIP_X1 / SLIM_ENV_OUT: test hooks (a narrower strip, written elsewhere)
     json.dump(env, open(saida, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

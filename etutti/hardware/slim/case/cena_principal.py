@@ -179,8 +179,8 @@ def led_ring():
 def battery():
     """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
     w, l, t = C.BATT
-    bx = (C.BAY[0] + C.BAY[2]) / 2
-    y0 = C.BAY[1] + 0.75
+    bx = C.BATT_X0 + C.BATT[0] / 2                  # R34SL: leaning on the left wall
+    y0 = C.BATT_Y0
     box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, C.L.FLOOR_T - C.RECESS[4]))
     return CR.stl_mesh(box, "bateria_full")
 

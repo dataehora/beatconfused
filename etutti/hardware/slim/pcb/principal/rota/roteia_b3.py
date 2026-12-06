@@ -491,7 +491,12 @@ def plane_vias(ctx, R, log):
     for p in sorted(pads, key=lambda q: (q["ref"], q["num"])):
         if p["net"] not in PLANE or p["ref"] == "U101":
             continue
-        if math.hypot(p["x"] - CX, p["y"] - CY) > 18.0 or p["pth"] and p["ref"].startswith("J"):
+        if math.hypot(p["x"] - CX, p["y"] - CY) > float(os.environ.get("R_PLANE_R", 18.0)) or p["pth"] and p["ref"].startswith("J"):      # B3c: R_PLANE_R=1e9 = every plane pad of the board (own fan-out, R35SL item 3)
+            continue
+        if math.hypot(p["x"] - CX, p["y"] - CY) < float(os.environ.get("R_PLANE_MIN", 0.0)):
+            continue                                  # B3c: already served by the B3 run (radius 18)
+        own = os.environ.get("R_OWN")                 # B3c: "x0,x1" = only the pads whose centre lies in this strip (windows overlap, pads are done once)
+        if own and not (float(own.split(",")[0]) <= p["x"] < float(own.split(",")[1])):
             continue
         cells = [(li, *g.cell(p["x"], p["y"])) for li in p["layers"]]
         path, n = R.search_via(p["net"], cells, [1.0, 1.0])
