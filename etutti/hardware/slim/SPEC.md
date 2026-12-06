@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R33SL
+# eTutti Slim — SPEC R34SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -15,6 +15,21 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R33SL (6 dez 2026)
+
+Ideia do J durante a B3c (interrompida ao fim da etapa em curso): o gargalo do corredor fica entre o RT1062 e a bateria (5,1 mm do pátio do RT1062, x −53,4, à borda da faixa, x −58,5). Há espaço do lado da bateria: a faixa x −63,8…−58,5 (5,3 mm) está vazia e a bateria Cellevia LP803040 (31 mm de largura) não encosta na parede esquerda. Aprovado:
+
+1. **Alternativa (e), a primeira da B3c (§8.25):**
+   - a **bateria encosta à esquerda** (~0,75 mm da parede interna x −101), a **parede direita da baia vem para a esquerda** (ponto de partida: −68,5…−67,3; hoje −65,0…−63,8), o rebaixo do piso acompanha;
+   - a **faixa da placa cresce para a esquerda** até ~0,5 mm da parede (ponto de partida x −66,8; hoje −58,5), de y −9,0 até a parte de trás (y 37,5). Faixa ~30,5 mm, corredor à esquerda do RT1062 ~13,4 mm;
+   - **a placa nunca passa sobre a bateria** (topo da bateria z 9,5 > face de baixo da placa z 6,8) nem sobre a parede (z 7,0);
+   - o case por fora não muda; conferir fios da bateria (saída x −87…−79), pilar (−55,5; −7), pés, travessas, fit check;
+   - **não rodar o posicionador da placa inteira:** só o contorno cresce; RT1062, escape do B3, USB e cristais travados não mudam. Peças podem ser movidas para o espaço novo **uma a uma**, dizendo quais e por quê;
+   - `envelope_principal.json` atualizado (bateria, baia, contorno), `RESTRICOES_CASE.md`.
+2. As alternativas (a), (d) e (b) da R33SL ficam **depois** de (e), só se ainda faltar algo; 6 camadas continuam como último recurso.
+
+---
 
 ## Mudanças desde a R32SL (6 dez 2026)
 
@@ -1180,3 +1195,12 @@ Continue na branch `slim-3b3b` (commit ead2af9). Uma etapa por vez, tudo pelo `r
 7. **Imagens (sempre, fechando ou não):** placa inteira F.Cu, In1, In2, B.Cu; região do BGA; par USB com medidas; cristais; mapa do gargalo; comparação das alternativas.
 8. Arquivo final da placa no git. `ROTEAMENTO.md` atualizado. Nada é comprado nem cotado. Fechando: envie a branch, commit → PR → merge. Não fechando: envie a branch, sem merge. Pare.
 9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.25 Sessão B3c (retomada) — corredor maior do lado da bateria, depois as outras alternativas [Design + Eletrônica + Roteamento]
+
+Continue na branch `slim-3b3b` (do ponto em que a B3c parou). Uma etapa por vez, tudo pelo `rodar_verificado.py`; etapas idempotentes, estado em `rota/estado.json`, um commit por etapa. Regras permanentes do topo da SPEC. Vale tudo da §8.24, com esta ordem:
+
+1. **Design:** bateria à esquerda, parede da baia e rebaixo do piso deslocados, contorno da faixa até ~x −66,8 (item 1 da R34SL). Fit check (0 interferências), fios da bateria, `envelope_principal.json`, `RESTRICOES_CASE.md`. Desenhos esquemáticos: planta de cima e de baixo e um corte em y ≈ 29 (bateria, parede, placa, RT1062).
+2. **Eletrônica:** só o contorno muda (sem posicionador geral); DRC 0/0, paridade 0, `check_placa.py`. Escape, USB e cristais iguais aos travados (`confere_travados`).
+3. **Roteamento com o corredor novo** (alternativa (e)); se não fechar, (e)+(a), (e)+(d), e só então (b). Mesmas medidas e imagens da §8.24 (incluindo o mapa do gargalo antes e depois).
+4. Aceite, pós-processamento, 6 camadas como último recurso, arquivo no git e resposta: como na §8.24.
