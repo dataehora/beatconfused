@@ -155,15 +155,45 @@
   }
  },
  "B3c": {
-  "sessao": "B3c (R33SL 8.24) INTERROMPIDA por ordem do J (SPEC R34SL muda a ordem: primeiro alargar a faixa do lado da bateria, 8.25)",
-  "branch": "slim-3b3b",
-  "parou_em": "etapa 3 (alternativas): fr_b3c a / d / a+d lancadas em segundo plano (30 passes, 4 threads) e canceladas sem resultado",
-  "concluidas": {
-   "1_confere_travados": "implementado (rota/confere_travados.py: confere + restaura); rodado: planos e ro_a IGUAIS; fr_a e fr_c DIFERENTES (2 trilhas extras de 0,6 mm em USB_DN B.Cu e extras em USB_DP; trilhas de referencia intactas)",
-   "2_mapa_gargalo": "rota/mapa_b3c.py; img_b3c/base_* do ponto de partida (256 abertas, 91 redes)"
+  "sessao": "B3c retomada (R35SL 8.25)",
+  "parou_em": "nao fechou: melhor (e)+(d) = 91 abertas, 10 erros, 57 avisos",
+  "commit_base": "982d3a7",
+  "design": {
+   "bateria_x": [
+    -99.5,
+    -68.5
+   ],
+   "bateria_y": [
+    -13.0,
+    29.5
+   ],
+   "parede_baia_x": [
+    -68.0,
+    -66.8
+   ],
+   "rebaixo": [
+    -99.65,
+    -13.5,
+    -68.25,
+    29.75,
+    0.6
+   ],
+   "faixa_x0": -66.3,
+   "fit_check": "561 pares, 0 interferencias (case/out/fit_check.json 2026-12-06 15:25:07)"
   },
-  "achado": "o DSN exportado usava folga 0,2 (regra da placa 0,127) e via 0,6/0,3 como primeira da classe: fr_b3c --a corrige (folga 0,13, so via 0,45/0,20); regras_b3c.py libera a via 0,45 no DRC (DRU_C=1)",
-  "alternativas": "nenhuma terminou",
-  "placa_mais_recente": "kicad/slim_principal_b3b_parcial.kicad_pcb (fr_c, B3b)"
+  "eletronica": {
+   "so_contorno": true,
+   "drc": "0/0 paridade 0",
+   "check_placa": "0 erros"
+  },
+  "alternativas": {
+   "e (fan-out + Freerouting, keepout 6,2)": "9 erros, 56 avisos, 96 abertas, 27 min",
+   "e (keepout 5,9)": "9 erros, 56 avisos, 96 abertas, 30 min (igual: o keepout nao era a causa)",
+   "e+d": "10 erros, 57 avisos, 91 abertas, 42 min"
+  },
+  "fanout": "93 vias de plano (0,45/0,20) fora do raio 18 do RT1062, 1 falha (U301 pino 21 GND); abertas 256 -> 171 antes do Freerouting",
+  "travados": "IGUAIS apos cada execucao (USB, cristais)",
+  "placa_mais_recente": "kicad/slim_principal_b3c_parcial.kicad_pcb (e+d)",
+  "achados": "Freerouting estaciona em ~90 abertas (89 na passada 1, depois 100-114) com 1249 violacoes 'fixas' (vias do escape dentro de keepouts); corredor de 13 mm nao mudou o resultado; (b) nao feito"
  }
 }
