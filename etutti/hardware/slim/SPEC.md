@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R37SL
+# eTutti Slim — SPEC R38SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -17,6 +17,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R37SL (6 dez 2026)
+
+Resposta à B3d (branch `slim-3b3d`, commit 872e6ee, sem PR: não fechou). Bloqueio resolvido (as áreas de regra do DRC viravam proibição total no DSN; `fr_b3d.py` as tira antes de exportar); 12 alternativas; escolhida r_d1 (Freerouting + roteador próprio): 6 erros, 32 avisos, **16 abertas** (I2C_SCL ×2, GND U301.21, VDD_SNVS_IN, PGOOD_N, VOL_ADC, OUT_R2, LED_R, BB_L2, AUD_MCLK, NVCC_PLL, I2S_BCLK, I2S_TX, VBAT_S, BL_TDI, POR_B), em `rota/kicad/slim_principal_b3d_parcial.kicad_pcb`. Etapa 0 feita (recorte, "orelha", pilar em (−96; 38), fone a 20 N para baixo 0,023 mm). O J aprovou:
+
+1. **USB igualado e travado de novo antes de tudo:** diferença D+/D− ≤ 0,15 mm **medida pad a pad no cobre** (bola → U201 e U201 → J201), ramo do lado B da USB-C o mais curto possível e igualado; impedância conferida (hoje 91,2 Ω). Nova referência travada.
+2. **Fone sem chave de ponta (PJ-320A, TRRS de 4 polos):** aceito (o Slim só tem fone, sem alto-falante; a chave não era usada). **Corrigir os rótulos** dos pinos 2 e 5 no símbolo/esquema (cobre não muda), paridade 0.
+3. **Fone a 20 N para cima (1,49 mm):** aceito; o colar Ø8 no furo Ø8,6 deve limitar a ~0,3 mm. Teste no protótipo (registrar em `RESTRICOES_CASE.md`).
+4. **Espaço em volta de U301, U204 e U202:** afastar passivos vizinhos para abrir saída aos pinos, **uma peça de cada vez, sem posicionador geral**, dizendo quais e por quê; RT1062, cristais, USB e conectores fixos.
+5. **Fechar as 16 abertas e os 6 erros:** roteador próprio melhorado (arrancar e refazer trechos), KiCadRoutingTools nas últimas ligações, e **Freerouting 2.6.0** como alternativa (download autorizado pelo J: `freerouting-2.6.0.jar`, release oficial em github.com/freerouting/freerouting/releases). Comparar com números.
+6. **Sequência:** sessão B3e (§8.28).
+
+---
 
 ## Mudanças desde a R36SL (6 dez 2026)
 
@@ -1271,3 +1284,17 @@ Branch nova `slim-3b3d` a partir do `main` (com a A18). Uma etapa por vez, tudo 
 6. **Imagens (sempre):** planta com regiões (`planta_regioes.py`), placa inteira F.Cu / In1 / In2 / B.Cu, região do BGA, par USB, cristais, mapa das abertas antes/depois, comparação das alternativas, cortes do fone novos.
 7. Arquivo final da placa no git. `ROTEAMENTO.md` atualizado. Fechando: envie a branch, commit → PR → merge. Não fechando: envie a branch, sem merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.28 Sessão B3e — USB igualado, espaço no codec e fechamento da placa [Eletrônica + Roteamento]
+
+Continue na branch `slim-3b3d` (commit 872e6ee), a partir da placa escolhida da B3d (`slim_principal_b3d_parcial.kicad_pcb`). Uma etapa por vez, tudo pelo `rodar_verificado.py`; etapas idempotentes, estado em `rota/estado.json`, um commit por etapa; etapas longas em segundo plano. **Regras permanentes do topo da SPEC (roteamento 1 a 6, inclusive estudo em separado com pesquisa; 6 camadas suspensas).**
+
+1. **USB (R38SL item 1):** igualar por script (serpentina no trecho largo, fora do BGA), medir pad a pad, ramo B curto; impedância; gerar a nova referência travada e passar o `confere_travados` a usá-la.
+2. **Rótulos do fone (item 2):** símbolo/esquema corrigidos; ERC, paridade 0.
+3. **Espaço (item 4):** passivos em volta de U301, U204, U202 afastados um a um (quais, de onde para onde, por quê); DRC, paridade, `check_placa.py`, fit check se alguma peça mudar de altura/lado.
+4. **Fechamento (item 5):** alternativas comparadas (roteador próprio melhorado; KiCadRoutingTools; Freerouting 2.6.0 com as áreas de regra tiradas do DSN como na B3d); `restaura` + `confere_travados` depois de cada execução; estudo em separado de qualquer rede que continue falhando.
+5. **Pós-processamento e aceite:** como na §8.24 (DRC 0 erros e 0 avisos, paridade 0, **0 abertas**, sem pontas soltas nem ilhas, USB e cristais iguais aos travados, guarda dos cristais cheia e ligada, `check_placa.py`, fit check).
+6. Se não fechar: **pare** e traga o que falta com números, o que foi pesquisado e as opções. Nada é comprado nem cotado.
+7. **Imagens (sempre):** planta com regiões, placa inteira F.Cu / In1 / In2 / B.Cu, região do BGA, região do codec antes/depois, par USB com as medidas, cristais, mapa das abertas antes/depois, comparação das alternativas.
+8. Arquivo final da placa no git. `ROTEAMENTO.md`, `RESTRICOES_CASE.md` atualizados. Fechando: envie a branch, commit → PR → merge (leva também a A18-etapa 0 e a B3d). Não fechando: envie a branch, sem merge. Pare.
+9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
