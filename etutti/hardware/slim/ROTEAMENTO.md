@@ -167,3 +167,19 @@ Script: `pcb/principal/rota/prepara_b1.py` (KiCad python; falha com código ≠ 
 2. **R259:** o posicionador agora passa o "não montar" do esquema para a pegada.
 
 `drc_principal.py` agora falha se o esquema faltar ou diferir do `slim.kicad_sch`, e `prepara_b1.py` exige paridade 0.
+
+## Sessão B2 (R29SL §8.14) — base refeita e plano de escape do RT1062
+
+Branch `slim-3b2` (do `main` 6fc6b99, com A13 e A15). Nada roteado: só o plano.
+
+**1. Base.** `pcb/principal/rota/prepara_b1.py` refeito sobre a placa atual, agora com a via **0,50/0,30** em tudo (a 0,45/0,20 ficou só de reserva) e duas exceções no `.kicad_dru` dentro da "Sombra BGA" (pescoço USB e potência a 0,127; fora dela valem 0,24 e 0,3). `rota/build/drc_base_b1_raw.json`: **0 erros, 0 avisos, 385 ligações abertas, paridade 0** com o esquema. Mudou em relação ao B1 antigo: RT1062 em (152,75; 70,7) (antes 152,75; 67,0: 3,7 mm mais à frente), vizinhos novos (C102/C105/R102/R103/U102 abaixo; D101/D102/SW401 acima; L101/L102/C101 à esquerda; C104/R104/C107 à direita), nenhuma peça a menos de 2,73 mm do corpo (pátio), borda da placa a 5,25 (esq.) e 4,95 mm (dir.).
+
+**2. Plano** (`rota/escape_dados.py` → `plano_escape_b2.py` → `img_b2.py`; saídas em `rota/build/plano_escape_b2.json/.txt` e `pcb/principal/img/b2_escape_*.png`). Modelo: 13+13 canais de 0,45 mm entre os pads (uma trilha de 0,127 cabe, duas não); cruzamentos = 169 nós, um nó = uma rede, via de 0,5 cabe no nó (folga 0,141). Bolas vizinhas da mesma rede são ligadas por ponte entre pads (22 pontes, fecham 21 trechos de canal).
+- 196 bolas: 95 NC (sem cobre além do pad), 43 de plano (23 GND, 10 +3V3, 10 VDD_SOC; 26 aglomerados), 58 de rota (53 aglomerados: 14 saem direto pela B.Cu, 39 pelos canais).
+- Planos: 17 vias de nó (dog-bone) + 8 vias na zona de escape (7 de bolas do anel externo, 1 de GND N8 que sai por um canal).
+- Sinais: 12 saem por via (nó) + F.Cu (I²C, PMIC, CHG_STAT, PSWITCH, KILL, VBAT_S, VDD_USB_CAP, REG_ADC, PGOOD_N, VOL_ADC, BL_BOOT0 — nenhum sensível); **todo o resto, inclusive USB, I²S, cristais, QSPI, OUT_R1..4 e MKL02, sai na B.Cu**. Total de vias no BGA: 30 (18 de plano + 12 de sinal).
+- **Capacidade:** sem via nenhuma, só 37 dos 41 aglomerados internos cabem na B.Cu (fluxo máximo de caminhos disjuntos nos nós); por isso os 12 vão para F.Cu.
+- **USB:** D−/D+ (M8/L8, anéis 3/4) são cercados por GND N8, POR_B, VDD_SNVS_IN, RTC_XTALI. Das 68 saídas possíveis do par por canais vizinhos, só 6 não prendem nenhuma bola; a melhor sai por **baixo** (canais 6/5), com 11,4–12,2 mm dentro do BGA (pescoço de 0,127 sem acoplamento) e ~41 mm até o USB-C (que está acima): ~53 mm no total. As saídas por cima (a USB-C fica 32 mm acima) deixam o GND N8 (ou POR_B) sem nó.
+- Folga da zona de 2,5 mm: pátio mais próximo esq 2,74 / dir 2,74 / cima 2,73 / baixo 3,02 mm (sobra 0,23 a 0,52); borda da placa 4,95 mm à direita e 5,25 à esquerda (sobra na faixa, descontando 2,5 + 0,5 do contorno: 1,95 e 2,25 mm). Saídas: cima 20, baixo 9, direita 14, esquerda 13 caminhos.
+
+**Método previsto para o B3:** script próprio que grava as trilhas dos caminhos do plano (como o híbrido da régua) e DRC da região; o `bga_fanout.py` do KiCadRoutingTools (`--escape-method channel/dogbone`) só como comparação, porque ele roda por nome de rede e não conhece pontes nem a regra de um nó por rede. Riscos: USB longo e sem acoplamento no pescoço; cristais a 23–27 mm do RT1062 (Y101/Y102 ficam ~22 mm abaixo, as bolas saem em cima); I²S ~52 mm até o codec; as vias de retorno dos 12 sinais de F.Cu ainda não têm lugar; o modelo é Manhattan nos canais (trilhas na diagonal podem dar folga extra).
