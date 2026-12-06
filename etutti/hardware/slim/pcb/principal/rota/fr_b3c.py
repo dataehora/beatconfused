@@ -88,7 +88,7 @@ def reaplica(b, base_b):
 
 def dsn_ajusta(t, outline_pts):
     # keepout over the BGA shadow (all layers): the escape is done, nothing new goes in
-    h = 6.2
+    h = float(os.environ.get("R_KEEPOUT_H", 5.9))   # B3c: 6.2 put the 43 escape ends (6.4 from the centre, track half-width 0.1) inside the DSN clearance of the keepout: Freerouting could not extend them (65 open track ends)
     kx = lambda x: int(round(x * 1000))
     ky = lambda y: int(round(-y * 1000))
     NL = "\n"
@@ -112,10 +112,28 @@ def dsn_ajusta(t, outline_pts):
     return t[:m.start() + 1] + ko + t[m.start() + 1:]
 
 
+def dsn_regras(t):
+    """R35SL item 1: the DSN carries the BOARD's rules: clearance 0.13 (rule 0.127; the export used 0.2), only the 0.45/0.20 via (the export offered 0.60/0.30 first).
+    Every value is read back from the text afterwards and printed; a value that is not the expected one stops the run."""
+    n0 = t.count("(clearance 200)")
+    t = t.replace("(clearance 200)", "(clearance 130)")
+    t = re.sub(r'\(via "Via\[0-3\]_600:300_um" "Via\[0-3\]_450:200_um" "Via\[0-3\]_500:300_um"\)', '(via "Via[0-3]_450:200_um")', t)
+    t = t.replace('(use_via "Via[0-3]_600:300_um")', '(use_via "Via[0-3]_450:200_um")')
+    t = t.replace('(use_via "Via[0-3]_500:300_um")', '(use_via "Via[0-3]_450:200_um")')
+    folgas = sorted(set(re.findall(r"\(clearance (\d+)", t)))
+    vias_def = re.findall(r'\n    \(via ("[^\n]*")\)', t)
+    usa = sorted(set(re.findall(r'\(use_via ("[^"]*")\)', t)))
+    log("DSN regras: folgas %s (50 = pad-pad do SMD), vias oferecidas %s, vias usadas %s (%d regras de 200 trocadas)" % (folgas, vias_def, usa, n0))
+    if "200" in folgas or any("600:300" in v for v in vias_def) or any("600:300" in u for u in usa):
+        V.falha("o DSN ainda tem as regras antigas (folga 0,2 ou via 0,6/0,3)")
+    return t
+
+
 def main():
     work = os.path.join(B3B, "base_%s.kicad_pcb" % tag)
     import shutil
     shutil.copy(base, work)
+    shutil.copy(os.path.join(B3B, "slim_principal.kicad_pro"), work.replace(".kicad_pcb", ".kicad_pro"))     # the board's net classes travel with it (the DSN had only kicad_default)
     b = pcbnew.LoadBoard(work)
     if D:
         for z in [z for z in b.Zones() if z.GetLayer() == pcbnew.In1_Cu]:
@@ -140,6 +158,8 @@ def main():
                 p0, p1 = ch.CPoint(k), ch.CPoint((k + 1) % n)
                 segs.append(((mm(p0.x), mm(p0.y)), (mm(p1.x), mm(p1.y))))
     txt = dsn_ajusta(open(dsn, encoding="utf-8").read(), segs)
+    if A:
+        txt = dsn_regras(txt)
     open(dsn, "w", encoding="utf-8").write(txt)
     log("DSN: %d bytes, %d planos, %d keepouts" % (len(txt), txt.count("(plane "), txt.count("(keepout")))
     t0 = time.time()
