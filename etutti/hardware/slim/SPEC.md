@@ -1,4 +1,11 @@
-# eTutti Slim — SPEC R31SL
+# eTutti Slim — SPEC R32SL
+
+## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
+
+1. **O Code faz todo o roteamento**, do começo ao fim, até DRC 0 erros / 0 avisos, paridade 0 e 0 ligações abertas. O J não roteia nem conserta trilhas à mão; ele aprova resultados.
+2. O Code usa **o que for melhor** para cada parte: script/roteador próprio, Freerouting em linha de comando (já instalado em `%LOCALAPPDATA%\freerouting`, usado na Student V4) ou outro plugin/ferramenta.
+3. **Onde a qualidade importa** (USB, cristais, escape do BGA, alimentação, áudio), ou quando o resultado varia entre execuções, o Code **experimenta mais de uma alternativa**, compara com números (DRC, comprimento, vias, ligações abertas) e guarda a melhor, dizendo quais tentou.
+4. A salvaguarda antiga ("se não fechar, o J roteia com o Freerouting", R7SL/R9SL) **está revogada**. Se algo não fechar, o Code para e traz o que falta com números e opções.
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +15,15 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R31SL (6 dez 2026)
+
+Resposta à sessão B3 (PR #291, mesclado). O escape do BGA fechou (58/58 bolas de rota, 43/43 de plano com via, DRC do escape 0). O resto não: o roteador genérico refez o par USB dentro do BGA (0,24 > 0,127, curtos com GND e SCAN_CLK_P, 24 erros de DRC; D+ 88,86 / D− 90,51 mm, diferença 1,645 contra o plano de ~53 mm e a regra de 0,15), os cristais ficaram com 12,3–21,9 mm (a A17 previa 8,6–11,3) e só 14 de 46 redes vizinhas fecharam. Ficaram sem conferir: impedância do USB, guarda de GND dos cristais, corredor SW401–D101, folha do Y102. O J decidiu:
+
+1. **Nova regra permanente: todo o roteamento é do Code** (ver o topo desta SPEC); a salvaguarda "o J roteia" está revogada.
+2. **Sessão B3b (§8.23):** parte do escape do B3 (que fechou), faz USB e cristais por script e trava, e liga o resto da placa com o melhor método (Freerouting em linha de comando e/ou o roteador próprio, comparando), até a placa inteira fechar.
+
+---
 
 ## Mudanças desde a R30SL (6 dez 2026)
 
@@ -1122,3 +1138,18 @@ Branch nova `slim-3b3` a partir do `main` (com a A17). Primeiro o item 3 da R31S
 6. **Imagens:** região do BGA roteada (B.Cu e F.Cu), par USB com as medidas, cristais.
 7. Estado em `rota/estado.json`, `ROTEAMENTO.md`. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.23 Sessão B3b — USB e cristais travados, resto da placa roteado [Roteamento]
+
+Branch nova `slim-3b3b` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`. Regra permanente do roteamento (topo da SPEC). Etapas idempotentes, estado em `rota/estado.json`, um commit por etapa concluída; etapas longas em segundo plano.
+
+1. **Ponto de partida:** a placa com **só o escape do B3** (o que deu DRC 0), sem as trilhas do roteador genérico. Conferir: DRC, paridade, ligações abertas.
+2. **Folha do Y102 (C32346):** reabrir e dizer a carga nominal e a fonte; trocar C122/C123 só se não for 12,5 pF (item 3 da R31SL).
+3. **USB por script próprio:** caminho do plano do B2 (~53 mm), pescoço 0,127 só dentro da sombra do BGA, trecho largo com **impedância calculada** (90 Ω diferencial; dizer largura, vão e o valor), D+ e D− com diferença ≤ 0,15 mm, sem cruzar outra rede. **Travar** as trilhas.
+4. **Cristais por script próprio:** caminho direto, meta ≤ 11 mm por trilha (dizer cada uma), capacitores de carga junto do cristal, guarda de GND **conferida** (zona cheia e ligada ao plano), passagem no corredor SW401–D101 conferida. **Travar.**
+5. **Resto da placa:** vizinhos do RT1062 (desacoplamentos, flash QSPI, MKL02, alimentações) e as demais ligações abertas, com o melhor método. Fazer **pelo menos duas alternativas** (ex.: Freerouting em linha de comando com as trilhas travadas como fixas; roteador próprio; ou combinação, como na Student V4: escapes e alimentação próprios + Freerouting + pós-processamento), várias execuções do Freerouting se o resultado variar, e guardar a melhor. Pós-processamento: pescoços abaixo da largura mínima, pontas e vias soltas, costura e enchimento dos planos, alimentação na largura da regra.
+6. **Aceite:** DRC 0 erros e 0 avisos, paridade 0, **0 ligações abertas**, nenhuma ponta solta, nenhuma ilha de plano; USB e cristais iguais aos travados (conferir depois do Freerouting); `check_placa.py`; fit check do case.
+7. Se não fechar, **pare** e traga o que falta com números e opções (nada de passar ao J).
+8. **Imagens:** placa inteira F.Cu e B.Cu, região do BGA, par USB com medidas, cristais, planos In1/In2, e a comparação das alternativas.
+9. O arquivo final da placa vai no git (o J precisa poder abrir). `ROTEAMENTO.md` atualizado. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare.
+10. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
