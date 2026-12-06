@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R36SL
+# eTutti Slim — SPEC R37SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -6,6 +6,8 @@
 2. O Code usa **o que for melhor** para cada parte: script/roteador próprio, Freerouting em linha de comando (já instalado em `%LOCALAPPDATA%\freerouting`, usado na Student V4) ou outro plugin/ferramenta.
 3. **Onde a qualidade importa** (USB, cristais, escape do BGA, alimentação, áudio), ou quando o resultado varia entre execuções, o Code **experimenta mais de uma alternativa**, compara com números (DRC, comprimento, vias, ligações abertas) e guarda a melhor, dizendo quais tentou.
 4. A salvaguarda antiga ("se não fechar, o J roteia com o Freerouting", R7SL/R9SL) **está revogada**. Se algo não fechar, o Code para e traz o que falta com números e opções.
+5. **Pontos complexos são estudados em separado** (R37SL): não basta autorotear a área. Para cada bloqueio, o Code (a) isola a região e testa estratégias específicas, e (b) **pesquisa na internet** exemplos de sucesso (placas abertas com o mesmo chip ou o mesmo tipo de BGA e de faixa estreita, notas de aplicação do fabricante, relatos de como projetos destravaram roteamentos parecidos) e **estratégias recentes de roteamento com IA/ferramentas automáticas** (ex.: escape de BGA automático, roteadores novos, fluxos híbridos script + autorouter). Diz no relatório o que pesquisou, as fontes (links) e o que aproveitou.
+6. **Placa de 6 camadas: suspensa** até ordem em contrário do J (R37SL). Nenhum trabalho, estudo ou estimativa nessa alternativa.
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -15,6 +17,20 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R36SL (6 dez 2026)
+
+Resposta à A18 (PR #297, mesclado): fone XKB PJ-320A (C2884926) THT por cima, soldado em casa (furo Ø8,6 centro z 10,5, fechado, 6,2 mm de parede embaixo; −US$ 3,09 de taxa Extended); USB-C fica embaixo (não há USB-C 16 pinos THT confiável); 78 peças reposicionadas, folga em volta do RT1062 esq. 6,25 / dir. 4,29 / atrás 2,23 / frente 1,43 mm; DRC 0/0, paridade 0, fit check 0. O J aprovou:
+
+1. **Recorte no contorno** da placa diante da boca do fone (0,6 × 9,2 mm, x −100,8…−100,2, y 37,4…46,6) para o colar Ø8 não tocar a borda, **sem rodar o posicionador geral** (conferir que nada ocupa a faixa).
+2. **Pilar só de apoio** (sem parafuso, sem furo na placa) perto do fone (ponto de partida x −96, y 37); meta: fone a 20 N ≤ 0,5 mm.
+3. **Altura da placa (z 6,8) não muda agora**; baixar fica anotado como otimização futura.
+4. **Tirar a "orelha"** do pé da placa (y 36,2…37,5), junto com o recorte (só contorno).
+5. **Conferir a ordem dos pinos** do PJ-320A (anel/ponta, pinos 3/4, chave TN no 5) com o símbolo e o footprint da LCSC/EasyEDA (C2884926) e o desenho do fabricante.
+6. **Nova regra permanente de roteamento (itens 5 e 6 do topo):** estudo em separado dos pontos complexos com pesquisa na internet; **6 camadas suspensas**.
+7. **Sequência:** sessão B3d (§8.27): etapa 0 (itens 1, 2, 4, 5), estudo, roteamento pela opção A.
+
+---
 
 ## Mudanças desde a R35SL (6 dez 2026)
 
@@ -1240,4 +1256,18 @@ Branch nova `slim-a18` **a partir da `slim-3b3b`** (commit 7d532e5: corredor e c
 5. **Desenhos e imagens:** `conceito/scripts/planta_regioes.py` (planta com cotas e a placa em regiões por função; atualize para ler a bateria do modelo) **antes e depois**; desenhos esquemáticos: vista esquerda e corte pelo fone com o plugue, vista de trás e corte pela USB-C, planta de cima e de baixo da placa; `vistas.py`, `montagem.py` (passo novo: soldar o fone em casa).
 6. **Implicações (relatório):** custo (taxa Extended, montagem JLCPCB), passos de montagem em casa (quais soldas novas, ferramentas), altura e aparência das aberturas, roteamento (o que ficou mais fácil ou mais difícil em volta do RT1062).
 7. **Para no portão de posicionamento: nada de rota.** Nada é comprado nem cotado (preços de catálogo da LCSC/JLCPCB podem ser lidos). Envie a branch, commit → PR → merge (leva também o corredor e o case da B3c). Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.27 Sessão B3d — ajustes finais e roteamento completo da placa principal [Eletrônica + Design + Roteamento]
+
+Branch nova `slim-3b3d` a partir do `main` (com a A18). Uma etapa por vez, tudo pelo `rodar_verificado.py`; etapas idempotentes, estado em `rota/estado.json`, um commit por etapa; etapas longas em segundo plano. **Regras permanentes do topo da SPEC (itens 1 a 6 do roteamento).**
+
+0. **Ajustes (R37SL itens 1, 2, 4, 5):** recorte do contorno diante do fone e remoção da "orelha" (só contorno, sem posicionador geral); pilar de apoio perto do fone (fone a 20 N, número novo); pinos do PJ-320A conferidos (fonte). DRC 0/0, paridade 0, `check_placa.py`, fit check do case.
+1. **Referência travada:** gerar de novo a placa de referência do escape + USB + cristais sobre o posicionamento da A18 (o arquivo `kicad/b3b/planos.kicad_pcb` não existe localmente) e fazer o `confere_travados` voltar a comparar **trilha a trilha**.
+2. **Estudo em separado (regra 5):** isolar o bloqueio da B3c (passagem das pontas do escape do BGA para o Freerouting: 1249 "violações fixas", ~90 abertas) e testar estratégias na região: pontas do escape terminando fora da sombra do BGA com regras normais; classes/regras no DSN que o Freerouting entenda (ex.: classe própria para as redes do escape); keepouts revistos; outras que a pesquisa indicar. **Pesquisar na internet** exemplos de sucesso (placas abertas com RT1062/BGA 0,8 mm em 4 camadas, notas da NXP, projetos com faixa estreita) e estratégias recentes de roteamento com IA/automação. Relatório curto com fontes (links) e o que foi aproveitado.
+3. **Roteamento (opção A da B3c):** com a passagem corrigida, Freerouting em linha de comando (várias execuções, DSN com as regras da placa conferidas, fan-out próprio dos planos antes, `restaura` + `confere_travados` depois de cada uma) e roteador próprio para o que sobrar (pinos de passo fino: J201, U301 etc.). Pelo menos duas alternativas comparadas com números.
+4. **Pós-processamento e aceite:** como na §8.24 (DRC 0 erros e 0 avisos, paridade 0, 0 abertas, sem pontas soltas nem ilhas, USB e cristais iguais aos travados, guarda dos cristais cheia e ligada, `check_placa.py`, fit check).
+5. Se não fechar: **pare** e traga o que falta com números, o que foi pesquisado e as opções (sem 6 camadas). Nada é comprado nem cotado.
+6. **Imagens (sempre):** planta com regiões (`planta_regioes.py`), placa inteira F.Cu / In1 / In2 / B.Cu, região do BGA, par USB, cristais, mapa das abertas antes/depois, comparação das alternativas, cortes do fone novos.
+7. Arquivo final da placa no git. `ROTEAMENTO.md` atualizado. Fechando: envie a branch, commit → PR → merge. Não fechando: envie a branch, sem merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
