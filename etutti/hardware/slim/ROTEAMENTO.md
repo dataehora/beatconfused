@@ -183,3 +183,15 @@ Branch `slim-3b2` (do `main` 6fc6b99, com A13 e A15). Nada roteado: só o plano.
 - Folga da zona de 2,5 mm: pátio mais próximo esq 2,74 / dir 2,74 / cima 2,73 / baixo 3,02 mm (sobra 0,23 a 0,52); borda da placa 4,95 mm à direita e 5,25 à esquerda (sobra na faixa, descontando 2,5 + 0,5 do contorno: 1,95 e 2,25 mm). Saídas: cima 20, baixo 9, direita 14, esquerda 13 caminhos.
 
 **Método previsto para o B3:** script próprio que grava as trilhas dos caminhos do plano (como o híbrido da régua) e DRC da região; o `bga_fanout.py` do KiCadRoutingTools (`--escape-method channel/dogbone`) só como comparação, porque ele roda por nome de rede e não conhece pontes nem a regra de um nó por rede. Riscos: USB longo e sem acoplamento no pescoço; cristais a 23–27 mm do RT1062 (Y101/Y102 ficam ~22 mm abaixo, as bolas saem em cima); I²S ~52 mm até o codec; as vias de retorno dos 12 sinais de F.Cu ainda não têm lugar; o modelo é Manhattan nos canais (trilhas na diagonal podem dar folga extra).
+
+
+## B3 (6 Dez 2026, branch slim-3b3)
+
+Scripts em `pcb/principal/rota/`, todos por `rodar_verificado.py`, cadeia: `escape_b3.py` -> `usb_b3.py` -> `roteia_b3.py` (com `R_SRC=kicad/b3/usb_b3.kicad_pcb`) -> `planos_b3.py` -> DRC (kicad-cli, com esquema).
+
+- Escape: as 58 bolas de sinal chegam aos pontos de saida do plano B2 (43 na B.Cu, 12 por via + F.Cu); as 43 bolas de plano tem via 0,45/0,20. DRC do escape sozinho: 0 erros reais.
+- Carga do Y102 (C32346): 12,5 pF na folha; C122/C123 de 20 pF mantidos.
+- Vizinhos (cristais, flash, MKL02, desacoplamentos): 14 das 46 redes fecham; 32 falham no pescoco (~22 mm, 14 saidas a 0,4 mm).
+- USB: o par gordo (0,63 -> 0,24 + 0,15) fecha, D+ 88,86 mm, D- 90,51 mm (dif 1,645 mm, regra 0,15). Na placa final o roteador comum ainda religa pernas do USB dentro da sombra do BGA (largura 0,24 > 0,127, curtos com GND/SCAN_CLK_P): 24 erros de DRC, todos do USB.
+- `planos_b3.py`: nao copiar o SHAPE_POLY_SET do contorno para a zona (carrega arcos e derruba o SaveBoard com segfault); montar a zona com pontos simples.
+- Parar aqui (B3 + repeticao): seguir com Freerouting com o J.
