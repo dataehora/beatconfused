@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R29SL
+# eTutti Slim — SPEC R30SL
 
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
@@ -8,6 +8,18 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R29SL (6 dez 2026)
+
+Resposta à sessão B2 (PR #287, mesclado): base DRC 0/0, paridade 0, 385 ligações abertas; plano de escape das 196 bolas fecha (30 vias no BGA + 8 na zona, zona livre 2,73–3,02 mm). O J aprovou:
+
+1. **USB: saída por baixo** (opção 1 da B2): ~53 mm, pescoço de 11–12 mm a 0,127 dentro do BGA. O B3 calcula a impedância do pescoço e iguala o comprimento de D+ e D− (hoje 0,8 mm de diferença). Plano B, só se o pescoço der ruim: tirar os pads das bolas NC (decisão do J na hora).
+2. **Cristais junto do BGA** (opção 2 da B2): Y101 (24 MHz) e Y102 (32,768 kHz) com seus capacitores de carga vão para junto da borda de cima do RT1062, onde as bolas XTALI/XTALO e RTC_XTALI/RTC_XTALO saem. Hoje estão ~22 mm abaixo (trilhas de 16 a 27 mm). Feito numa sessão curta **antes do B3** (§8.21).
+3. **Vias de retorno** das 12 saídas pela F.Cu: dog-bone junto do pad de destino (padrão), no B3.
+4. **Fone: fica como está (O1).** Registrado só como ideia, não aplicar: tomada 3,5 mm rebaixada (mid-mount) num recorte da placa, com o centro na altura da placa (~z 7,4), deixaria o furo Ø8,6 fechado por baixo, na mesma faixa da USB-C.
+5. **Sequência:** A17 (§8.21), depois B3 (§8.22). Uma de cada vez.
+
+---
 
 ## Mudanças desde a R28SL (5 dez 2026)
 
@@ -1074,3 +1086,27 @@ Continue na branch `slim-a16` (commit 1d9adca). Uma etapa por vez, tudo pelo `ro
 4. **Fechamento:** fit check completo (0 interferências, inclusive a casca descendo na vertical sobre a bandeja com travessas), `vistas.py`, `montagem.py`, `RESTRICOES_CASE.md` (riscos: colo, pé 150 N/mm), "Resumo dos limitantes", peso e altura total. **Desenhos esquemáticos obrigatórios:** planta de cima e de baixo (pés, travessas), vista frontal, vista de trás e vista esquerda (aberturas), cortes pela USB-C e pelo fone com o plugue, corte transversal da bandeja por uma régua (travessa).
 5. Se algo não fechar, pare e traga opções com números. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare. **Não comece o B2.**
 6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.21 Sessão A17 — cristais junto do RT1062 [Eletrônica + Roteamento]
+
+Branch nova `slim-a17` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py` (regra da R13SL: leia a saída inteira do `posiciona_principal.py`).
+
+1. **Estudo de espaço:** onde cabem Y101 + C de carga e Y102 + C de carga junto da borda de cima do RT1062 (lado das bolas XTALI/XTALO e RTC_XTALI/RTC_XTALO), respeitando a zona de escape de 2,5 mm, D101, D102, SW401, a borda da placa e o case (fit check). Meta: trilha de cada pino do cristal ≤ ~8 mm (dizer o número). Se nada couber, **pare** e traga opções com números (incluindo mover D101/D102/SW401).
+2. **Aplicar:** reposicionar só essas peças (e o que for indispensável, dizendo o quê e por quê). DRC 0/0, paridade 0, `check_placa.py`, fit check do case.
+3. **Refazer a base do B2** sobre a placa nova e conferir que o plano de escape continua valendo (as saídas dos cristais e o que mais mudou). Comprimentos novos dos cristais. Capacitores de carga: conferir o valor com a capacitância estimada da trilha nova e a carga do cristal.
+4. **Imagens:** planta da região do RT1062 antes/depois (cristais, capacitores, saídas das bolas) e o mapa de escape atualizado.
+5. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare. **Não comece o B3.**
+6. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.22 Sessão B3 — escape do RT1062 [Roteamento]
+
+Branch nova `slim-3b3` a partir do `main` (com a A17). Uma etapa por vez, tudo pelo `rodar_verificado.py`. Salvaguarda da R7SL mantida (B3 + uma repetição; senão, Freerouting com o J).
+
+1. **Gravar o escape** pelo script próprio que segue o plano do B2 (como o híbrido da régua): trilhas de todas as bolas usadas até fora da sombra do BGA, vias de plano (dog-bone), 12 saídas pela F.Cu com via de retorno junto do pad de destino.
+2. **USB:** pescoço de 0,127; impedância calculada do pescoço e do trecho largo (90 Ω diferencial no trecho largo); D+ e D− com o mesmo comprimento (dizer a diferença final).
+3. **Cristais e vizinhos imediatos** (desacoplamentos, flash QSPI, MKL02) ligados, com guarda de GND nos cristais.
+4. **Verificação:** DRC da placa (0 erros, 0 avisos), paridade 0, ligações abertas que restam (fora da região), nenhuma ponta solta.
+5. **Avaliação (B4 da §8.2):** quantas bolas escaparam, o que falta, se o resto da placa parece roteável pelo mesmo método, recomendação (seguir com o Code ou Freerouting com o J).
+6. **Imagens:** região do BGA roteada (B.Cu e F.Cu), par USB com as medidas, cristais.
+7. Estado em `rota/estado.json`, `ROTEAMENTO.md`. Nada é comprado nem cotado. Envie a branch, commit → PR → merge. Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
