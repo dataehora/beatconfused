@@ -67,7 +67,7 @@ if drc:
 
 # narrow inside the BGA shadow
 sh = [z for z in b.Zones() if z.GetZoneName() == "Sombra BGA"][0].GetBoundingBox()
-G_ = 0.11
+G_ = float(__import__("os").environ.get("P_G", 0.17))
 x0, y0, x1, y1 = mm(sh.GetLeft()) - G_, mm(sh.GetTop()) - G_, mm(sh.GetRight()) + G_, mm(sh.GetBottom()) + G_
 for t in list(b.GetTracks()):
     if t.Type() == pcbnew.PCB_VIA_T or t.GetNetname() in CT.NETS or t.GetWidth() <= M(0.127):

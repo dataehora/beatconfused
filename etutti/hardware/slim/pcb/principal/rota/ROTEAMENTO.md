@@ -1,4 +1,20 @@
 
+## B3e (6 dez 2026, R38SL 8.28): FECHOU (0 erros, 0 avisos, 0 abertas, paridade 0)
+
+Placa final: `kicad/slim_principal_roteada.kicad_pcb` (+ .kicad_pro/.kicad_dru). Aceite: `aceite_b3e.py` -> `build/drc_aceite_b3e.json` (06/12/2026 23:58:40). 2551 trilhas, 457 vias, 3487 mm; 130/130 pecas no lugar; travados IGUAIS; nenhuma via em pad SMD fora as 4 termicas do U301.
+
+**USB** (`usb_b3e.py`, `medida_b3e.py`, referencia `kicad/ref_b3e.*`): bola -> U201 69,486 / 69,405; U201 interno 2,278 / 2,275; ate J201 A 18,620 / 18,622; B 15,600 / 15,602; 91,2 ohm calculados.
+
+**Espaco** (`move_b3e.py`, uma peca por vez): R301, R302, C306, C207, C209.
+
+**Alternativas** (abertas / erros / avisos / vias / tempo): entrada B3d 16/6/32/381; Freerouting 2.6.0 14/7/37/370/788 s; Freerouting anterior 25/5/32/367/719 s; Freerouting 2.6.0 + fan-out: interrompida aos 76 min sem resultado; KiCadRoutingTools sem rip 8/9/7/434/~250 s; com rip 9/8/8/501/314 s; laco rasga-refaz (`laco_b3e.py`) 4/0/10/448/~2 min; + pontes de plano (`ponte_b3e.py`), KRT no +3V3 e limpeza (`pontas_b3e.py`) 0/0/0/453.
+
+**Vias em pad.** Essa placa 0/0/0 tinha 17 vias sobre pads SMD (6 em bolas do BGA), que o DRC nao acusa. Retiradas: 11 deslocadas ao lado (`move_vip_b3e.py`), 3 por reroteio de uma via por vez (`um_vip_b3e.py`), G12 e U102.7 pelo roteador local com rip-up (`local_vip_b3e.py`, `rr_vip_b3e.py`, `fim_b3e.py`), U204.2 a mao (`u204_b3e.py`: sai 1 via de GND redundante). Duas tentativas globais (`fecha_vip_b3e.py`) nao convergiram.
+
+**Reprodutibilidade.** A cadeia passou por execucoes intermediarias manuais, nem todas pelo `rodar_verificado.py`, e usa roteadores nao deterministicos: o arquivo versionado e a fonte; aceite, medida, travados e check_placa foram pelo verificador.
+
+**Pesquisa:** Freerouting 2.6.0 (https://github.com/freerouting/freerouting/releases/tag/v2.6.0, https://github.com/freerouting/freerouting/pull/1078); KiCadRoutingTools (https://github.com/atomic14/KiCadRoutingTools); NXP AN13592 (https://cn.nxp.com/docs/en/application-note/AN13592.pdf). Nao achei exemplo aberto do RT1062 BGA-196 em 4 camadas.
+
 ## B3b (6 dez 2026): USB e cristais travados, resto da placa NAO fechou
 
 USB (`usb_b3b.py`) e cristais roteados e travados; resto: Freerouting (fr_a) 184 abertos, roteador proprio (ro_a) 105 abertos, combinacao (fr_c) 94 abertos, 30 erros. Melhor placa: `kicad/slim_principal_b3b_parcial.kicad_pcb`. Nao aceita (criterio: 0 erros, 0 avisos, 0 abertos).

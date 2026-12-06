@@ -174,7 +174,8 @@ def main():
     t0 = time.time()
     log("freerouting %s: passes %s" % (tag, passes))
     extra = ["--router.fanout.bga_escape_enabled=false"] if "--noesc" in OPT else []
-    r = subprocess.run([FR, "-de", dsn, "-do", ses, "-mp", str(passes), "-mt", str(threads)] + extra, capture_output=True, text=True)
+    cmd = ["java", "-jar", OPT["--jar"], "--gui.enabled=false"] if "--jar" in OPT else [FR]
+    r = subprocess.run(cmd + ["-de", dsn, "-do", ses, "-mp", str(passes), "-mt", str(threads)] + extra, capture_output=True, text=True)
     open(os.path.join(BUILD, "fr_%s.log" % tag), "w", encoding="utf-8").write(r.stdout + r.stderr)
     log("freerouting %.0f s, codigo %d" % (time.time() - t0, r.returncode))
     if not os.path.exists(ses):

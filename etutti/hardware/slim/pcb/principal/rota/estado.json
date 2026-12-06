@@ -1,5 +1,5 @@
 {
- "sessao": "B3d",
+ "sessao": "B3e",
  "branch": "slim-3b3d",
  "base": "main 690518d",
  "B1": {
@@ -211,5 +211,20 @@
   "trilhas": 2226,
   "travados": "IGUAIS",
   "causa_bloqueio": "areas de regra do DRC exportadas como keepout no DSN"
+ },
+ "B3e": {
+  "feito": true,
+  "fechou": true,
+  "placa": "pcb/principal/rota/kicad/slim_principal_roteada.kicad_pcb",
+  "drc": {
+   "erros": 0,
+   "avisos": 0,
+   "nao_ligados": 0,
+   "paridade": 0
+  },
+  "vias": 457,
+  "vias_em_pad_fora_U301": 0,
+  "referencia": "pcb/principal/rota/kicad/ref_b3e.kicad_pcb",
+  "arquivo": "pcb/principal/rota/build/drc_aceite_b3e.json"
  }
 }
