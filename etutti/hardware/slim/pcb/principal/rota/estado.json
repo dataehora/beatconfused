@@ -1,7 +1,7 @@
 {
- "sessao": "B2 (3b-2)",
- "branch": "slim-3b2",
- "base": "main 6fc6b99",
+ "sessao": "B3 (3b-3)",
+ "branch": "slim-3b3",
+ "base": "main 50f061b",
  "B1": {
   "feito": true,
   "script": "pcb/principal/rota/prepara_b1.py",
@@ -32,7 +32,56 @@
   "usb": "baixo, 11-12 mm dentro do BGA"
  },
  "B3": {
-  "feito": false
+  "feito": true,
+  "fechou": false,
+  "scripts": [
+   "escape_b3.py",
+   "usb_b3.py",
+   "roteia_b3.py",
+   "planos_b3.py",
+   "vista_b3.py"
+  ],
+  "saida": "pcb/principal/rota/kicad/b3/slim_principal.kicad_pcb (gitignored; regenerar pela cadeia)",
+  "escape": {
+   "rota": "58 de 58 chegaram aos pontos de saida",
+   "plano": "43 de 43 com via (0,45/0,20)",
+   "vias_bga": 38,
+   "vias_zona": 6,
+   "vias_total_placa": 110,
+   "trilhas_F_Cu": 84
+  },
+  "vizinhos": {
+   "redes": 46,
+   "fechadas": 14,
+   "falhas": 32
+  },
+  "cristais_mm": {
+   "XTALI": 13.85,
+   "XTALO": 21.88,
+   "RTC_XTALI": 14.36,
+   "RTC_XTALO": 12.29
+  },
+  "usb_mm": {
+   "DP": 88.86,
+   "DN": 90.51,
+   "dif": 1.645,
+   "pescoco": "0,127 / Z calculada no relatorio",
+   "largo": "0,24 + 0,15 (par 0,39)"
+  },
+  "drc": {
+   "erros": 24,
+   "avisos": 37,
+   "nao_ligados": 234,
+   "paridade": 0,
+   "erros_tipos": "USB sai do pescoco largo dentro da sombra (curtos USB_DP x GND/SCAN_CLK_P, largura, mascara), vao do par, skew"
+  },
+  "imagens": [
+   "rota/img_b3/b3_bga_bcu.png",
+   "rota/img_b3/b3_bga_fcu.png",
+   "rota/img_b3/b3_usb.png",
+   "rota/img_b3/b3_cristais.png"
+  ],
+  "recomendacao": "B4 com Freerouting com o J a partir de kicad/b3 (escape + planos prontos); o resto e o pescoco de ~22 mm nao fecham numa passada do A*"
  },
  "B4": {
   "feito": false
