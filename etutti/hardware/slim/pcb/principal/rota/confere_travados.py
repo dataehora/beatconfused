@@ -2,7 +2,7 @@
 
     python etutti/hardware/slim/rodar_verificado.py -- "C:/Program Files/KiCad/10.0/bin/python.exe" etutti/hardware/slim/pcb/principal/rota/confere_travados.py <board.kicad_pcb> [reference.kicad_pcb]
 
-Reference = kicad/b3b/planos.kicad_pcb (USB + crystals + escape + planes, locked in B3b). Compared per locked net (USB_DP, USB_DN, XTALI, XTALO, RTC_XTALI, RTC_XTALO):
+Reference = kicad/ref_b3d.kicad_pcb (USB + crystals + escape + planes; referencia_b3d.py). Compared per locked net (USB_DP, USB_DN, XTALI, XTALO, RTC_XTALI, RTC_XTALO):
 every track (layer, width, both ends) and every via (position, size, drill) must exist in the board, and the board must have no extra copper on those nets
 (extra = anything that is not in the reference). Importable: `confere(board, ref) -> (ok, report)`. Exit 1 on any difference.
 """
@@ -12,7 +12,7 @@ import sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF = os.path.join(HERE, "kicad", "b3b", "planos.kicad_pcb")
+REF = os.path.join(HERE, "kicad", "ref_b3d.kicad_pcb")      # B3d: tracked reference, rebuilt by referencia_b3d.py
 NETS = ("USB_DP", "USB_DN", "XTALI", "XTALO", "RTC_XTALI", "RTC_XTALO")
 TOL = 1000     # 1 um, in nm
 
