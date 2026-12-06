@@ -416,7 +416,7 @@ class Router:
                 self.tree.setdefault(net, set()).add((li, *self.g.cell(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n)))
 
     def add_via(self, net, x, y):
-        zi = in_zone(x, y)
+        zi = in_zone(x, y) or bool(os.environ.get("R_VIA45"))     # B3c (a): R_VIA45=1 = the 0.45/0.20 via everywhere
         d, dr = (0.45, 0.2) if zi else (0.5, 0.3)
         self.vias.append((net, x, y, d, dr))
         self.g.circle([0, 1], x, y, d / 2, self.nets[net], novia=d / 2 + 0.35)

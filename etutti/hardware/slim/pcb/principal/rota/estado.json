@@ -153,5 +153,17 @@
     "placa": "kicad/slim_principal_b3b_parcial.kicad_pcb (fr_c)"
    }
   }
+ },
+ "B3c": {
+  "sessao": "B3c (R33SL 8.24) INTERROMPIDA por ordem do J (SPEC R34SL muda a ordem: primeiro alargar a faixa do lado da bateria, 8.25)",
+  "branch": "slim-3b3b",
+  "parou_em": "etapa 3 (alternativas): fr_b3c a / d / a+d lancadas em segundo plano (30 passes, 4 threads) e canceladas sem resultado",
+  "concluidas": {
+   "1_confere_travados": "implementado (rota/confere_travados.py: confere + restaura); rodado: planos e ro_a IGUAIS; fr_a e fr_c DIFERENTES (2 trilhas extras de 0,6 mm em USB_DN B.Cu e extras em USB_DP; trilhas de referencia intactas)",
+   "2_mapa_gargalo": "rota/mapa_b3c.py; img_b3c/base_* do ponto de partida (256 abertas, 91 redes)"
+  },
+  "achado": "o DSN exportado usava folga 0,2 (regra da placa 0,127) e via 0,6/0,3 como primeira da classe: fr_b3c --a corrige (folga 0,13, so via 0,45/0,20); regras_b3c.py libera a via 0,45 no DRC (DRU_C=1)",
+  "alternativas": "nenhuma terminou",
+  "placa_mais_recente": "kicad/slim_principal_b3b_parcial.kicad_pcb (fr_c, B3b)"
  }
 }
