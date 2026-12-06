@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R35SL
+# eTutti Slim — SPEC R36SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -15,6 +15,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R35SL (6 dez 2026)
+
+Resposta à B3c retomada (branch `slim-3b3b`, commit 7d532e5, sem PR): corredor aplicado (faixa 30,0 mm, corredor à esquerda do RT1062 12,7 mm, bateria x −99,5…−68,5, parede da baia −68,0…−66,8, fit check 0); com o fan-out dos planos e o DSN com as regras da placa o Freerouting para em ~91 abertas, igual com corredor de 5 ou de 13 mm: as abertas saem das pontas do escape do BGA (1249 "violações fixas" no Freerouting). O J decidiu:
+
+1. **Bateria a 1,5 mm da parede:** aceito como está.
+2. **Fone de 3,5 mm soldado em casa, por cima da placa,** com ferramentas comuns (ferro de solda comum, estanho com fluxo). Continua na **parede esquerda**. Critério de "fácil em casa": **pinos passantes (THT)**, ou SMD só com passo ≥ 1,27 mm e pads grandes. O furo da casca passa a ficar **fechado por baixo** (o "U" da O1 e o recorte de 9 mm da bandeja saem), com o plugue de colar Ø8 × 14 entrando inteiro.
+3. **USB-C:** continua na **parede de trás**. Vai para cima, soldada em casa, **só se** (a) for peça **Extended** na JLCPCB (sai da montagem e economiza a taxa) **e** (b) for **fácil de soldar em casa** pelo mesmo critério do item 2 (USB-C de 16 pinos com passo 0,5 mm **não** é fácil). Procurar na LCSC uma USB-C 2.0 de 16 pinos com todos os pinos passantes ou passo ≥ 1,0 mm; se não houver uma confiável (estoque, desenho, STEP), a USB-C **fica embaixo, montada pela JLCPCB**, como hoje.
+4. **Case atualizado** com as posições novas do fone e, se mudar, da USB-C (furos, bandeja, fit check, rigidez das tomadas a 20 N).
+5. **Nova rodada de posicionamento** aproveitando o espaço liberado (corredor da R34SL + o que o fone e a USB-C deixarem livre embaixo). Fixos: RT1062 e o escape do B3, cristais, conectores das fitas, pilares, knobs, LED, contorno. O que estava travado e mudar de lugar (USB, se a USB-C ou vizinhos mudarem) é **refeito pelo script** depois.
+6. **Para no portão de posicionamento**, sem rotear: o J vê o layout novo e as implicações antes. O roteamento vem depois, pela opção A da B3c (o Code corrige a passagem do escape do BGA para o Freerouting e fecha o resto com o roteador próprio; 6 camadas só se não fechar).
+
+---
 
 ## Mudanças desde a R34SL (6 dez 2026)
 
@@ -1215,3 +1228,16 @@ Continue na branch `slim-3b3b` (do ponto em que a B3c parou). Uma etapa por vez,
 3. **Roteamento com o corredor novo** (alternativa (e)); se não fechar, (e)+(a), (e)+(d), e só então (b). Mesmas medidas e imagens da §8.24 (incluindo o mapa do gargalo antes e depois).
 4. Antes de cada execução do Freerouting: DSN com as regras da placa (conferir) e fan-out próprio das redes de plano (itens 1 e 3 da R35SL); depois: `restaura` + `confere_travados` (item 2).
 5. Aceite, pós-processamento, 6 camadas como último recurso, arquivo no git e resposta: como na §8.24.
+
+### 8.26 Sessão A18 — fone por cima, USB-C (se der), case e novo posicionamento [Eletrônica + Design]
+
+Branch nova `slim-a18` **a partir da `slim-3b3b`** (commit 7d532e5: corredor e case da B3c). Uma etapa por vez, tudo pelo `rodar_verificado.py`. Regras permanentes do topo da SPEC.
+
+1. **Fone (Eletrônica):** escolher na LCSC uma tomada 3,5 mm estéreo com chave no contato da ponta (mesma função da J301 de hoje), **THT** de preferência, montagem por cima, boca na parede esquerda. Conferir desenho do fabricante e STEP. Dizer: código LCSC, estoque, preço, altura do eixo acima da placa, z do centro do furo, comprimento do corpo.
+2. **USB-C (Eletrônica):** estudo do item 3 da R36SL: a peça atual é Extended? existe USB-C 2.0 de 16 pinos com pinos passantes ou passo ≥ 1,0 mm (código, estoque, desenho, STEP)? Recomendação com números (taxa Extended poupada, risco da solda em casa, altura do eixo e z da abertura). Só muda se as duas condições valerem.
+3. **Novo posicionamento (Eletrônica):** com os fixos do item 5 da R36SL; peças da face de cima só as soldadas em casa (knobs, LED, fone, e a USB-C se mudar). Leia a saída inteira do `posiciona_principal.py`. DRC 0/0, paridade 0, `check_placa.py`, `confere_travados` (escape e cristais iguais; USB: dizer se precisa refazer). Dizer quais peças mudaram de lugar e por quê, e quanto espaço ficou livre em volta do RT1062 (corredores à esquerda, à direita e atrás).
+4. **Case (Design):** furo do fone fechado por baixo (Ø8,6 até a boca, com o centro novo), tirar o "U" e o recorte da bandeja; abertura da USB-C se ela mudar; fit check (0 interferências, casca descendo na vertical), rigidez das tomadas a 20 N, `envelope_principal.json`, `RESTRICOES_CASE.md`.
+5. **Desenhos e imagens:** `conceito/scripts/planta_regioes.py` (planta com cotas e a placa em regiões por função; atualize para ler a bateria do modelo) **antes e depois**; desenhos esquemáticos: vista esquerda e corte pelo fone com o plugue, vista de trás e corte pela USB-C, planta de cima e de baixo da placa; `vistas.py`, `montagem.py` (passo novo: soldar o fone em casa).
+6. **Implicações (relatório):** custo (taxa Extended, montagem JLCPCB), passos de montagem em casa (quais soldas novas, ferramentas), altura e aparência das aberturas, roteamento (o que ficou mais fácil ou mais difícil em volta do RT1062).
+7. **Para no portão de posicionamento: nada de rota.** Nada é comprado nem cotado (preços de catálogo da LCSC/JLCPCB podem ser lidos). Envie a branch, commit → PR → merge (leva também o corredor e o case da B3c). Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
