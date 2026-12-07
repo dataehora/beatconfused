@@ -1,0 +1,38 @@
+n,fornecedor,peca,PN,usa,compra,preco_un,moeda,total,status,preco_visto_em,link,nota
+1,JLCPCB,"Placa principal, 4 camadas 1,2 mm, JLC04121H-7628 (placas)",fab/principal_micromod/*gerbers.zip,1,1,40.0,USD,40.0,estimado,,https://jlcpcb.com,lote de 5 placas; 1 usada
+1,JLCPCB,"Montagem Economic de 2 placas principais, face de baixo: setup 8,24 + estêncil 1,55 + 9 tipos Extended x 3,09 + ~3 de soldagem",BOM + CPL,1,1,40.6,USD,40.6,estimado,,https://jlcpcb.com,tarifas vistas em 18 nov 2026
+1,JLCPCB,Peças SMD da placa principal (88 por placa),slim_principal_micromod_bom.csv,1,2,15.38,USD,30.76,catálogo,7 dez 2026,https://jlcpcb.com,preço LCSC de 1 un.; J101 = 91302-42-067RCE (chave E: conferir na prévia e no recebimento); sem a sobra que a JLC cobra
+2,JLCPCB,"Régua R8, 2 camadas, 1,2 mm (placas)",fab/regua/slim_regua_gerbers.zip,4,1,8.0,USD,8.0,estimado,,https://jlcpcb.com,"lote de 5; 4 usadas; escolher 1,2 mm"
+2,JLCPCB,Montagem das 5 réguas (setup + estêncil + 3 tipos Extended),BOM + CPL da régua,4,1,22.06,USD,22.06,estimado,,https://jlcpcb.com,
+2,JLCPCB,"Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores)",slim_regua_bom.csv,4,5,5.56,USD,27.8,catálogo,7 dez 2026,https://jlcpcb.com,
+3,JLCPCB,"Grade FR-4 1,2 mm (sem montagem)",fab/grade/slim_grade_gerbers.zip,4,1,8.0,USD,8.0,estimado,,https://jlcpcb.com,"lote de 5; 4 usadas; escolher 1,2 mm"
+,JLCPCB,Frete das placas,-,0,1,30.0,USD,30.0,estimado,,https://jlcpcb.com,sem impostos
+4,LCSC,"Espaçador SMD M2,5 do módulo (H101)",Würth 9774025151R (C7496631),1,2,0.63,USD,1.26,catálogo,7 dez 2026,https://www.lcsc.com/product-detail/C7496631.html,preço visto na biblioteca JLCPCB
+5,LCSC,"Chave de registros, 7 posições (SW401)",Alps SRBV170501 (C470375),1,1,3.5058,USD,3.51,catálogo,7 dez 2026,https://www.lcsc.com/product-detail/C470375.html,estoque 310
+6,LCSC,"Conector de fone 3,5 mm (J301)",XKB PJ-320A (C2884926),1,5,0.1463,USD,0.73,catálogo,7 dez 2026,https://www.lcsc.com/product-detail/C2884926.html,mínimo 5
+7,LCSC,LED bicolor 0805 (D401),XINGLIGHT XL-2012SURUGC (C965845),1,20,0.0367,USD,0.73,catálogo,7 dez 2026,https://www.lcsc.com/product-detail/C965845.html,mínimo estimado 20
+,LCSC,Frete,-,0,1,10.0,USD,10.0,estimado,,https://www.lcsc.com,pode ir no mesmo envio da JLCPCB
+8,Farnell,Potenciômetro de volume com chave (RV401),Bourns PRS11R-415F-S103B1 (Farnell 5002672),1,1,2.7,GBP,2.7,estimado,,https://uk.farnell.com/5002672,a página recusou a consulta (403): preço estimado
+9,SparkFun (ou revendedor no Reino Unido),Módulo MicroMod Teensy,DEV-16402,1,1,24.95,USD,24.95,catálogo,7 dez 2026,https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html,em estoque; frete não incluído
+10,Ormix,Bateria LiPo 1S 1000 mAh com PCM e fios,Cellevia LP803040,1,1,9.0,EUR,9.0,catálogo,7 dez 2026,https://ormix.lv/en/product/35361,estoque 4; vem com plugue SYR-02T: cortar e soldar os fios; frete não incluído
+11,Gateron (revendedor a definir),Switch magnético baixo (com ímã),KS-33D (KS-33DD10B060NW-D276),32,35,0.5,USD,17.5,cotação pendente,,https://www.gateron.com,não está na loja oficial: pedir preço/mínimo a revendedor; 3 de reserva
+12,JLC3DP,"Casca (MJF PA12 preto, 75,9 cm3)",case/out/tampo.step,1,1,22.0,USD,22.0,estimado,,https://jlc3dp.com,
+13,JLC3DP,"Bandeja (MJF PA12, 53,6 cm3)",case/out/base.step,1,1,16.0,USD,16.0,estimado,,https://jlc3dp.com,
+14,JLC3DP,"Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)",case/cena_regua.py (anel),8,10,0.2,USD,2.0,estimado,,https://jlc3dp.com,2 de reserva
+15,JLC3DP,Cabeças de botão (SLA resina resistente; brancas e pretas; C e F pontilhadas),estudos/botao/botao*.step,32,36,0.6,USD,21.6,estimado,,https://jlc3dp.com,4 de reserva
+16,JLC3DP,Knobs de volume e registros (SLA),"case/out/knob_a9_{volume,registros}.step",2,2,1.5,USD,3.0,estimado,,https://jlc3dp.com,
+,JLC3DP,Frete,-,0,1,20.0,USD,20.0,estimado,,https://jlc3dp.com,
+17,Accu,"M2,5 x 3 Torx T8 cabeça baixa (módulo)",SHCL-M2.5-3-A2,1,2,0.44,GBP,0.88,catálogo,7 dez 2026,https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2,
+18,Accu,M2 x 8 escareado (case),SIK-M2-8-A2,5,6,0.19,GBP,1.14,catálogo,7 dez 2026,https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2,
+19,Accu,M2 x 14 escareado (case + placa),SIK-M2-14-A2,1,2,0.44,GBP,0.88,catálogo,7 dez 2026,https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2,
+20,Accu,M2 x 5 pan (placa principal),SPP-M2-5-A2,4,6,0.19,GBP,1.14,estimado,,https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2,mesma tabela de preços do M2 x 6
+21,Accu,M2 x 6 pan (réguas),SPP-M2-6-A2,8,12,0.13,GBP,1.56,catálogo,7 dez 2026,https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2,
+22,Accu,Porca M2 (réguas),HPN-M2-A2,8,12,0.13,GBP,1.56,catálogo,7 dez 2026,https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2,
+,Accu,Frete,-,0,1,3.5,GBP,3.5,estimado,,https://www.accu.co.uk/,
+23,TME,"Pé autocolante de silicone D8 x 2,0",FIX&FASTEN FIX-RF8-2A,15,100,0.0853,USD,8.53,catálogo,7 dez 2026,https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/,mínimo 100; estoque 13 100
+,TME,Frete,-,0,1,12.0,USD,12.0,estimado,,https://www.tme.eu,
+24,Nicomatic ou PCBInsider,"Cabo FFC 8 vias 0,5 mm x 20 mm sob medida",texto em fornecimento/PEDIDO_FFC.md,4,6,,USD,,cotação pendente,,https://pcbinsider.com/services/ffc-cable-assembly,preço e mínimo não publicados; fora dos totais
+25,Farnell / DigiKey,"Guia de luz D2,9 (cortar em ~14,6)",Bivar PLP2 ou Dialight 515 (PN e comprimento a confirmar),1,2,0.8,GBP,1.6,estimado,,https://uk.farnell.com,
+,Ferragista / Amazon UK,Chave Torx T8,-,1,1,3.0,GBP,3.0,estimado,,https://www.accu.co.uk,necessária para o parafuso do módulo
+,Ferragista / Amazon UK,Chave Pozi PZ0 (se não tiver),-,1,1,4.0,GBP,4.0,estimado,,,
+,Ferragista / Amazon UK,"Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)",-,1,1,18.0,GBP,18.0,estimado,,,
