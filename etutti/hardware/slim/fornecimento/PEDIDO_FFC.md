@@ -1,0 +1,40 @@
+# Pedido de cotação das FFC (texto para o J enviar)
+
+Destinatários: Nicomatic (https://www.nicomatic.com, formulário de contato) e PCBInsider (https://pcbinsider.com/services/ffc-cable-assembly). **Nada foi enviado.** Enviar em inglês, como abaixo; assine com o seu nome e e-mail.
+
+---
+
+**Subject:** Quote request: FFC jumper, 8 ways, 0.5 mm pitch, 20 mm, same-side contacts
+
+Hello,
+
+I am building a prototype and need a small quantity of a custom-length FFC. Could you quote the following?
+
+| Item | Specification |
+|---|---|
+| Type | Flat flexible cable (FFC), straight jumper |
+| Number of conductors | 8 |
+| Pitch | 0.50 mm (±0.02) |
+| Overall length | 20.0 mm (±0.5), tip to tip |
+| Width | 4.50 mm (±0.05) |
+| Conductor width | 0.30 mm (±0.03), 0.50 mm from the conductor centre to each edge |
+| Exposed contacts | 1.50 mm (±0.30) at both ends |
+| Contact orientation | **Same side at both ends (Type A)** |
+| Stiffener | Both ends, on the face opposite the contacts, at least 2.5 mm long |
+| Thickness at the contact ends | 0.30 mm (±0.02) |
+| Plating | Tin (please also state the price for gold, if offered) |
+| Mating connector | Kinghelm KH-FPC0.5-H1.0SMT-8P-QCHF (ZIF, 1.0 mm high) |
+| Use | Static installation with a shallow S bend (radius about 3 mm), low voltage signals (3.3 V, a few mA) |
+
+Quantities: please quote **6 pieces**, **20 pieces** and your minimum order quantity if it is higher. Please include unit price, any tooling or set-up charge, lead time and shipping to London, United Kingdom.
+
+Thank you.
+
+---
+
+## Notas (não enviar)
+
+- Medidas do cabo tiradas do desenho "Recommended FPC/FFC dimensions" da folha do conector (Kinghelm FP242AH).
+- **Tipo A (mesmo lado):** os dois conectores ficam na face de baixo e o cabo faz um S sem virar. A pinagem invertida já está resolvida na placa principal.
+- A folha do conector não diz em texto se o contato é duplo; com o Tipo A isso só importa para a face dos contatos. **Ao receber, olhar a mola do conector e confirmar que os contatos do cabo ficam do lado dela, antes de energizar.**
+- 4 usadas por instrumento.
