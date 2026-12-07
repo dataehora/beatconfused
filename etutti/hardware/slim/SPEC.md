@@ -36,7 +36,7 @@ Resposta à C2 (PR #311, mesclado pelo Chat depois da decisão do J; o erro da S
 
 1. **P1 → (a):** corrigir o footprint da SW401 e rotear de novo **só** as redes afetadas (REG_ADC, REG_L5, REG_L6 e o que a correção pedir).
 2. **P2 → RV401 = Bourns PRS11R-415F-S103B1** (Farnell 5002672; STEP EasyEDA C17371045; folha bourns.com prs11r.pdf), no lugar do RK117111400C descontinuado — **depois da conferência pino a pino contra a folha da Bourns** (potenciômetro 1-2-3, chave, orelhas). Knob: chato do eixo 5,0 mm (era 6,75); rebaixo 0,35 → 0,65.
-3. **P3:** o J baixou da Accu e estão em `modelos/accu/`: SPP-M2-6-A2 (régua), HPN-M2-A2 (porca da régua), SPP-M2-5-A2 (placa). O do módulo veio como **SSK-M2.5-8-A2 (8 mm)**, não o SSK-M2.5-3-A2 escolhido: **o 8 mm não serve** (passaria pela placa); fica pendente até o J baixar o de 3 mm. Parafusos do case (autoatarraxantes): o Code procura PN com STEP (EJOT PT, Würth, Böllhoff, Accu).
+3. **P3:** o J baixou da Accu e estão em `modelos/accu/`: SPP-M2-6-A2 (régua), HPN-M2-A2 (porca da régua), SPP-M2-5-A2 (placa). Parafuso do módulo: **SIK-M2.5-3-A2** (`modelos/accu/SIK-M2.5-3-A2.stp`; escareado 90°, Ø4,7 × 0,75, fenda cruzada), no lugar do SSK-M2.5-3-A2 (mesmo envelope, sextavado interno); conferir no fit check a cabeça sob o módulo e o assento no recorte do cartão. O SSK-M2.5-8-A2 (8 mm) não serve. Parafusos do case (autoatarraxantes): o Code procura PN com STEP (EJOT PT, Würth, Böllhoff, Accu).
 4. **P4:** espaçador impresso com o case; FFC de 20 mm sob medida (fornecedor e pedido mínimo a levantar); pé de silicone de 1,5 mm a procurar (o SJ5402 fica como reserva).
 5. **P5:** pasta do H101 em 4 setores como a folha da Würth; furo metalizado mantido.
 6. **P6:** R286 220 Ω → **470 Ω** (só o valor).
