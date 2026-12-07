@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R42SL
+# eTutti Slim — SPEC R43SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R42SL (7 dez 2026)
+
+Antes da sessão C2 (nenhuma sessão rodou sobre a R42SL):
+
+1. **Modelos do J no Git (fase de protótipo):** o J decidiu guardar no repositório as bibliotecas que baixou: **H101** em `modelos/wurth_9774025151R/` e **SW401** (Alps SRBV170501) em `modelos/alps_SRBV170501/` (STEP em `3D/`, footprint e símbolo KiCad em `KiCad/`, `license.txt`, `LEIA-ME.md`). Se o eTutti virar produto, as condições de publicação serão verificadas. **Substitui** a instrução da R42SL de deixá-las em `modelos/baixados/` fora do Git.
+2. **RV401 (Alps RK117111400C) está descontinuado:** só aparece em corretores (estoque sob consulta, nenhum distribuidor comum) e sem modelo 3D. O J pediu para procurar outro. A sessão C2 **estuda a troca primeiro** e **para com as opções antes do pacote de fabricação**, porque um footprint novo muda a placa já roteada (§8.32 revista).
+3. O resto da R42SL vale como está.
+
+---
 
 ## Mudanças desde a R41SL (7 dez 2026)
 
@@ -1406,21 +1416,20 @@ Branch nova `slim-b4` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_ve
 7. **Para no portão C** (roteamento): **nada de pacote de fabricação**. Envie a branch, commit → PR → merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
 
+### 8.32 Sessão C2 (revista na R43SL) — modelos, troca do RV401, pads térmicos e máscara; para antes do pacote [Eletrônica + Design + revisão independente]
 
-### 8.32 Sessão C2 — modelos pendentes, pads térmicos e pacote de fabricação da placa principal [Eletrônica + Design + revisão independente]
+Branch nova `slim-c2` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo (roteamento, desacoplamento e revisão independente, **modelos 3D e especificações**, resposta ao Chat). Nenhuma peça se move e a rota não muda nesta sessão (o recorte de pasta e a máscara não contam). O pacote antigo `fab/principal` (chip-down, OBSOLETO) não é reaproveitado.
 
-Branch nova `slim-c2` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo (roteamento, desacoplamento e revisão independente, **modelos 3D e especificações**, resposta ao Chat). **Nenhuma peça se move e a rota não muda**, salvo o que o recorte de pasta e a máscara pedirem; se algo exigir mais, **pare** com opções e números. O pacote antigo `fab/principal` (chip-down, OBSOLETO) não é reaproveitado.
-
-1. **Modelos e especificações (Design + Eletrônica), §R42SL itens 3 e 4:**
-   - **H101:** o J deixa `9774025151R.stp` (e o footprint KiCad da mesma biblioteca) em `modelos/baixados/h101/` no PC dele (fora do Git, licença SamacSys). Usar o STEP na cena; **conferir o footprint da placa contra o da Würth** (pads, furo, máscara) e relatar diferenças, sem trocar sem necessidade.
+1. **Modelos e especificações (Design + Eletrônica):**
+   - **H101:** usar `modelos/wurth_9774025151R/3D/9774025151R.stp` na cena; **conferir o footprint da placa contra o da Würth** (`KiCad/`): pads, furo, máscara; relatar diferenças, sem trocar sem necessidade.
+   - **SW401:** usar `modelos/alps_SRBV170501/3D/SRBV170501.stp` no lugar do STEP do EasyEDA (que era o da SRBV141404); conferir footprint × biblioteca da Alps e a aba que a folha não mostrava.
    - **Bateria:** modelo construído pelo desenho cotado da folha da Cellevia/Akyga (corpo, PCM, saída dos fios), marcado **"construído (exceção aprovada R42SL)"**.
-   - **Parafusos M2 da placa, M2 + porca + espaçador da régua, M2 do case, M2,5 do módulo, pés de silicone, fita FFC 8 vias 0,5 mm × 20 mm, guia de luz D2,9:** escolher **PN de catálogo com STEP para baixar** (fabricante ou distribuidor: Würth, Molex, 3M, Bivar/Dialight, RS, Farnell, Accu, Misumi etc.), com as medidas que o modelo já usa; baixar, pôr na cena, refazer o fit check. Onde o catálogo não tiver a medida exata, trazer a mais próxima e o efeito (folga, comprimento) como pergunta.
-   - **SW401 / RV401:** se os STEP da Alps estiverem em `modelos/baixados/alps/`, usar e conferir contra a folha; senão, pendência no bloco.
+   - **Parafusos M2 da placa, M2 + porca + espaçador da régua, M2 do case, M2,5 do módulo, pés de silicone, fita FFC 8 vias 0,5 mm × 20 mm, guia de luz D2,9:** escolher **PN de catálogo com STEP para baixar** (Würth, Molex, 3M, Bivar/Dialight, RS, Farnell, Accu, Misumi etc.), com as medidas que o modelo já usa; baixar, pôr na cena, refazer o fit check. Onde o catálogo não tiver a medida exata, trazer a mais próxima e o efeito como pergunta.
    - Atualizar `modelos/INVENTARIO.md`.
-2. **Pads térmicos (10.1 c):** recortar a pasta dos pads centrais do U204, U202 e U301 para fora dos furos das vias (janelas, cobertura conforme a datasheet/guia de cada CI, ou ~50–70 % se a folha não disser), vias cobertas por máscara na F.Cu. Mudança só no footprint/camadas de pasta e máscara; DRC 0/0, paridade 0 de novo.
-3. **Máscara nas vias:** conferir nos Gerbers que **todas** as vias saem cobertas por máscara nas duas faces (inclusive as 69 vias a menos de 0,05 mm de pads SMD), exceto as dos pads térmicos do lado das peças, que ficam dentro da abertura do pad. Listar o resultado.
-4. **Pacote de fabricação** (`fab/principal_micromod/`): Gerbers + furação, empilhamento JLC04121H-7628 1,2 mm indicado, BOM e **CPL pela pegada EasyEDA de cada código (método da Student V01, lado de baixo espelhado)**, lista de peças em casa (H101, J202, J301, SW401, RV401, D401 e o que mais for) com instrução, custo por placa de catálogo (sem cotar no portal). Cada código LCSC conferido: encapsulamento × footprint, estoque para 2 placas, Basic/Extended. A régua R8 e a grade: conferir se o pacote delas já existe e está atual; se não, dizer o que falta (não refazer nesta sessão).
-5. **Revisão independente** do pacote (regra do topo): Gerbers × placa, CPL (rotação e pino 1 de cada CI e conector), BOM × esquema, pasta e máscara, peças em casa. Corrigir e repetir.
-6. **Imagens** (todas, listadas no bloco): Gerbers de frente e verso; pasta e máscara dos três pads térmicos (antes/depois); CPL sobreposta à placa com o pino 1 marcado; cena e montagem com os modelos novos; corte pelo módulo; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
-7. **Para no portão de fabricação:** nada é cotado no portal nem encomendado. Envie a branch, commit → PR → merge. Pare.
+2. **Troca do RV401 (estudo, sem aplicar):** o RK117111400C está descontinuado. Procurar substitutos: **potenciômetro de 10 kΩ com chave de empurrar momentânea** (a lógica de liga/desliga da A9 usa a borda da chave e o PUSH_N), eixo para o knob atual, altura que caiba sob o tampo, **à venda em distribuidor comum com estoque para 2 placas** (LCSC/JLCPCB, Mouser, DigiKey, Farnell, RS), **com STEP e folha baixáveis**. Ponto de partida a conferir: Alps **RK1191124001** (série RK119, 1,5 mm de curso, LCSC C470537) e **RK1191114001** (0,5 mm, LCSC C402817), e outras séries/fabricantes (Alps RK11K com chave, Bourns, Panasonic, TT, Song Huei etc.). Para cada candidato: PN, estoque e preço por distribuidor (com data), ciclo de vida, curso e força da chave, altura, footprint × o atual (o que muda na placa: só a pegada? move peças? quanto da rota local precisa refazer), knob e case (eixo, altura, furo no tampo), modelo e folha. **Recomende um.** Incluir também a opção de manter o RK117111400C com compra em corretor (quem, quantidade, risco).
+3. **Pads térmicos (10.1 c):** recortar a pasta dos pads centrais do U204, U202 e U301 para fora dos furos das vias (janelas, cobertura conforme a datasheet/guia de cada CI, ou ~50–70 % se a folha não disser), vias cobertas por máscara na F.Cu. DRC 0/0 e paridade 0 de novo.
+4. **Máscara nas vias:** conferir que **todas** as vias saem cobertas por máscara nas duas faces (inclusive as 69 vias a menos de 0,05 mm de pads SMD), exceto as dos pads térmicos do lado das peças. Listar o resultado.
+5. **Revisão independente** do que mudou (modelos, fit check, pasta, máscara, estudo do RV401).
+6. **Imagens** (todas, listadas no bloco): pasta e máscara dos três pads térmicos (antes/depois); comparação dos candidatos ao RV401 (planta do pé da placa e corte pelo knob com cada um); cena e montagem com os modelos novos; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
+7. **Para antes do pacote de fabricação:** o J escolhe o RV401. Envie a branch, commit → PR → merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
