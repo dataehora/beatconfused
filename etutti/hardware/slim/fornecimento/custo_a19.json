@@ -1,0 +1,117 @@
+{
+ "antes": {
+  "linhas": 78,
+  "pecas": 125,
+  "basic_tipos": 29,
+  "extended_tipos": 11,
+  "extended": [
+   "C15464",
+   "C165948",
+   "C167747",
+   "C2651833",
+   "C28060",
+   "C2901675",
+   "C3250113",
+   "C347373",
+   "C5362615",
+   "C63166",
+   "C7519"
+  ],
+  "taxa_extended_usd": 33.99,
+  "pecas_jlc_e_consignadas_usd": 38.96,
+  "pecas_em_casa_usd": 6.19,
+  "estimados": [
+   "U102 PJRC MKL02 bootloader (Teensy  US$ 6.00",
+   "J202 BAT_PADS US$ 0.00",
+   "RV401 RK117111400C US$ 2.50"
+  ],
+  "sem_estoque_para_2": [
+   "U101 (C3216699): estoque JLC 1, precisa 2"
+  ],
+  "sem_codigo": [
+   "U102",
+   "J202",
+   "RV401"
+  ]
+ },
+ "depois": {
+  "linhas": 63,
+  "pecas": 94,
+  "basic_tipos": 20,
+  "extended_tipos": 10,
+  "extended": [
+   "C15464",
+   "C165948",
+   "C167747",
+   "C2651833",
+   "C28060",
+   "C3250113",
+   "C347373",
+   "C48985906",
+   "C7496631",
+   "C7519"
+  ],
+  "taxa_extended_usd": 30.9,
+  "pecas_jlc_e_consignadas_usd": 15.99,
+  "pecas_em_casa_usd": 6.19,
+  "estimados": [
+   "H101 9774025151R US$ 0.60",
+   "J202 BAT_PADS US$ 0.00",
+   "RV401 RK117111400C US$ 2.50"
+  ],
+  "sem_estoque_para_2": [],
+  "sem_codigo": [
+   "J202",
+   "RV401"
+  ]
+ },
+ "sairam": [
+  "C104",
+  "C105",
+  "C106",
+  "C107",
+  "C108",
+  "C109",
+  "C110",
+  "C111",
+  "C112",
+  "C113",
+  "C114",
+  "C115",
+  "C116",
+  "C117",
+  "C118",
+  "C119",
+  "C120",
+  "C121",
+  "C122",
+  "C123",
+  "C124",
+  "C125",
+  "D101",
+  "D102",
+  "L101",
+  "L102",
+  "R101",
+  "R102",
+  "R103",
+  "R104",
+  "U101",
+  "U102",
+  "U103",
+  "Y101",
+  "Y102"
+ ],
+ "entraram": [
+  "C212",
+  "C308",
+  "H101",
+  "J101"
+ ],
+ "entraram_lcsc": {
+  "J101": "C48985906",
+  "H101": "C7496631",
+  "C212": "C1525",
+  "C305 C308": "C52923"
+ }
+}

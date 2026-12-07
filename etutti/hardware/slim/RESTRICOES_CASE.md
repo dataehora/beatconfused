@@ -1,5 +1,9 @@
 # eTutti Slim · Registro de restrições do case (SPEC R12SL §3.1; **A8 / R17SL: R75–R80 novos, R66–R74 superados no que diz respeito à posição e ao platô: o par fica no pé da placa com tampo plano**; **sessão A6 / R15SL: knobs comerciais, itens R09–R16, R39, R40 superados, R66–R74 novos no fim da tabela**)
 
+## A19 (R40SL, 7 dez 2026)
+
+Módulo MicroMod sob a placa (x −65,8…−43,8, y 8…30): **0,52 mm** até o piso da bandeja; piso ali não pode subir nem ganhar nervura. Encaixe e parafuso M2.5 só com a placa fora da bandeja. Conferir no protótipo a flexão com as teclas vizinhas.
+
 Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenciado como risco. Cotas em mm do fundo da base (piso = z 1,6). Atualizado a cada etapa e a cada revisão da SPEC (esta é a **R12SL (sessão A4)**: 65 itens (R65 novo; R27, R29, R44, R45, R46, R63 reescritos: teclado 1,5 mm à direita, case 247,0, alívio na guia, fit check sem interferência); os `novo` da R3SL seguem). Os itens em **negrito** na coluna “Efeito” mudam o lado de fora do case. Fontes: `[S]` STEP (EasyEDA por código LCSC, KiCad 3D ou o da Gateron), `[D]` datasheet, `[L]` LCSC, `[V3]` geometria já validada na V3, `[E]` estimativa analítica a medir, `[M]` medido no modelo do case (`case/case.py`, `case/out/numeros.json`).
 
 Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.

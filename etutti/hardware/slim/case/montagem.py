@@ -7,6 +7,7 @@ Run first: case.py, cena_principal.py's inputs (pcb/principal/posicao_principal.
 Steps (the order is justified in FIT_CHECK.md):
   1  the base with the 8 nuts in their pockets (one per guide)
   2  (A18) FIRST, at the bench: the headphone jack J301 (XKB PJ-320A, through-hole, top face) is soldered to the main board by hand, with the LED ring D401, the knobs' pots and the switch; then the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
+  2a (R40SL / A19, at the bench, before the board goes into the tray) the MicroMod module plugged into J101 and screwed (M2.5) to the standoff H101
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
@@ -256,12 +257,17 @@ def main():
                 continue
             cam = [(p[0] - 38, p[1] - 52, p[2] + 40), p, (0, 0, 1)]
             shot(ms, "montagem_p%d_%s" % (n, tag), cam, size=(1400, 900), scale=sc, labels=([q for q in notes if abs(q[0][0] - p[0]) < 30 and abs(q[0][1] - p[1]) < 14] if n == 7 else None))
+    # A19: step 2a: the module goes into the board at the bench (the board seen from below; first apart, then screwed)
+    board = [m for m in G[2] if m[3] != "bateria" and not m[3].startswith("fio") and not m[3].startswith("modulo")]
+    cam = [(-175, -70, -105), (-60, 30, 4), (0, 0, -1)]
+    shot(board + CP.module(drop=7.0), "montagem_p2a_antes", cam, size=(1600, 1100))
+    shot(board + CP.module(), "montagem_p2a_depois", cam, size=(1600, 1100))
     allm = scene_upto(G, 9)
     ok = export_glb(allm, os.path.join(MONT, "conjunto.glb"))
     shutil.copy(os.path.join(OUT, "base.step"), os.path.join(MONT, "base.step"))
     json.dump({"passos": 9, "glb": ok, "cabos": cables}, open(os.path.join(MONT, "montagem.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(cables))
-    V.exige([os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 10) for t in ("iso", "esq", "dir") if not (n == 9 and t == "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
+    V.exige([os.path.join(REN, "montagem_p2a_%s.png" % t) for t in ("antes", "depois")] + [os.path.join(REN, "montagem_p%d_%s.png" % (n, t)) for n in range(1, 10) for t in ("iso", "esq", "dir") if not (n == 9 and t == "dir")] + [os.path.join(MONT, "conjunto.glb"), os.path.join(MONT, "base.step"), os.path.join(MONT, "montagem.json")], T0, "montagem")
     if not ok:
         V.falha("o GLB nao foi exportado")
 

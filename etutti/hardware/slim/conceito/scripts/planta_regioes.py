@@ -17,12 +17,13 @@ def _bat():
     w, l, t = C.BATT
     return (C.BATT_X0, C.BATT_Y0, C.BATT_X0 + w, C.BATT_Y0 + l, 'Cellevia LP803040', '%.1f x %.1f x %.1f' % (w, l, t))
 _B = _bat(); BAT = _B[:4]
-GRP={'P':('#ffb74d','Processador: RT1062, MKL02, flash, cristais'),
+GRP={'P':('#ffb74d','Processador: módulo SparkFun MicroMod Teensy (conector M.2 + espaçador)'),
      'E':('#81c784','Energia e USB: USB-C, carregador, conversor, trava de liga/desliga, bateria'),
      'F':('#64b5f6','Áudio: codec, regulador 1,8 V, fone (só fone, sem alto-falante)'),
      'I':('#ba68c8','Interface: knobs, LED, botão'),
      'R':('#e57373','Réguas: conectores das fitas (FFC)')}
-NAMES={'U101':'RT1062','U102':'MKL02','U103':'Flash','Y101':'Y101 24M','Y102':'Y102 32k','J201':'USB-C','U201':'Carregador','U204':'Conversor','L201':'L201','J202':'Bateria (con.)','U301':'Codec','U302':'LDO 1,8 V','J301':'Fone','SW401':'Registros','RV401':'Volume','D401':'LED','SW403':'Botão','J601':'FFC 1','J602':'FFC 2','J603':'FFC 3','J604':'FFC 4','U202':'U202'}
+NAMES={'J101':'M.2 (MicroMod)','H101':'M2.5','J201':'USB-C','U201':'Carregador','U204':'Conversor','L201':'L201','J202':'Bateria (con.)','U301':'Codec','U302':'LDO 1,8 V','J301':'Fone','SW401':'Registros','RV401':'Volume','D401':'LED','SW403':'Botão','J601':'FFC 1','J602':'FFC 2','J603':'FFC 3','J604':'FFC 4','U202':'U202'}
+CARD=(-65.8,8.0,-43.8,30.0)  # end edge on the standoff
 def hull(pts):
     pts=sorted(set(pts))
     def cr(o,a,b): return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
@@ -85,8 +86,9 @@ def draw(ax, full):
     for (x,y),d,n in [((-76.9,48.06),16,'knob volume'),((-50.7,48.06),16,'knob registros')]:
         ax.add_patch(Circle((x,y),d/2,fc='none',ec='k',lw=1,ls='--',zorder=7))
     # escape zone
-    e=pec['U101']['patio']
-    ax.add_patch(Rectangle((e[0]-2.5,e[1]-2.5),e[2]-e[0]+5,e[3]-e[1]+5,fill=False,ec='#e65100',ls='--',lw=0.9,zorder=6))
+    e=CARD
+    ax.add_patch(Rectangle((e[0],e[1]),e[2]-e[0],e[3]-e[1],fill=False,ec='#e65100',ls='--',lw=1.4,zorder=8))
+    ax.text((e[0]+e[2])/2,e[1]+6,'cartão do módulo\n22 × 22',ha='center',va='center',fontsize=7,color='#e65100',zorder=8)
 def main():
     fig=plt.figure(figsize=(17,14))
     ax=fig.add_axes([0.03,0.53,0.94,0.42]); draw(ax,True)
@@ -100,21 +102,18 @@ def main():
     ax.set_title('eTutti Slim — planta baixa esquemática (vista de cima; peças da placa estão na face de baixo, vistas por transparência). Gerado de case/ e pcb/principal/.',fontsize=11)
     import matplotlib.patches as mp
     hs=[mp.Patch(fc=c,ec='#333',label=t) for c,t in GRP.values()]+[mp.Patch(fc='#f4c7a1',ec='#b5651d',label='Bateria'),
-        mp.Patch(fc='#d9e7c9',ec='#6b8e4e',label='Réguas (4 × R8)'),mp.Patch(fc='none',ec='#e65100',ls='--',label='Zona de escape do RT1062 (2,5 mm)'),
+        mp.Patch(fc='#d9e7c9',ec='#6b8e4e',label='Réguas (4 × R8)'),mp.Patch(fc='none',ec='#e65100',ls='--',label='Cartão do módulo MicroMod (2,5 mm sob a placa)'),
         mp.Patch(fc='none',ec='k',ls='--',label='Knobs (Ø16, no tampo)'),mp.Patch(fc='none',ec='#555',label='Pilares da placa')]
     # zoom
     ax2=fig.add_axes([0.03,0.03,0.6,0.48]); draw(ax2,False)
     ax2.set_xlim(-106,-20); ax2.set_ylim(-20,74); ax2.set_aspect('equal'); ax2.axis('off')
     ax2.set_title('Placa principal: regiões por função',fontsize=11)
     dim(ax2,-66.3,-12,-36.3,-12,'faixa 30,0',fs=8,c='#1b5e20')
-    u=pec['U101']['patio']
-    dim(ax2,-66.3,21,u[0],21,'corredor 12,7',fs=8,c='#e65100')
-    dim(ax2,u[2],21,-36.3,21,'5,2',fs=7,c='#e65100')
     dim(ax2,-100.8,71,-36.3,71,'pé da placa 64,5',fs=8,c='#1b5e20')
     dim(ax2,-103,36.2-4,-100.8,36.2-4,'',fs=6)
     dim(ax2,-29,-9,-29,68.1,'77,1',fs=8,rot=90,c='#1b5e20')
     dim(ax2,BAT[0],-16.5,BAT[2],-16.5,('%.1f' % (BAT[2]-BAT[0])).replace('.', ','),fs=7,c='#b5651d')
     ax3=fig.add_axes([0.66,0.06,0.32,0.42]); ax3.axis('off'); ax3.legend(handles=hs,loc='upper left',fontsize=10,frameon=False)
-    ax3.text(0,0.18,'Medidas em mm. Coordenadas do modelo: x para a direita, y para trás.\nCase −103…149 × −18,5…70,6. Teclado: 32 botões em 4 fileiras (y 0 / 16 / 32 / 48).\nRT1062 12 × 12 mm (BGA 196 bolas) em (−47,25; 29,3).',fontsize=9,transform=ax3.transAxes,va='top')
+    ax3.text(0,0.18,'Medidas em mm. Coordenadas do modelo: x para a direita, y para trás.\nCase −103…149 × −18,5…70,6. Teclado: 32 botões em 4 fileiras (y 0 / 16 / 32 / 48).\nMicroMod: conector M.2 em (−54,8; 28,0), cartão y 8…30.',fontsize=9,transform=ax3.transAxes,va='top')
     fig.savefig(OUT,dpi=140); print('gravado',OUT)
 main()

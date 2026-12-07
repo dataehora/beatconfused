@@ -7,7 +7,7 @@
   "peca": null,
   "encapsulamento": null,
   "estoque_lcsc": null,
-  "estoque_jlc": 1180151,
+  "estoque_jlc": 1083034,
   "classe": "Basic",
   "preco_usd": null
  },
@@ -18,8 +18,8 @@
   "refs": "p:R271 R272",
   "peca": "0402WGF1001TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 12957900,
-  "estoque_jlc": 26534671,
+  "estoque_lcsc": 12244600,
+  "estoque_jlc": 25032769,
   "classe": "Basic",
   "preco_usd": 0.001
  },
@@ -27,47 +27,35 @@
   "lcsc": "C12530",
   "valor": "2.2uF",
   "placas": "principal",
-  "refs": "p:C108 p:C301 C303 C306",
+  "refs": "p:C301 C303 C306",
   "peca": "CL05A225MQ5NSNC",
   "encapsulamento": "0402",
-  "estoque_lcsc": 870900,
-  "estoque_jlc": 2566913,
+  "estoque_lcsc": 1705800,
+  "estoque_jlc": 3328006,
   "classe": "Basic",
   "preco_usd": 0.005
- },
- {
-  "lcsc": "C14709",
-  "valor": "120R@100MHz 2A",
-  "placas": "principal",
-  "refs": "p:L101",
-  "peca": "BLM18PG121SN1D",
-  "encapsulamento": "0603",
-  "estoque_lcsc": 1248800,
-  "estoque_jlc": 1868185,
-  "classe": "Basic",
-  "preco_usd": 0.0153
  },
  {
   "lcsc": "C15195",
   "valor": "10nF",
   "placas": "principal",
-  "refs": "p:C107 C111 p:C260",
+  "refs": "p:C260",
   "peca": "CL05B103KB5NNNC",
   "encapsulamento": "0402",
-  "estoque_lcsc": 2000800,
-  "estoque_jlc": 4434773,
+  "estoque_lcsc": 1964100,
+  "estoque_jlc": 5542583,
   "classe": "Basic",
-  "preco_usd": 0.0044
+  "preco_usd": 0.0039
  },
  {
   "lcsc": "C1525",
   "valor": "100nF",
   "placas": "principal+regua",
-  "refs": "p:C204 p:C210 C211 p:C302 C304 C305 C307 p:C254 p:C253 r:C1 C2 C3 C4 C5 C6 C7 C8",
+  "refs": "p:C102 C103 p:C212 p:C204 p:C210 C211 p:C302 C304 C307 p:C254 p:C253 r:C1 C2 C3 ",
   "peca": "CL05B104KO5NNNC",
   "encapsulamento": "0402",
-  "estoque_lcsc": 21893200,
-  "estoque_jlc": 37105434,
+  "estoque_lcsc": 12206100,
+  "estoque_jlc": 42116329,
   "classe": "Basic",
   "preco_usd": 0.0021
  },
@@ -78,58 +66,22 @@
   "refs": "p:U202",
   "peca": "BQ24075RGTR",
   "encapsulamento": "QFN-16-EP(3x3)",
-  "estoque_lcsc": 10244,
-  "estoque_jlc": 10244,
+  "estoque_lcsc": 23568,
+  "estoque_jlc": 24268,
   "classe": "Extended",
-  "preco_usd": 1.0534
- },
- {
-  "lcsc": "C1547",
-  "valor": "12pF",
-  "placas": "principal",
-  "refs": "p:C120 C121",
-  "peca": "0402CG120J500NT",
-  "encapsulamento": "0402",
-  "estoque_lcsc": 1180800,
-  "estoque_jlc": 1772415,
-  "classe": "Basic",
-  "preco_usd": 0.0019
- },
- {
-  "lcsc": "C15525",
-  "valor": "10uF",
-  "placas": "principal",
-  "refs": "p:C117",
-  "peca": "CL05A106MQ5NUNC",
-  "encapsulamento": "0402",
-  "estoque_lcsc": 6800,
-  "estoque_jlc": 3971353,
-  "classe": "Basic",
-  "preco_usd": 0.0193
- },
- {
-  "lcsc": "C1554",
-  "valor": "20pF",
-  "placas": "principal",
-  "refs": "p:C122 C123",
-  "peca": "0402CG200J500NT",
-  "encapsulamento": "0402",
-  "estoque_lcsc": 401500,
-  "estoque_jlc": 798059,
-  "classe": "Basic",
-  "preco_usd": 0.002
+  "preco_usd": 1.0301
  },
  {
   "lcsc": "C15850",
   "valor": "10uF",
   "placas": "principal+regua",
-  "refs": "p:C201 C202 C203 p:C207 C208 C209 p:C601 r:C10",
+  "refs": "p:C101 p:C201 C202 C203 p:C207 C208 C209 p:C601 r:C10",
   "peca": "CL21A106KAYNNNE",
   "encapsulamento": "0805",
-  "estoque_lcsc": 2000000,
-  "estoque_jlc": 5765147,
+  "estoque_lcsc": 1613320,
+  "estoque_jlc": 8872209,
   "classe": "Basic",
-  "preco_usd": 0.0306
+  "preco_usd": 0.0224
  },
  {
   "lcsc": "C165948",
@@ -138,22 +90,10 @@
   "refs": "p:J201",
   "peca": "TYPE-C-31-M-12",
   "encapsulamento": "SMD",
-  "estoque_lcsc": 351220,
-  "estoque_jlc": 375650,
+  "estoque_lcsc": 330245,
+  "estoque_jlc": 351192,
   "classe": "Extended",
   "preco_usd": 0.1888
- },
- {
-  "lcsc": "C16772",
-  "valor": "220nF",
-  "placas": "principal",
-  "refs": "p:C103 C106 C110 C113 C115 C116 C118 C119 p:C124 p:C125",
-  "peca": "CL05B224KO5NNNC",
-  "encapsulamento": "0402",
-  "estoque_lcsc": 23250,
-  "estoque_jlc": 405245,
-  "classe": "Basic",
-  "preco_usd": 0.0045
  },
  {
   "lcsc": "C167747",
@@ -162,34 +102,10 @@
   "refs": "p:L201",
   "peca": "FNR3015S2R2MT",
   "encapsulamento": "SMD,3x3mm",
-  "estoque_lcsc": 73960,
-  "estoque_jlc": 75915,
+  "estoque_lcsc": 69900,
+  "estoque_jlc": 69900,
   "classe": "Extended",
   "preco_usd": 0.0735
- },
- {
-  "lcsc": "C19666",
-  "valor": "4.7uF",
-  "placas": "principal",
-  "refs": "p:C102 C105",
-  "peca": "CL10A475KO8NNNC",
-  "encapsulamento": "0603",
-  "estoque_lcsc": 0,
-  "estoque_jlc": 2870373,
-  "classe": "Basic",
-  "preco_usd": 0.0386
- },
- {
-  "lcsc": "C19702",
-  "valor": "10uF",
-  "placas": "principal",
-  "refs": "p:C101 C104",
-  "peca": "CL10A106KP8NNNC",
-  "encapsulamento": "0603",
-  "estoque_lcsc": 6784660,
-  "estoque_jlc": 11636533,
-  "classe": "Basic",
-  "preco_usd": 0.0112
  },
  {
   "lcsc": "C20917",
@@ -198,10 +114,10 @@
   "refs": "p:Q201 Q203 Q204 Q206 Q207 Q208 p:Q205 Q212",
   "peca": "AO3400A",
   "encapsulamento": "SOT-23",
-  "estoque_lcsc": 524355,
-  "estoque_jlc": 1127028,
+  "estoque_lcsc": 426435,
+  "estoque_jlc": 1000411,
   "classe": "Basic",
-  "preco_usd": 0.0786
+  "preco_usd": 0.0794
  },
  {
   "lcsc": "C22401868",
@@ -210,22 +126,10 @@
   "refs": "r:U1 U2 U3 U4 U5 U6 U7 U8",
   "peca": "TMAG5253BA3IQDMRR",
   "encapsulamento": "X2SON-4-EP(1.1x1.4)",
-  "estoque_lcsc": 3207,
-  "estoque_jlc": 5673,
+  "estoque_lcsc": 4660,
+  "estoque_jlc": 6658,
   "classe": "Extended",
-  "preco_usd": 0.6749
- },
- {
-  "lcsc": "C23733",
-  "valor": "4.7uF",
-  "placas": "principal",
-  "refs": "p:C109 C112 C114",
-  "peca": "CL05A475MP5NRNC",
-  "encapsulamento": "0402",
-  "estoque_lcsc": 3400500,
-  "estoque_jlc": 4629112,
-  "classe": "Basic",
-  "preco_usd": 0.0096
+  "preco_usd": 0.6536
  },
  {
   "lcsc": "C25076",
@@ -234,8 +138,8 @@
   "refs": "p:R105 p:R217 p:R605 R606 R607",
   "peca": "0402WGF1000TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 3181700,
-  "estoque_jlc": 8256129,
+  "estoque_lcsc": 3082500,
+  "estoque_jlc": 7956028,
   "classe": "Basic",
   "preco_usd": 0.0011
  },
@@ -246,8 +150,8 @@
   "refs": "p:R286",
   "peca": "0402WGF2200TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 512000,
-  "estoque_jlc": 1352141,
+  "estoque_lcsc": 220800,
+  "estoque_jlc": 1025954,
   "classe": "Basic",
   "preco_usd": 0.002
  },
@@ -258,8 +162,8 @@
   "refs": "p:R270 p:R409",
   "peca": "0402WGF3300TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 814300,
-  "estoque_jlc": 1824901,
+  "estoque_lcsc": 663600,
+  "estoque_jlc": 1604206,
   "classe": "Basic",
   "preco_usd": 0.0011
  },
@@ -270,22 +174,22 @@
   "refs": "p:R410",
   "peca": "0402WGF330JTCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 134700,
-  "estoque_jlc": 3554437,
+  "estoque_lcsc": 1273200,
+  "estoque_jlc": 4346050,
   "classe": "Basic",
-  "preco_usd": 0.0011
+  "preco_usd": 0.0009
  },
  {
   "lcsc": "C25741",
   "valor": "100k",
   "placas": "principal",
-  "refs": "p:R101 R106 R107 p:R104 p:R254 R255 R256 R257 p:R601 p:R602 p:R603 p:R604",
+  "refs": "p:R106 R107 p:R254 R255 R256 R257 p:R601 p:R602 p:R603 p:R604",
   "peca": "0402WGF1003TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 1957600,
-  "estoque_jlc": 10425513,
+  "estoque_lcsc": 4425400,
+  "estoque_jlc": 12467493,
   "classe": "Basic",
-  "preco_usd": 0.0013
+  "preco_usd": 0.001
  },
  {
   "lcsc": "C25744",
@@ -294,8 +198,8 @@
   "refs": "p:R205 R259 p:R276 p:R262",
   "peca": "0402WGF1002TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 5145700,
-  "estoque_jlc": 28394932,
+  "estoque_lcsc": 3372300,
+  "estoque_jlc": 25410294,
   "classe": "Basic",
   "preco_usd": 0.001
  },
@@ -306,10 +210,10 @@
   "refs": "p:R204 p:R273",
   "peca": "0402WGF1501TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 530600,
-  "estoque_jlc": 1426890,
+  "estoque_lcsc": 516500,
+  "estoque_jlc": 1331906,
   "classe": "Basic",
-  "preco_usd": 0.0029
+  "preco_usd": 0.0018
  },
  {
   "lcsc": "C25879",
@@ -318,8 +222,8 @@
   "refs": "p:R203 p:R301 R302 p:R274",
   "peca": "0402WGF2201TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 1852900,
-  "estoque_jlc": 3741354,
+  "estoque_lcsc": 1624100,
+  "estoque_jlc": 3393947,
   "classe": "Basic",
   "preco_usd": 0.0011
  },
@@ -330,10 +234,10 @@
   "refs": "p:R275 R277",
   "peca": "0402WGF4701TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 6092600,
-  "estoque_jlc": 14611084,
+  "estoque_lcsc": 5512200,
+  "estoque_jlc": 13486058,
   "classe": "Basic",
-  "preco_usd": 0.0016
+  "preco_usd": 0.0012
  },
  {
   "lcsc": "C25905",
@@ -342,8 +246,8 @@
   "refs": "p:R201 R202",
   "peca": "0402WGF5101TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 1252500,
-  "estoque_jlc": 4637876,
+  "estoque_lcsc": 2846500,
+  "estoque_jlc": 5974801,
   "classe": "Basic",
   "preco_usd": 0.0008
  },
@@ -351,13 +255,13 @@
   "lcsc": "C26083",
   "valor": "1M",
   "placas": "principal",
-  "refs": "p:R102 R103 p:R208 R209 p:R251 R252 p:R253 R287",
+  "refs": "p:R208 R209 p:R251 R252 p:R253 R287",
   "peca": "0402WGF1004TCE",
   "encapsulamento": "0402",
-  "estoque_lcsc": 790000,
-  "estoque_jlc": 2811926,
+  "estoque_lcsc": 1556000,
+  "estoque_jlc": 3560609,
   "classe": "Basic",
-  "preco_usd": 0.0011
+  "preco_usd": 0.001
  },
  {
   "lcsc": "C2651833",
@@ -366,8 +270,8 @@
   "refs": "p:U301",
   "peca": "SGTL5000XNLA3R2",
   "encapsulamento": "QFN-20-EP(3x3)",
-  "estoque_lcsc": 858,
-  "estoque_jlc": 880,
+  "estoque_lcsc": 163,
+  "estoque_jlc": 223,
   "classe": "Extended",
   "preco_usd": 9.6017
  },
@@ -378,10 +282,22 @@
   "refs": "p:U204",
   "peca": "TPS63001DRCR",
   "encapsulamento": "VSON-10-EP(3x3)",
-  "estoque_lcsc": 11585,
-  "estoque_jlc": 11585,
+  "estoque_lcsc": 10820,
+  "estoque_jlc": 10820,
   "classe": "Extended",
-  "preco_usd": 1.647
+  "preco_usd": 1.6462
+ },
+ {
+  "lcsc": "C2884926",
+  "valor": "PJ-320A (XKB)",
+  "placas": "principal",
+  "refs": "p:J301",
+  "peca": "PJ-320A",
+  "encapsulamento": "Through Hole",
+  "estoque_lcsc": 5640,
+  "estoque_jlc": 5643,
+  "classe": "Extended",
+  "preco_usd": 0.1463
  },
  {
   "lcsc": "C318884",
@@ -390,34 +306,10 @@
   "refs": "p:SW403",
   "peca": "TS-1187A-B-A-B",
   "encapsulamento": "SMD-4P,5.1x5.1mm",
-  "estoque_lcsc": 248260,
-  "estoque_jlc": 557676,
+  "estoque_lcsc": 186580,
+  "estoque_jlc": 430212,
   "classe": "Basic",
   "preco_usd": 0.0198
- },
- {
-  "lcsc": "C3216699",
-  "valor": "MIMXRT1062DVJ6B",
-  "placas": "principal",
-  "refs": "p:U101",
-  "peca": "MIMXRT1062DVJ6B",
-  "encapsulamento": "LFBGA-196",
-  "estoque_lcsc": 0,
-  "estoque_jlc": 1,
-  "classe": "Extended",
-  "preco_usd": 15.5835
- },
- {
-  "lcsc": "C32346",
-  "valor": "32.768kHz",
-  "placas": "principal",
-  "refs": "p:Y102",
-  "peca": "Q13FC13500004",
-  "encapsulamento": "SMD3215-2P",
-  "estoque_lcsc": 30875,
-  "estoque_jlc": 192004,
-  "classe": "Basic",
-  "preco_usd": 0.1509
  },
  {
   "lcsc": "C3250113",
@@ -426,8 +318,8 @@
   "refs": "p:J601 p:J602 p:J603 p:J604 r:J1",
   "peca": "KH-FPC0.5-H1.0SMT-8P-QCHF",
   "encapsulamento": "SMD,P=0.5mm",
-  "estoque_lcsc": 2355,
-  "estoque_jlc": 2359,
+  "estoque_lcsc": 2115,
+  "estoque_jlc": 2119,
   "classe": "Extended",
   "preco_usd": 0.1163
  },
@@ -438,8 +330,8 @@
   "refs": "p:U302",
   "peca": "XC6206P182MR",
   "encapsulamento": "SOT-23",
-  "estoque_lcsc": 77750,
-  "estoque_jlc": 79668,
+  "estoque_lcsc": 68050,
+  "estoque_jlc": 68054,
   "classe": "Extended",
   "preco_usd": 0.021
  },
@@ -456,64 +348,28 @@
   "preco_usd": 3.5058
  },
  {
-  "lcsc": "C49284723",
-  "valor": "PJ-327A (XUNPU)",
+  "lcsc": "C48985906",
+  "valor": "91302-42-067RCE",
   "placas": "principal",
-  "refs": "p:J301",
-  "peca": "PJ-327A",
+  "refs": "p:J101",
+  "peca": "91302-42-067RCE",
   "encapsulamento": "SMD",
-  "estoque_lcsc": 3010,
-  "estoque_jlc": 3010,
+  "estoque_lcsc": 538,
+  "estoque_jlc": 540,
   "classe": "Extended",
-  "preco_usd": 0.2207
+  "preco_usd": 1.244
  },
  {
-  "lcsc": "C524739",
-  "valor": "24MHz 8pF",
+  "lcsc": "C52923",
+  "valor": "1uF",
   "placas": "principal",
-  "refs": "p:Y101",
-  "peca": "7U24000E08UCG",
-  "encapsulamento": "SMD3225-4P",
-  "estoque_lcsc": 880,
-  "estoque_jlc": 882,
-  "classe": "Extended",
-  "preco_usd": 0.1386
- },
- {
-  "lcsc": "C5362615",
-  "valor": "W25Q64JVSSIM",
-  "placas": "principal",
-  "refs": "p:U103",
-  "peca": "W25Q64JVSSIM",
-  "encapsulamento": "SOIC-8-208mil",
-  "estoque_lcsc": 2473,
-  "estoque_jlc": 3013,
-  "classe": "Extended",
-  "preco_usd": 2.7318
- },
- {
-  "lcsc": "C63166",
-  "valor": "4.7uH 800mA",
-  "placas": "principal",
-  "refs": "p:L102",
-  "peca": null,
-  "encapsulamento": null,
-  "estoque_lcsc": null,
-  "estoque_jlc": 43955,
-  "classe": "Extended",
-  "preco_usd": null
- },
- {
-  "lcsc": "C68978",
-  "valor": "BAV70",
-  "placas": "principal",
-  "refs": "p:D101 D102",
-  "peca": "BAV70",
-  "encapsulamento": "SOT-23",
-  "estoque_lcsc": 369850,
-  "estoque_jlc": 487355,
+  "refs": "p:C305 C308",
+  "peca": "CL05A105KA5NQNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 240200,
+  "estoque_jlc": 9128610,
   "classe": "Basic",
-  "preco_usd": 0.0155
+  "preco_usd": 0.0057
  },
  {
   "lcsc": "C730243",
@@ -522,10 +378,22 @@
   "refs": "r:U9",
   "peca": "74HC595BQ,115",
   "encapsulamento": "DHVQFN-16(2.5x3.5)",
-  "estoque_lcsc": 121395,
-  "estoque_jlc": 121399,
+  "estoque_lcsc": 120230,
+  "estoque_jlc": 120231,
   "classe": "Extended",
   "preco_usd": 0.1772
+ },
+ {
+  "lcsc": "C7496631",
+  "valor": "9774025151R",
+  "placas": "principal",
+  "refs": "p:H101",
+  "peca": null,
+  "encapsulamento": null,
+  "estoque_lcsc": null,
+  "estoque_jlc": 400,
+  "classe": "Extended",
+  "preco_usd": null
  },
  {
   "lcsc": "C7519",
@@ -534,10 +402,10 @@
   "refs": "p:U201",
   "peca": "USBLC6-2SC6",
   "encapsulamento": "SOT-23-6L",
-  "estoque_lcsc": 17460,
-  "estoque_jlc": 21897,
+  "estoque_lcsc": 17255,
+  "estoque_jlc": 19958,
   "classe": "Extended",
-  "preco_usd": 0.1537
+  "preco_usd": 0.1751
  },
  {
   "lcsc": "C965845",
@@ -546,8 +414,8 @@
   "refs": "p:D401",
   "peca": "XL-2012SURUGC",
   "encapsulamento": "0805",
-  "estoque_lcsc": 8080,
-  "estoque_jlc": 8080,
+  "estoque_lcsc": 6060,
+  "estoque_jlc": 6065,
   "classe": "Extended",
   "preco_usd": 0.0367
  }

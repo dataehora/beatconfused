@@ -3,7 +3,8 @@
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/case.py             (first: the case)
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/cena_principal.py
 
-Realistic models where they exist: RT1062 (SamacSys STEP), USB-C, P2 jack, FFC, TMAG5273 x2, DRV5032, SGTL5000, BQ24075, TPS63001, FNR3015, crystal (EasyEDA STEP by LCSC code,
+R40SL/A19: the SparkFun MicroMod Teensy (SparkFun's STEP from the J's untracked folder) under the board on its 2.5 mm standoff; the M.2 socket is a box of its courtyard, 4.2 tall.
+Realistic models where they exist: USB-C, P2 jack, FFC, TMAG5273 x2, DRV5032, SGTL5000, BQ24075, TPS63001, FNR3015, crystal (EasyEDA STEP by LCSC code,
 modelos/baixados/), the 0402/0603/0805 passives (KiCad 3D library), the VARTA 523450 battery (manufacturer STEP, fornecimento/bateria/), the KS-33D (Gateron STEP).  Parts without a STEP
 (W25Q64 flash, MKL02, JST SH, small SOT-23 / SOD / QFN) are BOXES from their courtyard and height: listed in the report.  The knobs are simple solids from the Design's numbers.
 Placed from pcb/principal/posicao_principal.json: each part's footprint pads are fitted to its placed pads (rotation / mirror exactly KiCad's).
@@ -43,7 +44,6 @@ _t = S.parse(open(os.path.join(HW, "pcb", "build", "slim_netlist.net"), encoding
 for _c in S.find(S.first(_t, "components"), "comp"):
     _f = {S.first(f, "name")[1]: (f[-1] if isinstance(f[-1], str) else "") for f in S.find(S.first(_c, "fields"), "field")}
     LCSC[S.first(_c, "ref")[1]] = _f.get("LCSC", "")
-LCSC["U102"] = LCSC.get("U102") if (LCSC.get("U102") or "").startswith("C") else "C2056583"      # R13SL: the PJRC-consigned MKL02 has no LCSC code in the BOM; the EasyEDA model of the same chip (MKL02Z32VFG4R) is used for the 3D scene only
 STEP_BY_LCSC = {"C3216699": os.path.join(HW, "modelos", "rt1062", "MIMXRT1062DVJ6B.stp"), "C165948": glob.glob(BX + "/usbc_TYPE-C-31-M-12_C165948.step")[0],
                 "C49284723": glob.glob(BX + "/jack_PJ-327A_XUNPU_C49284723.step")[0], "C3250113": glob.glob(BX + "/ffc_8p_05_h1_C3250113.step")[0],
                 "C3020565": glob.glob(BX + "/tmag5273A2_C3020565.step")[0], "C41935525": glob.glob(BX + "/tmag5273B2_C41935525.step")[0],
@@ -205,6 +205,51 @@ def rk117_mesh(x, y):
     return CR.stl_mesh(body.union(bush).union(shaft.cut(flat)), "rk117")
 
 
+MODULE_STEP = os.path.normpath(os.path.join(HW, "..", "student", "eTutti_3D.3dshapes", "SparkFun MicroMod Teensy Processor.step"))
+STANDOFF_H = 2.5
+
+
+def module(drop=0.0):
+    """A19: standoff H101, the module (22 x 22 card, its components away from the board) and the M2.5 screw; `drop` pulls the module and screw away (assembly picture).
+    Same mapping as student_v01/model3d/build.py: the STEP's y runs from the connector edge to the screw notch, its z away from the card."""
+    if not os.path.exists(MODULE_STEP):
+        V.falha("module STEP not found: " + MODULE_STEP)
+    m = step_mesh(MODULE_STEP, "micromod")
+    s = np.array(m.points)                      # the STEP's own frame: card x 0..22, y 0..22, z 0..0.7 (not shifted: parts on both faces of the card)
+    j, h = POS["pecas"]["J101"], POS["pecas"]["H101"]
+    x = j["x"] + (s[:, 0] - 11.0)
+    y = h["y"] + 22.0 - s[:, 1]
+    z = BOARD_BOT - STANDOFF_H - s[:, 2] - drop
+    if not drop:
+        print("module STEP bounds in its frame:", [round(float(v), 2) for v in m.bounds])
+    mod = m.copy()
+    mod.points = np.column_stack([x, y, z])
+    st = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H / 2), direction=(0, 0, 1), radius=2.1, height=STANDOFF_H, resolution=32)
+    scr = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H - 0.8 - 0.65 - 2 * drop), direction=(0, 0, 1), radius=2.25, height=1.3, resolution=32)
+    low = min(mod.bounds[4], scr.bounds[4])
+    if not drop:
+        print("module: x %.2f..%.2f y %.2f..%.2f, lowest point z %.2f (%.2f mm below the board; tray floor top z %.2f -> %.2f mm clear)" % (
+            mod.bounds[0], mod.bounds[1], mod.bounds[2], mod.bounds[3], low, BOARD_BOT - low, C.L.FLOOR_T, low - C.L.FLOOR_T))
+    if not drop:                                    # parts of the carrier under the card: part height against the module's own parts on the face turned to the board
+        tri = np.array(mod.points)[mod.triangulate().faces.reshape(-1, 4)[:, 1:]]      # whole triangles (their boxes), so a flat face between vertices is not missed
+        lo, hi = tri.min(axis=1), tri.max(axis=1)
+        face = BOARD_BOT - STANDOFF_H
+        under = []
+        for ref, q in POS["pecas"].items():
+            x0, y0, x1, y1 = q["patio"]
+            if ref in ("J101", "H101") or q["lado"] != "baixo" or ref.startswith("H") or x1 < mod.bounds[0] or x0 > mod.bounds[1] or y1 < mod.bounds[2] or y0 > mod.bounds[3]:
+                continue
+            hgt = float(q["altura_mm"] or 1.0)
+            sel = (hi[:, 0] > x0) & (lo[:, 0] < x1) & (hi[:, 1] > y0) & (lo[:, 1] < y1)
+            top = max(face, float(hi[sel, 2].max()) if sel.any() else face)
+            under.append((round(BOARD_BOT - hgt - top, 2), ref, hgt, round(top - face, 2)))
+        under.sort()
+        print("parts under the card: %d | clearance (mm), part, its height, module part under it:" % len(under), under)
+        if under and under[0][0] < 0.15:
+            V.falha("a part of the board is too tall under the module card: %s" % [u for u in under if u[0] < 0.15])
+    return [(mod, "#b3261e", 1.0, "modulo"), (st, "#c9a04a", 1.0, "modulo_espacador"), (scr, "#9aa0a6", 1.0, "modulo_parafuso")]
+
+
 def build():
     meshes = CR.build_scene()                    # case + rulers + grades + switches (R3SL scene)
     meshes = [t for t in meshes if t[3] != "tampo"] + [t for t in meshes if t[3] == "tampo"]
@@ -213,7 +258,7 @@ def build():
     shafts = []
     report = {"modelos_reais": [], "caixas": []}
     for ref, q in POS["pecas"].items():
-        if ref.startswith("H") and not q["codigo"]:
+        if ref.startswith("H") and (not q["codigo"] or ref == "H101"):      # H101 is drawn with the module
             continue
         lc = LCSC.get(ref, "")
         fpn = q["fp"]
@@ -249,6 +294,7 @@ def build():
                 col = "#555555"
                 report["caixas"].append("%s (%s)" % (ref, fpn))
         meshes.append((mesh, col, 1.0, ref))
+    meshes += module()
     meshes.append((battery(), "#c7b9a5", 1.0, "bateria"))
     meshes += wires()
     for sm in shafts:
@@ -273,10 +319,13 @@ def main():
     # R17SL/A8: sections through each knob's axis (the back half kept, seen from the front) and a longitudinal one through the registers' axis (x = REG, seen from -x)
     CR.shot(meshes, "corte_principal_registros", normal=(0, 1, 0), origin=(0, C.REG[1], 0), cam=[(C.REG[0], -100, 22), (C.REG[0], C.REG[1], 22), (0, 0, 1)], size=(1800, 800), scale=20)
     CR.shot(meshes, "corte_principal_volume", normal=(0, 1, 0), origin=(0, C.VOL[1], 0), cam=[(C.VOL[0], -100, 22), (C.VOL[0], C.VOL[1], 22), (0, 0, 1)], size=(1800, 800), scale=20)
+    mx, my = POS["pecas"]["J101"]["x"], 19.0
+    CR.shot(meshes, "a19_corte_modulo_y", normal=(0, 1, 0), origin=(0, my, 0), cam=[(mx, -100, 8), (mx, my, 8), (0, 0, 1)], size=(1800, 800), scale=17)      # across the module
+    CR.shot(meshes, "a19_corte_modulo_x", normal=(1, 0, 0), origin=(mx, 0, 0), cam=[(-200, 20, 8), (mx, 20, 8), (0, 0, 1)], size=(1800, 800), scale=19)      # along the card: connector, card, standoff
     CR.shot(meshes, "corte_principal_longitudinal", normal=(1, 0, 0), origin=(C.REG[0], 0, 0), cam=[(-200, 30, 14), (C.REG[0], 30, 14), (0, 0, 1)], size=(2000, 760), scale=44)
 
 
 if __name__ == "__main__":
     _t0 = V.inicio()
     main()
-    V.exige([os.path.join(CR.REN, n + ".png") for n in ("cena_principal_baixo", "cena_principal_iso", "corte_principal_registros", "corte_principal_volume", "corte_principal_longitudinal")] + [os.path.join(OUT, "cena_principal.json")], _t0, "cena_principal")
+    V.exige([os.path.join(CR.REN, n + ".png") for n in ("cena_principal_baixo", "cena_principal_iso", "corte_principal_registros", "corte_principal_volume", "corte_principal_longitudinal", "a19_corte_modulo_y", "a19_corte_modulo_x")] + [os.path.join(OUT, "cena_principal.json")], _t0, "cena_principal")

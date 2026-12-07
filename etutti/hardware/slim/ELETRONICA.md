@@ -1,3 +1,55 @@
+# Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
+
+## A19 (SPEC R40SL §8.30, 7 dez 2026): MicroMod Teensy
+
+A placa principal mudou: **os arquivos de `fab/principal` e as rotas em `pcb/principal/rota` são da placa antiga (RT1062 na placa). Não encomendar.** Régua e grade continuam válidas. Etapa 1 (componentes) abaixo; pinos em `pcb/PINOS.md`; posicionamento e revisão independente em `POSICIONAMENTO.md`.
+
+**Perguntas para o design:** (1) folga de 0,52 mm sob o módulo ou rebaixo de 0,5 mm no piso; (2) H101 soldado em casa ou montagem Standard.
+
+## Etapa 1: revisão de componentes
+
+**ERC 0 erros / 0 avisos; netlist = esquema declarado** (`bom_esquema.csv`, `build/slim_netlist.net` gravados 2026-12-07 11:42). A placa chip-down (B3e/C1) fica arquivada no git (commit f383f48: esquema; `pcb/principal/rota/`, `fab/`: não encomendar).
+
+### Saem (35)
+| Referências | Motivo |
+|---|---|
+| U101 (RT1062), U102 (MKL02), U103 (flash) | estão no módulo |
+| L101, L102, C104–C119 | DCDC do núcleo e desacoplamento do RT1062 |
+| C124, C125 | desacoplamento do MKL02 e da flash |
+| Y101, Y102, C120–C123, R102, R103 | cristais (o módulo tem os seus) |
+| D101, D102, R101, R104 | SNVS, PMIC_ON_REQ, PSWITCH |
+
+C101–C103 mudam de função (eram do DCDC; agora são o 3,3 V do J101: 10 µF 0805 + 2 × 100 nF).
+
+### Entram
+| Peça | LCSC | Função |
+|---|---|---|
+| J101 UMAX 91302-42-067RCE (M.2 Key E, 4,2 mm) | C48985906 | conector do módulo (Extended; 540 em estoque) |
+| H101 Würth 9774025151R (M2.5, 2,5 mm) | C7496631 | espaçador SMD do módulo (Extended; 400) |
+| C212 100 nF | C1525 | VBUS do USBLC6 (faltava; regra R40SL) |
+| C308 1 µF | C52923 | saída do XC6206 (faltava o CL junto do U302) |
+| C305: 100 nF → 1 µF | C52923 | entrada do XC6206 (a folha pede 1 µF) |
+
+### Alimentação do módulo (conferido no esquema da SparkFun, `MicroMod-Teensy.sch` v13, github.com/sparkfun/MicroMod_Teensy_Processor)
+- O módulo **não tem regulador**: a carrier entrega **3,3 V nos pads 2 e 74** (no módulo passam por uma chave comandada pelo PMIC_ON_REQ). **Não há capacitor nesse trilho do lado do conector**: por isso C101–C103.
+- Pad 9 USB_VIN = VBUS de 5 V (vai ao USB1_VBUS por jumper e ferrite). Pads 3/5 = D+/D−.
+- Pad 11 BOOT# = botão Program (SW403, como antes). Pad 6 RESET# = ONOFF: sem ligação. Pad 4 3.3V_EN: sem ligação (o 3,3 V não é comandado pelo módulo; o desligamento continua pela bateria, SYSOFF). Pad 72 RTC_3V: sem ligação.
+- Regulador: o **TPS63001 não muda** (≥ 800 mA a 3,3 V na faixa da bateria). Carga: módulo ~100 mA (estimativa; a SparkFun não publica e o site de tutoriais recusou a leitura), o resto como antes. **A medir no protótipo.**
+- Site `learn.sparkfun.com`: HTTP 403; usei o esquema do GitHub e a auditoria da Student V3 (`student_v03/AUDITORIA.md`).
+
+### BOM (placa principal), antes → depois
+| | chip-down | MicroMod |
+|---|---|---|
+| Linhas / peças | 78 / 125 | 63 / 94 |
+| Basic / Extended (tipos montados pela JLCPCB) | 29 / 11 | 20 / 10 |
+| Taxa Extended (US$ 3,09 por tipo) | 33,99 | 30,90 |
+| Peças montadas + consignadas, por placa (catálogo) | US$ 38,96 | US$ 15,99 |
+| Soldadas em casa | US$ 6,19 | US$ 6,19 |
+| Sem estoque para 2 placas | U101 (1 un.) | nenhuma |
+| Módulo (comprado pelo J) | — | US$ 24,95 (sparkfun.com, DEV-16402, "in stock"; leitura de 7 dez, conferir) |
+
+Números em `fornecimento/custo_a19.json` e `bom_conferido.json` (2026-12-07 11:44). H101 usa o preço estimado do esquema (US$ 0,60; o catálogo não deu preço). Na montagem Economic a JLCPCB recusa o H101 (visto na Student Lite): com montagem Standard não há problema; a conferir no pedido.
+
 # Sessão C1 (R39SL §8.29) — arquivos de fabricação e revisão independente (7 dez 2026)
 
 **Resultado: os arquivos estão gerados e verificados, mas a placa principal NÃO deve ser encomendada.** A revisão independente achou dois bloqueios que exigem decisão.

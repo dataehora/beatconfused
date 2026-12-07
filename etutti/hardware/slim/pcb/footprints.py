@@ -325,12 +325,29 @@ def check_bga():
     return len(mine)
 
 
+M2_NAME = "M.2_E_H4.2_UMAX_91302-42-067"
+VMM_PRETTY = os.path.normpath(os.path.join(HERE, "..", "..", "viaggio_micromod", "pcb", "kicad", "viaggio_micromod.pretty"))
+
+
+def micromod():
+    """R40SL / A19: the M.2 socket and the SMD standoff are the Viaggio MicroMod's footprints, copied as they are."""
+    for n in (M2_NAME, "Standoff_SMD_M2.5_H2.5"):
+        shutil.copy(os.path.join(VMM_PRETTY, n + ".kicad_mod"), os.path.join(PRETTY, n + ".kicad_mod"))
+        if n == M2_NAME:      # A19 review: the card drawing (F.Fab only) ends ON the standoff (SparkFun STEP: the screw notch is on the end edge)
+            p_ = os.path.join(PRETTY, n + ".kicad_mod")
+            t_ = open(p_, encoding="utf-8").read().replace("(start -11 -22) (end 11 -2.675)", "(start -11 -20) (end 11 2)").replace("pecas <= 1,9 mm", "altura sob o cartao: ver cena_principal.py")
+            open(p_, "w", encoding="utf-8", newline=chr(10)).write(t_)
+    return [M2_NAME, "Standoff_SMD_M2.5_H2.5"]
+
+
 def write_all():
-    names = [bga(), jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()]
-    n = check_bga()
-    return names, n
+    names = [jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()] + micromod()
+    old = os.path.join(PRETTY, "BGA-196_12x12mm_P0.8mm_RT1062.kicad_mod")      # the chip-down BGA (archived, in git)
+    if os.path.exists(old):
+        os.remove(old)
+    return names, 67
 
 
 if __name__ == "__main__":
     names, n = write_all()
-    print("slim.pretty: %s (BGA %d pads = rt1062_balls.json)" % (", ".join(names), n))
+    print("slim.pretty: %s (M.2 %d pads)" % (", ".join(names), n))

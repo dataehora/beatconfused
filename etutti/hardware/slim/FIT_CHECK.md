@@ -1,5 +1,9 @@
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
+## A19 (SPEC R40SL §8.30, 7 dez 2026): módulo MicroMod sob a placa
+
+Case e bandeja sem mudança. Módulo 4,68 mm abaixo da placa, 5,2 mm disponíveis (0,52 mm de folga). `case/out/fit_check.json` (12:59:12): 503 pares, 0 interferências. Renders `case/renders/a19_corte_modulo_{x,y}.png` e `montagem_p2a_{antes,depois}.png`.
+
 ## A18 (SPEC R36SL §8.26, 6 dez 2026): fone soldado por cima, furo fechado por baixo
 
 **Aplicado em `case/case.py`:** `P2 = (42,0; 10,5; Ø8,6)` (furo da parede esquerda, 6,2…14,8, **fechado por baixo**: 6,2 mm de parede sob o furo); removidos o "U" aberto, o recorte do piso e do aro (`P2_TRAY_CUT`), o bolso de 0,6 mm sob o jack (`P2_POCKET`) e o entalhe do aro no fone (`NOTCHES` só tem o da USB-C); `NEW_POSTS` H9 (−88,9; 49,06) segue a placa. `envelope_principal.json` regravado (2026-12-06 17:37:21; `conectores.p2` com a peça nova, `bateria` incluída, sem bolso). USB-C: abertura 10,6 × 5,6 R1,0 **não mudou** (a peça fica embaixo).
