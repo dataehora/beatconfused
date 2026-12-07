@@ -121,7 +121,7 @@ def main():
     if bad:
         print("FALHA: peças sem modelo/folha e sem justificativa:", bad)
         return 1
-    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R43SL, sessão C2)", "",
+    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)", "",
             "Gerado por `modelos/inventario.py` em %s. Não editar à mão." % t, "",
             "**%d itens** (tipos de peça). Modelo 3D: %s. Com especificação: %d." % (total, ", ".join("%s %d" % (k, v) for k, v in sorted(count.items())), nspec), "",
             "Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.",

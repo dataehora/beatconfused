@@ -274,5 +274,14 @@
   "pdf": "fornecimento/datasheets/baixados/C965845.pdf",
   "bytes": 1538983,
   "data": "2026-12-07"
+ },
+ "C25117": {
+  "fabricante": "UNI-ROYAL(Uniroyal Elec)",
+  "pn": "0402WGF4700TCE",
+  "pagina": "https://jlcpcb.com/partdetail/C25117",
+  "pdf": "fornecimento/datasheets/baixados/C25076.pdf",
+  "bytes": 467557,
+  "data": "2026-12-07",
+  "nota": "folha da serie 0402WGF (a mesma do C25076)"
  }
 }
