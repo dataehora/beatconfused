@@ -5242,7 +5242,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "fileira 2: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)"
+		(property "Description" "fileira 2: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -5831,7 +5831,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "fileira 4: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)"
+		(property "Description" "fileira 4: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -15296,7 +15296,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "fileira 3: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)"
+		(property "Description" "fileira 3: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -22483,7 +22483,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "fileira 1: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)"
+		(property "Description" "fileira 1: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -24780,7 +24780,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.3 C5  2026-12"
 		(at 152.65 63.7 0)
 		(layer "F.SilkS")
-		(uuid "59b9cf7f-3252-4b74-a653-0e4806d831dc")
+		(uuid "13e1d094-5aa4-434d-bb58-b40bc5d822a1")
 		(effects
 			(font
 				(size 1.2 1.02)
@@ -24791,7 +24791,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.3 C5  2026-12"
 		(at 149.65 97.2 0)
 		(layer "B.SilkS")
-		(uuid "ac35a02c-405e-4ae1-902a-d912ca18c83d")
+		(uuid "e8945e72-7724-4ef6-9902-62312a2f0055")
 		(effects
 			(font
 				(size 1 0.85)

@@ -5,6 +5,7 @@
   48.06
  ],
  "n_pes": 15,
+ "nota": "limite superior: bandeja sozinha, sem a casca presa pelos parafusos",
  "limites_mm": {
   "placa": 0.1,
   "bandeja": 0.1
