@@ -1,4 +1,23 @@
-# eTutti Slim · Posicionamento (R4SL: placa principal, Etapa 2b; régua R8 e grade, R3SL, abaixo)
+# eTutti Slim · Posicionamento (SPEC R40SL, sessão A19: MicroMod, 7 dez 2026)
+
+## A19 · Etapa 3: altura e lugar do módulo
+
+Números: face de baixo da placa z 6,8; piso da bandeja z 1,6 → **5,2 mm** sob a placa. O módulo encaixado vai até **4,68 mm** abaixo da placa (conector 4,2; medido no modelo 3D da Student V01). Face de cima da placa z 8,0; forro do tampo em y 6 / 18 / 30 / 34 = 17,48 / 19,13 / 20,77 / 21,32.
+
+| Opção | Folgas | Case / bandeja | Montagem | Acesso ao módulo e ao parafuso |
+|---|---|---|---|---|
+| **(a) sob a placa** | **0,52 mm** até o piso; parede da baia (x −66,8) a 1,0 mm do cartão (x −65,8) | nenhuma | um lado só (JLCPCB, face de baixo) | encaixa-se e aparafusa-se com a placa fora da bandeja, antes de montá-la; para trocar: abrir (6 M2), tirar a placa (3 M2) e soltar as FFC |
+| (a2) sob a placa + rebaixo de 0,5 mm no piso | ~1,0 mm | piso fica com 1,1 mm numa área de ~23 × 28 mm | um lado | igual a (a) |
+| (b) em cima, sob o tampo | ≥ 4,8 mm até o forro | nenhuma | **dois lados** na JLCPCB (conector de 0,5 mm não se solda em casa); custo extra não cotado | basta tirar o tampo |
+| (c) no pé da placa ou girado para trás | — | — | — | não cabe: colide com os terminais dos knobs, da tomada e da USB-C |
+
+**Recomendada: (a).** Um lado só, sem mudar o case. O 0,52 mm é folga real mas pequena: se o protótipo mostrar o piso encostando (flexão com 3–5 N sobre as teclas próximas), (a2) é só um rebaixo no modelo da bandeja.
+
+Lugar: J101 em (−54,8; 28,0), cartão para a frente (x −65,8…−43,8, y 6,0…25,3), espaçador H101 em (−50,8; 8,0). Contorno da placa **sem mudança**.
+
+---
+
+## (histórico) eTutti Slim · Posicionamento (R4SL: placa principal, Etapa 2b; régua R8 e grade, R3SL, abaixo)
 
 Atende a **SPEC R3SL §8, item 2**. Posicionado: a **régua R8** e a **grade**. **Nada roteado** (nenhuma trilha), **a placa principal não foi posicionada**, nada cotado ou comprado. Independente da V4.
 
