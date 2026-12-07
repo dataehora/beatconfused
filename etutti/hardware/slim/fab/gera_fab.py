@@ -93,6 +93,9 @@ def tenting(pcb):
             "vias_U301_abertas_F": len([v for v in u301 if v in open_vias])}
 
 
+HOME = {r for row in csv.DictReader(open(os.path.join(SLIM, "pcb", "bom_esquema.csv"), encoding="utf-8")) if row["montagem"].startswith("casa") for r in row["referencias"].split()}
+
+
 def bom():
     casa = []
     for name in ("principal", "regua"):
@@ -103,8 +106,9 @@ def bom():
             r = f.GetReference()
             if f.IsExcludedFromBOM() or f.IsDNP():
                 continue
-            if not f.IsFlipped() or not code:
-                casa.append([name, r, f.GetValue(), code, "cima" if not f.IsFlipped() else "baixo (sem codigo JLCPCB)"])
+            home = name == "principal" and r in HOME            # R41SL: parts the BOM marks "casa" (H101) stay out of the JLCPCB files even on the bottom face
+            if not f.IsFlipped() or not code or home:
+                casa.append([name, r, f.GetValue(), code, "cima" if not f.IsFlipped() else ("baixo (soldado em casa)" if home else "baixo (sem codigo JLCPCB)")])
                 continue
             lines.setdefault((f.GetValue(), str(f.GetFPID().GetLibItemName()), code), []).append(r)
         with open(os.path.join(HERE, name, "slim_%s_bom.csv" % name), "w", encoding="utf-8", newline="") as fh:

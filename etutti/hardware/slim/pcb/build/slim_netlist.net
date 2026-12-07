@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T12:55:13")
+		(date "2026-12-07T13:37:30")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -515,20 +515,20 @@
 			(value "9774025151R")
 			(footprint "slim:Standoff_SMD_M2.5_H2.5")
 			(datasheet "https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
-			(description "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa")
+			(description "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa. R41SL (P2 -> i): SOLDADO EM CASA, fora do CPL/BOM da JLCPCB (a montagem fica Economic); instrucao em fornecimento/EM_CASA.md")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
 					(name "LCSC") "C7496631")
 				(field
-					(name "Montagem") "JLC")
+					(name "Montagem") "casa (face de baixo, SMD, ferro)")
 				(field
 					(name "Footprint") "slim:Standoff_SMD_M2.5_H2.5")
 				(field
 					(name "Datasheet") "https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
 				(field
-					(name "Description") "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa")
+					(name "Description") "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa. R41SL (P2 -> i): SOLDADO EM CASA, fora do CPL/BOM da JLCPCB (a montagem fica Economic); instrucao em fornecimento/EM_CASA.md")
 			)
 			(libsource
 				(lib "slim")
@@ -545,7 +545,7 @@
 			)
 			(property
 				(name "Montagem")
-				(value "JLC")
+				(value "casa (face de baixo, SMD, ferro)")
 			)
 			(property
 				(name "Sheetname")

@@ -1,5 +1,48 @@
 # eTutti Slim · Roteamento
 
+## Placa principal · sessão B4 (SPEC R41SL 8.31), 7 dez 2026 · portão C
+
+**Roteada e aceita.** `pcb/kicad_principal/slim_principal.kicad_pcb` (gravada 16:22:26): DRC 0 erros / 0 avisos, 0 ligações abertas, paridade 0, 0 pontas soltas, 0 ilhas; 99 peças iguais às do portão P (`confere_pecas_b4.py`); `check_placa.py` 0 erros. 4 camadas, 1,2 mm: F.Cu e B.Cu sinais + enchimento GND, In1 = +3V3, In2 = GND inteiro. 253 vias 0,5/0,3, 2131 mm de trilha. Nenhum pacote de fabricação.
+
+**Etapas** (`pcb/principal/rota_b4/`, nesta ordem; só a placa final vai ao Git): `usb.py` → `critico.py` → `planos.py` → alternativas (`fr.py`, `krt.py`, `repara.py`, `grade_resto.py`) → `repara.py` → `revisao.py` → `fim.py`. Aviso: `posiciona_principal.py` regrava a placa **sem rota**.
+
+| Alternativa | Erros DRC | Abertas | Vias | Trilha mm |
+|---|---|---|---|---|
+| Freerouting, folga 0,13 | 266 | 12 | 223 | 1757 |
+| KiCadRoutingTools | 90 | 2 | 355 | 2248 |
+| KiCadRoutingTools, folga 0,152 | 66 | 5 | 330 | 2226 |
+| Freerouting, folga 0,152 | 4 | 8 | 228 | 1845 |
+| Freerouting + reparo próprio | 3 | 2 | 254 | 4071 |
+| Roteador próprio em grade com arranque | 4 | 5 | 235 | 1876 |
+| **Escolhida: a grade + reparo corrigido** | **0** | **0** | **244** | **2118** |
+
+Escolhida porque foi a única a zerar. As alternativas partiram de versões ligeiramente diferentes do cobre travado (a saída do clock de áudio foi acrescentada no meio). Os 253 / 2131 finais incluem os acréscimos da revisão.
+
+**Par USB:** B.Cu, 0,22 / vão 0,13, 0 vias, referência In2; 90,7 Ω diferenciais calculados (`impedancia.py`, IPC-2141 94,7; o enchimento a 0,3 mm não entra na conta). J101 → J201: D+ A6 60,62 / B6 60,03; D− A7 59,81 / B7 60,84 mm (0,81 por orientação, médias iguais).
+
+**Teardrops:** 199 zonas pequenas (o pcbnew não expõe o tipo teardrop do KiCad); nenhuma nas redes GND e USB.
+
+**Áreas sem enchimento no B.Cu** ("sem pour ..."): RV401.1/MP, U204.9, C201.2, C203.2, J201.SH, onde o alívio térmico não tinha dois raios; os pads continuam ligados.
+
+### Revisão independente (agente separado): nenhum achado grave
+
+| # | Grav. | Achado | Situação |
+|---|---|---|---|
+| 1 | média | 14 vias GND 0,3 mm abertas dentro dos pads térmicos (U204 6, U202 4, U301 4): solda pode escorrer | **pergunta ao J** |
+| 2 | média | retorno de C207/C208/C209/C201/C203 por uma via | vias extras em C207 (+2), C208 (+2), C209, C201 (+1), C203 não coube |
+| 3 | baixa | VBAT em via única; J202.2 com GND a 2 mm | 1ª via dobrada; a 2ª (145,95; 46,8) não coube; J202.2 +2 vias |
+| 4 | baixa | D+/D− 0,81 mm por orientação | risco aceito (480 Mbit/s) |
+| 5 | baixa | vias de sinal a 0,52–0,6 mm do par | risco |
+| 6 | baixa | 69 vias a menos de 0,05 mm de pad SMD (nenhuma em cima): barreira de máscara mínima | risco |
+| 7 | baixa | VOL_ADC ao lado de I2S_TX por 19 mm (C253 filtra); OUT_R4 ao lado de SCAN_DATA 5,5 mm; HP_L estreito | HP_L alargado onde coube (3,4 mm a 0,25; 12,5 mm a 0,15) |
+| 8 | esquema | R204 não atua em USB500; U204 em economia de energia | já documentado no esquema |
+
+**Pesquisa:** regras gerais de par USB 90 Ω ±15 % (digikey.com/en/maker/projects/how-to-route-differential-pairs-in-kicad-for-usb, docs.flux.ai/tutorials/advanced-routing); nada específico de MicroMod. Fontes das ferramentas: github.com/freerouting/freerouting, github.com/atomic14/KiCadRoutingTools.
+
+---
+
+## Régua · SPEC R8SL
+
 Atende à **SPEC R8SL §8.1 (Etapa 3a)**: régua R8 (2 camadas, 1,2 mm, 8 TMAG5253 + 74HC595 + FFC de 8 vias) roteada e grade conferida. Agente `roteamento`: **nenhuma peça foi movida** (`pcb/regua/rota/confere_pecas.py`: 30 peças iguais às da placa posicionada). A placa principal **não** foi roteada (fora desta revisão). Nada cotado ou comprado.
 
 ## 1. Resultado (portão C-régua)

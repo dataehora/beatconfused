@@ -1,0 +1,18 @@
+{
+ "antes": {
+  "pecas_jlc_usd": 15.99,
+  "pecas_em_casa_usd": 6.19,
+  "extended_tipos": 10,
+  "taxa_extended_por_pedido_usd": 30.9
+ },
+ "depois": {
+  "pecas_jlc_usd": 15.39,
+  "pecas_em_casa_usd": 6.79,
+  "extended_tipos": 9,
+  "taxa_extended_por_pedido_usd": 27.81
+ },
+ "pecas_na_jlc": 88,
+ "codigos_jlc": 29,
+ "tipo_produto_diferente_de_0": {},
+ "preco_h101": "catalogo JLCPCB US$ 0,63 (1 un.); a BOM usa 0,60"
+}
