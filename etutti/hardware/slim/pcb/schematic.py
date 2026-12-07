@@ -568,10 +568,10 @@ R("R301", "2.2k", "+3V3", "I2C_SDA", "F1")
 R("R302", "2.2k", "+3V3", "I2C_SCL", "F1")
 sym("PJ-320A", "custom", jack_symbol)
 part("J301", "PJ-320A", "PJ-320A (XKB)",
-     {"2": "HP_VGND", "3": "HP_R", "4": "HP_L", "5": "NC"}, "F2",
+     {"2": "HP_VGND", "3": "HP_R", "4": "HP_L", "5": "HP_VGND"}, "F2",
      fp="slim:Jack_3.5mm_PJ-320A_THT", lcsc="C2884926", cls="fora da JLCPCB", price=0.15, status="conferir", mount="casa (face de cima, furo passante)",
      note="A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, "
-          "rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, "
+          "rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (R45SL: ligada ao HP_VGND, junto do pino 2; nada de ponte em casa). Conferido (B3d) no desenho XKB, "
           "no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).",
      datasheet="https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 
