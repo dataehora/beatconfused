@@ -489,7 +489,7 @@ C("C212", "100nF", "VBUS", "GND", "E2", note="R40SL: 100 nF no pino VBUS (5) do 
 part("U202", sym("BQ24075RGT", "Battery_Management"), "BQ24075RGTR",
      {"1": "BAT_NTC", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GND", "6": "CHG_EN1", "7": "PGOOD_N", "8": "GND",
       "9": "CHG_STAT", "10": "VSYS", "11": "VSYS", "12": "CHG_ILIM", "13": "VBUS", "14": "NC", "15": "SYSOFF",
-      "16": "CHG_ISET", "17": "GND"}, "E3", fp="Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+      "16": "CHG_ISET", "17": "GND"}, "E3", fp="slim:VQFN-16_EP1.6_Paste_C2",
      lcsc="C15464", cls="estendida", price=0.9, status="final",
      note="USB500 (EN2=0, EN1=1), ICHG 0,4 A, TS = NTC da bateria, TMR aberto (timers de fabrica 0,5 h / 5 h); OUT regulado a 5,5 V com USB; "
           "SYSOFF tem pull-up interno de ~5 Mohm no VBAT: sem acionamento externo a bateria fica DESLIGADA do OUT (e nao carrega com adaptador)",
@@ -523,7 +523,7 @@ R("R257", "100k", "VBUS_G", "GND", "E4")
 R("R259", "10k", "BAT_NTC", "GND", "E3", note="A11: a bateria e de 2 fios e SEM NTC: o TS do BQ24075 recebe 10 k fixo ao VSS (TI SLUS810N p. 9, 29 e 35), o que da um nivel valido e mantem a carga; perde-se o corte por temperatura (a PCM da bateria continua)")
 part("U204", sym("TPS63001", "Regulator_Switching"), "TPS63001DRCR",
      {"1": "+3V3", "2": "BB_L2", "3": "GND", "4": "BB_L1", "5": "VSYS", "6": "VSYS", "7": "GND",
-      "8": "BB_VINA", "9": "GND", "10": "+3V3", "11": "GND"}, "E5", fp="Package_SON:Texas_DRC0010J",
+      "8": "BB_VINA", "9": "GND", "10": "+3V3", "11": "GND"}, "E5", fp="slim:Texas_DRC0010J_Paste_C2",
      lcsc="C28060", cls="estendida", price=1.40, status="final", note="3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia",
      datasheet="https://www.ti.com/lit/ds/symlink/tps63001.pdf")
 part("L201", sym("L", "Device"), "2.2uH", {"1": "BB_L1", "2": "BB_L2"}, "E5", fp="Inductor_SMD:L_Changjiang_FNR3015S",
@@ -546,7 +546,7 @@ part("U301", sym("SGTL5000XNLA3", "Audio"), "SGTL5000XNLA3R2",
      {"1": "HP_R", "2": "HP_VGND", "3": "SGTL_VDDA", "4": "HP_L", "5": "SGTL_VAG", "6": "NC", "7": "NC",
       "8": "NC", "9": "NC", "10": "NC", "11": "NC", "12": "+3V3", "13": "AUD_MCLK", "14": "I2S_LRCLK",
       "15": "I2S_BCLK", "16": "NC", "17": "I2S_TX", "18": "I2C_SDA", "19": "I2C_SCL", "20": "SGTL_VDDD",
-      "21": "GND"}, "F1", fp="Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm", lcsc="C2651833",
+      "21": "GND"}, "F1", fp="slim:QFN-20_EP1.65_Paste_C2", lcsc="C2651833",
      cls="estendida", price=9.35, status="final",
      note="QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A",
      datasheet="https://www.pjrc.com/teensy/SGTL5000.pdf")
@@ -582,7 +582,7 @@ part("RV401", "RK117_POT", "RK117111400C", {"1": "GND", "2": "VOL_W", "3": "+3V3
      fp="slim:Pot_Alps_RK117_Push_Vertical", lcsc="", cls="fora da JLCPCB", price=2.5, status="conferir", mount="casa (face de cima, furo passante)",
      note="R18SL: volume = Alps RK117 com chave de empurrar momentanea de 0,5 mm (RK117111400C: 10 kohm 1B linear, sem detente, eixo chato D L1 = 20 a cortar; a variante RK1171114-F15-C0-B103 tem L1 = 15). "
           "Desenho cotado lido (catalogo Alps RK117, p.31, desenho 3): corpo 11,7 x 13 x 6,5 mm sobre a placa, bucha D7 x 7, eixo D6 com chato de 4,5 x 10 mm, ponta a 26,5 mm da face de montagem, 300 graus com batentes (2 a 25 mN.m), "
-          "chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (R286 de 270 ohm da o contato molhado), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; "
+          "chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (C2: o circuito NAO da os 10 mA, o contato trabalha seco; ver estudos/rv401), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; "
           "S1 = PUSH_V (VBAT por R286), S2 = PUSH_G; as 2 orelhas (MP) no GND. NAO ha LCSC nem estoque JLCPCB (busca de 1 dez 2026): compra em distribuidor, soldado em casa. Direcao 1/3 e orelhas: conferir com a peca.",
      datasheet="https://www.meditronik.com.pl/doc/plus/11_metal_low_profile.pdf")
 R("R262", "10k", "VOL_W", "VOL_ADC", "I2", note="A8: 1 k -> 10 k: filtro do cursor (com C253: fc = 160 Hz, de sobra para volume) e protecao do pino 17 contra os pulsos do amostrador quando o RT1062 esta sem energia")
@@ -611,10 +611,10 @@ part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-20
      datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
 R("R409", "330", "LED_R", "LED_R_K", "I3")
 R("R410", "33", "LED_G", "LED_G_K", "I3", note="A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
-# --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 270 ohm (wetting current >= 10 mA) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
+# --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 220 ohm (limits the gate-charging peak; steady current ~4 uA, no wetting) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
 # (a) its EDGE through C260 sets the power latch (Q205, sheet E4); (b) its LEVEL turns Q212 on, which pulls PUSH_N (RT1062 pin 25, internal pull-up to 3V3) LOW so the firmware sees the press and
 # the 3 s hold -> KILL.  Open = 0 uA through the switch; the MCU pin never sees more than 3V3.
-R("R286", "220", "VBAT", "PUSH_V", "I5", note="contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada")
+R("R286", "220", "VBAT", "PUSH_V", "I5", note="limita o pico ao apertar (19 mA a 4,2 V por ~2 us, carga dos gates); em regime ~4 uA (R287): a chave NAO recebe os 10 mA de contato molhado")
 R("R287", "1M", "PUSH_G", "GND", "I5", note="mantem PUSH_G em 0 com a chave aberta (0 uA: nada conduz)")
 nmos("Q212", "PUSH_G", "GND", "PUSH_N", "I5", note="leitura da chave pelo firmware: apertada, PUSH_G ~ VBAT liga o Q212 e o PUSH_N (pull-up interno do pino 25, 3V3) cai a 0; o pino nunca passa de 3V3")
 part("SW403", sym("SW_Push", "Switch"), "Program", {"1": "PROG", "2": "GND"}, "I4",

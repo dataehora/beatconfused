@@ -19,8 +19,8 @@ library always matches the schematic. Writes pcb/kicad/slim.pretty/:
   Jack_3.5mm_PJ-320A_THT          F2 (A18/R36SL), XKB PJ-320A (LCSC C2884926), through-hole, TOP face, soldered at home; 4 tip, 3 ring1, 2 ring2, 5 sleeve.
   LED_0805_RG_4pad                I3, XINGLIGHT XL-2012SURUGC (C965845),
       recommended pad layout 2.6 x 1.6: pads 0.85 x 0.55. Pads: 1 red
-      anode, 2 red cathode, 3 green anode, 4 green cathode (datasheet
-      symbol: 2 -|<- 1 red, 4 -|<- 3 green; cathode mark on the 2/4 side).
+      cathode, 2 red anode, 3 green cathode, 4 green anode (common anode:
+      2 and 4 on +3V3; C2: text corrected, code and board were already right).
   Gateron_Magnetic_MX_1u          copy of etutti/hardware/etuttino.pretty.
 """
 import json
@@ -345,6 +345,8 @@ def write_all():
     old = os.path.join(PRETTY, "BGA-196_12x12mm_P0.8mm_RT1062.kicad_mod")      # the chip-down BGA (archived, in git)
     if os.path.exists(old):
         os.remove(old)
+    import pasta_c2                                             # C2: the three thermal-pad footprints with the paste cut round the vias
+    names += pasta_c2.write_all()
     return names, 67
 
 

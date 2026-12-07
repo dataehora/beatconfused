@@ -1250,7 +1250,7 @@
 	(symbol (lib_id "slim:SGTL5000XNLA3") (at 48.26 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "66105069-91ff-50a0-9aa2-0fefcd13e28f")
 		(property "Reference" "U301" (at 33.02 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "SGTL5000XNLA3R2" (at 33.02 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm" (at 48.26 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "slim:QFN-20_EP1.65_Paste_C2" (at 48.26 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.pjrc.com/teensy/SGTL5000.pdf" (at 48.26 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A" (at 48.26 88.9 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "F1" (at 63.5 57.15 0) (effects (font (size 1.27 1.27)) (justify right)))

@@ -1,5 +1,9 @@
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
+## C2 (SPEC R43SL §8.32, 7 dez 2026): modelos novos
+
+Würth H101, Alps SRBV170501 (SW401) e bateria construída entraram na cena. `case/out/fit_check.json` (17:57:15): 503 pares, 0 interferências. `case/out/folgas_c2.json` (17:42:08): menor folga das peças trocadas 0,71 mm (bucha do SW401 × furo da casca); SW401 × bandeja 0,73; bateria × casca 1,45. Imagens de montagem, desenhos e vista com botões regerados. Erro de footprint do SW401: ver `ELETRONICA.md` C2.
+
 ## A19 (SPEC R40SL §8.30, 7 dez 2026): módulo MicroMod sob a placa
 
 Case e bandeja sem mudança. Módulo 4,68 mm abaixo da placa, 5,2 mm disponíveis (0,52 mm de folga). `case/out/fit_check.json` (12:59:12): 503 pares, 0 interferências. Renders `case/renders/a19_corte_modulo_{x,y}.png` e `montagem_p2a_{antes,depois}.png`.

@@ -177,12 +177,11 @@ def led_ring():
 
 
 def battery():
-    """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): a box in the bay, bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
-    w, l, t = C.BATT
+    """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): C2: the model BUILT from the data sheet (modelos/construidos/), bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
     bx = C.BATT_X0 + C.BATT[0] / 2                  # R34SL: leaning on the left wall
-    y0 = C.BATT_Y0
-    box = cq.Workplane("XY").box(w, l, t, centered=False).translate((bx - w / 2, y0, C.L.FLOOR_T - C.RECESS[4]))
-    return CR.stl_mesh(box, "bateria_full")
+    m = step_mesh(BATT_STEP, "bateria_construida").copy()
+    m.translate((bx - C.BATT[0] / 2, C.BATT_Y0, C.L.FLOOR_T - C.RECESS[4]), inplace=True)
+    return m
 
 
 def wires():
@@ -207,6 +206,9 @@ def rk117_mesh(x, y):
 
 MODULE_STEP = os.path.normpath(os.path.join(HW, "..", "student", "eTutti_3D.3dshapes", "SparkFun MicroMod Teensy Processor.step"))
 STANDOFF_H = 2.5
+H101_STEP = os.path.join(HW, "modelos", "wurth_9774025151R", "3D", "9774025151R.stp")
+SW401_STEP = os.path.join(HW, "modelos", "alps_SRBV170501", "3D", "SRBV170501.stp")
+BATT_STEP = os.path.join(HW, "modelos", "construidos", "bateria_LP803040.step")
 
 
 def module(drop=0.0):
@@ -224,7 +226,11 @@ def module(drop=0.0):
         print("module STEP bounds in its frame:", [round(float(v), 2) for v in m.bounds])
     mod = m.copy()
     mod.points = np.column_stack([x, y, z])
-    st = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H / 2), direction=(0, 0, 1), radius=2.1, height=STANDOFF_H, resolution=32)
+    st = step_mesh(H101_STEP, "h101_wurth").copy()        # C2: Wurth's own STEP: body z 0..2.5, spigot z -1.4..0 (into the board's hole)
+    p_ = np.array(st.points)
+    st.points = np.column_stack([h["x"] + p_[:, 0], h["y"] + p_[:, 1], BOARD_BOT - p_[:, 2]])
+    if not drop:
+        print("H101 STEP: z %.2f..%.2f (board %.2f..%.2f: spigot %.2f mm above the top face)" % (st.bounds[4], st.bounds[5], BOARD_BOT, BOARD_BOT + BOARD_T, st.bounds[5] - BOARD_BOT - BOARD_T))
     scr = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H - 0.8 - 0.65 - 2 * drop), direction=(0, 0, 1), radius=2.25, height=1.3, resolution=32)
     low = min(mod.bounds[4], scr.bounds[4])
     if not drop:
@@ -270,16 +276,21 @@ def build():
         A = affine_for(ref)
         mesh = None
         yflip = False
-        if lc in STEP_BY_LCSC and A is not None:
+        if ref == "SW401":
+            # C2: Alps' own STEP. Its frame: y = shaft axis (0 = mounting face), z = across the board (+z = the terminal 6..10 side: the lugs sit at z +1.1)
+            m0 = step_mesh(SW401_STEP, "sw401_alps").copy()
+            p_ = np.array(m0.points)
+            m0.points = np.column_stack([-p_[:, 0], p_[:, 2], p_[:, 1]])     # (x, up in the footprint, height)
+            mesh = place(m0, A, (0, 0), yflip=True, top=True)
+            mesh.flip_faces(inplace=True)
+            mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)     # the stock shaft (L 20) is cut at home
+            shafts.append(shaft_mesh(q["x"], q["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
+            col = "#8d8d8d"
+            report["modelos_reais"].append(ref)
+        elif lc in STEP_BY_LCSC and A is not None:
             if lc not in cache:
                 cache[lc] = step_mesh(STEP_BY_LCSC[lc], "m_" + lc)
             mesh = place(cache[lc], A, CENTER.get(fpn, (0, 0)), top=(q.get('lado') == 'cima'), zoff=Z_OFF.get(lc, 0.0), prerot=PRE_ROT.get(lc, 0.0), yflip=(lc in YFLIP))
-            if ref == "SW401":      # A6: the EasyEDA STEP (a 4-position sibling) has a 3.0 x 0.8 tab rising 2.3 mm above the cover (world z 15.5..17.8, y -6.6); the Alps drawing shows no such tab: removed here, kept as a RISK in the report
-                x0_, y0_ = POS["pecas"][ref]["x"], POS["pecas"][ref]["y"]
-                mesh = mesh.clip_box(bounds=(x0_ - 2.5, x0_ + 2.5, y0_ - 8.8, y0_ - 7.0, 15.6, 19.0), invert=True)
-            if ref == "SW401":         # A8: keep the part up to the bushing's top (z 22.5), then the shaft cut to z 29.1 (the STEP's own shaft is the wrong length)
-                mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)
-                shafts.append(shaft_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
             col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd", "C470375": "#8d8d8d", "C470448": "#8d8d8d"}.get(lc, "#262626")
             report["modelos_reais"].append(ref)
         elif ref == "RV401":

@@ -20,8 +20,8 @@ EASY = "EasyEDA (pelo código LCSC)"
 KICAD = "biblioteca 3D do KiCad 10"
 # LCSC parts whose model is not the maker's/EasyEDA's exact one
 NOTA = {
-    "C470375": ("aproximação", "STEP do EasyEDA é o da SRBV141404 (4 posições, mesmo corpo); tem uma aba que a folha da Alps não mostra"),
-    "C7496631": ("faltando", "EasyEDA não tem modelo; we-online.com recusa o download direto (403) e a busca do site não achou; na cena é um cilindro D4,2 x 2,5"),
+    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. ATENÇÃO: o footprint da placa tem os terminais 6..10 espelhados (ELETRONICA.md C2)"),
+    "C7496631": ("fornecido pelo J", "wurth_9774025151R/3D/9774025151R.stp (biblioteca SamacSys, 7 dez 2026)"),
 }
 PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")
 
@@ -31,17 +31,18 @@ MEC = [
      "https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor", ""),
     ("principal", "RV401", 1, "Potenciômetro de volume com clique", "Alps Alpine RK117111400C", "aproximação", "sólidos construídos em case/cena_principal.py (corpo 13 x 11,7 x 6,5, bucha, eixo)",
      "fornecimento/datasheets/alps/Alps_RK117_catalogo_p28-31.pdf", "STEP: tech.alpsalpine.com pede aceite de termos; sem código LCSC/EasyEDA"),
-    ("principal", "J202 (bateria)", 1, "Bateria LiPo 1S 1000 mAh com PCM", "Cellevia LP803040 (= Akyga AKY0571)", "faltando", "na cena é uma caixa 31,0 x 42,5 x 8,5",
-     "https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf)", "STEP: não publicado em ormix.lv, tme.eu, akyga.com"),
+    ("principal", "J202 (bateria)", 1, "Bateria LiPo 1S 1000 mAh com PCM", "Cellevia LP803040 (= Akyga AKY0571)", "construído (exceção aprovada R42SL)", "construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5)",
+     "https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf)", ""),
     ("régua", "SW1-SW8 (x4)", 32, "Switch magnético baixo (com o ímã)", "Gateron KS-33D", "baixado", "fornecimento/gateron/KS-33D_FB_POM_Mini.stp", "fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf", ""),
-    ("montagem", "cabo FFC", 4, "Cabo FFC 8 vias 0,5 mm x 20 mm", "sem PN (sob medida)", "aproximação", "fita desenhada em case/montagem.py", "não há", "falta fornecedor/PN; o raio mínimo 3,0 mm é estimado"),
-    ("montagem", "M2 da régua", 8, "Parafuso M2 + porca M2 + espaçador", "sem PN", "aproximação", "sólidos por medidas padrão (case/cena_regua.py)", "norma ISO (sem folha de peça)", "falta escolher PN (parafuso, porca, espaçador)"),
-    ("montagem", "M2 do case", 6, "M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm)", "sem PN", "aproximação", "cilindro + cone (case/montagem.py)", "não há", "falta PN"),
-    ("montagem", "M2 da placa", 3, "Parafuso M2 da placa principal", "sem PN", "faltando", "não desenhado como peça própria", "não há", "falta PN e comprimento conferido"),
-    ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 cabeça chata", "sem PN", "aproximação", "cilindro (case/cena_principal.py)", "não há", "falta PN"),
-    ("montagem", "pés", 16, "Pé autocolante de silicone D8: 15 de 1,5 mm e 1 de 1,0 mm (sob o módulo)", "sem PN", "aproximação", "case/out/pes.stl (cilindros)", "não há", "falta PN e dureza"),
+    ("montagem", "cabo FFC", 4, "Cabo FFC 8 vias 0,5 mm x 20 mm", "sem PN de catálogo com 20 mm", "aproximação", "fita desenhada em case/montagem.py", "não há", "o mais curto achado: Parlex 050R8-51B (50,8 mm), não cabe; pergunta ao J"),
+    ("montagem", "M2 da régua", 8, "Parafuso M2 x 6 pan + porca M2", "Accu SPP-M2-6-A2 + HPN-M2-A2", "aproximação", "sólidos por medidas padrão (case/cena_regua.py)", "https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2", "STEP pede conta com e-mail confirmado na Accu: o J baixa"),
+    ("montagem", "espaçador da régua", 8, "Espaçador D3,8 / D2,2 x 1,3", "sem PN de catálogo", "aproximação", "anel (case/cena_regua.py)", "não há", "nenhum de catálogo com essa medida achado; pergunta ao J (imprimir junto do case)"),
+    ("montagem", "M2 do case", 6, "M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm)", "sem PN autoatarraxante achado (máquina: Accu SIK-M2-8-A2)", "aproximação", "cilindro + cone (case/montagem.py)", "https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2", "pergunta ao J"),
+    ("montagem", "M2 da placa", 4, "Parafuso M2 x 5 pan (por cima, no pilar)", "Accu SPP-M2-5-A2 (a confirmar)", "faltando", "não desenhado como peça própria", "não há", "STEP pede conta na Accu: o J baixa"),
+    ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 escareado", "Accu SSK-M2.5-3-A2 (a confirmar)", "aproximação", "cilindro (case/cena_principal.py)", "não há", "STEP pede conta na Accu: o J baixa"),
+    ("montagem", "pés", 16, "Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm", "mais próximo: 3M Bumpon SJ5402 (D7,9 x 2,2)", "aproximação", "case/out/pes.stl (cilindros)", "https://www.3m.com/3M/en_US/p/dc/v000093481/", "0,7 mm mais alto; sem STEP público achado; pergunta ao J"),
     ("montagem", "fios da bateria", 2, "Fios da própria bateria", "da bateria", "aproximação", "tubos em case/fios_a12.py", "folha da bateria", ""),
-    ("montagem", "luz do LED", 1, "Guia de luz D2,9", "sem PN (nosso desenho)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "decidir: peça comprada (PN) ou impressa"),
+    ("montagem", "luz do LED", 1, "Guia de luz D2,9 x ~14,6", "candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "STEP não obtido; pergunta ao J"),
     ("próprio", "case", 2, "Casca e bandeja", "desenho nosso", "próprio", "case/case.py -> case/out/{tampo,base}.step", "SPEC + RESTRICOES_CASE.md", ""),
     ("próprio", "botões", 32, "Cabeça de botão", "desenho nosso", "próprio", "estudos/botao/botao.py", "SPEC", ""),
     ("próprio", "knobs", 2, "Knobs de volume e registros", "desenho nosso", "próprio", "case/knob_a9.py", "SPEC", ""),
@@ -70,7 +71,7 @@ def model_of(c, q):
     hit = sorted(glob.glob(os.path.join(BX, "*_%s.step" % c)))
     if c in NOTA:
         st, note = NOTA[c]
-        return st, (("modelos/baixados/" + os.path.basename(hit[0])) if hit else "não há"), note
+        return st, "modelos/" + note.split(" ")[0], note.split(" ", 1)[1]
     if hit:
         return "baixado", "modelos/baixados/%s (%s)" % (os.path.basename(hit[0]), EASY), ""
     if q["fp"].startswith(PASSIVE_KICAD):
@@ -120,7 +121,7 @@ def main():
     if bad:
         print("FALHA: peças sem modelo/folha e sem justificativa:", bad)
         return 1
-    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R41SL)", "",
+    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R43SL, sessão C2)", "",
             "Gerado por `modelos/inventario.py` em %s. Não editar à mão." % t, "",
             "**%d itens** (tipos de peça). Modelo 3D: %s. Com especificação: %d." % (total, ", ".join("%s %d" % (k, v) for k, v in sorted(count.items())), nspec), "",
             "Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.",
