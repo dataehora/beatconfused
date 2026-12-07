@@ -1,3 +1,14 @@
+## C4 (SPEC R45SL 8.34, 7 dez 2026): PARADA na etapa 2
+
+**Parafuso do modulo:** a panela M2,5 x 3 de catalogo (Accu SPP-M2.5-3-A2, D5,0, H 2,12 +0/-0,24) deixa **0,28 mm** ao piso com cartao de 0,8 e cabeca no maximo (0,38 com os 0,7 do STEP; 0,52 com cabeca minima), abaixo do limite de 0,3 (`case/out/folga_modulo_c4.json`, 20:42:01; `estudos/c4_parafuso/`). Nada foi mudado no case.
+Opcoes: (a, **recomendada**) SHCL-M2.5-3-A2 (ISO 14580, Torx T8 baixa, D4,5, H 1,85 +0/-0,14, GBP 0,11 a 50): 0,55 mm; (b) manter a panela e afundar o rebaixo para 0,55 (piso 1,05): 0,33 mm; (c) aceitar 0,28.
+
+**Pes FIX-RF8-2A (D8 x 2,0):** o pe sob o rebaixo do modulo, (-60; 24), nao tem rebaixo no fundo; com pe de 2,0 ele sobra 2,0 e os outros 15 sobram 1,5: o instrumento balancaria. Opcoes: (a, recomendada) tirar esse pe (ficam 15) e refazer a conta de rigidez; (b) rebaixo de 0,5 tambem ali (piso cai para 0,6); (c) mudar o pe de lugar.
+
+**STEP que o J precisa baixar (Accu exige login):** SHCL-M2.5-3-A2 (ou SPP-M2.5-3-A2) https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 ; SIK-M2-8-A2 https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; SIK-M2-14-A2 https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2 . Pe: https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ (13 100 em estoque, multiplos de 100, US$ 8,53; so ha o desenho FIX-RF-002.pdf, sem STEP: aprovar modelo construido?).
+
+**Adiantado da etapa 3 (causa achada):** a "chapa" do knob dos registros era o corpo da SW401: `posicao_principal.json` guardava a numeracao dos pads anterior a correcao da C3 e o ajuste do modelo degenerava num plano. JSON corrigido (`pcb/principal/sync_posicao_c4.py`); renders ainda nao refeitos. O modulo "vermelho" e o STEP inteiro pintado de uma cor so; o STEP tem componentes nomeados que podem ser coloridos.
+
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
 ## C3 (SPEC R44SL §8.33, 7 dez 2026): PRS11R, knob do volume, parafusos Accu
