@@ -1,10 +1,10 @@
-# Pacotes de fabricação (SPEC R46SL, sessão C4)
+# Pacotes de fabricação (SPEC R47SL, sessão C5)
 
 **Parado no portão de fabricação do protótipo: nada cotado em portal, nada encomendado.**
 
-- `principal_micromod/` — placa principal v0.3 C4 (versão MicroMod): Gerbers + furação, BOM, CPL, peças soldadas em casa, custo de catálogo. Inclui o pino 5 do J301 ligado (R45SL).
-- `regua/` — régua R8 (4 por instrumento): pacote da C1, conferido contra a fonte roteada em 7 dez 2026 (`confere_regua_grade_c4.json`): atual. (As poucas trilhas e vias diferentes da fonte roteada são os ajustes de via e teardrop feitos no pacote na C1; peças, pads, redes e contorno são iguais.)
-- `grade/` — grade FR-4 (4 por instrumento): idem, atual.
+- `principal_micromod/` — placa principal v0.3 C5 (versão MicroMod; J202 = conector da bateria na face de cima, soldado em casa): Gerbers + furação, BOM, CPL, peças soldadas em casa, custo de catálogo. Inclui o pino 5 do J301 ligado (R45SL).
+- `regua/` — régua R8 (4 por instrumento): pacote refeito na C5 com a espessura de 1,2 mm no KiCad. `confere_regua_grade_c5.json`: Gerbers e furação iguais aos anteriores; só a espessura mudou (arquivo .gbrjob).
+- `grade/` — grade FR-4 (4 por instrumento): idem.
 - `principal/` — versão antiga (chip RT1062 na placa). **Obsoleta, não usar.**
 
 ## No pedido da placa principal (JLCPCB)
@@ -18,4 +18,4 @@
 
 - Régua: 2 camadas, montagem na face de baixo (`regua/slim_regua_bom.csv` e `_cpl.csv`). Precisa de 4; a JLCPCB faz no mínimo 5.
 - Grade: só a placa FR-4 (sem montagem). Precisa de 4; mínimo 5.
-- **Espessura: 1,2 mm na régua e na grade (escolher no pedido).** Os arquivos KiCad dessas duas placas guardam 1,6 mm (padrão nunca ajustado; os Gerbers não definem a espessura): não deixar o portal ficar em 1,6.
+- **Espessura: 1,2 mm** (já nos arquivos KiCad e no .gbrjob; os Gerbers em si não definem a espessura: conferir no portal que ficou 1,2 mm).

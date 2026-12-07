@@ -190,6 +190,7 @@ def main():
     parts = json.load(open(os.path.join(BUILD, "partes_regua.json"), encoding="utf-8"))
     nl = netlist(os.path.join(BUILD, "regua_netlist.net"))
     b = pcbnew.CreateEmptyBoard()
+    b.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.2))      # R47SL: ruler and grade are 1.2 mm
     b.SetCopperLayerCount(2)
     rect_edges(b, X(0), Y(VB), X(RL), Y(VF))
     netinfo = {}
@@ -416,6 +417,7 @@ def build_grade():
     """The grade: FR-4 1.2 mm, 155.5 x 16, eight 14.00 square holes with dog-bone corner reliefs (R4SL), two M2 holes at the right end (R9SL: NO countersink: pan head D3.8 on top). Its own board."""
     g = ENV["grade"]
     b = pcbnew.CreateEmptyBoard()
+    b.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.2))      # R47SL: ruler and grade are 1.2 mm
     b.SetCopperLayerCount(2)
     gx0, gx1 = X(g["u0"]), X(g["u1"])
     gy0, gy1 = Y(-g["largura"] / 2), Y(g["largura"] / 2)
