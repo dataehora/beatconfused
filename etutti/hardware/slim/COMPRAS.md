@@ -67,8 +67,8 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 |---|---|---|---|---|---|---|---|---|
 | 12 | Casca (MJF PA12 preto, 75,9 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 22,00 | USD 22,00 | estimado |  |
 | 13 | Bandeja (MJF PA12, 53,6 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
-| 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/cena_regua.py (anel)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
-| 15 | Cabeças de botão (SLA resina resistente; brancas e pretas; C e F pontilhadas) | [estudos/botao/botao*.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | 4 de reserva |
+| 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
+| 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
 | 16 | Knobs de volume e registros (SLA) | [case/out/knob_a9_{volume,registros}.step](https://jlc3dp.com) | 2 | 2 | 1,50 | USD 3,00 | estimado |  |
 |  | Frete | [-](https://jlc3dp.com) |  | 1 | 20,00 | USD 20,00 | estimado |  |
 
@@ -81,7 +81,7 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 | 17 | M2,5 x 3 Torx T8 cabeça baixa (módulo) | [SHCL-M2.5-3-A2](https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2) | 1 | 2 | 0,44 | GBP 0,88 | catálogo |  |
 | 18 | M2 x 8 escareado (case) | [SIK-M2-8-A2](https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2) | 5 | 6 | 0,19 | GBP 1,14 | catálogo |  |
 | 19 | M2 x 14 escareado (case + placa) | [SIK-M2-14-A2](https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2) | 1 | 2 | 0,44 | GBP 0,88 | catálogo |  |
-| 20 | M2 x 5 pan (placa principal) | [SPP-M2-5-A2](https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2) | 4 | 6 | 0,19 | GBP 1,14 | estimado | mesma tabela de preços do M2 x 6 |
+| 20 | M2 x 5 pan (placa principal) | [SPP-M2-5-A2](https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2) | 4 | 6 | 0,19 | GBP 1,14 | estimado | o link é o do M2 x 6: escolher 5 mm no seletor de comprimento; preço suposto igual |
 | 21 | M2 x 6 pan (réguas) | [SPP-M2-6-A2](https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2) | 8 | 12 | 0,13 | GBP 1,56 | catálogo |  |
 | 22 | Porca M2 (réguas) | [HPN-M2-A2](https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2) | 8 | 12 | 0,13 | GBP 1,56 | catálogo |  |
 |  | Frete | [-](https://www.accu.co.uk/) |  | 1 | 3,50 | GBP 3,50 | estimado |  |
@@ -119,14 +119,16 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 |---|---|---|---|---|---|---|---|---|
 |  | Chave Torx T8 | [-](https://www.accu.co.uk) | 1 | 1 | 3,00 | GBP 3,00 | estimado | necessária para o parafuso do módulo |
 |  | Chave Pozi PZ0 (se não tiver) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
+|  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
+|  | Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria) | - | 1 | 100 | 0,0200 | GBP 2,00 | estimado | pacote de 100 |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 25,00
+**Total Ferragista / Amazon UK:** GBP 31,00
 
 ## Total geral
 
-**US$ 432,70 (≈ £ 332,84)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 115,82; estimado US$ 299,38; cotação pendente US$ 17,50 (switches; os cabos FFC não têm valor).
+**US$ 440,50 (≈ £ 338,84)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 115,82; estimado US$ 307,18; cotação pendente US$ 17,50 (switches; os cabos FFC não têm valor).
 
 ## O que falta para fechar o protótipo
 
@@ -134,4 +136,5 @@ Por status: catálogo US$ 115,82; estimado US$ 299,38; cotação pendente US$ 17
 2. Escolher o revendedor do KS-33D e confirmar o preço e o mínimo.
 3. Confirmar o PN e o comprimento do guia de luz.
 4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.
+Compra-se 1 de cada peça de casa e 1 módulo: a 2ª placa montada pela JLC fica sem peças (reserva só da placa).
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.

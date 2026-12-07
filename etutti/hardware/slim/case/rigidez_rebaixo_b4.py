@@ -57,7 +57,7 @@ def main():
         V.falha("plate solver check: %.4f vs %.4f" % (w, teo))
     print("check: square plate %.4f mm, textbook %.4f mm" % (w, teo))
     x0, y0, x1, y1 = C.MOD_RECESS[:4]
-    fx, fy = C.FEET_FLAT[0]
+    fx, fy = (-60.0, 24.0)          # historical (B4): this foot was removed in C4 (R46SL)
     out = {"recesso": list(C.MOD_RECESS), "E_MPa": E, "verificacao_solver": [w, teo], "casos": []}
     for t, nome in ((1.1, "aplicado (piso 1,1)"), (1.6, "sem rebaixo (piso 1,6)"), (0.6, "recusado: os dois rebaixos somados (piso 0,6)")):
         for cl in (False, True):

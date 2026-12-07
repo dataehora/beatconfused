@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T20:37:21")
+		(date "2026-12-07T21:53:09")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")

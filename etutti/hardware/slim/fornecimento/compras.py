@@ -56,15 +56,15 @@ add(11, "Gateron (revendedor a definir)", "Switch magnético baixo (com ímã)",
 # printed parts
 add(12, "JLC3DP", "Casca (MJF PA12 preto, 75,9 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
 add(13, "JLC3DP", "Bandeja (MJF PA12, 53,6 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
-add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/cena_regua.py (anel)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
-add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente; brancas e pretas; C e F pontilhadas)", "estudos/botao/botao*.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "4 de reserva")
+add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espacador_regua.step (case/espacador.py)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
+add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
 add(16, "JLC3DP", "Knobs de volume e registros (SLA)", "case/out/knob_a9_{volume,registros}.step", 2, 2, 1.50, "USD", est, "https://jlc3dp.com")
 add(None, "JLC3DP", "Frete", "-", 0, 1, 20.0, "USD", est, "https://jlc3dp.com")
 # fasteners and feet
 add(17, "Accu", "M2,5 x 3 Torx T8 cabeça baixa (módulo)", "SHCL-M2.5-3-A2", 1, 2, 0.44, "GBP", cat, ACCU + "torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2")
 add(18, "Accu", "M2 x 8 escareado (case)", "SIK-M2-8-A2", 5, 6, 0.19, "GBP", cat, ACCU + "phillips-countersunk-screws/65899-SIK-M2-8-A2")
 add(19, "Accu", "M2 x 14 escareado (case + placa)", "SIK-M2-14-A2", 1, 2, 0.44, "GBP", cat, ACCU + "phillips-countersunk-screws/65891-SIK-M2-14-A2")
-add(20, "Accu", "M2 x 5 pan (placa principal)", "SPP-M2-5-A2", 4, 6, 0.19, "GBP", est, ACCU + "pozi-pan-head-screws/9242-SPP-M2-6-A2", "mesma tabela de preços do M2 x 6")
+add(20, "Accu", "M2 x 5 pan (placa principal)", "SPP-M2-5-A2", 4, 6, 0.19, "GBP", est, ACCU + "pozi-pan-head-screws/9242-SPP-M2-6-A2", "o link é o do M2 x 6: escolher 5 mm no seletor de comprimento; preço suposto igual")
 add(21, "Accu", "M2 x 6 pan (réguas)", "SPP-M2-6-A2", 8, 12, 0.13, "GBP", cat, ACCU + "pozi-pan-head-screws/9242-SPP-M2-6-A2")
 add(22, "Accu", "Porca M2 (réguas)", "HPN-M2-A2", 8, 12, 0.13, "GBP", cat, ACCU + "hexagon-nuts/7884-HPN-M2-A2")
 add(None, "Accu", "Frete", "-", 0, 1, 3.50, "GBP", est, ACCU)
@@ -75,6 +75,8 @@ add(24, "Nicomatic ou PCBInsider", "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida", 
 add(25, "Farnell / DigiKey", "Guia de luz D2,9 (cortar em ~14,6)", "Bivar PLP2 ou Dialight 515 (PN e comprimento a confirmar)", 1, 2, 0.80, "GBP", est, "https://uk.farnell.com")
 add(None, "Ferragista / Amazon UK", "Chave Torx T8", "-", 1, 1, 3.00, "GBP", est, "https://www.accu.co.uk", "necessária para o parafuso do módulo")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ0 (se não tiver)", "-", 1, 1, 4.00, "GBP", est, "")
+add(None, "Ferragista / Amazon UK", "Chave Phillips PH0 (parafusos escareados do case)", "-", 1, 1, 4.00, "GBP", est, "")
+add(None, "Ferragista / Amazon UK", "Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria)", "-", 1, 100, 0.02, "GBP", est, "", "pacote de 100")
 add(None, "Ferragista / Amazon UK", "Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)", "-", 1, 1, 18.00, "GBP", est, "")
 
 tot = {}
@@ -114,7 +116,7 @@ md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC e sem imp
        "## O que falta para fechar o protótipo", "",
        "1. Enviar o pedido de cotação das FFC (`fornecimento/PEDIDO_FFC.md`).", "2. Escolher o revendedor do KS-33D e confirmar o preço e o mínimo.",
        "3. Confirmar o PN e o comprimento do guia de luz.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
-       "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", ""]
+       "Compra-se 1 de cada peça de casa e 1 módulo: a 2ª placa montada pela JLC fica sem peças (reserva só da placa).", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", ""]
 open(os.path.join(SL, "COMPRAS.md"), "w", encoding="utf-8").write("\n".join(md))
 json.dump(dict(res, itens=L), open(os.path.join(HERE, "compras.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(json.dumps(res, indent=1, ensure_ascii=False))

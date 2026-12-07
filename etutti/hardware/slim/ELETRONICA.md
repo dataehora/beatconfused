@@ -1,5 +1,12 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## C4 (SPEC R45SL §8.34 + R46SL, 7 dez 2026): J301, pacote, compras, revisão
+
+- J301: pino 5 ligado ao HP_VGND na placa (9,02 mm, 0,25 mm, 0 vias); nenhuma ponte em casa.
+- Pacote `fab/principal_micromod/` refeito (29 linhas, 88 peças, 20 Basic / 9 Extended, estoque para 2 placas); régua e grade conferidas como atuais (**pedir em 1,2 mm**).
+- `COMPRAS.md` / `compras.csv`, `fornecimento/PEDIDO_FFC.md`, vista explodida (`case/explodida.py`).
+- Revisão independente: sem bloqueio; corrigidos o reforço máximo da FFC, a ordem de soldar a bateria, listas "em casa" antigas (apagadas), itens que faltavam na lista de compras, STEP do espaçador, restos do pé retirado.
+
 ## C3 (SPEC R44SL §8.33, 7 dez 2026): auditoria, correções, rota local, pacote
 
 O erro do SW401 (seção C2 abaixo) está **corrigido** (`pcb/footprints.py::srbv()`, `pcb/principal/aplica_c3.py`, `rota_c3.py`).

@@ -24485,7 +24485,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.3 C4  2026-12"
 		(at 118.15 39.7 0)
 		(layer "F.SilkS")
-		(uuid "ae8bbe1d-920f-47db-84e3-201d683be899")
+		(uuid "87a4a52b-753f-4270-bb85-5a136c026c3f")
 		(effects
 			(font
 				(size 1.2 1.02)
@@ -24496,7 +24496,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.3 C4  2026-12"
 		(at 149.65 97.2 0)
 		(layer "B.SilkS")
-		(uuid "d602ce92-4ec1-4997-b698-cd723b1a90b3")
+		(uuid "bd5bba44-53be-484a-82f7-822aa8f49a06")
 		(effects
 			(font
 				(size 1 0.85)

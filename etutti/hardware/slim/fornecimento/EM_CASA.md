@@ -1,6 +1,6 @@
 # eTutti Slim · Peças da placa principal soldadas em casa
 
-A lista com códigos está em `em_casa_principal.csv` (gerada por `custo_b4.py`). A JLCPCB monta só a face de baixo; estas ficam fora do CPL/BOM dela.
+A lista com códigos está em `../fab/principal_micromod/em_casa.csv` (gerada por `fab/gera_c3.py`; as listas antigas foram apagadas na C4). A JLCPCB monta só a face de baixo; estas ficam fora do CPL/BOM dela.
 
 ## H101: espaçador M2,5 SMD do módulo (Würth 9774025151R, LCSC C7496631), R41SL
 

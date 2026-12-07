@@ -142,7 +142,7 @@ def main():
     d.text((W + 20, 100), "número = linha de COMPRAS.md", fill=(80, 80, 80), font=f)
     for i, n in enumerate(sorted(ITEMS)):
         d.text((W + 20, 170 + i * 66), "%2d  %s  (×%d)" % (n, ITEMS[n][0], ITEMS[n][1]), fill="black", font=f)
-    d.text((W + 20, 170 + 26 * 66), "Fora do desenho: chave Torx T8, solda,", fill=(80, 80, 80), font=f)
+    d.text((W + 20, 170 + 26 * 66), "Fora do desenho: chaves, abraçadeira, solda,", fill=(80, 80, 80), font=f)
     d.text((W + 20, 210 + 26 * 66), "fluxo, adesivo, tinta.", fill=(80, 80, 80), font=f)
     png = os.path.join(M.REN, "c4_explodida.png")
     V.forcar("explodida")

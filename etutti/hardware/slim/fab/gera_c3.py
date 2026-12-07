@@ -35,7 +35,7 @@ BOM = list(csv.DictReader(open(os.path.join(SLIM, "pcb", "bom_esquema.csv"), enc
 HOME = {r for row in BOM if row["montagem"].startswith("casa") for r in row["referencias"].split()}
 HOWTO = {
     "H101": "face de BAIXO. Antes da bateria. O pino do espaçador entra no furo; pasta (ou fio de solda) no anel; ferro 3 s por lado, conferir que assentou plano.",
-    "J202": "face de BAIXO. Fios da bateria: vermelho no pad marcado + (olhando a face de baixo, o da DIREITA), preto no pad - (conferir a serigrafia E o multimetro antes). Um fio de cada vez; nunca cortar os dois juntos.",
+    "J202": "face de BAIXO. Soldar com a placa AINDA FORA da bandeja (a bateria ao lado, fios com folga); depois assentar a bateria e a placa. Fios da bateria: vermelho no pad marcado + (olhando a face de baixo, o da DIREITA), preto no pad - (conferir a serigrafia E o multimetro antes). Um fio de cada vez; nunca cortar os dois juntos.",
     "J301": "face de CIMA (furo passante). Pinos 2 e 5 (luva) ja ligados na placa (R45SL): nenhuma ponte em casa. Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto.",
     "SW401": "face de CIMA (furo passante). Aba anti-giro no seu furo; os 10 terminais + 2 MP. Eixo cortado em casa (ponta z 31,25 = 23,25 mm acima da placa).",
     "RV401": "face de CIMA (furo passante). Bourns PRS11R-415F-S103B1: 3 terminais, 2 da chave, 2 abas. Corpo encostado na placa. Eixo NAO se corta.",

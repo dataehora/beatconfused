@@ -13,7 +13,7 @@
 | ID | Fator | Medida | Efeito | Estado |
 |---|---|---|---|---|
 | R112 | Rebaixo no piso da bandeja | x −66,3…−43,55, y 4,5…31,5 (**22,75 × 27**), fundo **0,5**, cantos R2; piso local **1,1** (`case.MOD_RECESS`) | módulo → piso **1,02 mm** (0,92 com cartão de 0,8 mm); a borda direita fica 0,05 mm fora do pilar (−40,5; 8,5) e a esquerda 0,5 mm da parede da baia | aplicado |
-| R113 | Pé sob o rebaixo | o pé em (−60; 24) tinha rebaixo de 0,5 no fundo: somado ao novo, o piso ficaria com 0,6 mm (flecha 0,19–0,53 mm a 5 N). **Esse pé fica sem rebaixo e usa um pé de 1,0 mm** (mesma saliência de 1,0 dos outros; `case.FEET_FLAT`) | os outros 15 pés não mudam (1,5 num rebaixo de 0,5) | **a confirmar pelo J** |
+| R113 | ~~Pé sob o rebaixo~~ **superado pelo R115 (pé retirado)** | o pé em (−60; 24) tinha rebaixo de 0,5 no fundo: somado ao novo, o piso ficaria com 0,6 mm (flecha 0,19–0,53 mm a 5 N). **Esse pé fica sem rebaixo e usa um pé de 1,0 mm** (mesma saliência de 1,0 dos outros; `case.FEET_FLAT`) | os outros 15 pés não mudam (1,5 num rebaixo de 0,5) | **a confirmar pelo J** |
 | R114 | Rigidez local do piso | placa de 22,75 × 27 × 1,1 (PA12 1700 MPa), 5 N no pé: **0,031 mm (bordas engastadas) a 0,086 mm (apoiadas)**, 3,9 MPa; sem rebaixo 0,010–0,028 mm (`case/rigidez_rebaixo_b4.py`, solver conferido contra a placa quadrada de livro) | sem ponto fraco: nenhum pilar dentro do rebaixo | aplicado |
 
 O que diz a linha da A19 abaixo (0,52 mm; "piso não pode subir") passa a valer com o piso em z 1,1 nessa área.
@@ -49,7 +49,7 @@ R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (ant
 
 | ID | Fator | Medida | Efeito | Estado |
 |---|---|---|---|---|
-| R99 | Pés (16) | silicone Ø8 × 1,5 em rebaixo Ø8,4 × 0,5 na bandeja (e na borda da casca onde um pé de canto a ultrapassa): sai 1,0 mm abaixo de z 0; 5 T + T+P (−96,5; 52) + 10 sob o teclado (0;−13) (100;−13) (−60;24) (0;24) (60;24) (100;24) (143;24) (0;64) (100;64) (−60;64) | na mesa a força da tecla vai direto à mesa; altura total do pé ao topo do botão 33,85 → 33,35 mm | aplicado (`case.FEET`) |
+| R99 | Pés (16) **superado pelo R115: 15 pés de 2,0** | silicone Ø8 × 1,5 em rebaixo Ø8,4 × 0,5 na bandeja (e na borda da casca onde um pé de canto a ultrapassa): sai 1,0 mm abaixo de z 0; 5 T + T+P (−96,5; 52) + 10 sob o teclado (0;−13) (100;−13) (−60;24) (0;24) (60;24) (100;24) (143;24) (0;64) (100;64) (−60;64) | na mesa a força da tecla vai direto à mesa; altura total do pé ao topo do botão 33,85 → 33,35 mm | aplicado (`case.FEET`) |
 | R100 | **Risco: rigidez do pé** | 150 N/mm por pé é **hipótese** (silicone ~50 Shore A, fator de forma ~1,3) | 1 tecla 3 N 0,062 mm, acorde de 5 0,210 mm, 32 teclas 0,278 mm (mesa); com pé 2× mais mole os números sobem pouco, com pé duro caem | **conferir no protótipo** |
 | R101 | Travessas (28) | 7 por régua, entre as teclas, 4,0 mm em x, entre os trilhos (v −6…+6), de piso 1,6 até **0,1 mm** sob a régua (2,1 / 4,1 / 6,1 / 9,1 mm); vão livre entre pinos 6,64 mm | rigidez e apoio da régua; +7,2 cm³ de PA12 (~7 g) | aplicado (`case.crossbeams()`), fit check 0 |
 | R102 | **Risco: rigidez no colo** | só registro, apoio no perímetro / só nas bordas longas: 1 tecla 0,278 / 0,372 mm, acorde de 5 1,10 / 1,42 mm, 32 teclas 3,4 / 3,6 mm (PA12 1,6) | pode amolecer sob a mão no colo; correção anotada: piso de FR-4 1,6 (0,033 / 0,132 mm no perímetro, mesma altura) | **a testar no 1º protótipo** |

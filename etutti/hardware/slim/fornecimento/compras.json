@@ -1,12 +1,12 @@
 {
  "data": "7 dez 2026",
- "linhas": 37,
+ "linhas": 39,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 432.7,
- "total_gbp": 332.84,
+ "total_usd": 440.5,
+ "total_gbp": 338.84,
  "usd_por_status": {
   "catálogo": 115.82,
-  "estimado": 299.38,
+  "estimado": 307.18,
   "cotação pendente": 17.5
  },
  "por_fornecedor": {
@@ -41,7 +41,7 @@
    "GBP": 1.6
   },
   "Ferragista / Amazon UK": {
-   "GBP": 25.0
+   "GBP": 31.0
   }
  },
  "sem_preco": [
@@ -318,7 +318,7 @@
    "n": 14,
    "fornecedor": "JLC3DP",
    "peca": "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)",
-   "pn": "case/cena_regua.py (anel)",
+   "pn": "case/out/espacador_regua.step (case/espacador.py)",
    "usa": 8,
    "compra": 10,
    "preco_un": 0.2,
@@ -331,8 +331,8 @@
   {
    "n": 15,
    "fornecedor": "JLC3DP",
-   "peca": "Cabeças de botão (SLA resina resistente; brancas e pretas; C e F pontilhadas)",
-   "pn": "estudos/botao/botao*.step",
+   "peca": "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)",
+   "pn": "estudos/botao/botao{,_textura}.step",
    "usa": 32,
    "compra": 36,
    "preco_un": 0.6,
@@ -340,7 +340,7 @@
    "total": 21.6,
    "status": "estimado",
    "link": "https://jlc3dp.com",
-   "nota": "4 de reserva"
+   "nota": "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva"
   },
   {
    "n": 16,
@@ -424,7 +424,7 @@
    "total": 1.14,
    "status": "estimado",
    "link": "https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2",
-   "nota": "mesma tabela de preços do M2 x 6"
+   "nota": "o link é o do M2 x 6: escolher 5 mm no seletor de comprimento; preço suposto igual"
   },
   {
    "n": 21,
@@ -551,6 +551,34 @@
    "status": "estimado",
    "link": "",
    "nota": ""
+  },
+  {
+   "n": null,
+   "fornecedor": "Ferragista / Amazon UK",
+   "peca": "Chave Phillips PH0 (parafusos escareados do case)",
+   "pn": "-",
+   "usa": 1,
+   "compra": 1,
+   "preco_un": 4.0,
+   "moeda": "GBP",
+   "total": 4.0,
+   "status": "estimado",
+   "link": "",
+   "nota": ""
+  },
+  {
+   "n": null,
+   "fornecedor": "Ferragista / Amazon UK",
+   "peca": "Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria)",
+   "pn": "-",
+   "usa": 1,
+   "compra": 100,
+   "preco_un": 0.02,
+   "moeda": "GBP",
+   "total": 2.0,
+   "status": "estimado",
+   "link": "",
+   "nota": "pacote de 100"
   },
   {
    "n": null,
