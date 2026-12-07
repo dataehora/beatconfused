@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R39SL
+# eTutti Slim — SPEC R40SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -9,6 +9,11 @@
 5. **Pontos complexos são estudados em separado** (R37SL): não basta autorotear a área. Para cada bloqueio, o Code (a) isola a região e testa estratégias específicas, e (b) **pesquisa na internet** exemplos de sucesso (placas abertas com o mesmo chip ou o mesmo tipo de BGA e de faixa estreita, notas de aplicação do fabricante, relatos de como projetos destravaram roteamentos parecidos) e **estratégias recentes de roteamento com IA/ferramentas automáticas** (ex.: escape de BGA automático, roteadores novos, fluxos híbridos script + autorouter). Diz no relatório o que pesquisou, as fontes (links) e o que aproveitou.
 6. **Placa de 6 camadas: suspensa** até ordem em contrário do J (R37SL). Nenhum trabalho, estudo ou estimativa nessa alternativa.
 
+## Regra permanente: desacoplamento e revisão independente (R40SL, vale daqui em diante)
+
+1. **Todo capacitor de desacoplamento, de filtro ou de bootstrap fica colado no pino que serve**, na distância que a datasheet ou o guia do fabricante pedir (sem número na folha: **≤ 2 mm** do pad ao pad, com via de GND própria junto). O posicionamento **mede e lista** essa distância para cada um; a regra entra no aceite de todo posicionamento e roteamento. O mesmo para indutores e capacitores de conversores (laço quente o menor possível, como na datasheet).
+2. **Todo portão de posicionamento e todo pacote de fabricação** passa por **revisão de um agente independente** (que não fez o trabalho), antes de chegar ao J.
+
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
 O J cola no Chat **só um bloco**. Por isso:
@@ -17,6 +22,18 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R39SL (7 dez 2026)
+
+Resposta à C0 + C1 (PR #304, mesclado): cristais corrigidos e pacote de fabricação gerado, mas a **revisão independente bloqueou a placa**: desacoplamento e DCDC do RT1062 a 8–21 mm das bolas (até 79 mm de trilha), RT1062 sem estoque (JLCPCB 1, LCSC 0), MKL02 só pela PJRC. O J decidiu:
+
+1. **O Slim passa a usar o módulo SparkFun MicroMod Teensy** (DEV-16402: RT1062, flash 16 MB, sem PSRAM) num conector M.2 Key E com espaçador M2.5 SMD, como a Viaggio MicroMod e a Student V01/V3. Saem da placa: RT1062, conversor DCDC do núcleo e seus passivos, flash, MKL02, cristais e o que só servia a eles. **Elimina os três bloqueios.** A JLCPCB monta o conector e o espaçador; o J encaixa o módulo em casa.
+2. **A placa chip-down (B3e/C1) fica arquivada** como referência para uma versão futura (decidida e desenvolvida no Chat, fora desta SPEC). `fab/` da placa principal: **não encomendar** (LEIA-ME já diz). A régua R8 e a grade não mudam.
+3. **Mesmo processo de antes, com portões:** revisão de componentes e posicionamento (sessão A19, §8.30), o J aprova, depois roteamento.
+4. **Nova regra permanente** (topo): desacoplamento colado no pino e revisão independente em todo portão.
+5. Peças e decisões que continuam: fone PJ-320A por cima (soldado em casa), USB-C embaixo na parede de trás, knobs, LED, bateria Cellevia, réguas, case e bandeja (só o interior pode mudar para o módulo), cristais **saem** (o módulo tem os seus).
+
+---
 
 ## Mudanças desde a R38SL (7 dez 2026)
 
@@ -1330,3 +1347,15 @@ Branch nova `slim-c0c1` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_
 **Imagens (sempre):** cristais antes/depois com as medidas; placa com teardrops; vista dos Gerbers (frente e verso, máscara, serigrafia); vista do CPL sobreposto à placa (marcadores de pino 1 e rotação); planta com regiões; montado com botões.
 
 **Final:** envie a branch, commit → PR → merge (se a C0 parou, envie a branch sem merge). Pare. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.30 Sessão A19 — Slim com MicroMod: componentes, altura, posicionamento [Eletrônica + Design + Programação e som + revisão independente]
+
+Branch nova `slim-a19` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo da SPEC (inclusive a nova do desacoplamento). **Reaproveitar** o que já existe para o MicroMod: `viaggio_micromod/pcb/` (footprints do M.2 Key E 4,2 mm e do espaçador, PINOS.md com a numeração MicroMod Teensy), `student_v01/` (altura medida do módulo abaixo da placa: 4,7 mm; CPL do conector), `student_v03/`.
+
+1. **Revisão de componentes:** lista do que sai (com referência, motivo) e do que entra (conector M.2 + espaçador, o que o módulo exigir do carrier: 3,3 V, VIN/VUSB, reset/program se houver); **conferir** contra o esquema do MicroMod Teensy da SparkFun e contra a Viaggio MicroMod. Alimentação: o módulo recebe 3,3 V do carrier? confirmar na folha da SparkFun e dimensionar o regulador. ERC 0/0. BOM nova (Basic/Extended, estoque para 2 placas, preço de catálogo; módulo comprado à parte pelo J, preço de catálogo).
+2. **Pinos:** mapa novo em `pcb/PINOS.md` (numeração do Teensy MicroMod: I²S, I²C, scan das réguas, knobs, LED, trava de energia, USB) e conferência de que todos os sinais do Slim cabem nos pinos do módulo. **Programação e som:** dizer o que muda no firmware (`etutti/firmware/slim/`, placa "Teensy MicroMod" no Teensyduino) e compilar.
+3. **Altura e lugar do módulo (Design + Eletrônica):** opções com números: (a) módulo embaixo da placa (4,7 mm abaixo dela; espaço hoje entre a face de baixo da placa, z 6,8, e o piso da bandeja; rebaixo local no piso se faltar); (b) módulo por cima, sob o tampo da área de interface (montagem dos dois lados); (c) outra que a geometria indicar. Para cada uma: folgas, o que muda no case e na bandeja, montagem (um lado ou dois), acesso para encaixar o módulo e o parafuso. Recomende uma.
+4. **Posicionamento** com o módulo no lugar recomendado (se a escolha mudar o case, aplicar no modelo): fixos knobs, LED, fone, USB-C, conectores das fitas, pilares, contorno (pode encolher onde o BGA saiu, sem mexer no case por fora). **Desacoplamento medido e listado** para cada CI (U201, U204, U301, U302 e o que entrar). DRC 0/0, paridade 0, `check_placa.py`, fit check.
+5. **Revisão independente** do posicionamento (regra do topo): esquema × placa, desacoplamento, alimentação, USB (o par sai do módulo: comprimento previsto), fone, réguas.
+6. **Para no portão de posicionamento: nada de rota.** Imagens: planta com regiões (`planta_regioes.py`) antes/depois, planta e cortes pelo módulo (esquemáticos), vistas, montagem (passo novo: encaixar o módulo), montado com botões. Envie a branch, commit → PR → merge. Pare.
+7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
