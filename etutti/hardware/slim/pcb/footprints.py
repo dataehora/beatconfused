@@ -24,6 +24,7 @@ library always matches the schematic. Writes pcb/kicad/slim.pretty/:
   Gateron_Magnetic_MX_1u          copy of etutti/hardware/etuttino.pretty.
 """
 import json
+import math
 import os
 import shutil
 
@@ -180,7 +181,7 @@ def srbv():
     for i in range(5):
         x = 5.0 - 2.5 * i
         L.append('	(pad "%d" thru_hole circle (at %s 9.15) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (i + 1, f(x)))
-        L.append('	(pad "%d" thru_hole circle (at %s -9.15) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (10 - i, f(-x)))
+        L.append('	(pad "%d" thru_hole circle (at %s -9.15) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (6 + i, f(-x)))
     for x in (-8.0, 8.0):
         L.append('	(pad "MP" thru_hole circle (at %s -1.1) (size 3 3) (drill 2) (layers "*.Cu" "*.Mask"))' % f(x))
     write(name, L)
@@ -226,15 +227,12 @@ def rk09l():
 
 
 def rk117():
-    """Alps RK117 11 mm metal-shaft low-profile pot WITH 0.5 mm momentary push-on switch (RK1171114-5R4411 family, e.g. RK117111400C), shaft UP (R18SL / A9).
-    Source: Alps catalogue 'RK117 Series' p.31 (dimension drawing no.3 'single shaft, single unit with push-on switch travel 0.5 mm' + its PC-board mounting-hole drawing, seen from the
-    mounting side), read from the 330 dpi image (Alps_RK117_catalogo_p28-31.pdf): body 11.7 wide (x) x 13 (y), 6.5 mm over the mounting surface, bushing D7 x 7 (to 13.5), shaft D6
-    with a 4.5 flat 10 mm long, L1 = 20 (tip at 26.5 over the surface, flat from 16.5).  5 holes D1.0: pot pins 1-2-3 on a 2.5 pitch at y +7.5 (KiCad y down: towards the front of the
-    drawing), switch pins S1/S2 at x +-2.5, y -7.0; 2 lugs = slots 1.8 x 2.6 on the axis line, 11.1 mm over their outer edges = +-4.65 centre to centre (EasyEDA/Alps do not give the plating:
-    tied to GND, to confirm with the part).  Origin = shaft axis.  Pin 1 left / 3 right as in the RK09L footprint (the drawing's '1 2 3' is seen from the shaft side: confirm with the part)."""
-    name = "Pot_Alps_RK117_Push_Vertical"
-    L = head(name, "Alps RK117 11 mm vertical pot (shaft up) with 0.5 mm push-on switch, 3 pot pins + 2 switch pins + 2 lugs, shaft axis at the origin; A9, from the Alps RK117 catalogue p.31",
-             "pot RK117 push switch vertical", attr="through_hole", ref_y=-9.0, val_y=10.0)
+    """C3 (R44SL): Bourns PRS11R-415F-S103B1, 11 mm pot with 0.5 mm momentary push switch, rear-facing PC pins (shaft UP), replaces the discontinued Alps RK117111400C with the SAME holes.
+    Source: Bourns PRS11R data sheet p.3, 'PRS11R-4xxF-Sxxxxx' (REV 08/25): 5 holes D1.0, pot pins 1-2-3 on a 2.5 pitch 7.5 in front of the axis, switch pins 4 / 5 (here S1 / S2) 5.0 apart
+    7.0 behind it, 2 slots 1.8 x 2.6 on the axis line, 11.1 over their outer edges (= +-4.65). Body 11.7 x 13.1, 6.8 over the board.  Origin = shaft axis."""
+    name = "Pot_Bourns_PRS11R-4xxF-S_Vertical"
+    L = head(name, "Bourns PRS11R-415F-S103B1: 11 mm pot with 0.5 mm push switch, shaft up, 3 pot pins + 2 switch pins (S1 = 4, S2 = 5) + 2 slots; shaft axis at the origin; C3, data sheet p.3",
+             "pot PRS11R push switch vertical", attr="through_hole", ref_y=-9.0, val_y=10.0)
     L += [rect(-5.85, -6.5, 5.85, 6.5, "F.Fab", 0.1), '	(fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
           rect(-6.15, -7.8, 6.15, 8.7, "F.CrtYd", 0.05),
           line(-5.85, 6.5, -3.5, 6.5, "F.SilkS", 0.12), line(3.5, 6.5, 5.85, 6.5, "F.SilkS", 0.12)]
@@ -329,6 +327,17 @@ M2_NAME = "M.2_E_H4.2_UMAX_91302-42-067"
 VMM_PRETTY = os.path.normpath(os.path.join(HERE, "..", "..", "viaggio_micromod", "pcb", "kicad", "viaggio_micromod.pretty"))
 
 
+def sectors(ro=2.95, ri=1.9, gap=0.65):
+    """C3/H101: Wurth's stencil suggestion = ring D5.9 / D3.8 in 4 sectors, 0.65 gaps on the two axes."""
+    out = []
+    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        a, c = math.asin(gap / 2 / ro), math.asin(gap / 2 / ri)
+        pts = [(ro * math.cos(a + (math.pi / 2 - 2 * a) * k / 16), ro * math.sin(a + (math.pi / 2 - 2 * a) * k / 16)) for k in range(17)]
+        pts += [(ri * math.cos(math.pi / 2 - c - (math.pi / 2 - 2 * c) * k / 16), ri * math.sin(math.pi / 2 - c - (math.pi / 2 - 2 * c) * k / 16)) for k in range(17)]
+        out.append(" ".join("(xy %.4f %.4f)" % (sx * x, sy * y) for x, y in pts))
+    return out
+
+
 def micromod():
     """R40SL / A19: the M.2 socket and the SMD standoff are the Viaggio MicroMod's footprints, copied as they are."""
     for n in (M2_NAME, "Standoff_SMD_M2.5_H2.5"):
@@ -337,6 +346,12 @@ def micromod():
             p_ = os.path.join(PRETTY, n + ".kicad_mod")
             t_ = open(p_, encoding="utf-8").read().replace("(start -11 -22) (end 11 -2.675)", "(start -11 -20) (end 11 2)").replace("pecas <= 1,9 mm", "altura sob o cartao: ver cena_principal.py")
             open(p_, "w", encoding="utf-8", newline=chr(10)).write(t_)
+        else:                 # C3: paste off the pad, 4 sectors instead of the whole ring
+            p_ = os.path.join(PRETTY, n + ".kicad_mod")
+            t_ = open(p_, encoding="utf-8").read().replace('"*.Mask" "F.Paste"))', '"*.Mask"))')
+            add = "".join('(fp_poly (pts %s) (stroke (width 0) (type solid)) (fill yes) (layer "F.Paste"))' % q + chr(10) for q in sectors())
+            i_ = t_.rindex(")")
+            open(p_, "w", encoding="utf-8", newline=chr(10)).write(t_[:i_] + add + t_[i_:])
     return [M2_NAME, "Standoff_SMD_M2.5_H2.5"]
 
 
