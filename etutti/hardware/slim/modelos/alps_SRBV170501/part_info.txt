@@ -1,0 +1,9 @@
+Manufacturer=ALPS Electric
+PartNumber=SRBV170501
+PartCategory=Switch
+PackageCategory=Other
+PinCount=12
+Version=1.2
+Released=2020-02-26 15:59:08
+Downloaded=2026-12-07 17:12:54
+3D=Y
