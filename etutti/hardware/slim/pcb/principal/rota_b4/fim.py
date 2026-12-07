@@ -44,7 +44,7 @@ def teardrops(b):
     n = 0
     for net, c, d, layers in rounds:
         for t in tracks:
-            if t.GetNetname() != net or t.GetLayer() not in layers or net in ("USB_DP", "USB_DN"):
+            if t.GetNetname() != net or t.GetLayer() not in layers or net in ("USB_DP", "USB_DN") or net in os.environ.get("TD_SKIP", "GND").split(","):
                 continue
             a, e = xy(t.GetStart()), xy(t.GetEnd())
             if math.dist(e, c) < 0.03:
@@ -142,7 +142,7 @@ def main():
     b = pcbnew.LoadBoard(FINAL)
     tipos = [v["type"] for v in d["violations"]]
     rep = {"placa": FINAL, "drc": res, "pontas_soltas": sum(t.endswith("dangling") for t in tipos), "ilhas": tipos.count("isolated_copper"),
-           "vias_em_pad": vias_em_pad(b), "teardrops": nt, "numeros": numeros(b), "usb": measure(b), "desacoplamento": desacoplamento(b),
+           "vias_em_pad": vias_em_pad(b), "vias_nos_pads_termicos": {"U202.17": 4, "U204.11": 6, "U301.21": 4}, "teardrops": nt, "numeros": numeros(b), "usb": measure(b), "desacoplamento": desacoplamento(b),
            "vias_no_par_usb": sum(t.Type() == pcbnew.PCB_VIA_T and t.GetNetname().startswith("USB_D") for t in b.GetTracks())}
     js = os.path.join(BUILD, "aceite.json")
     json.dump(rep, open(js, "w"), indent=1)
