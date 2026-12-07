@@ -1,29 +1,13 @@
 codigo,referencias,qtd,valor_peca,encapsulamento,lcsc,classe_jlc,preco_unit_usd_est,montagem,status,nota
-P1,R105,1,100,R_0402_1005Metric,C25076,basica,0.001,JLC,final,"MCLK 11,3 MHz: serie, junto do processador"
-P1,R101 R106 R107,3,100k,R_0402_1005Metric,C25741,basica,0.001,JLC,final,Teensy R7 (sem sequenciamento por PMIC: o 3V3 sobe sozinho com o OUT do BQ24075)
-P1,C107 C111,2,10nF,C_0402_1005Metric,C15195,basica,0.001,JLC,final,Teensy C5
-P1,C101 C104,2,10uF,C_0603_1608Metric,C19702,basica,0.005,JLC,final,Teensy C32
-P1,C117,1,10uF,C_0402_1005Metric,C15525,basica,0.004,JLC,conferir,Teensy C31
-P1,L101,1,120R@100MHz 2A,L_0603_1608Metric,C14709,basica,0.005,JLC,final,Teensy L3
-P1,C108,1,2.2uF,C_0402_1005Metric,C12530,basica,0.003,JLC,conferir,Teensy C28 (NVCC)
-P1,C103 C106 C110 C113 C115 C116 C118 C119,8,220nF,C_0402_1005Metric,C16772,basica,0.002,JLC,conferir,Teensy C19
-P1,C102 C105,2,4.7uF,C_0603_1608Metric,C19666,basica,0.004,JLC,final,Teensy C24
-P1,C109 C112 C114,3,4.7uF,C_0402_1005Metric,C23733,basica,0.003,JLC,conferir,Teensy C23
-P1,L102,1,4.7uH 800mA,L_0805_2012Metric,C63166,estendida,0.050,JLC,conferir,"Teensy L1; MPL2012S4R7MHT (TDK, 800 mA, 250 mohm)"
-P1,D101 D102,2,BAV70,SOT-23,C68978,basica,0.015,JLC,final,Teensy D2: o SNVS vem do 3V3 (sem pilha); os dois anodos no 3V3
-P1,U101,1,MIMXRT1062DVJ6B,BGA-196_12x12mm_P0.8mm_RT1062,C3216699,estendida,14.000,"consignada (decisao do J, R2SL)",conferir,"MIMXRT1062DVJ6B, 12x12 mm, 0,8 mm, 196 bolas (decisao do J, R2SL). Footprint e mapa de bolas conferidos contra a SamacSys em modelos/rt1062 (pcb/confere_rt1062.py). ONOFF sem ligacao (como a Teensy 4.1 sem botao)."
-P2,R104,1,100k,R_0402_1005Metric,C25741,basica,0.001,JLC,final,Teensy R6
-P2,C124,1,220nF,C_0402_1005Metric,C16772,basica,0.002,JLC,conferir,Teensy C8
-P2,U102,1,PJRC MKL02 bootloader (Teensy 4.1),QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm,-,-,6.000,consignada (so a PJRC vende),conferir,"PTA3 -> DCDC_PSWITCH, PTB5 -> AD_B0_08 (pagina da PJRC); LED de erro do bootloader nao montado"
-P3,C125,1,220nF,C_0402_1005Metric,C16772,basica,0.002,JLC,conferir,desacoplamento da flash
-P3,U103,1,W25Q64JVSSIM,SOIC-8_5.3x5.3mm_P1.27mm,C5362615,estendida,2.970,JLC,final,64 Mbit como a Teensy 4.1; 3944 em estoque
-P5,C120 C121,2,12pF,C_0402_1005Metric,C1547,basica,0.001,JLC,conferir,Teensy C1
-P5,R102 R103,2,1M,R_0402_1005Metric,C26083,basica,0.001,JLC,final,"A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %"
-P5,C122 C123,2,20pF,C_0402_1005Metric,C1554,basica,0.001,JLC,conferir,Teensy C3
-P5,Y101,1,24MHz 8pF,Crystal_SMD_3225-4Pin_3.2x2.5mm,C2901675,estendida,0.100,JLC,conferir,"C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo"
-P5,Y102,1,32.768kHz,Crystal_SMD_3215-2Pin_3.2x1.5mm,C32346,basica,0.150,JLC,conferir,"Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)"
+P1,R105,1,100,R_0402_1005Metric,C25076,basica,0.001,JLC,final,"MCLK 11,3 MHz: em serie, junto do pad 58 do J101"
+P1,R106 R107,2,100k,R_0402_1005Metric,C25741,basica,0.001,JLC,final,pull-up do ~CHG do BQ24075 (dreno aberto)
+P1,C102 C103,2,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,"desacoplamento do pad 2 do J101 (3,3 V)"
+P1,C101,1,10uF,C_0805_2012Metric,C15850,basica,0.008,JLC,final,"reservatorio do 3,3 V do modulo, junto do pad 2 do J101 (o modulo nao tem capacitor no trilho dos pads)"
+P1,J101,1,91302-42-067RCE,M.2_E_H4.2_UMAX_91302-42-067,C48985906,estendida,1.260,JLC,conferir,"UMAX M.2 Key E 67 pinos, 0,5 mm, 4,2 mm; footprint da Viaggio MicroMod (desenho UMAX C-91302-42 rev C); face de baixo, montado pela JLCPCB; modulo SparkFun MicroMod Teensy DEV-16402 (comprado a parte) encaixado em casa. O modulo NAO tem regulador: recebe 3,3 V nos pads 2 e 74 (esquema da SparkFun v13)"
+P1,H101,1,9774025151R,Standoff_SMD_M2.5_H2.5,C7496631,estendida,0.600,JLC,conferir,"espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa"
 E1,R201 R202,2,5.1k,R_0402_1005Metric,C25905,basica,0.001,JLC,final,
 E1,J201,1,TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,estendida,0.150,JLC,final,"HRO TYPE-C-31-M-12 (a mesma da V4), face de baixo, borda da placa, montada pela JLCPCB; STEP: 8,94 x 7,9 x 4,1 mm, z -0,85...3,25"
+E2,C212,1,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,"R40SL: 100 nF no pino VBUS (5) do USBLC6-2SC6, como a ST recomenda"
 E2,U201,1,USBLC6-2SC6,SOT-23-6,C7519,estendida,0.050,JLC,conferir,
 E3,R204,1,1.5k,R_0402_1005Metric,C25867,basica,0.001,JLC,conferir,obrigatorio (teste de curto no start-up); so vale com EN2=1
 E3,C204,1,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
@@ -41,9 +25,10 @@ E5,C207 C208 C209,3,10uF,C_0805_2012Metric,C15850,basica,0.008,JLC,final,
 E5,L201,1,2.2uH,L_Changjiang_FNR3015S,C167747,estendida,0.080,JLC,final,"FNR3015S2R2MT, 3 x 3 x 1,5 mm, Isat 2 A (a carga media e ~0,15 A); era o FNR4020 de 2,6 mm (regra de alturas a)"
 E5,U204,1,TPS63001DRCR,Texas_DRC0010J,C28060,estendida,1.400,JLC,final,"3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia"
 E6,J202,1,BAT_PADS,Bat_Solder_Pads_2,-,sem peca,0.000,casa (fios da bateria soldados nos pads),conferir,"A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)"
-F1,C302 C304 C305 C307,4,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
+F1,C302 C304 C307,3,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,"VDDA, pino 3"
+F1,C305 C308,2,1uF,C_0402_1005Metric,C52923,basica,0.002,JLC,final,"R40SL: CIN do XC6206 (U302), 1 uF como a folha pede; era 100 nF sem pino definido"
 F1,R301 R302,2,2.2k,R_0402_1005Metric,C25879,basica,0.001,JLC,conferir,
-F1,C301 C303 C306,3,2.2uF,C_0402_1005Metric,C12530,basica,0.003,JLC,conferir,
+F1,C301 C303 C306,3,2.2uF,C_0402_1005Metric,C12530,basica,0.003,JLC,conferir,"VDDA, pino 3"
 F1,FB301,1,600R@100MHz 200mA GZ1608D601TF,L_0603_1608Metric,C1002,basica,0.005,JLC,final,"A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA"
 F1,U301,1,SGTL5000XNLA3R2,QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm,C2651833,estendida,9.350,JLC,final,"QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A"
 F1,U302,1,XC6206P182MR,SOT-23-3,C347373,estendida,0.030,JLC,conferir,"1,8 V do VDDD (a Audio Board usa AP7313)"

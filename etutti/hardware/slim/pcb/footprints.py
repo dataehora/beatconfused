@@ -325,12 +325,25 @@ def check_bga():
     return len(mine)
 
 
+M2_NAME = "M.2_E_H4.2_UMAX_91302-42-067"
+VMM_PRETTY = os.path.normpath(os.path.join(HERE, "..", "..", "viaggio_micromod", "pcb", "kicad", "viaggio_micromod.pretty"))
+
+
+def micromod():
+    """R40SL / A19: the M.2 socket and the SMD standoff are the Viaggio MicroMod's footprints, copied as they are."""
+    for n in (M2_NAME, "Standoff_SMD_M2.5_H2.5"):
+        shutil.copy(os.path.join(VMM_PRETTY, n + ".kicad_mod"), os.path.join(PRETTY, n + ".kicad_mod"))
+    return [M2_NAME, "Standoff_SMD_M2.5_H2.5"]
+
+
 def write_all():
-    names = [bga(), jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()]
-    n = check_bga()
-    return names, n
+    names = [jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()] + micromod()
+    old = os.path.join(PRETTY, "BGA-196_12x12mm_P0.8mm_RT1062.kicad_mod")      # the chip-down BGA (archived, in git)
+    if os.path.exists(old):
+        os.remove(old)
+    return names, 67
 
 
 if __name__ == "__main__":
     names, n = write_all()
-    print("slim.pretty: %s (BGA %d pads = rt1062_balls.json)" % (", ".join(names), n))
+    print("slim.pretty: %s (M.2 %d pads)" % (", ".join(names), n))

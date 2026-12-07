@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T00:27:55")
+		(date "2026-12-07T11:42:36")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -11,8 +11,8 @@
 			(title_block
 				(title "eTutti Slim · esquema")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim.kicad_sch")
 				(comment
 					(number "1")
@@ -59,8 +59,8 @@
 			(title_block
 				(title "eTutti Slim · P · Processador")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim_P.kicad_sch")
 				(comment
 					(number "1")
@@ -107,8 +107,8 @@
 			(title_block
 				(title "eTutti Slim · E · Energia")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim_E.kicad_sch")
 				(comment
 					(number "1")
@@ -155,8 +155,8 @@
 			(title_block
 				(title "eTutti Slim · F · Fone")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim_F.kicad_sch")
 				(comment
 					(number "1")
@@ -203,8 +203,8 @@
 			(title_block
 				(title "eTutti Slim · I · Interface")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim_I.kicad_sch")
 				(comment
 					(number "1")
@@ -251,8 +251,8 @@
 			(title_block
 				(title "eTutti Slim · R · Reguas")
 				(company "beatconfused.com")
-				(rev "Slim R1SL etapa 1")
-				(date "2026-11-24")
+				(rev "Slim R40SL A19")
+				(date "2026-12-07")
 				(source "slim_R.kicad_sch")
 				(comment
 					(number "1")
@@ -297,22 +297,22 @@
 		(comp
 			(ref "C101")
 			(value "10uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Teensy C32")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "reservatorio do 3,3 V do modulo, junto do pad 2 do J101 (o modulo nao tem capacitor no trilho dos pads)")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
-					(name "LCSC") "C19702")
+					(name "LCSC") "C15850")
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Teensy C32")
+					(name "Description") "reservatorio do 3,3 V do modulo, junto do pad 2 do J101 (o modulo nao tem capacitor no trilho dos pads)")
 			)
 			(libsource
 				(lib "slim")
@@ -325,7 +325,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C19702")
+				(value "C15850")
 			)
 			(property
 				(name "Montagem")
@@ -368,23 +368,23 @@
 		)
 		(comp
 			(ref "C102")
-			(value "4.7uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Teensy C24")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "desacoplamento do pad 2 do J101 (3,3 V)")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
-					(name "LCSC") "C19666")
+					(name "LCSC") "C1525")
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Teensy C24")
+					(name "Description") "desacoplamento do pad 2 do J101 (3,3 V)")
 			)
 			(libsource
 				(lib "slim")
@@ -397,7 +397,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C19666")
+				(value "C1525")
 			)
 			(property
 				(name "Montagem")
@@ -440,14 +440,14 @@
 		)
 		(comp
 			(ref "C103")
-			(value "220nF")
+			(value "100nF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C19")
+			(description "desacoplamento do pad 74 do J101 (3,3 V)")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
-					(name "LCSC") "C16772")
+					(name "LCSC") "C1525")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -456,7 +456,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Teensy C19")
+					(name "Description") "desacoplamento do pad 74 do J101 (3,3 V)")
 			)
 			(libsource
 				(lib "slim")
@@ -469,7 +469,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C16772")
+				(value "C1525")
 			)
 			(property
 				(name "Montagem")
@@ -511,29 +511,29 @@
 			)
 		)
 		(comp
-			(ref "C104")
-			(value "10uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Teensy C30")
+			(ref "H101")
+			(value "9774025151R")
+			(footprint "slim:Standoff_SMD_M2.5_H2.5")
+			(datasheet "https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
+			(description "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
-					(name "LCSC") "C19702")
+					(name "LCSC") "C7496631")
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "slim:Standoff_SMD_M2.5_H2.5")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
 				(field
-					(name "Description") "Teensy C30")
+					(name "Description") "espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa")
 			)
 			(libsource
 				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
+				(part "MountingHole_Pad")
+				(description "Mounting Hole with connection")
 			)
 			(property
 				(name "Codigo")
@@ -541,7 +541,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C19702")
+				(value "C7496631")
 			)
 			(property
 				(name "Montagem")
@@ -557,17 +557,17 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "cap capacitor")
+				(value "mounting hole")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "C_*")
+				(value "MountingHole*Pad*")
 			)
 			(sheetpath
 				(names "/P · Processador/")
 				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
 			)
-			(tstamps "6f40b0ec-327c-53d8-9e41-ded2ac49e8e5")
+			(tstamps "82ff492c-a484-505b-96fc-9ba5f07b973f")
 			(units
 				(unit
 					(name "A")
@@ -575,37 +575,34 @@
 						(pin
 							(num "1")
 						)
-						(pin
-							(num "2")
-						)
 					)
 				)
 			)
 		)
 		(comp
-			(ref "C105")
-			(value "4.7uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Teensy C22")
+			(ref "J101")
+			(value "91302-42-067RCE")
+			(footprint "slim:M.2_E_H4.2_UMAX_91302-42-067")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/fa57621554b717c54a395d0658cff748.pdf?productCode=C48985906")
+			(description "UMAX M.2 Key E 67 pinos, 0,5 mm, 4,2 mm; footprint da Viaggio MicroMod (desenho UMAX C-91302-42 rev C); face de baixo, montado pela JLCPCB; modulo SparkFun MicroMod Teensy DEV-16402 (comprado a parte) encaixado em casa. O modulo NAO tem regulador: recebe 3,3 V nos pads 2 e 74 (esquema da SparkFun v13)")
 			(fields
 				(field
 					(name "Codigo") "P1")
 				(field
-					(name "LCSC") "C19666")
+					(name "LCSC") "C48985906")
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "slim:M.2_E_H4.2_UMAX_91302-42-067")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/fa57621554b717c54a395d0658cff748.pdf?productCode=C48985906")
 				(field
-					(name "Description") "Teensy C22")
+					(name "Description") "UMAX M.2 Key E 67 pinos, 0,5 mm, 4,2 mm; footprint da Viaggio MicroMod (desenho UMAX C-91302-42 rev C); face de baixo, montado pela JLCPCB; modulo SparkFun MicroMod Teensy DEV-16402 (comprado a parte) encaixado em casa. O modulo NAO tem regulador: recebe 3,3 V nos pads 2 e 74 (esquema da SparkFun v13)")
 			)
 			(libsource
 				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
+				(part "MicroMod_M.2_E")
+				(description "M.2 Key E socket (67 pins) for a SparkFun MicroMod processor; pin names = MicroMod name (Teensy MicroMod pin)")
 			)
 			(property
 				(name "Codigo")
@@ -613,7 +610,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C19666")
+				(value "C48985906")
 			)
 			(property
 				(name "Montagem")
@@ -627,2050 +624,223 @@
 				(name "Sheetfile")
 				(value "slim_P.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
 			(sheetpath
 				(names "/P · Processador/")
 				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
 			)
-			(tstamps "3bd3ef94-7708-58b0-aeca-2f5aaf47a446")
+			(tstamps "7b2ce83a-6d6a-5144-84d2-e1cfd6a3db42" "5644cd0b-2074-50ed-bd95-2c9dac5352b9")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
 							(num "1")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "75")
 						)
 						(pin
 							(num "2")
 						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C106")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C12")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C12")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "f8ee955a-a8cb-58a1-b911-1ae5551bf843")
-			(units
-				(unit
-					(name "A")
-					(pins
 						(pin
-							(num "1")
+							(num "74")
 						)
 						(pin
-							(num "2")
+							(num "9")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "72")
+						)
+						(pin
+							(num "MP")
 						)
 					)
 				)
-			)
-		)
-		(comp
-			(ref "C107")
-			(value "10nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C5")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C15195")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C5")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C15195")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "15394bc3-70ee-5391-8a86-8bc34ff34e0a")
-			(units
 				(unit
-					(name "A")
+					(name "B")
 					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C108")
-			(value "2.2uF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C28 (NVCC)")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C12530")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C28 (NVCC)")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C12530")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "491fe363-97e6-5dc3-b7c6-fac8a8dad04e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C109")
-			(value "4.7uF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C23")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C23733")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C23")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C23733")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "04593726-0828-5790-8879-95d1ade68494")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C110")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C11")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C11")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "8f1be479-c907-5bc3-b0e5-8c38a1c77692")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C111")
-			(value "10nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C6")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C15195")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C6")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C15195")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "7a8be652-1f12-5a84-8c5e-8fb588648358")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C112")
-			(value "4.7uF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C25")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C23733")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C25")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C23733")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "6248a32e-2c4c-534b-aca9-64141b494a0f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C113")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C16")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C16")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "f261826d-ef35-57be-b7fa-d803d5aa4c26")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C114")
-			(value "4.7uF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C26")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C23733")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C26")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C23733")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "e2c73293-cc74-53d6-ad55-f16c5cadebdd")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C115")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C14")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C14")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "cff5c5dd-afa4-55ca-9611-d5e35f45790c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C116")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C13")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C13")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "6bc9de83-35f1-5f93-b097-6af4e9b100f1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C117")
-			(value "10uF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C31")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C15525")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C31")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C15525")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "094e08db-6742-5783-aca4-49f3d5f24fc7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C118")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C17")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C17")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "4bfaf540-fb1f-5642-9107-ff8e39cfeaad")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C119")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C18")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C18")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "24f5c418-4eb2-5807-8fa6-925618fca35f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C120")
-			(value "12pF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C1")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C1547")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C1")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C1547")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "b7334179-be29-5664-b412-59a52a7ef534")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C121")
-			(value "12pF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C2")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C1547")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C2")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C1547")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "6b09fd64-5945-5f24-82fd-12dc90542037")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C122")
-			(value "20pF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C3")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C1554")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C3")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C1554")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "aec336e1-3ac4-5467-b412-ce3e9f596038")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C123")
-			(value "20pF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C4")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C1554")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C4")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C1554")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "ea021b64-fb79-59a1-bca3-ff2024358521")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C124")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "Teensy C8")
-			(fields
-				(field
-					(name "Codigo") "P2")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy C8")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P2")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "3c2c191a-b7f6-5c7f-9a60-8290621e4079")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C125")
-			(value "220nF")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(description "desacoplamento da flash")
-			(fields
-				(field
-					(name "Codigo") "P3")
-				(field
-					(name "LCSC") "C16772")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "desacoplamento da flash")
-			)
-			(libsource
-				(lib "slim")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Codigo")
-				(value "P3")
-			)
-			(property
-				(name "LCSC")
-				(value "C16772")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "98afe285-0961-5cb5-b109-babad307083c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D101")
-			(value "BAV70")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "https://www.lcsc.com/product-detail/C68978.html")
-			(description "Teensy D2: o SNVS vem do 3V3 (sem pilha); os dois anodos no 3V3")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C68978")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C68978.html")
-				(field
-					(name "Description") "Teensy D2: o SNVS vem do 3V3 (sem pilha); os dois anodos no 3V3")
-			)
-			(libsource
-				(lib "slim")
-				(part "BAT54C")
-				(description "dual schottky barrier diode, common cathode")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C68978")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "schottky diode common cathode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "92ec0411-ff83-5ce7-9fb7-d7f31bd19b73")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
 						(pin
 							(num "3")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D102")
-			(value "BAV70")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "https://www.lcsc.com/product-detail/C68978.html")
-			(description "Teensy D1")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C68978")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C68978.html")
-				(field
-					(name "Description") "Teensy D1")
-			)
-			(libsource
-				(lib "slim")
-				(part "BAT54C")
-				(description "dual schottky barrier diode, common cathode")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C68978")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "schottky diode common cathode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "5a9c0761-7888-516f-9093-fc7953cbe041")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "5")
 						)
 						(pin
-							(num "3")
+							(num "8")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "L101")
-			(value "120R@100MHz 2A")
-			(footprint "Inductor_SMD:L_0603_1608Metric")
-			(description "Teensy L3")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C14709")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy L3")
-			)
-			(libsource
-				(lib "slim")
-				(part "FerriteBead_Small")
-				(description "Ferrite bead, small symbol")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C14709")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "L ferrite bead inductor filter")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Inductor_* L_* *Ferrite*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "9cd5c9e1-2703-5855-9c5f-c983e4ca8788")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "10")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "L102")
-			(value "4.7uH 800mA")
-			(footprint "Inductor_SMD:L_0805_2012Metric")
-			(description "Teensy L1; MPL2012S4R7MHT (TDK, 800 mA, 250 mohm)")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C63166")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Inductor_SMD:L_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy L1; MPL2012S4R7MHT (TDK, 800 mA, 250 mohm)")
-			)
-			(libsource
-				(lib "slim")
-				(part "L")
-				(description "Inductor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C63166")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "inductor choke coil reactor magnetic")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Choke_* *Coil* Inductor_* L_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "3cdded6e-d3e7-54f5-b857-b9ac66ec7fe7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "12")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R101")
-			(value "100k")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "Teensy R7 (sem sequenciamento por PMIC: o 3V3 sobe sozinho com o OUT do BQ24075)")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C25741")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy R7 (sem sequenciamento por PMIC: o 3V3 sobe sozinho com o OUT do BQ24075)")
-			)
-			(libsource
-				(lib "slim")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C25741")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "651c1a39-bd44-5887-a8ae-1cb8a9fdc289")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "13")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R102")
-			(value "1M")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C26083")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
-			)
-			(libsource
-				(lib "slim")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C26083")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "d6e21ce8-e04c-5e5a-9e1d-814edf2d3065")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "14")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R103")
-			(value "1M")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "A11/S4: segunda metade da polarizacao do cristal (ver R102)")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C26083")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "A11/S4: segunda metade da polarizacao do cristal (ver R102)")
-			)
-			(libsource
-				(lib "slim")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C26083")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "e144d9f0-5770-57c0-b203-de6dcefedc94")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "15")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R104")
-			(value "100k")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "Teensy R6")
-			(fields
-				(field
-					(name "Codigo") "P2")
-				(field
-					(name "LCSC") "C25741")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy R6")
-			)
-			(libsource
-				(lib "slim")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Codigo")
-				(value "P2")
-			)
-			(property
-				(name "LCSC")
-				(value "C25741")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "33398569-8346-5521-ac39-c3f526a0f91a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
+							(num "16")
 						)
 						(pin
-							(num "2")
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "64")
+						)
+						(pin
+							(num "65")
+						)
+						(pin
+							(num "66")
+						)
+						(pin
+							(num "67")
+						)
+						(pin
+							(num "68")
+						)
+						(pin
+							(num "69")
+						)
+						(pin
+							(num "70")
+						)
+						(pin
+							(num "71")
+						)
+						(pin
+							(num "73")
 						)
 					)
 				)
@@ -2680,7 +850,7 @@
 			(ref "R105")
 			(value "100")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "MCLK 11,3 MHz: serie, junto do processador")
+			(description "MCLK 11,3 MHz: em serie, junto do pad 58 do J101")
 			(fields
 				(field
 					(name "Codigo") "P1")
@@ -2694,7 +864,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "MCLK 11,3 MHz: serie, junto do processador")
+					(name "Description") "MCLK 11,3 MHz: em serie, junto do pad 58 do J101")
 			)
 			(libsource
 				(lib "slim")
@@ -2878,1038 +1048,6 @@
 				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
 			)
 			(tstamps "81bfbde6-026d-5c49-9a71-b71a1e8c11e1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U101")
-			(value "MIMXRT1062DVJ6B")
-			(footprint "slim:BGA-196_12x12mm_P0.8mm_RT1062")
-			(datasheet "https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf")
-			(description "MIMXRT1062DVJ6B, 12x12 mm, 0,8 mm, 196 bolas (decisao do J, R2SL). Footprint e mapa de bolas conferidos contra a SamacSys em modelos/rt1062 (pcb/confere_rt1062.py). ONOFF sem ligacao (como a Teensy 4.1 sem botao).")
-			(fields
-				(field
-					(name "Codigo") "P1")
-				(field
-					(name "LCSC") "C3216699")
-				(field
-					(name "Montagem") "consignada (decisao do J, R2SL)")
-				(field
-					(name "Footprint") "slim:BGA-196_12x12mm_P0.8mm_RT1062")
-				(field
-					(name "Datasheet") "https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf")
-				(field
-					(name "Description") "MIMXRT1062DVJ6B, 12x12 mm, 0,8 mm, 196 bolas (decisao do J, R2SL). Footprint e mapa de bolas conferidos contra a SamacSys em modelos/rt1062 (pcb/confere_rt1062.py). ONOFF sem ligacao (como a Teensy 4.1 sem botao).")
-			)
-			(libsource
-				(lib "slim")
-				(part "MIMXRT1062DVJ6B")
-				(description "i.MX RT1062, 12 x 12 mm 196-ball BGA, 0.8 mm (Teensy 4.1)")
-			)
-			(property
-				(name "Codigo")
-				(value "P1")
-			)
-			(property
-				(name "LCSC")
-				(value "C3216699")
-			)
-			(property
-				(name "Montagem")
-				(value "consignada (decisao do J, R2SL)")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "b8858838-72e3-5272-ac46-7bb4f1052e55" "72bf1bc0-9ff8-5480-937f-9a96a16b095b"
-				"3a3cc555-e158-5c9b-a52c-7f7b96102ae2" "ac62f345-55b4-5ec8-945d-51be6e7f5a79"
-				"db6be5c1-a88e-527f-80bb-15f66191f322" "292ce3f0-7026-5674-85c5-55d0973b46fb"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "L1")
-						)
-						(pin
-							(num "L2")
-						)
-						(pin
-							(num "K4")
-						)
-						(pin
-							(num "J5")
-						)
-						(pin
-							(num "E6")
-						)
-						(pin
-							(num "F5")
-						)
-						(pin
-							(num "E9")
-						)
-						(pin
-							(num "F10")
-						)
-						(pin
-							(num "J10")
-						)
-						(pin
-							(num "J6")
-						)
-						(pin
-							(num "K5")
-						)
-						(pin
-							(num "N6")
-						)
-						(pin
-							(num "P6")
-						)
-						(pin
-							(num "N14")
-						)
-						(pin
-							(num "P12")
-						)
-						(pin
-							(num "M9")
-						)
-						(pin
-							(num "F6")
-						)
-						(pin
-							(num "F7")
-						)
-						(pin
-							(num "F8")
-						)
-						(pin
-							(num "F9")
-						)
-						(pin
-							(num "G6")
-						)
-						(pin
-							(num "G9")
-						)
-						(pin
-							(num "H6")
-						)
-						(pin
-							(num "H9")
-						)
-						(pin
-							(num "J9")
-						)
-						(pin
-							(num "N1")
-						)
-						(pin
-							(num "N2")
-						)
-						(pin
-							(num "M1")
-						)
-						(pin
-							(num "M2")
-						)
-						(pin
-							(num "K9")
-						)
-						(pin
-							(num "P10")
-						)
-						(pin
-							(num "P8")
-						)
-						(pin
-							(num "M10")
-						)
-						(pin
-							(num "K8")
-						)
-						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A14")
-						)
-						(pin
-							(num "B10")
-						)
-						(pin
-							(num "B5")
-						)
-						(pin
-							(num "E13")
-						)
-						(pin
-							(num "E2")
-						)
-						(pin
-							(num "G7")
-						)
-						(pin
-							(num "G8")
-						)
-						(pin
-							(num "H7")
-						)
-						(pin
-							(num "H8")
-						)
-						(pin
-							(num "J7")
-						)
-						(pin
-							(num "J8")
-						)
-						(pin
-							(num "K13")
-						)
-						(pin
-							(num "K2")
-						)
-						(pin
-							(num "L9")
-						)
-						(pin
-							(num "N5")
-						)
-						(pin
-							(num "N8")
-						)
-						(pin
-							(num "P1")
-						)
-						(pin
-							(num "P14")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "P13")
-						)
-						(pin
-							(num "N13")
-						)
-						(pin
-							(num "K3")
-						)
-						(pin
-							(num "N10")
-						)
-						(pin
-							(num "M6")
-						)
-						(pin
-							(num "K7")
-						)
-						(pin
-							(num "L7")
-						)
-						(pin
-							(num "M7")
-						)
-						(pin
-							(num "N9")
-						)
-						(pin
-							(num "P9")
-						)
-						(pin
-							(num "K6")
-						)
-						(pin
-							(num "N12")
-						)
-						(pin
-							(num "M8")
-						)
-						(pin
-							(num "L8")
-						)
-						(pin
-							(num "N7")
-						)
-						(pin
-							(num "P7")
-						)
-						(pin
-							(num "L6")
-						)
-						(pin
-							(num "P11")
-						)
-						(pin
-							(num "N11")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "M14")
-						)
-						(pin
-							(num "H10")
-						)
-						(pin
-							(num "M11")
-						)
-						(pin
-							(num "G11")
-						)
-						(pin
-							(num "F11")
-						)
-						(pin
-							(num "G14")
-						)
-						(pin
-							(num "E14")
-						)
-						(pin
-							(num "F12")
-						)
-						(pin
-							(num "F13")
-						)
-						(pin
-							(num "F14")
-						)
-						(pin
-							(num "G13")
-						)
-						(pin
-							(num "G10")
-						)
-						(pin
-							(num "K14")
-						)
-						(pin
-							(num "L14")
-						)
-						(pin
-							(num "H14")
-						)
-						(pin
-							(num "L10")
-						)
-						(pin
-							(num "J11")
-						)
-						(pin
-							(num "K11")
-						)
-						(pin
-							(num "L11")
-						)
-						(pin
-							(num "M12")
-						)
-						(pin
-							(num "L12")
-						)
-						(pin
-							(num "K12")
-						)
-						(pin
-							(num "J12")
-						)
-						(pin
-							(num "K10")
-						)
-						(pin
-							(num "H13")
-						)
-						(pin
-							(num "M13")
-						)
-						(pin
-							(num "L13")
-						)
-						(pin
-							(num "J13")
-						)
-						(pin
-							(num "H12")
-						)
-						(pin
-							(num "H11")
-						)
-						(pin
-							(num "G12")
-						)
-						(pin
-							(num "J14")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "D7")
-						)
-						(pin
-							(num "E7")
-						)
-						(pin
-							(num "E8")
-						)
-						(pin
-							(num "D8")
-						)
-						(pin
-							(num "C8")
-						)
-						(pin
-							(num "B8")
-						)
-						(pin
-							(num "A8")
-						)
-						(pin
-							(num "A9")
-						)
-						(pin
-							(num "B9")
-						)
-						(pin
-							(num "C9")
-						)
-						(pin
-							(num "D9")
-						)
-						(pin
-							(num "A10")
-						)
-						(pin
-							(num "C10")
-						)
-						(pin
-							(num "D10")
-						)
-						(pin
-							(num "E10")
-						)
-						(pin
-							(num "E11")
-						)
-						(pin
-							(num "A11")
-						)
-						(pin
-							(num "B11")
-						)
-						(pin
-							(num "C11")
-						)
-						(pin
-							(num "D11")
-						)
-						(pin
-							(num "E12")
-						)
-						(pin
-							(num "D12")
-						)
-						(pin
-							(num "C12")
-						)
-						(pin
-							(num "B12")
-						)
-						(pin
-							(num "A12")
-						)
-						(pin
-							(num "A13")
-						)
-						(pin
-							(num "B13")
-						)
-						(pin
-							(num "C13")
-						)
-						(pin
-							(num "D13")
-						)
-						(pin
-							(num "D14")
-						)
-						(pin
-							(num "C14")
-						)
-						(pin
-							(num "B14")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "E3")
-						)
-						(pin
-							(num "F3")
-						)
-						(pin
-							(num "F4")
-						)
-						(pin
-							(num "G4")
-						)
-						(pin
-							(num "F2")
-						)
-						(pin
-							(num "G5")
-						)
-						(pin
-							(num "H5")
-						)
-						(pin
-							(num "H4")
-						)
-						(pin
-							(num "H3")
-						)
-						(pin
-							(num "C2")
-						)
-						(pin
-							(num "G1")
-						)
-						(pin
-							(num "G3")
-						)
-						(pin
-							(num "H1")
-						)
-						(pin
-							(num "A6")
-						)
-						(pin
-							(num "B6")
-						)
-						(pin
-							(num "B1")
-						)
-						(pin
-							(num "A5")
-						)
-						(pin
-							(num "A4")
-						)
-						(pin
-							(num "B2")
-						)
-						(pin
-							(num "B4")
-						)
-						(pin
-							(num "A3")
-						)
-						(pin
-							(num "C1")
-						)
-						(pin
-							(num "F1")
-						)
-						(pin
-							(num "G2")
-						)
-						(pin
-							(num "D3")
-						)
-						(pin
-							(num "D2")
-						)
-						(pin
-							(num "B3")
-						)
-						(pin
-							(num "A2")
-						)
-						(pin
-							(num "D1")
-						)
-						(pin
-							(num "E1")
-						)
-						(pin
-							(num "C6")
-						)
-						(pin
-							(num "C5")
-						)
-						(pin
-							(num "D5")
-						)
-						(pin
-							(num "C4")
-						)
-						(pin
-							(num "D4")
-						)
-						(pin
-							(num "E5")
-						)
-						(pin
-							(num "C3")
-						)
-						(pin
-							(num "E4")
-						)
-						(pin
-							(num "D6")
-						)
-						(pin
-							(num "B7")
-						)
-						(pin
-							(num "A7")
-						)
-						(pin
-							(num "C7")
-						)
-					)
-				)
-				(unit
-					(name "F")
-					(pins
-						(pin
-							(num "J4")
-						)
-						(pin
-							(num "J3")
-						)
-						(pin
-							(num "J1")
-						)
-						(pin
-							(num "K1")
-						)
-						(pin
-							(num "H2")
-						)
-						(pin
-							(num "J2")
-						)
-						(pin
-							(num "L5")
-						)
-						(pin
-							(num "M5")
-						)
-						(pin
-							(num "M3")
-						)
-						(pin
-							(num "M4")
-						)
-						(pin
-							(num "P2")
-						)
-						(pin
-							(num "N3")
-						)
-						(pin
-							(num "L3")
-						)
-						(pin
-							(num "L4")
-						)
-						(pin
-							(num "P3")
-						)
-						(pin
-							(num "N4")
-						)
-						(pin
-							(num "P4")
-						)
-						(pin
-							(num "P5")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U102")
-			(value "PJRC MKL02 bootloader (Teensy 4.1)")
-			(footprint "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm")
-			(datasheet "https://www.pjrc.com/store/ic_mkl02_t4.html")
-			(description "PTA3 -> DCDC_PSWITCH, PTB5 -> AD_B0_08 (pagina da PJRC); LED de erro do bootloader nao montado")
-			(fields
-				(field
-					(name "Codigo") "P2")
-				(field
-					(name "LCSC")
-				)
-				(field
-					(name "Montagem") "consignada (so a PJRC vende)")
-				(field
-					(name "Footprint") "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm")
-				(field
-					(name "Datasheet") "https://www.pjrc.com/store/ic_mkl02_t4.html")
-				(field
-					(name "Description") "PTA3 -> DCDC_PSWITCH, PTB5 -> AD_B0_08 (pagina da PJRC); LED de erro do bootloader nao montado")
-			)
-			(libsource
-				(lib "slim")
-				(part "MKL02Z32VFG4")
-				(description "Kinetis KL02 series, 48-MHz/32-bit ARM Cortex-M0+, 32 kB flash, 4 kB SRAM, QFN-16")
-			)
-			(property
-				(name "Codigo")
-				(value "P2")
-			)
-			(property
-				(name "LCSC")
-				(value "")
-			)
-			(property
-				(name "Montagem")
-				(value "consignada (so a PJRC vende)")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Kinetis KL02 ARM Cortex M0+")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "QFN*1EP*3x3mm*P0.5mm*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "3c325f6e-d18f-5eb5-936d-ebfd89f7a88b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U103")
-			(value "W25Q64JVSSIM")
-			(footprint "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm")
-			(datasheet "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q64JV")
-			(description "64 Mbit como a Teensy 4.1; 3944 em estoque")
-			(fields
-				(field
-					(name "Codigo") "P3")
-				(field
-					(name "LCSC") "C5362615")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm")
-				(field
-					(name "Datasheet") "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q64JV")
-				(field
-					(name "Description") "64 Mbit como a Teensy 4.1; 3944 em estoque")
-			)
-			(libsource
-				(lib "slim")
-				(part "W25Q64JVSS")
-				(description "32Mbit / 4MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8 (208 mil)")
-			)
-			(property
-				(name "Codigo")
-				(value "P3")
-			)
-			(property
-				(name "LCSC")
-				(value "C5362615")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "flash memory SPI")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "*SOIC*5.3x5.3mm*P1.27mm*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "856c22db-c1de-5be8-9c50-c388d5eb5c9d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "4")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "Y101")
-			(value "24MHz 8pF")
-			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
-			(description "C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C2901675")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
-			)
-			(libsource
-				(lib "slim")
-				(part "Crystal_GND24")
-				(description "Four pin crystal, GND on pins 2 and 4")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C2901675")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "quartz ceramic resonator oscillator")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Crystal*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "1bb2748f-c0a1-5a93-bea5-8fa584487c20")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "Y102")
-			(value "32.768kHz")
-			(footprint "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm")
-			(description "Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)")
-			(fields
-				(field
-					(name "Codigo") "P5")
-				(field
-					(name "LCSC") "C32346")
-				(field
-					(name "Montagem") "JLC")
-				(field
-					(name "Footprint") "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)")
-			)
-			(libsource
-				(lib "slim")
-				(part "Crystal")
-				(description "Two pin crystal")
-			)
-			(property
-				(name "Codigo")
-				(value "P5")
-			)
-			(property
-				(name "LCSC")
-				(value "C32346")
-			)
-			(property
-				(name "Montagem")
-				(value "JLC")
-			)
-			(property
-				(name "Sheetname")
-				(value "P · Processador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "slim_P.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "quartz ceramic resonator oscillator")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Crystal*")
-			)
-			(sheetpath
-				(names "/P · Processador/")
-				(tstamps "/091129e6-97e2-5e6c-a85a-6c91be2d6cf7/")
-			)
-			(tstamps "9591bcb5-095c-540a-8abf-65dbbd1cb4ee")
 			(units
 				(unit
 					(name "A")
@@ -4558,6 +1696,78 @@
 				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
 			)
 			(tstamps "d40932e8-8e72-5b09-9974-271cfd2057a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C212")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "R40SL: 100 nF no pino VBUS (5) do USBLC6-2SC6, como a ST recomenda")
+			(fields
+				(field
+					(name "Codigo") "E2")
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "R40SL: 100 nF no pino VBUS (5) do USBLC6-2SC6, como a ST recomenda")
+			)
+			(libsource
+				(lib "slim")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Codigo")
+				(value "E2")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "E · Energia")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_E.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/E · Energia/")
+				(tstamps "/d1d05e4a-fc45-5fb6-bdce-da9af9c63ede/")
+			)
+			(tstamps "9e3d999e-d2a1-50a9-b27f-aa751e597778")
 			(units
 				(unit
 					(name "A")
@@ -6887,6 +4097,7 @@
 			(ref "C301")
 			(value "2.2uF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "VDDA, pino 3")
 			(fields
 				(field
 					(name "Codigo") "F1")
@@ -6900,8 +4111,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VDDA, pino 3")
 			)
 			(libsource
 				(lib "slim")
@@ -6959,6 +4169,7 @@
 			(ref "C302")
 			(value "100nF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "VDDA, pino 3")
 			(fields
 				(field
 					(name "Codigo") "F1")
@@ -6972,8 +4183,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VDDA, pino 3")
 			)
 			(libsource
 				(lib "slim")
@@ -7103,6 +4313,7 @@
 			(ref "C304")
 			(value "100nF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "VDDIO, pino 12")
 			(fields
 				(field
 					(name "Codigo") "F1")
@@ -7116,8 +4327,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VDDIO, pino 12")
 			)
 			(libsource
 				(lib "slim")
@@ -7173,13 +4383,14 @@
 		)
 		(comp
 			(ref "C305")
-			(value "100nF")
+			(value "1uF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "R40SL: CIN do XC6206 (U302), 1 uF como a folha pede; era 100 nF sem pino definido")
 			(fields
 				(field
 					(name "Codigo") "F1")
 				(field
-					(name "LCSC") "C1525")
+					(name "LCSC") "C52923")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -7188,8 +4399,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "R40SL: CIN do XC6206 (U302), 1 uF como a folha pede; era 100 nF sem pino definido")
 			)
 			(libsource
 				(lib "slim")
@@ -7202,7 +4412,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1525")
+				(value "C52923")
 			)
 			(property
 				(name "Montagem")
@@ -7247,6 +4457,7 @@
 			(ref "C306")
 			(value "2.2uF")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "VDDD do SGTL5000, colado no pino 20")
 			(fields
 				(field
 					(name "Codigo") "F1")
@@ -7260,8 +4471,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VDDD do SGTL5000, colado no pino 20")
 			)
 			(libsource
 				(lib "slim")
@@ -7373,6 +4583,78 @@
 				(tstamps "/e46aa03b-2f84-51d9-a670-3ac76229fb4a/")
 			)
 			(tstamps "fbf46483-f87a-591e-b256-0afe35ed2094")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C308")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "R40SL: CL do XC6206 (U302), colado no pino de saida")
+			(fields
+				(field
+					(name "Codigo") "F1")
+				(field
+					(name "LCSC") "C52923")
+				(field
+					(name "Montagem") "JLC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "R40SL: CL do XC6206 (U302), colado no pino de saida")
+			)
+			(libsource
+				(lib "slim")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Codigo")
+				(value "F1")
+			)
+			(property
+				(name "LCSC")
+				(value "C52923")
+			)
+			(property
+				(name "Montagem")
+				(value "JLC")
+			)
+			(property
+				(name "Sheetname")
+				(value "F · Fone")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slim_F.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/F · Fone/")
+				(tstamps "/e46aa03b-2f84-51d9-a670-3ac76229fb4a/")
+			)
+			(tstamps "36e5204a-df3c-5abc-95ac-693ccac5b5db")
 			(units
 				(unit
 					(name "A")
@@ -10338,44 +7620,6 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "BAT54C")
-			(description "dual schottky barrier diode, common cathode")
-			(docs "http://www.diodes.com/_files/datasheets/ds11005.pdf")
-			(footprints
-				(fp "SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "BAT54C")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "http://www.diodes.com/_files/datasheets/ds11005.pdf")
-				(field
-					(name "Description") "dual schottky barrier diode, common cathode")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
 			(part "BQ24075RGT")
 			(description "USB-Friendly Li-Ion Battery Charger and Power-Path Management, VQFN-16")
 			(docs "http://www.ti.com/lit/ds/symlink/bq24075.pdf")
@@ -10621,88 +7865,6 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "Crystal")
-			(description "Two pin crystal")
-			(footprints
-				(fp "Crystal*")
-			)
-			(fields
-				(field
-					(name "Reference") "Y")
-				(field
-					(name "Value") "Crystal")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Two pin crystal")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
-			(part "Crystal_GND24")
-			(description "Four pin crystal, GND on pins 2 and 4")
-			(footprints
-				(fp "Crystal*")
-			)
-			(fields
-				(field
-					(name "Reference") "Y")
-				(field
-					(name "Value") "Crystal_GND24")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Four pin crystal, GND on pins 2 and 4")
-				(field
-					(name "KLC_S3.3") "The rectangle is not a symbol body but a graphical element")
-				(field
-					(name "KLC_S4.1") "Some pins are on 50mil grid to make the symbol small")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "G")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "G")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
 			(part "FerriteBead_Small")
 			(description "Ferrite bead, small symbol")
 			(footprints
@@ -10822,13 +7984,13 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "MIMXRT1062DVJ6B")
-			(description "i.MX RT1062, 12 x 12 mm 196-ball BGA, 0.8 mm (Teensy 4.1)")
+			(part "MicroMod_M.2_E")
+			(description "M.2 Key E socket (67 pins) for a SparkFun MicroMod processor; pin names = MicroMod name (Teensy MicroMod pin)")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "J")
 				(field
-					(name "Value") "MIMXRT1062DVJ6B")
+					(name "Value") "MicroMod_M.2_E")
 				(field
 					(name "Footprint")
 				)
@@ -10836,1096 +7998,377 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "i.MX RT1062, 12 x 12 mm 196-ball BGA, 0.8 mm (Teensy 4.1)")
+					(name "Description") "M.2 Key E socket (67 pins) for a SparkFun MicroMod processor; pin names = MicroMod name (Teensy MicroMod pin)")
 			)
 			(pins
 				(pin
-					(num "A1")
-					(name "VSS")
+					(num "1")
+					(name "GND")
 					(type "power_in")
 				)
 				(pin
-					(num "A2")
-					(name "GPIO_EMC_27")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A3")
-					(name "GPIO_EMC_20")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A4")
-					(name "GPIO_EMC_17")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A5")
-					(name "GPIO_EMC_16")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A6")
-					(name "GPIO_EMC_13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A7")
-					(name "GPIO_EMC_40")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A8")
-					(name "GPIO_B0_06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A9")
-					(name "GPIO_B0_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A10")
-					(name "GPIO_B0_11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A11")
-					(name "GPIO_B1_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A12")
-					(name "GPIO_B1_08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A13")
-					(name "GPIO_B1_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A14")
-					(name "VSS")
+					(num "2")
+					(name "3.3V")
 					(type "power_in")
 				)
 				(pin
-					(num "B1")
-					(name "GPIO_EMC_15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B2")
-					(name "GPIO_EMC_18")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B3")
-					(name "GPIO_EMC_26")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B4")
-					(name "GPIO_EMC_19")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B5")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "B6")
-					(name "GPIO_EMC_14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B7")
-					(name "GPIO_EMC_39")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B8")
-					(name "GPIO_B0_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B9")
-					(name "GPIO_B0_08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B10")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "B11")
-					(name "GPIO_B1_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B12")
-					(name "GPIO_B1_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B13")
-					(name "GPIO_B1_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B14")
-					(name "GPIO_B1_15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C1")
-					(name "GPIO_EMC_21")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C2")
-					(name "GPIO_EMC_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C3")
-					(name "GPIO_EMC_36")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C4")
-					(name "GPIO_EMC_33")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C5")
-					(name "GPIO_EMC_31")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C6")
-					(name "GPIO_EMC_30")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C7")
-					(name "GPIO_EMC_41")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C8")
-					(name "GPIO_B0_04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C9")
-					(name "GPIO_B0_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C10")
-					(name "GPIO_B0_12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C11")
-					(name "GPIO_B1_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C12")
-					(name "GPIO_B1_06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C13")
-					(name "GPIO_B1_11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C14")
-					(name "GPIO_B1_14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D1")
-					(name "GPIO_EMC_28")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D2")
-					(name "GPIO_EMC_25")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D3")
-					(name "GPIO_EMC_24")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D4")
-					(name "GPIO_EMC_34")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D5")
-					(name "GPIO_EMC_32")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D6")
-					(name "GPIO_EMC_38")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D7")
-					(name "GPIO_B0_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D8")
-					(name "GPIO_B0_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D9")
-					(name "GPIO_B0_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D10")
-					(name "GPIO_B0_13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D11")
-					(name "GPIO_B1_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D12")
-					(name "GPIO_B1_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D13")
-					(name "GPIO_B1_12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D14")
-					(name "GPIO_B1_13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E1")
-					(name "GPIO_EMC_29")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E2")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "E3")
-					(name "GPIO_EMC_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E4")
-					(name "GPIO_EMC_37")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E5")
-					(name "GPIO_EMC_35")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E6")
-					(name "NVCC_EMC")
-					(type "power_in")
-				)
-				(pin
-					(num "E7")
-					(name "GPIO_B0_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E8")
-					(name "GPIO_B0_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E9")
-					(name "NVCC_GPIO")
-					(type "power_in")
-				)
-				(pin
-					(num "E10")
-					(name "GPIO_B0_14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E11")
-					(name "GPIO_B0_15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E12")
-					(name "GPIO_B1_04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E13")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "E14")
-					(name "GPIO_AD_B0_06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F1")
-					(name "GPIO_EMC_22")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F2")
-					(name "GPIO_EMC_04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F3")
-					(name "GPIO_EMC_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F4")
-					(name "GPIO_EMC_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F5")
-					(name "NVCC_EMC")
-					(type "power_in")
-				)
-				(pin
-					(num "F6")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "F7")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "F8")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "F9")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "F10")
-					(name "NVCC_GPIO")
-					(type "power_in")
-				)
-				(pin
-					(num "F11")
-					(name "GPIO_AD_B0_04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F12")
-					(name "GPIO_AD_B0_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F13")
-					(name "GPIO_AD_B0_08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F14")
-					(name "GPIO_AD_B0_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G1")
-					(name "GPIO_EMC_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G2")
-					(name "GPIO_EMC_23")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G3")
-					(name "GPIO_EMC_11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G4")
-					(name "GPIO_EMC_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G5")
-					(name "GPIO_EMC_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G6")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "G7")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "G8")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "G9")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "G10")
-					(name "GPIO_AD_B0_11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G11")
-					(name "GPIO_AD_B0_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G12")
-					(name "GPIO_AD_B1_14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G13")
-					(name "GPIO_AD_B0_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G14")
-					(name "GPIO_AD_B0_05")
+					(num "3")
+					(name "USB_D+_(USB1_D+)")
 					(type "passive")
 				)
 				(pin
-					(num "H1")
-					(name "GPIO_EMC_12")
+					(num "4")
+					(name "3.3V_EN_(28)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "H2")
-					(name "GPIO_SD_B0_04")
+					(num "5")
+					(name "USB_D-_(USB1_D-)")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "RESET#_(ONOFF)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "H3")
-					(name "GPIO_EMC_08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H4")
-					(name "GPIO_EMC_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H5")
-					(name "GPIO_EMC_06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H6")
-					(name "VDD_SOC_IN")
+					(num "7")
+					(name "GND")
 					(type "power_in")
 				)
 				(pin
-					(num "H7")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "H8")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "H9")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "H10")
-					(name "GPIO_AD_B0_01")
+					(num "8")
+					(name "G11_(27/A13)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "H11")
-					(name "GPIO_AD_B1_13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H12")
-					(name "GPIO_AD_B1_12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H13")
-					(name "GPIO_AD_B1_08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H14")
-					(name "GPIO_AD_B0_14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J1")
-					(name "GPIO_SD_B0_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J2")
-					(name "GPIO_SD_B0_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J3")
-					(name "GPIO_SD_B0_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J4")
-					(name "GPIO_SD_B0_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J5")
-					(name "DCDC_SENSE")
+					(num "9")
+					(name "USB_VIN")
 					(type "input")
 				)
 				(pin
-					(num "J6")
-					(name "NVCC_SD0")
-					(type "power_in")
-				)
-				(pin
-					(num "J7")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "J8")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "J9")
-					(name "VDD_SOC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "J10")
-					(name "NVCC_GPIO")
-					(type "power_in")
-				)
-				(pin
-					(num "J11")
-					(name "GPIO_AD_B1_00")
+					(num "10")
+					(name "D0_(4)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "J12")
-					(name "GPIO_AD_B1_06")
+					(num "11")
+					(name "BOOT#_(PROGRAM)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "J13")
-					(name "GPIO_AD_B1_11")
+					(num "12")
+					(name "I2C_SDA_(18/A4)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "J14")
-					(name "GPIO_AD_B1_15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K1")
-					(name "GPIO_SD_B0_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K2")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "K3")
-					(name "DCDC_PSWITCH")
-					(type "input")
-				)
-				(pin
-					(num "K4")
-					(name "DCDC_IN_Q")
-					(type "power_in")
-				)
-				(pin
-					(num "K5")
-					(name "NVCC_SD1")
-					(type "power_in")
-				)
-				(pin
-					(num "K6")
-					(name "TEST_MODE")
-					(type "input")
-				)
-				(pin
-					(num "K7")
-					(name "PMIC_ON_REQ")
-					(type "output")
-				)
-				(pin
-					(num "K8")
-					(name "VDD_USB_CAP")
-					(type "power_out")
-				)
-				(pin
-					(num "K9")
-					(name "NGND_KEL0")
-					(type "power_in")
-				)
-				(pin
-					(num "K10")
-					(name "GPIO_AD_B1_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K11")
-					(name "GPIO_AD_B1_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K12")
-					(name "GPIO_AD_B1_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K13")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "K14")
-					(name "GPIO_AD_B0_12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L1")
-					(name "DCDC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "L2")
-					(name "DCDC_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "L3")
-					(name "GPIO_SD_B1_06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L4")
-					(name "GPIO_SD_B1_07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L5")
-					(name "GPIO_SD_B1_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L6")
-					(name "WAKEUP")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L7")
-					(name "PMIC_STBY_REQ")
-					(type "output")
-				)
-				(pin
-					(num "L8")
-					(name "USB_OTG1_DP")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L9")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "L10")
-					(name "GPIO_AD_B0_15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L11")
-					(name "GPIO_AD_B1_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L12")
-					(name "GPIO_AD_B1_04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L13")
-					(name "GPIO_AD_B1_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L14")
-					(name "GPIO_AD_B0_13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M1")
-					(name "DCDC_LP")
-					(type "power_out")
-				)
-				(pin
-					(num "M2")
-					(name "DCDC_LP")
+					(num "13")
+					(name "RTS1")
 					(type "passive")
 				)
 				(pin
-					(num "M3")
-					(name "GPIO_SD_B1_02")
+					(num "14")
+					(name "I2C_SCL_(19/A5)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "M4")
-					(name "GPIO_SD_B1_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M5")
-					(name "GPIO_SD_B1_01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M6")
-					(name "ONOFF")
-					(type "input")
-				)
-				(pin
-					(num "M7")
-					(name "POR_B")
-					(type "input")
-				)
-				(pin
-					(num "M8")
-					(name "USB_OTG1_DN")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M9")
-					(name "VDD_SNVS_IN")
-					(type "power_in")
-				)
-				(pin
-					(num "M10")
-					(name "VDD_SNVS_CAP")
-					(type "power_out")
-				)
-				(pin
-					(num "M11")
-					(name "GPIO_AD_B0_02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M12")
-					(name "GPIO_AD_B1_03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M13")
-					(name "GPIO_AD_B1_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M14")
-					(name "GPIO_AD_B0_00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N1")
-					(name "DCDC_GND")
-					(type "power_in")
-				)
-				(pin
-					(num "N2")
-					(name "DCDC_GND")
-					(type "power_in")
-				)
-				(pin
-					(num "N3")
-					(name "GPIO_SD_B1_05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N4")
-					(name "GPIO_SD_B1_09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N5")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "N6")
-					(name "USB_OTG1_VBUS")
-					(type "power_in")
-				)
-				(pin
-					(num "N7")
-					(name "USB_OTG2_DN")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N8")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "N9")
-					(name "RTC_XTALI")
+					(num "15")
+					(name "CTS1")
 					(type "passive")
 				)
 				(pin
-					(num "N10")
-					(name "GPANAIO")
-					(type "passive")
-				)
-				(pin
-					(num "N11")
-					(name "XTALO")
-					(type "passive")
-				)
-				(pin
-					(num "N12")
-					(name "USB_OTG1_CHD_B")
-					(type "open_collector")
-				)
-				(pin
-					(num "N13")
-					(name "CCM_CLK1_P")
-					(type "passive")
-				)
-				(pin
-					(num "N14")
-					(name "VDDA_ADC_3P3")
-					(type "power_in")
-				)
-				(pin
-					(num "P1")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "P2")
-					(name "GPIO_SD_B1_04")
+					(num "16")
+					(name "I2C_INT#_(29)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "P3")
-					(name "GPIO_SD_B1_08")
+					(num "17")
+					(name "TX1_(1)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "P4")
-					(name "GPIO_SD_B1_10")
+					(num "18")
+					(name "D1_(5)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "P5")
-					(name "GPIO_SD_B1_11")
+					(num "19")
+					(name "RX1_(0)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "P6")
-					(name "USB_OTG2_VBUS")
-					(type "power_in")
-				)
-				(pin
-					(num "P7")
-					(name "USB_OTG2_DP")
+					(num "20")
+					(name "RX2_(16/A2)")
 					(type "bidirectional")
 				)
 				(pin
-					(num "P8")
-					(name "VDD_HIGH_CAP")
-					(type "power_out")
-				)
-				(pin
-					(num "P9")
-					(name "RTC_XTALO")
+					(num "21")
+					(name "SWDCK")
 					(type "passive")
 				)
 				(pin
-					(num "P10")
-					(name "NVCC_PLL")
-					(type "power_out")
+					(num "22")
+					(name "TX2_(17/A3)")
+					(type "bidirectional")
 				)
 				(pin
-					(num "P11")
-					(name "XTALI")
+					(num "23")
+					(name "SWDIO")
 					(type "passive")
 				)
 				(pin
-					(num "P12")
-					(name "VDD_HIGH_IN")
+					(num "32")
+					(name "PWM0_(3)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "GND")
 					(type "power_in")
 				)
 				(pin
-					(num "P13")
-					(name "CCM_CLK1_N")
+					(num "34")
+					(name "A0_(14/A0)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "USBHOST_D+_(USB2_D+)")
 					(type "passive")
 				)
 				(pin
-					(num "P14")
-					(name "VSS")
+					(num "36")
+					(name "GND")
 					(type "power_in")
+				)
+				(pin
+					(num "37")
+					(name "USBHOST_D-_(USB2_D-)")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "A1_(15/A1)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "39")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "40")
+					(name "G0_(40)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "41")
+					(name "CAN_RX_(30)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "42")
+					(name "G1_(41)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "43")
+					(name "CAN_TX_(31)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "44")
+					(name "G2_(42)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "45")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "46")
+					(name "G3_(43)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "47")
+					(name "PWM1_(2)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "48")
+					(name "G4_(44)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "49")
+					(name "BATT_VIN/3_(22/A8)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "50")
+					(name "AUD_BCLK_(21/A7)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "51")
+					(name "I2C_SDA1_(25/A11)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "52")
+					(name "AUD_LRCLK_(20/A6)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "53")
+					(name "I2C_SCL1_(24/A10)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "54")
+					(name "AUD_IN_(8)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "55")
+					(name "SPI_CS#_(10)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "56")
+					(name "AUD_OUT_(7)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "57")
+					(name "SPI_SCK_(13)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "58")
+					(name "AUD_MCLK_(23/A9)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "59")
+					(name "SPI_SDO_(11)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "60")
+					(name "SDIO_SCK_(36)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "61")
+					(name "SPI_SDI_(12)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "62")
+					(name "SDIO_CMD_(37)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "63")
+					(name "G10_(33)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "64")
+					(name "SDIO_DATA0_(35)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "65")
+					(name "G9_(32)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "66")
+					(name "SDIO_DATA1_(34)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "67")
+					(name "G8_(26/A12)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "68")
+					(name "SDIO_DATA2_(39)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "69")
+					(name "G7_(9)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "70")
+					(name "SDIO_DATA3_(38)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "71")
+					(name "G6_(6)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "72")
+					(name "RTC_3V_(VBAT_SNVS)")
+					(type "passive")
+				)
+				(pin
+					(num "73")
+					(name "G5_(45)")
+					(type "bidirectional")
+				)
+				(pin
+					(num "74")
+					(name "3.3V")
+					(type "power_in")
+				)
+				(pin
+					(num "75")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "MP")
+					(name "MP")
+					(type "passive")
 				)
 			)
 		)
 		(libpart
 			(lib "slim")
-			(part "MKL02Z32VFG4")
-			(description "Kinetis KL02 series, 48-MHz/32-bit ARM Cortex-M0+, 32 kB flash, 4 kB SRAM, QFN-16")
-			(docs "http://www.nxp.com/docs/en/data-sheet/KL02P32M48SF0.pdf")
+			(part "MountingHole_Pad")
+			(description "Mounting Hole with connection")
 			(footprints
-				(fp "QFN*1EP*3x3mm*P0.5mm*")
+				(fp "MountingHole*Pad*")
 			)
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "H")
 				(field
-					(name "Value") "MKL02Z32VFG4")
+					(name "Value") "MountingHole_Pad")
 				(field
-					(name "Footprint") "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "http://www.nxp.com/docs/en/data-sheet/KL02P32M48SF0.pdf")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "Kinetis KL02 series, 48-MHz/32-bit ARM Cortex-M0+, 32 kB flash, 4 kB SRAM, QFN-16")
+					(name "Description") "Mounting Hole with connection")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "VDD/VREFH")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "VSS/VREFL")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "PTA3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "PTA4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "PTA5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "PTA6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "7")
-					(name "PTA7/IRQ_4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "PTB0/IRQ_5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "9")
-					(name "PTB1/IRQ_6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "PTB2/IRQ_7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "11")
-					(name "PTB3/IRQ_10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "12")
-					(name "PTB4/IRQ_11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "13")
-					(name "PTB5/IRQ_12")
-					(type "bidirectional")
-				)
-				(pin
-					(num "14")
-					(name "PTA0/IRQ_0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "15")
-					(name "PTA1/IRQ_1/LPTMR0_ALT1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "16")
-					(name "PTA2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "17")
-					(name "EPAD")
-					(type "power_in")
+					(name "1")
+					(type "input")
 				)
 			)
 		)
@@ -12532,69 +8975,6 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "W25Q64JVSS")
-			(description "32Mbit / 4MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8 (208 mil)")
-			(docs "http://www.winbond.com/resource-files/w25q32jv%20revg%2003272018%20plus.pdf")
-			(footprints
-				(fp "*SOIC*5.3x5.3mm*P1.27mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "W25Q32JVSS")
-				(field
-					(name "Footprint") "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm")
-				(field
-					(name "Datasheet") "http://www.winbond.com/resource-files/w25q32jv%20revg%2003272018%20plus.pdf")
-				(field
-					(name "Description") "32Mbit / 4MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8 (208 mil)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "~{CS}")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "DO/IO_{1}")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "~{WP}/IO_{2}")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "5")
-					(name "DI/IO_{0}")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "CLK")
-					(type "input")
-				)
-				(pin
-					(num "7")
-					(name "~{HOLD}/~{RESET}/IO_{3}")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "slim")
 			(part "XC6206P182MR")
 			(description "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23")
 			(docs "https://www.torexsemi.com/file/xc6206/XC6206.pdf")
@@ -12644,32 +9024,17 @@
 			(name "+3V3")
 			(class "Default")
 			(node
-				(ref "C108")
+				(ref "C101")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "C109")
+				(ref "C102")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "C110")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C111")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C124")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C125")
+				(ref "C103")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -12709,16 +9074,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D101")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D101")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "D401")
 				(pin "2")
 				(pinfunction "A1_2")
@@ -12734,6 +9089,18 @@
 				(ref "FB301")
 				(pin "1")
 				(pintype "passive")
+			)
+			(node
+				(ref "J101")
+				(pin "2")
+				(pinfunction "3.3V_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "74")
+				(pinfunction "3.3V_74")
+				(pintype "power_in")
 			)
 			(node
 				(ref "J601")
@@ -12757,11 +9124,6 @@
 				(ref "J604")
 				(pin "7")
 				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "L101")
-				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -12794,78 +9156,6 @@
 				(pin "3")
 				(pinfunction "END3_3")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "E6")
-				(pinfunction "NVCC_EMC_E6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "E9")
-				(pinfunction "NVCC_GPIO_E9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "F10")
-				(pinfunction "NVCC_GPIO_F10")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "F5")
-				(pinfunction "NVCC_EMC_F5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "J10")
-				(pinfunction "NVCC_GPIO_J10")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "J6")
-				(pinfunction "NVCC_SD0_J6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "K4")
-				(pinfunction "DCDC_IN_Q_K4")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "K5")
-				(pinfunction "NVCC_SD1_K5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "N14")
-				(pinfunction "VDDA_ADC_3P3_N14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "P12")
-				(pinfunction "VDD_HIGH_IN_P12")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U102")
-				(pin "1")
-				(pinfunction "VDD/VREFH_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U103")
-				(pin "8")
-				(pinfunction "VCC_8")
-				(pintype "power_in")
 			)
 			(node
 				(ref "U204")
@@ -12981,15 +9271,15 @@
 			(name "AUD_MCLK_P")
 			(class "Default")
 			(node
+				(ref "J101")
+				(pin "58")
+				(pinfunction "AUD_MCLK_(23/A9)_58")
+				(pintype "bidirectional")
+			)
+			(node
 				(ref "R105")
 				(pin "1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "M13")
-				(pinfunction "GPIO_AD_B1_09_M13")
-				(pintype "bidirectional")
 			)
 		)
 		(net
@@ -13065,142 +9355,6 @@
 		)
 		(net
 			(code "10")
-			(name "BL_B013")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D10")
-				(pinfunction "GPIO_B0_13_D10")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "12")
-				(pinfunction "PTB4/IRQ_11_12")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "11")
-			(name "BL_BOOT0")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F11")
-				(pinfunction "GPIO_AD_B0_04_F11")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "4")
-				(pinfunction "PTA4_4")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "12")
-			(name "BL_EMC01")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F3")
-				(pinfunction "GPIO_EMC_01_F3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "15")
-				(pinfunction "PTA1/IRQ_1/LPTMR0_ALT1_15")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "13")
-			(name "BL_MOD")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F13")
-				(pinfunction "GPIO_AD_B0_08_F13")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "13")
-				(pinfunction "PTB5/IRQ_12_13")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "14")
-			(name "BL_TCK")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F12")
-				(pinfunction "GPIO_AD_B0_07_F12")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "8")
-				(pinfunction "PTB0/IRQ_5_8")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "15")
-			(name "BL_TDI")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F14")
-				(pinfunction "GPIO_AD_B0_09_F14")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "7")
-				(pinfunction "PTA7/IRQ_4_7")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "16")
-			(name "BL_TDO")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "G13")
-				(pinfunction "GPIO_AD_B0_10_G13")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "6")
-				(pinfunction "PTA6_6")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "17")
-			(name "BL_TMS")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E14")
-				(pinfunction "GPIO_AD_B0_06_E14")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U102")
-				(pin "5")
-				(pinfunction "PTA5_5")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "18")
 			(name "CC1")
 			(class "Default")
 			(node
@@ -13216,7 +9370,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "11")
 			(name "CC2")
 			(class "Default")
 			(node
@@ -13232,7 +9386,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "12")
 			(name "CHG_EN1")
 			(class "Default")
 			(node
@@ -13248,7 +9402,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "13")
 			(name "CHG_ILIM")
 			(class "Default")
 			(node
@@ -13264,7 +9418,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "14")
 			(name "CHG_ISET")
 			(class "Default")
 			(node
@@ -13280,19 +9434,19 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "15")
 			(name "CHG_STAT")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "19")
+				(pinfunction "RX1_(0)_19")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R106")
 				(pin "1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "G11")
-				(pinfunction "GPIO_AD_B0_03_G11")
-				(pintype "bidirectional")
 			)
 			(node
 				(ref "U202")
@@ -13302,169 +9456,7 @@
 			)
 		)
 		(net
-			(code "24")
-			(name "DCDC_IN")
-			(class "Default")
-			(node
-				(ref "C101")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C102")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C103")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L101")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "L1")
-				(pinfunction "DCDC_IN_L1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "L2")
-				(pinfunction "DCDC_IN_L2")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "25")
-			(name "DCDC_LP")
-			(class "Default")
-			(node
-				(ref "L102")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "M1")
-				(pinfunction "DCDC_LP_M1")
-				(pintype "power_out")
-			)
-			(node
-				(ref "U101")
-				(pin "M2")
-				(pinfunction "DCDC_LP_M2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "26")
-			(name "FLASH_CLK")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L4")
-				(pinfunction "GPIO_SD_B1_07_L4")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "6")
-				(pinfunction "CLK_6")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "27")
-			(name "FLASH_CS")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L3")
-				(pinfunction "GPIO_SD_B1_06_L3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "1")
-				(pinfunction "~{CS}_1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "28")
-			(name "FLASH_D0")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P3")
-				(pinfunction "GPIO_SD_B1_08_P3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "5")
-				(pinfunction "DI/IO_{0}_5")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "29")
-			(name "FLASH_D1")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N4")
-				(pinfunction "GPIO_SD_B1_09_N4")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "2")
-				(pinfunction "DO/IO_{1}_2")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "30")
-			(name "FLASH_D2")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P4")
-				(pinfunction "GPIO_SD_B1_10_P4")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "3")
-				(pinfunction "~{WP}/IO_{2}_3")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "31")
-			(name "FLASH_D3")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P5")
-				(pinfunction "GPIO_SD_B1_11_P5")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U103")
-				(pin "7")
-				(pinfunction "~{HOLD}/~{RESET}/IO_{3}_7")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "32")
+			(code "16")
 			(name "GND")
 			(class "Default")
 			(node
@@ -13479,116 +9471,6 @@
 			)
 			(node
 				(ref "C103")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C104")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C105")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C106")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C107")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C108")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C109")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C110")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C111")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C112")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C113")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C114")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C115")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C116")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C117")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C118")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C119")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C120")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C121")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C122")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C123")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C124")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C125")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -13638,6 +9520,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C212")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C253")
 				(pin "2")
 				(pintype "passive")
@@ -13683,8 +9570,67 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C308")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C601")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "H101")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "input")
+			)
+			(node
+				(ref "J101")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "33")
+				(pinfunction "GND_33")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "36")
+				(pinfunction "GND_36")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "39")
+				(pinfunction "GND_39")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "45")
+				(pinfunction "GND_45")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "75")
+				(pinfunction "GND_75")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J101")
+				(pin "MP")
+				(pinfunction "MP_MP")
 				(pintype "passive")
 			)
 			(node
@@ -13868,21 +9814,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R101")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R103")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R104")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R201")
 				(pin "2")
 				(pintype "passive")
@@ -13987,162 +9918,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U101")
-				(pin "A1")
-				(pinfunction "VSS_A1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "A14")
-				(pinfunction "VSS_A14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "B10")
-				(pinfunction "VSS_B10")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "B5")
-				(pinfunction "VSS_B5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "E13")
-				(pinfunction "VSS_E13")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "E2")
-				(pinfunction "VSS_E2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "G14")
-				(pinfunction "GPIO_AD_B0_05_G14")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "G7")
-				(pinfunction "VSS_G7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "G8")
-				(pinfunction "VSS_G8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "H7")
-				(pinfunction "VSS_H7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "H8")
-				(pinfunction "VSS_H8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "J7")
-				(pinfunction "VSS_J7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "J8")
-				(pinfunction "VSS_J8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "K13")
-				(pinfunction "VSS_K13")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "K2")
-				(pinfunction "VSS_K2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "K9")
-				(pinfunction "NGND_KEL0_K9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "L9")
-				(pinfunction "VSS_L9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "N1")
-				(pinfunction "DCDC_GND_N1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "N2")
-				(pinfunction "DCDC_GND_N2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "N5")
-				(pinfunction "VSS_N5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "N8")
-				(pinfunction "VSS_N8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "P1")
-				(pinfunction "VSS_P1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "P14")
-				(pinfunction "VSS_P14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U102")
-				(pin "17")
-				(pinfunction "EPAD_17")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U102")
-				(pin "2")
-				(pinfunction "VSS/VREFL_2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U103")
-				(pin "4")
-				(pinfunction "GND_4")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U201")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -14208,21 +9983,9 @@
 				(pinfunction "GND_1")
 				(pintype "power_in")
 			)
-			(node
-				(ref "Y101")
-				(pin "2")
-				(pinfunction "G_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Y101")
-				(pin "4")
-				(pinfunction "G_4")
-				(pintype "passive")
-			)
 		)
 		(net
-			(code "33")
+			(code "17")
 			(name "HP_L")
 			(class "Default")
 			(node
@@ -14239,7 +10002,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "18")
 			(name "HP_R")
 			(class "Default")
 			(node
@@ -14256,7 +10019,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "19")
 			(name "HP_VGND")
 			(class "Default")
 			(node
@@ -14273,19 +10036,19 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "20")
 			(name "I2C_SCL")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "14")
+				(pinfunction "I2C_SCL_(19/A5)_14")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R302")
 				(pin "2")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "J11")
-				(pinfunction "GPIO_AD_B1_00_J11")
-				(pintype "bidirectional")
 			)
 			(node
 				(ref "U301")
@@ -14295,19 +10058,19 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "21")
 			(name "I2C_SDA")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "12")
+				(pinfunction "I2C_SDA_(18/A4)_12")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R301")
 				(pin "2")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "K11")
-				(pinfunction "GPIO_AD_B1_01_K11")
-				(pintype "bidirectional")
 			)
 			(node
 				(ref "U301")
@@ -14317,13 +10080,13 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "22")
 			(name "I2S_BCLK")
 			(class "Default")
 			(node
-				(ref "U101")
-				(pin "J13")
-				(pinfunction "GPIO_AD_B1_11_J13")
+				(ref "J101")
+				(pin "50")
+				(pinfunction "AUD_BCLK_(21/A7)_50")
 				(pintype "bidirectional")
 			)
 			(node
@@ -14334,13 +10097,13 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "23")
 			(name "I2S_LRCLK")
 			(class "Default")
 			(node
-				(ref "U101")
-				(pin "L13")
-				(pinfunction "GPIO_AD_B1_10_L13")
+				(ref "J101")
+				(pin "52")
+				(pinfunction "AUD_LRCLK_(20/A6)_52")
 				(pintype "bidirectional")
 			)
 			(node
@@ -14351,13 +10114,13 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "24")
 			(name "I2S_TX")
 			(class "Default")
 			(node
-				(ref "U101")
-				(pin "B11")
-				(pinfunction "GPIO_B1_01_B11")
+				(ref "J101")
+				(pin "56")
+				(pinfunction "AUD_OUT_(7)_56")
 				(pintype "bidirectional")
 			)
 			(node
@@ -14368,9 +10131,15 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "25")
 			(name "KILL")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "55")
+				(pinfunction "SPI_CS#_(10)_55")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "Q207")
 				(pin "1")
@@ -14382,31 +10151,25 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "D7")
-				(pinfunction "GPIO_B0_00_D7")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "42")
+			(code "26")
 			(name "LED_G")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "18")
+				(pinfunction "D1_(5)_18")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R410")
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "H3")
-				(pinfunction "GPIO_EMC_08_H3")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "43")
+			(code "27")
 			(name "LED_G_K")
 			(class "Default")
 			(node
@@ -14422,23 +10185,23 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "28")
 			(name "LED_R")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "69")
+				(pinfunction "G7_(9)_69")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R409")
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "D8")
-				(pinfunction "GPIO_B0_03_D8")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "45")
+			(code "29")
 			(name "LED_R_K")
 			(class "Default")
 			(node
@@ -14454,30 +10217,15 @@
 			)
 		)
 		(net
-			(code "46")
-			(name "NVCC_PLL")
-			(class "Default")
-			(node
-				(ref "C114")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C115")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "P10")
-				(pinfunction "NVCC_PLL_P10")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "47")
+			(code "30")
 			(name "OUT_R1")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "34")
+				(pinfunction "A0_(14/A0)_34")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "J601")
 				(pin "6")
@@ -14489,17 +10237,17 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "L11")
-				(pinfunction "GPIO_AD_B1_02_L11")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "48")
+			(code "31")
 			(name "OUT_R2")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "38")
+				(pinfunction "A1_(15/A1)_38")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "J602")
 				(pin "6")
@@ -14511,17 +10259,17 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "M12")
-				(pinfunction "GPIO_AD_B1_03_M12")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "49")
+			(code "32")
 			(name "OUT_R3")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "67")
+				(pinfunction "G8_(26/A12)_67")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "J603")
 				(pin "6")
@@ -14533,17 +10281,17 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "G12")
-				(pinfunction "GPIO_AD_B1_14_G12")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "50")
+			(code "33")
 			(name "OUT_R4")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "8")
+				(pinfunction "G11_(27/A13)_8")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "J604")
 				(pin "6")
@@ -14555,27 +10303,21 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "J14")
-				(pinfunction "GPIO_AD_B1_15_J14")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "51")
+			(code "34")
 			(name "PGOOD_N")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "17")
+				(pinfunction "TX1_(1)_17")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R107")
 				(pin "1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "M11")
-				(pinfunction "GPIO_AD_B0_02_M11")
-				(pintype "bidirectional")
 			)
 			(node
 				(ref "U202")
@@ -14585,85 +10327,24 @@
 			)
 		)
 		(net
-			(code "52")
-			(name "PMIC_ON_REQ")
-			(class "Default")
-			(node
-				(ref "R101")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "K7")
-				(pinfunction "PMIC_ON_REQ_K7")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "53")
-			(name "POR_B")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M7")
-				(pinfunction "POR_B_M7")
-				(pintype "input")
-			)
-			(node
-				(ref "U102")
-				(pin "9")
-				(pinfunction "PTB1/IRQ_6_9")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "54")
+			(code "35")
 			(name "PROG")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "11")
+				(pinfunction "BOOT#_(PROGRAM)_11")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "SW403")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U102")
-				(pin "10")
-				(pinfunction "PTB2/IRQ_7_10")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "55")
-			(name "PSWITCH")
-			(class "Default")
-			(node
-				(ref "R104")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "G10")
-				(pinfunction "GPIO_AD_B0_11_G10")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U101")
-				(pin "K3")
-				(pinfunction "DCDC_PSWITCH_K3")
-				(pintype "input")
-			)
-			(node
-				(ref "U102")
-				(pin "3")
-				(pinfunction "PTA3_3")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "56")
+			(code "36")
 			(name "PUSH_G")
 			(class "Default")
 			(node
@@ -14690,24 +10371,24 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "37")
 			(name "PUSH_N")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "51")
+				(pinfunction "I2C_SDA1_(25/A11)_51")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "Q212")
 				(pin "3")
 				(pinfunction "D_3")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "L14")
-				(pinfunction "GPIO_AD_B0_13_L14")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "58")
+			(code "38")
 			(name "PUSH_V")
 			(class "Default")
 			(node
@@ -14723,13 +10404,19 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "39")
 			(name "REG_ADC")
 			(class "Default")
 			(node
 				(ref "C254")
 				(pin "1")
 				(pintype "passive")
+			)
+			(node
+				(ref "J101")
+				(pin "49")
+				(pinfunction "BATT_VIN/3_(22/A8)_49")
+				(pintype "bidirectional")
 			)
 			(node
 				(ref "R277")
@@ -14748,15 +10435,9 @@
 				(pinfunction "C2_10")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "H13")
-				(pinfunction "GPIO_AD_B1_08_H13")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "60")
+			(code "40")
 			(name "REG_L1")
 			(class "Default")
 			(node
@@ -14777,7 +10458,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "41")
 			(name "REG_L2")
 			(class "Default")
 			(node
@@ -14798,7 +10479,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "42")
 			(name "REG_L3")
 			(class "Default")
 			(node
@@ -14819,7 +10500,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "43")
 			(name "REG_L4")
 			(class "Default")
 			(node
@@ -14840,7 +10521,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "44")
 			(name "REG_L5")
 			(class "Default")
 			(node
@@ -14861,7 +10542,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "45")
 			(name "REG_L6")
 			(class "Default")
 			(node
@@ -14882,7 +10563,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "46")
 			(name "REG_L7")
 			(class "Default")
 			(node
@@ -14898,51 +10579,7 @@
 			)
 		)
 		(net
-			(code "67")
-			(name "RTC_XTALI")
-			(class "Default")
-			(node
-				(ref "C123")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "N9")
-				(pinfunction "RTC_XTALI_N9")
-				(pintype "passive")
-			)
-			(node
-				(ref "Y102")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "68")
-			(name "RTC_XTALO")
-			(class "Default")
-			(node
-				(ref "C122")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "P9")
-				(pinfunction "RTC_XTALO_P9")
-				(pintype "passive")
-			)
-			(node
-				(ref "Y102")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "69")
+			(code "47")
 			(name "SCAN_CLK")
 			(class "Default")
 			(node
@@ -14976,23 +10613,23 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "48")
 			(name "SCAN_CLK_P")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "32")
+				(pinfunction "PWM0_(3)_32")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R606")
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "G5")
-				(pinfunction "GPIO_EMC_05_G5")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "71")
+			(code "49")
 			(name "SCAN_DATA")
 			(class "Default")
 			(node
@@ -15026,23 +10663,23 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "50")
 			(name "SCAN_DATA_P")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "47")
+				(pinfunction "PWM1_(2)_47")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R605")
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "F2")
-				(pinfunction "GPIO_EMC_04_F2")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "73")
+			(code "51")
 			(name "SCAN_LATCH")
 			(class "Default")
 			(node
@@ -15076,25 +10713,31 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "52")
 			(name "SCAN_LATCH_P")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "10")
+				(pinfunction "D0_(4)_10")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "R607")
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "H5")
-				(pinfunction "GPIO_EMC_06_H5")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "75")
+			(code "53")
 			(name "SET")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "71")
+				(pinfunction "G6_(6)_71")
+				(pintype "bidirectional")
+			)
 			(node
 				(ref "Q206")
 				(pin "1")
@@ -15106,15 +10749,9 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "D9")
-				(pinfunction "GPIO_B0_10_D9")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "76")
+			(code "54")
 			(name "SETG")
 			(class "Default")
 			(node
@@ -15135,7 +10772,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "55")
 			(name "SGTL_VAG")
 			(class "Default")
 			(node
@@ -15151,7 +10788,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "56")
 			(name "SGTL_VDDA")
 			(class "Default")
 			(node
@@ -15177,11 +10814,16 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "57")
 			(name "SGTL_VDDD")
 			(class "Default")
 			(node
 				(ref "C306")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C308")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -15199,7 +10841,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "58")
 			(name "SYSOFF")
 			(class "Default")
 			(node
@@ -15222,9 +10864,15 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "59")
 			(name "USB_DN")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "5")
+				(pinfunction "USB_D-_(USB1_D-)_5")
+				(pintype "passive")
+			)
 			(node
 				(ref "J201")
 				(pin "A7")
@@ -15235,12 +10883,6 @@
 				(ref "J201")
 				(pin "B7")
 				(pinfunction "D-_B7")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U101")
-				(pin "M8")
-				(pinfunction "USB_OTG1_DN_M8")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15257,9 +10899,15 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "60")
 			(name "USB_DP")
 			(class "Default")
+			(node
+				(ref "J101")
+				(pin "3")
+				(pinfunction "USB_D+_(USB1_D+)_3")
+				(pintype "passive")
+			)
 			(node
 				(ref "J201")
 				(pin "A6")
@@ -15270,12 +10918,6 @@
 				(ref "J201")
 				(pin "B6")
 				(pinfunction "D+_B6")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U101")
-				(pin "L8")
-				(pinfunction "USB_OTG1_DP_L8")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15292,7 +10934,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "61")
 			(name "VBAT")
 			(class "Default")
 			(node
@@ -15340,13 +10982,19 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "62")
 			(name "VBAT_S")
 			(class "Default")
 			(node
 				(ref "C204")
 				(pin "1")
 				(pintype "passive")
+			)
+			(node
+				(ref "J101")
+				(pin "20")
+				(pinfunction "RX2_(16/A2)_20")
+				(pintype "bidirectional")
 			)
 			(node
 				(ref "R208")
@@ -15358,21 +11006,26 @@
 				(pin "1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "K10")
-				(pinfunction "GPIO_AD_B1_07_K10")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "85")
+			(code "63")
 			(name "VBUS")
 			(class "Default")
 			(node
 				(ref "C201")
 				(pin "1")
 				(pintype "passive")
+			)
+			(node
+				(ref "C212")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J101")
+				(pin "9")
+				(pinfunction "USB_VIN_9")
+				(pintype "input")
 			)
 			(node
 				(ref "J201")
@@ -15409,18 +11062,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U101")
-				(pin "N6")
-				(pinfunction "USB_OTG1_VBUS_N6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "P6")
-				(pinfunction "USB_OTG2_VBUS_P6")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U201")
 				(pin "5")
 				(pinfunction "VBUS_5")
@@ -15434,7 +11075,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "64")
 			(name "VBUS_G")
 			(class "Default")
 			(node
@@ -15455,187 +11096,7 @@
 			)
 		)
 		(net
-			(code "87")
-			(name "VDD_HIGH_CAP")
-			(class "Default")
-			(node
-				(ref "C112")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C113")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "P8")
-				(pinfunction "VDD_HIGH_CAP_P8")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "88")
-			(name "VDD_SNVS_CAP")
-			(class "Default")
-			(node
-				(ref "C116")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "M10")
-				(pinfunction "VDD_SNVS_CAP_M10")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "89")
-			(name "VDD_SNVS_IN")
-			(class "Default")
-			(node
-				(ref "C119")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D101")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "D102")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "M9")
-				(pinfunction "VDD_SNVS_IN_M9")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "90")
-			(name "VDD_SOC")
-			(class "Default")
-			(node
-				(ref "C104")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C105")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C106")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C107")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L102")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "F6")
-				(pinfunction "VDD_SOC_IN_F6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "F7")
-				(pinfunction "VDD_SOC_IN_F7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "F8")
-				(pinfunction "VDD_SOC_IN_F8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "F9")
-				(pinfunction "VDD_SOC_IN_F9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "G6")
-				(pinfunction "VDD_SOC_IN_G6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "G9")
-				(pinfunction "VDD_SOC_IN_G9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "H6")
-				(pinfunction "VDD_SOC_IN_H6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "H9")
-				(pinfunction "VDD_SOC_IN_H9")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U101")
-				(pin "J5")
-				(pinfunction "DCDC_SENSE_J5")
-				(pintype "input")
-			)
-			(node
-				(ref "U101")
-				(pin "J9")
-				(pinfunction "VDD_SOC_IN_J9")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "91")
-			(name "VDD_USB_CAP")
-			(class "Default")
-			(node
-				(ref "C117")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C118")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D102")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "K8")
-				(pinfunction "VDD_USB_CAP_K8")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "92")
+			(code "65")
 			(name "VOL_ADC")
 			(class "Default")
 			(node
@@ -15644,19 +11105,19 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J101")
+				(pin "22")
+				(pinfunction "TX2_(17/A3)_22")
+				(pintype "bidirectional")
+			)
+			(node
 				(ref "R262")
 				(pin "2")
 				(pintype "passive")
 			)
-			(node
-				(ref "U101")
-				(pin "J12")
-				(pinfunction "GPIO_AD_B1_06_J12")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "93")
+			(code "66")
 			(name "VOL_W")
 			(class "Default")
 			(node
@@ -15672,7 +11133,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "67")
 			(name "VSYS")
 			(class "Default")
 			(node
@@ -15716,76 +11177,343 @@
 			)
 		)
 		(net
-			(code "95")
-			(name "XTALI")
+			(code "68")
+			(name "unconnected-(J101A-3.3V_EN_(28)-Pad4)")
 			(class "Default")
 			(node
-				(ref "C121")
-				(pin "1")
-				(pintype "passive")
+				(ref "J101")
+				(pin "4")
+				(pinfunction "3.3V_EN_(28)_4")
+				(pintype "bidirectional+no_connect")
 			)
+		)
+		(net
+			(code "69")
+			(name "unconnected-(J101A-RESET#_(ONOFF)-Pad6)")
+			(class "Default")
 			(node
-				(ref "R102")
-				(pin "1")
-				(pintype "passive")
+				(ref "J101")
+				(pin "6")
+				(pinfunction "RESET#_(ONOFF)_6")
+				(pintype "bidirectional+no_connect")
 			)
+		)
+		(net
+			(code "70")
+			(name "unconnected-(J101A-RTC_3V_(VBAT_SNVS)-Pad72)")
+			(class "Default")
 			(node
-				(ref "U101")
-				(pin "P11")
-				(pinfunction "XTALI_P11")
-				(pintype "passive")
+				(ref "J101")
+				(pin "72")
+				(pinfunction "RTC_3V_(VBAT_SNVS)_72")
+				(pintype "passive+no_connect")
 			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(J101B-AUD_IN_(8)-Pad54)")
+			(class "Default")
 			(node
-				(ref "Y101")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
+				(ref "J101")
+				(pin "54")
+				(pinfunction "AUD_IN_(8)_54")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "72")
+			(name "unconnected-(J101B-CAN_RX_(30)-Pad41)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "41")
+				(pinfunction "CAN_RX_(30)_41")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "73")
+			(name "unconnected-(J101B-CAN_TX_(31)-Pad43)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "43")
+				(pinfunction "CAN_TX_(31)_43")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(J101B-CTS1-Pad15)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "15")
+				(pinfunction "CTS1_15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "75")
+			(name "unconnected-(J101B-G0_(40)-Pad40)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "40")
+				(pinfunction "G0_(40)_40")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "76")
+			(name "unconnected-(J101B-G1_(41)-Pad42)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "42")
+				(pinfunction "G1_(41)_42")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(J101B-G2_(42)-Pad44)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "44")
+				(pinfunction "G2_(42)_44")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(J101B-G3_(43)-Pad46)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "46")
+				(pinfunction "G3_(43)_46")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(J101B-G4_(44)-Pad48)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "48")
+				(pinfunction "G4_(44)_48")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(J101B-G5_(45)-Pad73)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "73")
+				(pinfunction "G5_(45)_73")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(J101B-G9_(32)-Pad65)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "65")
+				(pinfunction "G9_(32)_65")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(J101B-G10_(33)-Pad63)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "63")
+				(pinfunction "G10_(33)_63")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(J101B-I2C_INT#_(29)-Pad16)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "16")
+				(pinfunction "I2C_INT#_(29)_16")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(J101B-I2C_SCL1_(24{slash}A10)-Pad53)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "53")
+				(pinfunction "I2C_SCL1_(24/A10)_53")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(J101B-RTS1-Pad13)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "13")
+				(pinfunction "RTS1_13")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(J101B-SDIO_CMD_(37)-Pad62)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "62")
+				(pinfunction "SDIO_CMD_(37)_62")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(J101B-SDIO_DATA0_(35)-Pad64)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "64")
+				(pinfunction "SDIO_DATA0_(35)_64")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(J101B-SDIO_DATA1_(34)-Pad66)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "66")
+				(pinfunction "SDIO_DATA1_(34)_66")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(J101B-SDIO_DATA2_(39)-Pad68)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "68")
+				(pinfunction "SDIO_DATA2_(39)_68")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(J101B-SDIO_DATA3_(38)-Pad70)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "70")
+				(pinfunction "SDIO_DATA3_(38)_70")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(J101B-SDIO_SCK_(36)-Pad60)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "60")
+				(pinfunction "SDIO_SCK_(36)_60")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(J101B-SPI_SCK_(13)-Pad57)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "57")
+				(pinfunction "SPI_SCK_(13)_57")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(J101B-SPI_SDI_(12)-Pad61)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "61")
+				(pinfunction "SPI_SDI_(12)_61")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(J101B-SPI_SDO_(11)-Pad59)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "59")
+				(pinfunction "SPI_SDO_(11)_59")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(J101B-SWDCK-Pad21)")
+			(class "Default")
+			(node
+				(ref "J101")
+				(pin "21")
+				(pinfunction "SWDCK_21")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "96")
-			(name "XTALO")
+			(name "unconnected-(J101B-SWDIO-Pad23)")
 			(class "Default")
 			(node
-				(ref "C120")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U101")
-				(pin "N11")
-				(pinfunction "XTALO_N11")
-				(pintype "passive")
-			)
-			(node
-				(ref "Y101")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
+				(ref "J101")
+				(pin "23")
+				(pinfunction "SWDIO_23")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "97")
-			(name "XTAL_B")
+			(name "unconnected-(J101B-USBHOST_D+_(USB2_D+)-Pad35)")
 			(class "Default")
 			(node
-				(ref "R102")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R103")
-				(pin "1")
-				(pintype "passive")
+				(ref "J101")
+				(pin "35")
+				(pinfunction "USBHOST_D+_(USB2_D+)_35")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "98")
-			(name "unconnected-(D102-Pad2)")
+			(name "unconnected-(J101B-USBHOST_D-_(USB2_D-)-Pad37)")
 			(class "Default")
 			(node
-				(ref "D102")
-				(pin "2")
+				(ref "J101")
+				(pin "37")
+				(pinfunction "USBHOST_D-_(USB2_D-)_37")
 				(pintype "passive+no_connect")
 			)
 		)
@@ -15835,1084 +11563,6 @@
 		)
 		(net
 			(code "103")
-			(name "unconnected-(U101B-CCM_CLK1_N-PadP13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P13")
-				(pinfunction "CCM_CLK1_N_P13")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "104")
-			(name "unconnected-(U101B-CCM_CLK1_P-PadN13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N13")
-				(pinfunction "CCM_CLK1_P_N13")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "105")
-			(name "unconnected-(U101B-GPANAIO-PadN10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N10")
-				(pinfunction "GPANAIO_N10")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "106")
-			(name "unconnected-(U101B-ONOFF-PadM6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M6")
-				(pinfunction "ONOFF_M6")
-				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "107")
-			(name "unconnected-(U101B-PMIC_STBY_REQ-PadL7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L7")
-				(pinfunction "PMIC_STBY_REQ_L7")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "108")
-			(name "unconnected-(U101B-TEST_MODE-PadK6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "K6")
-				(pinfunction "TEST_MODE_K6")
-				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "109")
-			(name "unconnected-(U101B-USB_OTG1_CHD_B-PadN12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N12")
-				(pinfunction "USB_OTG1_CHD_B_N12")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "110")
-			(name "unconnected-(U101B-USB_OTG2_DN-PadN7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N7")
-				(pinfunction "USB_OTG2_DN_N7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "111")
-			(name "unconnected-(U101B-USB_OTG2_DP-PadP7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P7")
-				(pinfunction "USB_OTG2_DP_P7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "112")
-			(name "unconnected-(U101B-WAKEUP-PadL6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L6")
-				(pinfunction "WAKEUP_L6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "113")
-			(name "unconnected-(U101C-GPIO_AD_B0_00-PadM14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M14")
-				(pinfunction "GPIO_AD_B0_00_M14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "114")
-			(name "unconnected-(U101C-GPIO_AD_B0_01-PadH10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H10")
-				(pinfunction "GPIO_AD_B0_01_H10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "115")
-			(name "unconnected-(U101C-GPIO_AD_B0_12-PadK14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "K14")
-				(pinfunction "GPIO_AD_B0_12_K14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "116")
-			(name "unconnected-(U101C-GPIO_AD_B0_14-PadH14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H14")
-				(pinfunction "GPIO_AD_B0_14_H14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "117")
-			(name "unconnected-(U101C-GPIO_AD_B0_15-PadL10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L10")
-				(pinfunction "GPIO_AD_B0_15_L10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "118")
-			(name "unconnected-(U101C-GPIO_AD_B1_04-PadL12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L12")
-				(pinfunction "GPIO_AD_B1_04_L12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "119")
-			(name "unconnected-(U101C-GPIO_AD_B1_05-PadK12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "K12")
-				(pinfunction "GPIO_AD_B1_05_K12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "120")
-			(name "unconnected-(U101C-GPIO_AD_B1_12-PadH12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H12")
-				(pinfunction "GPIO_AD_B1_12_H12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "121")
-			(name "unconnected-(U101C-GPIO_AD_B1_13-PadH11)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H11")
-				(pinfunction "GPIO_AD_B1_13_H11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "122")
-			(name "unconnected-(U101D-GPIO_B0_01-PadE7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E7")
-				(pinfunction "GPIO_B0_01_E7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "123")
-			(name "unconnected-(U101D-GPIO_B0_02-PadE8)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E8")
-				(pinfunction "GPIO_B0_02_E8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "124")
-			(name "unconnected-(U101D-GPIO_B0_04-PadC8)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C8")
-				(pinfunction "GPIO_B0_04_C8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "125")
-			(name "unconnected-(U101D-GPIO_B0_05-PadB8)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B8")
-				(pinfunction "GPIO_B0_05_B8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "126")
-			(name "unconnected-(U101D-GPIO_B0_06-PadA8)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A8")
-				(pinfunction "GPIO_B0_06_A8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "127")
-			(name "unconnected-(U101D-GPIO_B0_07-PadA9)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A9")
-				(pinfunction "GPIO_B0_07_A9")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "128")
-			(name "unconnected-(U101D-GPIO_B0_08-PadB9)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B9")
-				(pinfunction "GPIO_B0_08_B9")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "129")
-			(name "unconnected-(U101D-GPIO_B0_09-PadC9)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C9")
-				(pinfunction "GPIO_B0_09_C9")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "130")
-			(name "unconnected-(U101D-GPIO_B0_11-PadA10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A10")
-				(pinfunction "GPIO_B0_11_A10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "131")
-			(name "unconnected-(U101D-GPIO_B0_12-PadC10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C10")
-				(pinfunction "GPIO_B0_12_C10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "132")
-			(name "unconnected-(U101D-GPIO_B0_14-PadE10)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E10")
-				(pinfunction "GPIO_B0_14_E10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "133")
-			(name "unconnected-(U101D-GPIO_B0_15-PadE11)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E11")
-				(pinfunction "GPIO_B0_15_E11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "134")
-			(name "unconnected-(U101D-GPIO_B1_00-PadA11)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A11")
-				(pinfunction "GPIO_B1_00_A11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "135")
-			(name "unconnected-(U101D-GPIO_B1_02-PadC11)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C11")
-				(pinfunction "GPIO_B1_02_C11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "136")
-			(name "unconnected-(U101D-GPIO_B1_03-PadD11)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D11")
-				(pinfunction "GPIO_B1_03_D11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "137")
-			(name "unconnected-(U101D-GPIO_B1_04-PadE12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E12")
-				(pinfunction "GPIO_B1_04_E12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "138")
-			(name "unconnected-(U101D-GPIO_B1_05-PadD12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D12")
-				(pinfunction "GPIO_B1_05_D12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "139")
-			(name "unconnected-(U101D-GPIO_B1_06-PadC12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C12")
-				(pinfunction "GPIO_B1_06_C12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "140")
-			(name "unconnected-(U101D-GPIO_B1_07-PadB12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B12")
-				(pinfunction "GPIO_B1_07_B12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "141")
-			(name "unconnected-(U101D-GPIO_B1_08-PadA12)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A12")
-				(pinfunction "GPIO_B1_08_A12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "142")
-			(name "unconnected-(U101D-GPIO_B1_09-PadA13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A13")
-				(pinfunction "GPIO_B1_09_A13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "143")
-			(name "unconnected-(U101D-GPIO_B1_10-PadB13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B13")
-				(pinfunction "GPIO_B1_10_B13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "144")
-			(name "unconnected-(U101D-GPIO_B1_11-PadC13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C13")
-				(pinfunction "GPIO_B1_11_C13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "145")
-			(name "unconnected-(U101D-GPIO_B1_12-PadD13)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D13")
-				(pinfunction "GPIO_B1_12_D13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "146")
-			(name "unconnected-(U101D-GPIO_B1_13-PadD14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D14")
-				(pinfunction "GPIO_B1_13_D14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "147")
-			(name "unconnected-(U101D-GPIO_B1_14-PadC14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C14")
-				(pinfunction "GPIO_B1_14_C14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "148")
-			(name "unconnected-(U101D-GPIO_B1_15-PadB14)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B14")
-				(pinfunction "GPIO_B1_15_B14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "149")
-			(name "unconnected-(U101E-GPIO_EMC_00-PadE3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E3")
-				(pinfunction "GPIO_EMC_00_E3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "150")
-			(name "unconnected-(U101E-GPIO_EMC_02-PadF4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F4")
-				(pinfunction "GPIO_EMC_02_F4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "151")
-			(name "unconnected-(U101E-GPIO_EMC_03-PadG4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "G4")
-				(pinfunction "GPIO_EMC_03_G4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "152")
-			(name "unconnected-(U101E-GPIO_EMC_07-PadH4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H4")
-				(pinfunction "GPIO_EMC_07_H4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "153")
-			(name "unconnected-(U101E-GPIO_EMC_09-PadC2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C2")
-				(pinfunction "GPIO_EMC_09_C2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "154")
-			(name "unconnected-(U101E-GPIO_EMC_10-PadG1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "G1")
-				(pinfunction "GPIO_EMC_10_G1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "155")
-			(name "unconnected-(U101E-GPIO_EMC_11-PadG3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "G3")
-				(pinfunction "GPIO_EMC_11_G3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "156")
-			(name "unconnected-(U101E-GPIO_EMC_12-PadH1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H1")
-				(pinfunction "GPIO_EMC_12_H1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "157")
-			(name "unconnected-(U101E-GPIO_EMC_13-PadA6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A6")
-				(pinfunction "GPIO_EMC_13_A6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "158")
-			(name "unconnected-(U101E-GPIO_EMC_14-PadB6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B6")
-				(pinfunction "GPIO_EMC_14_B6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "159")
-			(name "unconnected-(U101E-GPIO_EMC_15-PadB1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B1")
-				(pinfunction "GPIO_EMC_15_B1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "160")
-			(name "unconnected-(U101E-GPIO_EMC_16-PadA5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A5")
-				(pinfunction "GPIO_EMC_16_A5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "161")
-			(name "unconnected-(U101E-GPIO_EMC_17-PadA4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A4")
-				(pinfunction "GPIO_EMC_17_A4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "162")
-			(name "unconnected-(U101E-GPIO_EMC_18-PadB2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B2")
-				(pinfunction "GPIO_EMC_18_B2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "163")
-			(name "unconnected-(U101E-GPIO_EMC_19-PadB4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B4")
-				(pinfunction "GPIO_EMC_19_B4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "164")
-			(name "unconnected-(U101E-GPIO_EMC_20-PadA3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A3")
-				(pinfunction "GPIO_EMC_20_A3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "165")
-			(name "unconnected-(U101E-GPIO_EMC_21-PadC1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C1")
-				(pinfunction "GPIO_EMC_21_C1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "166")
-			(name "unconnected-(U101E-GPIO_EMC_22-PadF1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "F1")
-				(pinfunction "GPIO_EMC_22_F1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "167")
-			(name "unconnected-(U101E-GPIO_EMC_23-PadG2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "G2")
-				(pinfunction "GPIO_EMC_23_G2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "168")
-			(name "unconnected-(U101E-GPIO_EMC_24-PadD3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D3")
-				(pinfunction "GPIO_EMC_24_D3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "169")
-			(name "unconnected-(U101E-GPIO_EMC_25-PadD2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D2")
-				(pinfunction "GPIO_EMC_25_D2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "170")
-			(name "unconnected-(U101E-GPIO_EMC_26-PadB3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B3")
-				(pinfunction "GPIO_EMC_26_B3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "171")
-			(name "unconnected-(U101E-GPIO_EMC_27-PadA2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A2")
-				(pinfunction "GPIO_EMC_27_A2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "172")
-			(name "unconnected-(U101E-GPIO_EMC_28-PadD1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D1")
-				(pinfunction "GPIO_EMC_28_D1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "173")
-			(name "unconnected-(U101E-GPIO_EMC_29-PadE1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E1")
-				(pinfunction "GPIO_EMC_29_E1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "174")
-			(name "unconnected-(U101E-GPIO_EMC_30-PadC6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C6")
-				(pinfunction "GPIO_EMC_30_C6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "175")
-			(name "unconnected-(U101E-GPIO_EMC_31-PadC5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C5")
-				(pinfunction "GPIO_EMC_31_C5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "176")
-			(name "unconnected-(U101E-GPIO_EMC_32-PadD5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D5")
-				(pinfunction "GPIO_EMC_32_D5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "177")
-			(name "unconnected-(U101E-GPIO_EMC_33-PadC4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C4")
-				(pinfunction "GPIO_EMC_33_C4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "178")
-			(name "unconnected-(U101E-GPIO_EMC_34-PadD4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D4")
-				(pinfunction "GPIO_EMC_34_D4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "179")
-			(name "unconnected-(U101E-GPIO_EMC_35-PadE5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E5")
-				(pinfunction "GPIO_EMC_35_E5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "180")
-			(name "unconnected-(U101E-GPIO_EMC_36-PadC3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C3")
-				(pinfunction "GPIO_EMC_36_C3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "181")
-			(name "unconnected-(U101E-GPIO_EMC_37-PadE4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "E4")
-				(pinfunction "GPIO_EMC_37_E4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "182")
-			(name "unconnected-(U101E-GPIO_EMC_38-PadD6)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "D6")
-				(pinfunction "GPIO_EMC_38_D6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "183")
-			(name "unconnected-(U101E-GPIO_EMC_39-PadB7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "B7")
-				(pinfunction "GPIO_EMC_39_B7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "184")
-			(name "unconnected-(U101E-GPIO_EMC_40-PadA7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "A7")
-				(pinfunction "GPIO_EMC_40_A7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "185")
-			(name "unconnected-(U101E-GPIO_EMC_41-PadC7)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "C7")
-				(pinfunction "GPIO_EMC_41_C7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "186")
-			(name "unconnected-(U101F-GPIO_SD_B0_00-PadJ4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "J4")
-				(pinfunction "GPIO_SD_B0_00_J4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "187")
-			(name "unconnected-(U101F-GPIO_SD_B0_01-PadJ3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "J3")
-				(pinfunction "GPIO_SD_B0_01_J3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "188")
-			(name "unconnected-(U101F-GPIO_SD_B0_02-PadJ1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "J1")
-				(pinfunction "GPIO_SD_B0_02_J1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "189")
-			(name "unconnected-(U101F-GPIO_SD_B0_03-PadK1)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "K1")
-				(pinfunction "GPIO_SD_B0_03_K1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "190")
-			(name "unconnected-(U101F-GPIO_SD_B0_04-PadH2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "H2")
-				(pinfunction "GPIO_SD_B0_04_H2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "191")
-			(name "unconnected-(U101F-GPIO_SD_B0_05-PadJ2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "J2")
-				(pinfunction "GPIO_SD_B0_05_J2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "192")
-			(name "unconnected-(U101F-GPIO_SD_B1_00-PadL5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "L5")
-				(pinfunction "GPIO_SD_B1_00_L5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "193")
-			(name "unconnected-(U101F-GPIO_SD_B1_01-PadM5)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M5")
-				(pinfunction "GPIO_SD_B1_01_M5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "194")
-			(name "unconnected-(U101F-GPIO_SD_B1_02-PadM3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M3")
-				(pinfunction "GPIO_SD_B1_02_M3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "195")
-			(name "unconnected-(U101F-GPIO_SD_B1_03-PadM4)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "M4")
-				(pinfunction "GPIO_SD_B1_03_M4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "196")
-			(name "unconnected-(U101F-GPIO_SD_B1_04-PadP2)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "P2")
-				(pinfunction "GPIO_SD_B1_04_P2")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "197")
-			(name "unconnected-(U101F-GPIO_SD_B1_05-PadN3)")
-			(class "Default")
-			(node
-				(ref "U101")
-				(pin "N3")
-				(pinfunction "GPIO_SD_B1_05_N3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "198")
-			(name "unconnected-(U102-PTA0{slash}IRQ_0-Pad14)")
-			(class "Default")
-			(node
-				(ref "U102")
-				(pin "14")
-				(pinfunction "PTA0/IRQ_0_14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "199")
-			(name "unconnected-(U102-PTA2-Pad16)")
-			(class "Default")
-			(node
-				(ref "U102")
-				(pin "16")
-				(pinfunction "PTA2_16")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "200")
-			(name "unconnected-(U102-PTB3{slash}IRQ_10-Pad11)")
-			(class "Default")
-			(node
-				(ref "U102")
-				(pin "11")
-				(pinfunction "PTB3/IRQ_10_11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "201")
 			(name "unconnected-(U202-TMR-Pad14)")
 			(class "Default")
 			(node
@@ -16923,7 +11573,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "104")
 			(name "unconnected-(U301-I2S_DOUT-Pad16)")
 			(class "Default")
 			(node
@@ -16934,7 +11584,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "105")
 			(name "unconnected-(U301-LINEIN_L-Pad9)")
 			(class "Default")
 			(node
@@ -16945,7 +11595,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "106")
 			(name "unconnected-(U301-LINEIN_R-Pad8)")
 			(class "Default")
 			(node
@@ -16956,7 +11606,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "107")
 			(name "unconnected-(U301-LINEOUT_L-Pad7)")
 			(class "Default")
 			(node
@@ -16967,7 +11617,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "108")
 			(name "unconnected-(U301-LINEOUT_R-Pad6)")
 			(class "Default")
 			(node
@@ -16978,7 +11628,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "109")
 			(name "unconnected-(U301-MIC-Pad10)")
 			(class "Default")
 			(node
@@ -16989,7 +11639,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "110")
 			(name "unconnected-(U301-MIC_BIAS-Pad11)")
 			(class "Default")
 			(node

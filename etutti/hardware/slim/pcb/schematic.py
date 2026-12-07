@@ -4,7 +4,7 @@
 
 Plain CPython (stdlib only); it calls KiCad 10's kicad-cli for ERC and for the netlist that is checked back against the nets
 declared here. Independent of the Student V4 (the writer machinery was copied, not imported). The circuit is data: one PARTS
-list per sheet (P processor chip-down, E power, F headphone codec, I interface, R ruler connectors). Nothing is placed or routed.
+list per sheet (P MicroMod Teensy socket (chip-down version: git, commit f383f48), E power, F headphone codec, I interface, R ruler connectors). Nothing is placed or routed.
 
 Writes (under etutti/hardware/slim/pcb/): kicad/slim.kicad_pro, slim.kicad_sch (root) + slim_<S>.kicad_sch, slim.kicad_sym,
 sym-lib-table, fp-lib-table, slim.pretty/; build/slim_erc.json, slim_netlist.net; bom_esquema.csv.
@@ -31,8 +31,8 @@ KDIR = os.path.join(HERE, "kicad")
 BUILD = os.path.join(HERE, "build")
 PROJECT = "slim"
 LIB = "slim"
-DATE = "2026-11-24"
-REV = "Slim R1SL etapa 1"
+DATE = "2026-12-07"
+REV = "Slim R40SL A19"
 
 NS = uuid.UUID("a4c1e7d2-5b93-4f08-8d6a-31b7c9e0f5d4")
 
@@ -127,51 +127,71 @@ def box_symbol(name, ref, units, description=""):
     return sym
 
 
-def rt1062_symbol():
-    balls = json.load(open(os.path.join(HERE, "rt1062_balls.json")))
-    groups = {u: [] for u in range(1, 7)}
-    power_out = {"DCDC_LP", "VDD_HIGH_CAP", "NVCC_PLL", "VDD_SNVS_CAP", "VDD_USB_CAP"}
-    power_in = {"DCDC_IN", "DCDC_IN_Q", "DCDC_GND", "NGND_KEL0", "NVCC_EMC", "NVCC_GPIO", "NVCC_SD0",
-                "NVCC_SD1", "VDDA_ADC_3P3", "VDD_HIGH_IN", "VDD_SNVS_IN", "VDD_SOC_IN", "VSS",
-                "USB_OTG1_VBUS", "USB_OTG2_VBUS"}
-    seen = set()
-    for ball, nm in sorted(balls.items(), key=lambda kv: (kv[1], kv[0])):
-        if nm in power_out or nm in power_in or nm == "DCDC_SENSE":
-            u = 1
-            t = "power_out" if nm in power_out else ("input" if nm == "DCDC_SENSE" else "power_in")
-            if nm in seen and t == "power_out":
-                t = "passive"
-        elif nm == "GPIO_AD_B0_05":   # BOOT_MODE1, tied to GND as on the Teensy 4.1
-            u, t = 3, "passive"
-        elif nm.startswith("GPIO_AD"):
-            u, t = 3, "bidirectional"
-        elif nm.startswith("GPIO_B"):
-            u, t = 4, "bidirectional"
-        elif nm.startswith("GPIO_EMC"):
-            u, t = 5, "bidirectional"
-        elif nm.startswith("GPIO_SD"):
-            u, t = 6, "bidirectional"
-        else:
-            u = 2
-            t = {"PMIC_ON_REQ": "output", "PMIC_STBY_REQ": "output", "XTALI": "passive", "XTALO": "passive",
-                 "RTC_XTALI": "passive", "RTC_XTALO": "passive", "CCM_CLK1_N": "passive",
-                 "CCM_CLK1_P": "passive", "GPANAIO": "passive", "USB_OTG1_DN": "bidirectional",
-                 "USB_OTG1_DP": "bidirectional", "USB_OTG2_DN": "bidirectional",
-                 "USB_OTG2_DP": "bidirectional", "WAKEUP": "bidirectional",
-                 "USB_OTG1_CHD_B": "open_collector"}.get(nm, "input")
-        seen.add(nm)
-        groups[u].append((ball, nm, t))
-    units = []
-    for u in range(1, 7):
-        pins = groups[u]
-        if u == 1:   # inputs left, ground + regulator outputs right
-            lp = [p for p in pins if p[2] in ("power_in", "input") and p[1] not in ("VSS", "DCDC_GND", "NGND_KEL0")]
-            rp = [p for p in pins if p not in lp]
-        else:
-            h = (len(pins) + 1) // 2
-            lp, rp = pins[:h], pins[h:]
-        units.append((lp, rp))
-    return box_symbol("MIMXRT1062DVJ6B", "U", units, "i.MX RT1062, 12 x 12 mm 196-ball BGA, 0.8 mm (Teensy 4.1)")
+# MicroMod M.2 Key E pads, as the SparkFun MicroMod Teensy wires them
+# (Hardware/MicroMod-Teensy.sch, J1 "MICROMOD-2222"): pad -> (MicroMod name, Teensy pin or role).
+# Pads 13, 15, 21, 23 are not connected on the Teensy module.
+MM_PADS = {
+    1: ("GND", "GND"), 2: ("3.3V", "3V3"), 3: ("USB_D+", "USB1 D+"), 4: ("3.3V_EN", "28"),
+    5: ("USB_D-", "USB1 D-"), 6: ("RESET#", "ONOFF"), 7: ("GND", "GND"), 8: ("G11", "27/A13"),
+    9: ("USB_VIN", "VUSB"), 10: ("D0", "4"), 11: ("BOOT#", "PROGRAM"), 12: ("I2C_SDA", "18/A4"),
+    13: ("RTS1", "-"), 14: ("I2C_SCL", "19/A5"), 15: ("CTS1", "-"), 16: ("I2C_INT#", "29"),
+    17: ("TX1", "1"), 18: ("D1", "5"), 19: ("RX1", "0"), 20: ("RX2", "16/A2"), 21: ("SWDCK", "-"),
+    22: ("TX2", "17/A3"), 23: ("SWDIO", "-"),
+    32: ("PWM0", "3"), 33: ("GND", "GND"), 34: ("A0", "14/A0"), 35: ("USBHOST_D+", "USB2 D+"),
+    36: ("GND", "GND"), 37: ("USBHOST_D-", "USB2 D-"), 38: ("A1", "15/A1"), 39: ("GND", "GND"),
+    40: ("G0", "40"), 41: ("CAN_RX", "30"), 42: ("G1", "41"), 43: ("CAN_TX", "31"), 44: ("G2", "42"),
+    45: ("GND", "GND"), 46: ("G3", "43"), 47: ("PWM1", "2"), 48: ("G4", "44"),
+    49: ("BATT_VIN/3", "22/A8"), 50: ("AUD_BCLK", "21/A7"), 51: ("I2C_SDA1", "25/A11"),
+    52: ("AUD_LRCLK", "20/A6"), 53: ("I2C_SCL1", "24/A10"), 54: ("AUD_IN", "8"), 55: ("SPI_CS#", "10"),
+    56: ("AUD_OUT", "7"), 57: ("SPI_SCK", "13"), 58: ("AUD_MCLK", "23/A9"), 59: ("SPI_SDO", "11"),
+    60: ("SDIO_SCK", "36"), 61: ("SPI_SDI", "12"), 62: ("SDIO_CMD", "37"), 63: ("G10", "33"),
+    64: ("SDIO_DATA0", "35"), 65: ("G9", "32"), 66: ("SDIO_DATA1", "34"), 67: ("G8", "26/A12"),
+    68: ("SDIO_DATA2", "39"), 69: ("G7", "9"), 70: ("SDIO_DATA3", "38"), 71: ("G6", "6"),
+    72: ("RTC_3V", "VBAT SNVS"), 73: ("G5", "45"), 74: ("3.3V", "3V3"), 75: ("GND", "GND"),
+}
+
+
+def micromod_symbol():
+    """M.2 Key E socket with the MicroMod Teensy's pad names: 'MicroMod name / Teensy pin'."""
+    def pin(n):
+        nm, role = MM_PADS[n]
+        if nm == "GND":
+            return (str(n), "GND", "power_in")
+        if nm == "3.3V":
+            return (str(n), "3.3V", "power_in")
+        if nm == "USB_VIN":
+            return (str(n), "USB_VIN", "input")
+        label = nm if role in ("-", "GND", "3V3") or nm == role else "%s (%s)" % (nm, role)
+        return (str(n), label, "passive" if role in ("-", "USB1 D+", "USB1 D-", "USB2 D+", "USB2 D-", "VBAT SNVS")
+                else "bidirectional")
+    power = [1, 7, 33, 36, 39, 45, 75, 2, 74, 9, 4, 6, 11, 72]
+    rest = [n for n in sorted(MM_PADS) if n not in power]
+    h = (len(rest) + 1) // 2
+    unit1 = ([pin(n) for n in power] + [("MP", "MP", "passive")], [])
+    unit2 = ([pin(n) for n in rest[:h]], [pin(n) for n in rest[h:]])
+    return box_symbol("MicroMod_M.2_E", "J", [unit1, unit2],
+                      "M.2 Key E socket (67 pins) for a SparkFun MicroMod processor; pin names = MicroMod name "
+                      "(Teensy MicroMod pin)")
+
+
+def jack_symbol():
+    return box_symbol("PJ-327A", "J", [([("1", "S", "passive"), ("2", "S", "passive")],
+                                        [("4", "T", "passive"), ("5", "TN", "passive"), ("3", "R", "passive")])],
+                      "3.5 mm stereo jack, tip switch (5 NC against 4)")
+
+
+def led_pins(s):
+    """LED_Dual_AAKK renumbered to the 1615 part's pads: A1 = 1 (red), K1 = 2, A2 = 3 (green), K2 = 4."""
+    new = {"A1": "1", "K1": "2", "A2": "3", "K2": "4"}
+
+    def walk(n):
+        for x in n:
+            if isinstance(x, list) and x and x[0] == "pin":
+                nm = S.first(x, "name")[1]
+                S.first(x, "number")[1] = S.Q(new[nm])
+            elif isinstance(x, list):
+                walk(x)
+    walk(s)
 
 
 def jack_symbol():
@@ -396,116 +416,57 @@ def rotary7_symbol():
     return box_symbol("SRBV_7P", "SW", [(left, right)], "Alps SRBV170701 7-position non-shorting rotary switch, 30 deg, vertical, 10 pins (1 and 10 common, 2..8 positions, 9 virtual)")
 
 
-# ---------------------------------------------------------------- P: processor (chip-down RT1062)
+# ---------------------------------------------------------------- P: processor (SparkFun MicroMod Teensy, R40SL / A19)
 CUR[0] = "P"
-sym("MIMXRT1062DVJ6B", "custom", rt1062_symbol)
+sym("MicroMod_M.2_E", "custom", micromod_symbol)
 
-# Teensy 4.1 pin numbers on the balls (names as in Teensy 4.1); pin map in pcb/PINOS.md
-P1_NETS = {
-    "GPIO_AD_B0_03": "CHG_STAT",        # 0
-    "GPIO_AD_B0_02": "PGOOD_N",         # 1
-    "GPIO_EMC_04": "SCAN_DATA_P",       # 2
-    "GPIO_EMC_05": "SCAN_CLK_P",        # 3
-    "GPIO_EMC_06": "SCAN_LATCH_P",      # 4
-    "GPIO_EMC_08": "LED_G",             # 5
-    "GPIO_B1_01": "I2S_TX",             # 7
-    "GPIO_B0_00": "KILL",               # 10 (auto-off: resets the latch)
-    "GPIO_B0_10": "SET",                # 6  (sets the latch)
-    "GPIO_B0_03": "LED_R",              # 13
-    "GPIO_AD_B1_02": "OUT_R1",          # 14 / A0
-    "GPIO_AD_B1_03": "OUT_R2",          # 15 / A1
-    "GPIO_AD_B1_07": "VBAT_S",          # 16 / A2
-    "GPIO_AD_B1_01": "I2C_SDA",         # 18
-    "GPIO_AD_B1_00": "I2C_SCL",         # 19
-    "GPIO_AD_B1_10": "I2S_LRCLK",       # 20
-    "GPIO_AD_B1_11": "I2S_BCLK",        # 21
-    "GPIO_AD_B1_09": "AUD_MCLK_P",      # 23
-    "GPIO_AD_B1_06": "VOL_ADC",         # 17 / A3 (volume pot wiper, RC filter)
-    "GPIO_AD_B1_08": "REG_ADC",         # 22 / A8 (register switch: resistor ladder)
-    "GPIO_AD_B0_13": "PUSH_N",          # 25 (volume knob push switch, active LOW through Q212; internal pull-up)
-    "GPIO_AD_B1_14": "OUT_R3",          # 26 / A12
-    "GPIO_AD_B1_15": "OUT_R4",          # 27 / A13
-    # bootloader (MKL02) and boot mode
-    "GPIO_AD_B0_04": "BL_BOOT0", "GPIO_AD_B0_05": "GND", "GPIO_AD_B0_06": "BL_TMS", "GPIO_AD_B0_07": "BL_TCK",
-    "GPIO_AD_B0_08": "BL_MOD", "GPIO_AD_B0_09": "BL_TDI", "GPIO_AD_B0_10": "BL_TDO",
-    "GPIO_AD_B0_11": "PSWITCH", "GPIO_EMC_01": "BL_EMC01", "GPIO_B0_13": "BL_B013",
-    # QSPI flash (FlexSPI A)
-    "GPIO_SD_B1_06": "FLASH_CS", "GPIO_SD_B1_07": "FLASH_CLK", "GPIO_SD_B1_08": "FLASH_D0",
-    "GPIO_SD_B1_09": "FLASH_D1", "GPIO_SD_B1_10": "FLASH_D2", "GPIO_SD_B1_11": "FLASH_D3",
-    # supplies
-    "DCDC_IN": "DCDC_IN", "DCDC_IN_Q": "+3V3", "DCDC_GND": "GND", "DCDC_LP": "DCDC_LP", "DCDC_PSWITCH": "PSWITCH",
-    "DCDC_SENSE": "VDD_SOC", "NGND_KEL0": "GND", "NVCC_EMC": "+3V3", "NVCC_GPIO": "+3V3", "NVCC_SD0": "+3V3",
-    "NVCC_SD1": "+3V3", "NVCC_PLL": "NVCC_PLL", "VDDA_ADC_3P3": "+3V3", "VDD_HIGH_CAP": "VDD_HIGH_CAP",
-    "VDD_HIGH_IN": "+3V3", "VDD_SNVS_CAP": "VDD_SNVS_CAP", "VDD_SNVS_IN": "VDD_SNVS_IN", "VDD_SOC_IN": "VDD_SOC",
-    "VDD_USB_CAP": "VDD_USB_CAP", "VSS": "GND", "USB_OTG1_VBUS": "VBUS", "USB_OTG2_VBUS": "VBUS",
-    "USB_OTG1_DN": "USB_DN", "USB_OTG1_DP": "USB_DP", "PMIC_ON_REQ": "PMIC_ON_REQ", "POR_B": "POR_B",
-    "XTALI": "XTALI", "XTALO": "XTALO", "RTC_XTALI": "RTC_XTALI", "RTC_XTALO": "RTC_XTALO",
+# Teensy MicroMod pin -> net (same Teensy numbers as the chip-down Slim, except LED_R: pin 13 -> 9, because the module has its own blue LED on pin 13). Pin map in pcb/PINOS.md
+TEENSY_NETS = {
+    "0": "CHG_STAT", "1": "PGOOD_N", "2": "SCAN_DATA_P", "3": "SCAN_CLK_P", "4": "SCAN_LATCH_P", "5": "LED_G", "6": "SET",
+    "7": "I2S_TX", "9": "LED_R", "10": "KILL", "14/A0": "OUT_R1", "15/A1": "OUT_R2", "16/A2": "VBAT_S", "17/A3": "VOL_ADC",
+    "18/A4": "I2C_SDA", "19/A5": "I2C_SCL", "20/A6": "I2S_LRCLK", "21/A7": "I2S_BCLK", "22/A8": "REG_ADC", "23/A9": "AUD_MCLK_P",
+    "25/A11": "PUSH_N", "26/A12": "OUT_R3", "27/A13": "OUT_R4",
 }
 
 
 def p1_nets():
-    balls = json.load(open(os.path.join(HERE, "rt1062_balls.json")))
-    return {b: P1_NETS[n] for b, n in balls.items() if n in P1_NETS}
+    nets = {"MP": "GND"}
+    for n, (nm, role) in MM_PADS.items():
+        if nm == "GND":
+            nets[str(n)] = "GND"
+        elif nm == "3.3V":
+            nets[str(n)] = "+3V3"
+        elif nm == "USB_VIN":
+            nets[str(n)] = "VBUS"
+        elif role == "USB1 D+":
+            nets[str(n)] = "USB_DP"
+        elif role == "USB1 D-":
+            nets[str(n)] = "USB_DN"
+        elif role == "PROGRAM":
+            nets[str(n)] = "PROG"
+        elif role in TEENSY_NETS:
+            nets[str(n)] = TEENSY_NETS[role]
+        else:
+            nets[str(n)] = "NC"        # incl. 3.3V_EN (pad 4: the 3V3 is never switched by the module), RESET#/ONOFF (pad 6), RTC_3V (pad 72)
+    missing = set(TEENSY_NETS) - {r for _, r in MM_PADS.values()}
+    if missing:
+        raise SystemExit("Teensy pins not on the MicroMod connector: %s" % sorted(missing))
+    return nets
 
 
-part("U101", "MIMXRT1062DVJ6B", "MIMXRT1062DVJ6B", p1_nets(), "P1", fp="slim:BGA-196_12x12mm_P0.8mm_RT1062",
-     lcsc="C3216699", cls="estendida", price=14.0, mount="consignada (decisao do J, R2SL)", status="conferir", nc_rest=True,
-     note="MIMXRT1062DVJ6B, 12x12 mm, 0,8 mm, 196 bolas (decisao do J, R2SL). Footprint e mapa de bolas conferidos contra a SamacSys em modelos/rt1062 (pcb/confere_rt1062.py). ONOFF sem ligacao (como a Teensy 4.1 sem botao).",
-     datasheet="https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf")
-part("L101", sym("FerriteBead_Small", "Device"), "120R@100MHz 2A", {"1": "+3V3", "2": "DCDC_IN"}, "P1",
-     fp=FP["0603L"], lcsc="C14709", cls="basica", price=0.005, status="final", note="Teensy L3", rot=90)
-C("C101", "10uF", "DCDC_IN", "GND", "P1", "0603", note="Teensy C32")
-C("C102", "4.7uF", "DCDC_IN", "GND", "P1", "0603", note="Teensy C24")
-C("C103", "220nF", "DCDC_IN", "GND", "P1", note="Teensy C19")
-part("L102", sym("L", "Device"), "4.7uH 800mA", {"1": "DCDC_LP", "2": "VDD_SOC"}, "P1", fp=FP["0805L"], lcsc="C63166",
-     cls="estendida", price=0.05, status="conferir", note="Teensy L1; MPL2012S4R7MHT (TDK, 800 mA, 250 mohm)", rot=90)
-C("C104", "10uF", "VDD_SOC", "GND", "P1", "0603", note="Teensy C30")
-C("C105", "4.7uF", "VDD_SOC", "GND", "P1", "0603", note="Teensy C22")
-C("C106", "220nF", "VDD_SOC", "GND", "P1", note="Teensy C12")
-C("C107", "10nF", "VDD_SOC", "GND", "P1", note="Teensy C5")
-C("C108", "2.2uF", "+3V3", "GND", "P1", note="Teensy C28 (NVCC)")
-C("C109", "4.7uF", "+3V3", "GND", "P1", note="Teensy C23")
-C("C110", "220nF", "+3V3", "GND", "P1", note="Teensy C11")
-C("C111", "10nF", "+3V3", "GND", "P1", note="Teensy C6")
-C("C112", "4.7uF", "VDD_HIGH_CAP", "GND", "P1", note="Teensy C25")
-C("C113", "220nF", "VDD_HIGH_CAP", "GND", "P1", note="Teensy C16")
-C("C114", "4.7uF", "NVCC_PLL", "GND", "P1", note="Teensy C26")
-C("C115", "220nF", "NVCC_PLL", "GND", "P1", note="Teensy C14")
-C("C116", "220nF", "VDD_SNVS_CAP", "GND", "P1", note="Teensy C13")
-C("C117", "10uF", "VDD_USB_CAP", "GND", "P1", note="Teensy C31")
-C("C118", "220nF", "VDD_USB_CAP", "GND", "P1", note="Teensy C17")
-C("C119", "220nF", "VDD_SNVS_IN", "GND", "P1", note="Teensy C18")
-bav70("D101", "+3V3", "+3V3", "VDD_SNVS_IN", "P1", note="Teensy D2: o SNVS vem do 3V3 (sem pilha); os dois anodos no 3V3")
-bav70("D102", "VDD_USB_CAP", "NC", "VDD_SNVS_IN", "P1", note="Teensy D1")
-R("R101", "100k", "PMIC_ON_REQ", "GND", "P1", note="Teensy R7 (sem sequenciamento por PMIC: o 3V3 sobe sozinho com o OUT do BQ24075)")
-part("Y101", sym("Crystal_GND24", "Device"), "24MHz 8pF", {"1": "XTALI", "2": "GND", "3": "XTALO", "4": "GND"}, "P5",
-     fp="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", lcsc="C2901675", cls="estendida", price=0.10, status="conferir",
-     note="C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
-C("C120", "12pF", "XTALO", "GND", "P5", note="Teensy C1")
-C("C121", "12pF", "XTALI", "GND", "P5", note="Teensy C2")
-R("R102", "1M", "XTALI", "XTAL_B", "P5", note="A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")
-R("R103", "1M", "XTAL_B", "GND", "P5", note="A11/S4: segunda metade da polarizacao do cristal (ver R102)")
-part("Y102", sym("Crystal", "Device"), "32.768kHz", {"1": "RTC_XTALI", "2": "RTC_XTALO"}, "P5",
-     fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm", lcsc="C32346", cls="basica", price=0.15, status="conferir",
-     note="Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)", rot=90)
-C("C122", "20pF", "RTC_XTALO", "GND", "P5", note="Teensy C3")
-C("C123", "20pF", "RTC_XTALI", "GND", "P5", note="Teensy C4")
-part("U102", sym("MKL02Z32VFG4", "MCU_NXP_Kinetis"), "PJRC MKL02 bootloader (Teensy 4.1)",
-     {"1": "+3V3", "2": "GND", "3": "PSWITCH", "4": "BL_BOOT0", "5": "BL_TMS", "6": "BL_TDO", "7": "BL_TDI",
-      "8": "BL_TCK", "9": "POR_B", "10": "PROG", "11": "NC", "12": "BL_B013", "13": "BL_MOD",
-      "14": "NC", "15": "BL_EMC01", "16": "NC", "17": "GND"}, "P2",
-     fp="Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.9x1.9mm", lcsc="", cls="-", price=6.0,
-     mount="consignada (so a PJRC vende)", status="conferir", note="PTA3 -> DCDC_PSWITCH, PTB5 -> AD_B0_08 (pagina da PJRC); LED de erro do bootloader nao montado",
-     datasheet="https://www.pjrc.com/store/ic_mkl02_t4.html")
-C("C124", "220nF", "+3V3", "GND", "P2", note="Teensy C8")
-R("R104", "100k", "PSWITCH", "GND", "P2", note="Teensy R6")
-part("U103", sym("W25Q64JVSS", "Memory_Flash", "W25Q32JVSS"), "W25Q64JVSSIM",
-     {"1": "FLASH_CS", "2": "FLASH_D1", "3": "FLASH_D2", "4": "GND", "5": "FLASH_D0", "6": "FLASH_CLK",
-      "7": "FLASH_D3", "8": "+3V3"}, "P3", fp="Package_SO:SOIC-8_5.3x5.3mm_P1.27mm", lcsc="C5362615",
-     cls="estendida", price=2.97, status="final", note="64 Mbit como a Teensy 4.1; 3944 em estoque",
-     datasheet="https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q64JV")
-C("C125", "220nF", "+3V3", "GND", "P3", note="desacoplamento da flash")
-R("R105", "100", "AUD_MCLK_P", "AUD_MCLK", "P1", note="MCLK 11,3 MHz: serie, junto do processador")
+part("J101", "MicroMod_M.2_E", "91302-42-067RCE", p1_nets(), "P1", fp="slim:%s" % footprints.M2_NAME, lcsc="C48985906",
+     cls="estendida", price=1.26, status="conferir",
+     note="UMAX M.2 Key E 67 pinos, 0,5 mm, 4,2 mm; footprint da Viaggio MicroMod (desenho UMAX C-91302-42 rev C); face de baixo, montado pela JLCPCB; "
+          "modulo SparkFun MicroMod Teensy DEV-16402 (comprado a parte) encaixado em casa. O modulo NAO tem regulador: recebe 3,3 V nos pads 2 e 74 (esquema da SparkFun v13)",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/fa57621554b717c54a395d0658cff748.pdf?productCode=C48985906")
+part("H101", sym("MountingHole_Pad", "Mechanical"), "9774025151R", {"1": "GND"}, "P1", fp="slim:Standoff_SMD_M2.5_H2.5", lcsc="C7496631",
+     cls="estendida", price=0.60, status="conferir",
+     note="espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa",
+     datasheet="https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
+C("C101", "10uF", "+3V3", "GND", "P1", "0805", note="reservatorio do 3,3 V do modulo, junto do pad 2 do J101 (o modulo nao tem capacitor no trilho dos pads)")
+C("C102", "100nF", "+3V3", "GND", "P1", note="desacoplamento do pad 2 do J101 (3,3 V)")
+C("C103", "100nF", "+3V3", "GND", "P1", note="desacoplamento do pad 74 do J101 (3,3 V)")
+R("R105", "100", "AUD_MCLK_P", "AUD_MCLK", "P1", note="MCLK 11,3 MHz: em serie, junto do pad 58 do J101")
 R("R106", "100k", "CHG_STAT", "+3V3", "P1", note="pull-up do ~CHG do BQ24075 (dreno aberto)")
 R("R107", "100k", "PGOOD_N", "+3V3", "P1", note="pull-up do ~PGOOD do BQ24075 (USB presente = 0)")
 
@@ -523,6 +484,7 @@ part("U201", sym("USBLC6-2SC6", "Power_Protection"), "USBLC6-2SC6",
      {"1": "USB_DP", "6": "USB_DP", "3": "USB_DN", "4": "USB_DN", "5": "VBUS", "2": "GND"}, "E2",
      fp=FP["SOT236"], lcsc="C7519", cls="estendida", price=0.05, status="conferir",
      datasheet="https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+C("C212", "100nF", "VBUS", "GND", "E2", note="R40SL: 100 nF no pino VBUS (5) do USBLC6-2SC6, como a ST recomenda")
 part("U202", sym("BQ24075RGT", "Battery_Management"), "BQ24075RGTR",
      {"1": "BAT_NTC", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GND", "6": "CHG_EN1", "7": "PGOOD_N", "8": "GND",
       "9": "CHG_STAT", "10": "VSYS", "11": "VSYS", "12": "CHG_ILIM", "13": "VBUS", "14": "NC", "15": "SYSOFF",
@@ -590,15 +552,16 @@ part("U301", sym("SGTL5000XNLA3", "Audio"), "SGTL5000XNLA3R2",
 part("FB301", sym("FerriteBead_Small", "Device"), "600R@100MHz 200mA GZ1608D601TF", {"1": "+3V3", "2": "SGTL_VDDA"}, "F1",
      fp=FP["0603L"], lcsc="C1002", cls="basica", price=0.005, status="final",
      note="A11/S3: Audio Board usa ferrite 600 no VDDA; trocada pela GZ1608D601TF (C1002, BASICA na JLCPCB, 600 ohm a 100 MHz, 200 mA, 450 mohm): o VDDA do SGTL5000 puxa poucos mA", rot=90)
-C("C301", "2.2uF", "SGTL_VDDA", "GND", "F1")
-C("C302", "100nF", "SGTL_VDDA", "GND", "F1")
+C("C301", "2.2uF", "SGTL_VDDA", "GND", "F1", note="VDDA, pino 3")
+C("C302", "100nF", "SGTL_VDDA", "GND", "F1", note="VDDA, pino 3")
 C("C303", "2.2uF", "+3V3", "GND", "F1", note="VDDIO")
-C("C304", "100nF", "+3V3", "GND", "F1")
-C("C305", "100nF", "+3V3", "GND", "F1")
+C("C304", "100nF", "+3V3", "GND", "F1", note="VDDIO, pino 12")
+C("C305", "1uF", "+3V3", "GND", "F1", note="R40SL: CIN do XC6206 (U302), 1 uF como a folha pede; era 100 nF sem pino definido")
 part("U302", sym("XC6206P182MR", "Regulator_Linear", "XC6206PxxxMR"), "XC6206P182MR",
      {"1": "GND", "2": "SGTL_VDDD", "3": "+3V3"}, "F1", fp="Package_TO_SOT_SMD:SOT-23-3", lcsc="C347373",
      cls="estendida", price=0.03, status="conferir", note="1,8 V do VDDD (a Audio Board usa AP7313)")
-C("C306", "2.2uF", "SGTL_VDDD", "GND", "F1")
+C("C306", "2.2uF", "SGTL_VDDD", "GND", "F1", note="VDDD do SGTL5000, colado no pino 20")
+C("C308", "1uF", "SGTL_VDDD", "GND", "F1", note="R40SL: CL do XC6206 (U302), colado no pino de saida")
 C("C307", "100nF", "SGTL_VAG", "GND", "F1", note="datasheet do SGTL5000: VAG = 0,1 uF (o Viaggio tinha 0,15)")
 R("R301", "2.2k", "+3V3", "I2C_SDA", "F1")
 R("R302", "2.2k", "+3V3", "I2C_SCL", "F1")
@@ -773,9 +736,9 @@ def lib_symbols_block(names):
 ROOT_UUID = uid("root")
 SHEET_UUID = {s: uid("sheet", s) for s, _ in SHEETS}
 NOTES = {
-    "P": ["P · Processador: RT1062 chip-down como a Teensy 4.1 (sem Ethernet, host USB, SD nem PSRAM); MKL02 com bootloader PJRC (consignado).",
-          "3,3 V sobe sozinho quando o OUT do BQ24075 existe; SNVS pelo 3V3 (sem pilha). Nunca ativar o modo seguro.",
-          "Pinos do Teensy 4.1 nas bolas: ver pcb/PINOS.md."],
+    "P": ["P · Processador: modulo SparkFun MicroMod Teensy (DEV-16402) no conector M.2 Key E J101 + espacador H101 (R40SL / A19).",
+          "O modulo recebe 3,3 V nos pads 2/74 (do TPS63001), o VBUS no pad 9 e o par USB nos pads 3/5. Botao Program = pad 11 (BOOT#).",
+          "Pinos do Teensy MicroMod: ver pcb/PINOS.md."],
     "E": ["E · Energia: USB-C -> PTC -> BQ24075 (USB500, 0,4 A, NTC) -> VSYS -> TPS63001 (3,3 V).",
           "SYSOFF (pull-up interno ~5 Mohm no VBAT) fica ALTO = bateria desligada. Puxado a GND por Q201 (latch ARM) ou por USB (Q208).",
           "O latch ARM (Q203/Q204) e armado pelo clique do knob de volume (Q205, I5: borda da chave de empurrar) ou pelo firmware (SET) e desarmado pelo firmware (KILL): desligamento automatico sem reiniciar."],
@@ -887,9 +850,9 @@ def write_root(flags):
                     (S.quote(net), fmt(x), fmt(y + 2.54), eff("right"), uid("flagl", net), fmt(x), fmt(y + 2.54),
                      eff("right", True)))
     notes = [
-        "eTutti Slim · esquema eletrico (SPEC R1SL, etapa 1).",
+        "eTutti Slim · esquema eletrico (SPEC R40SL, sessao A19: MicroMod).",
         "Campo 'Codigo' = grupo da peca (P1... R5) para o posicionamento da etapa 2.",
-        "Etapa 1 (portao A): so esquema. Ligacoes entre folhas por rotulos globais.",
+        "Ligacoes entre folhas por rotulos globais.",
         "PWR_FLAG abaixo: redes alimentadas por conector, ferrite, indutor ou diodo (o ERC nao ve a fonte).",
     ]
     ntxt = "\n".join('\t(text %s (exclude_from_sim no) (at 25 %s 0) %s (uuid "%s"))' %
@@ -998,7 +961,7 @@ def run_checks(declared):
 def main():
     os.makedirs(KDIR, exist_ok=True)
     fps, nballs = footprints.write_all()
-    print("footprints: %s (BGA %d pads = rt1062_balls.json)" % (", ".join(fps), nballs))
+    print("footprints: %s (M.2 %d pads)" % (", ".join(fps), nballs))
     check_footprints()
     sym("PWR_FLAG", "power")
     declared = {}
