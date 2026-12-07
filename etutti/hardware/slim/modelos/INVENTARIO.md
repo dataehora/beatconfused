@@ -1,8 +1,8 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-07 19:53. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-07 21:27. Não editar à mão.
 
-**52 itens** (tipos de peça). Modelo 3D: aproximação 5, baixado 35, construído (exceção aprovada R42SL) 1, fornecido pelo J 6, próprio 5. Com especificação: 51.
+**52 itens** (tipos de peça). Modelo 3D: aproximação 3, baixado 35, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 7, próprio 5. Com especificação: 51.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
 Furos, pads de solda (J202) e pontos de teste não são peças.
@@ -13,8 +13,6 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 ## Aproximações que aguardam decisão do J
 
 - **Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo))**: preço, mínimo e prazo não publicados: só com cotação (não pedida)
-- **M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN M2 escareado com STEP (Accu formadores começam em M2,5; FastenRight M1,8 / M2,2))**: pergunta ao J
-- **Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (sem PN de 1,5 mm com STEP; mais próximo FIX&FASTEN FIX-RF8-2A (silicone D8 x 2,0); reserva 3M SJ5402 (D7,9 x 2,2))**: 0,5 mm mais alto; pergunta ao J
 - **Fios da própria bateria (da bateria)**: tubos em case/fios_a12.py
 - **Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar))**: STEP não obtido; pergunta ao J
 
@@ -64,10 +62,10 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
 | montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
 | montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (desenho nosso) | próprio | impresso com o case (anel em case/cena_regua.py) | SPEC R44SL P4 |
-| montagem | M2 do case | 6 | M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN M2 escareado com STEP (Accu formadores começam em M2,5; FastenRight M1,8 / M2,2)) | aproximação | cilindro + cone (case/montagem.py) | https://accu-components.com/us/torx-countersunk-thread-forming-screws/164710-SHKR-M2-5-6-A2-BL ; https://www.fastenright.com/general-fixings/pozi-countersunk-head-thread-forming-screw-plastic/tfs06 ; falta: pergunta ao J |
+| montagem | M2 do case | 6 | M2 de máquina escareado DIN 965 (5 x 8 mm, 1 x 14 mm), em piloto 1,75 (Accu SIK-M2-8-A2 + SIK-M2-14-A2) | fornecido pelo J | accu/SIK-M2-8-A2.stp + accu/SIK-M2-14-A2.stp | https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2 |
 | montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
-| montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 escareado, fenda cruzada (Accu SIK-M2.5-3-A2) | fornecido pelo J | accu/SIK-M2.5-3-A2.stp | SPEC R44SL P3 |
-| montagem | pés | 16 | Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (sem PN de 1,5 mm com STEP; mais próximo FIX&FASTEN FIX-RF8-2A (silicone D8 x 2,0); reserva 3M SJ5402 (D7,9 x 2,2)) | aproximação | case/out/pes.stl (cilindros) | https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ ; falta: 0,5 mm mais alto; pergunta ao J |
+| montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |
+| montagem | pés | 15 | Pé autocolante de silicone D8 x 2,0 (FIX&FASTEN FIX-RF8-2A) | construído (exceção aprovada R46SL) | construidos/pe_FIX-RF8-2A.step | https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ |
 | montagem | fios da bateria | 2 | Fios da própria bateria (da bateria) | aproximação | tubos em case/fios_a12.py | folha da bateria |
 | montagem | luz do LED | 1 | Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)) | aproximação | case/out/luz_led.step (cilindro) | não há ; falta: STEP não obtido; pergunta ao J |
 | próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |

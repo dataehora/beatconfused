@@ -1,5 +1,13 @@
 # eTutti Slim · Registro de restrições do case (SPEC R12SL §3.1; **A8 / R17SL: R75–R80 novos, R66–R74 superados no que diz respeito à posição e ao platô: o par fica no pé da placa com tampo plano**; **sessão A6 / R15SL: knobs comerciais, itens R09–R16, R39, R40 superados, R66–R74 novos no fim da tabela**)
 
+## C4 (R46SL, 7 dez 2026): R112–R113 atualizados
+
+| ID | Fator | Medida | Estado |
+|---|---|---|---|
+| R115 | Pés | **15** FIX-RF8-2A (D8 × 2,0) em rebaixo de 0,5: saem 1,5 mm abaixo de z 0; o de (−60; 24) saiu (substitui R113 e R99 na quantidade e altura) | aplicado |
+| R116 | Parafusos do case | SIK-M2-8-A2 (5), SIK-M2-14-A2 (1); assento cônico impresso D4,2 no fundo do rebaixo do pé, cabeça 0,2 sob o pé | aplicado; testar a rosca em PA12 no protótipo |
+| R117 | Parafuso do módulo | SHCL-M2.5-3-A2 (Torx T8): 0,55 mm ao piso no pior caso | aplicado |
+
 ## B4 (R41SL, 7 dez 2026): rebaixo (a2) sob o módulo
 
 | ID | Fator | Medida | Efeito | Estado |

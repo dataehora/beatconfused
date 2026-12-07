@@ -66,7 +66,7 @@ BATT_X0 = -99.5                                              # battery's left ed
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
 RECESS = (-99.65, -13.5, -68.25, 29.75, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
 MOD_RECESS = (-66.3, 4.5, -43.55, 31.5, 0.5, 2.0)          # B4 (R41SL, option a2): recess under the MicroMod card: x0, y0, x1, y1, depth, corner R; floor 1.6 -> 1.1 (right edge 0.05 clear of the pillar at (-40.5; 8.5))
-FEET_FLAT = [(-60.0, 24.0)]                                  # B4: the foot under the module recess has NO recess in the tray's bottom (0.5 + 0.5 would leave 0.6 mm of floor): a 1.0 mm foot there, same 1.0 mm stand-off
+FEET_FLAT = []                                               # R46SL: the flat foot under the module recess is GONE (a 2 mm foot there would stand 0.5 mm lower than the others)
 TIE = (-71.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
 WIRE_SLOT = (-87.0, -79.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
 POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-98.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
@@ -98,9 +98,12 @@ FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]               # R26SL/A15: two sup
 JACK_SUPPORT = [(-96.0, 38.0)]                              # B3d (R37SL item 2): support-only pillar under the board beside the headphone jack (no screw, no hole)
 POSTS = POSTS + FFC_SUPPORTS + JACK_SUPPORT
 SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)] + FFC_SUPPORTS + JACK_SUPPORT   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6, the two under the FFC tabs
-TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 1.5                          # stick-on silicone feet
+TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 2.0                          # R45SL: FIX&FASTEN FIX-RF8-2A (A 8, B 2.0, C 1.0; drawing FIX-RF-002.pdf): stick-on silicone dome
+FOOT_C, FOOT_DOME_D = 1.0, 7.5                               # disc height C; dome base diameter read off the drawing (about 0.94 A)
+SEAT_Z = 0.5 + (4.2 - 3.8) / 2                              # head face of the case screws (z)
+SEAT_MOUTH_D = 4.2                                           # R46SL: 90 deg seat of the DIN 965 M2 (head D3.8) in the tray, starting at the FOOT RECESS floor: the head ends 0.2 under it
 FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
-FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (-60.0, 24.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)]   # A16: 16 feet (5 T, T+P, 10 under the keyboard)
+FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)]   # R46SL: 15 feet (5 T, T+P, 9 under the keyboard)
 CB_W, CB_GAP, CB_V = 4.0, 0.1, 6.0                           # A16 crossbeams: width along x, clearance to the ruler's bottom face, half-length across (up to the rails' inner faces)
 
 
@@ -318,18 +321,34 @@ def build_tray(screws=True, rim_on=True):
         for x, y in T_SCREWS:
             tray = tray.union(cyl(x, y, L.FLOOR_T - 0.05, L.FLOOR_T + BOSS_H, BOSS_D))
             tray = tray.cut(cyl(x, y, -1.0, L.FLOOR_T + BOSS_H + 0.1, SCREW_D))
-            tray = tray.cut(cq.Workplane("XY").workplane(offset=-0.01).center(x, y).circle(2.1).workplane(offset=1.0).circle(1.1).loft())      # 90 deg countersink D4.2 -> D2.2
+            tray = tray.cut(seat(x, y))
         x, y = TP
-        tray = tray.cut(cq.Workplane("XY").workplane(offset=-0.01).center(x, y).circle(2.1).workplane(offset=1.0).circle(1.1).loft())
+        tray = tray.cut(seat(x, y))
     return tray
 
 
+def seat(x, y):
+    """conical seat of a DIN 965 M2 under a foot: D4.2 -> D2.2 over 1.0, mouth on the foot recess floor"""
+    z = FOOT_RECESS[1] - 0.01
+    return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=1.0).circle(SCREW_D / 2).loft()
+
+
+def foot_solid():
+    """FIX-RF8-2A BUILT from the maker's drawing (exception approved in R46SL): origin on the adhesive face, the dome towards -z"""
+    disc = cq.Workplane("XY").workplane(offset=-FOOT_C).circle(TUNE_FOOT_D / 2).extrude(FOOT_C)
+    a, h = FOOT_DOME_D / 2, TUNE_FOOT_H - FOOT_C
+    r = (a * a + h * h) / (2 * h)
+    ball = cq.Workplane("XY").add(cq.Solid.makeSphere(r, cq.Vector(0, 0, -FOOT_C + (r - h)), angleDegrees1=-90, angleDegrees2=90, angleDegrees3=360))
+    cap = ball.intersect(cq.Workplane("XY").workplane(offset=-FOOT_C - h).circle(a + 0.01).extrude(h))
+    return disc.union(cap)
+
+
 def feet():
-    """six stick-on silicone feet D8 x 1.5 under the screw heads (the T+P foot is moved 1.5 mm inwards: the shell's bottom edge is rounded there)"""
+    """fifteen FIX-RF8-2A stuck on the floor of their recesses: they stand 1.5 mm below z 0"""
     out = None
+    one = foot_solid()
     for x, y in FEET:
-        top = 0.0 if (x, y) in FEET_FLAT else FOOT_RECESS[1]
-        f = cyl(x, y, FOOT_RECESS[1] - TUNE_FOOT_H, top, TUNE_FOOT_D)      # bottom 1.0 below z 0; top 0.5 inside the recess (flat foot: on the bottom face)
+        f = one.translate((x, y, 0.0 if (x, y) in FEET_FLAT else FOOT_RECESS[1]))
         out = f if out is None else out.union(f)
     return out
 

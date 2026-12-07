@@ -161,10 +161,11 @@ def build_groups():
     G[7] = sws
     # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 6 silicone feet
     scr = []
-    for (sx, sy), ln in [(q, 8.0) for q in C_T_SCREWS] + [(C_TP, 14.0)]:      # M2 x 8 under the T (floor 1.6 + boss 1.0 + 5.4 in the tower); M2 x 14 under the T+P (board's top at z 8.0 + 6 in the tower)
-        shank = pv.Cylinder(center=(sx, sy, ln / 2), direction=(0, 0, 1), radius=1.0, height=ln, resolution=24)
-        head = pv.Cone(center=(sx, sy, 0.5), direction=(0, 0, 1), height=1.0, radius=2.1, resolution=24, capping=True)
-        scr += [(shank, COL["ferr"], 1.0, "parafuso_T"), (head, COL["ferr"], 1.0, "parafuso_T")]
+    for (sx, sy), pn in [(q, "SIK-M2-8-A2") for q in C_T_SCREWS] + [(C_TP, "SIK-M2-14-A2")]:      # R46SL: Accu's STEPs (z 0 = head face, screw to -L): head up into the tray from below
+        m = CR.step_mesh(os.path.join(CR.ACCU, pn + ".stp"), pn.lower().replace("-", "_")).copy()
+        p_ = np.array(m.points)
+        m.points = np.column_stack([sx + p_[:, 0], sy - p_[:, 1], _C.SEAT_Z - p_[:, 2]])
+        scr.append((m, COL["ferr"], 1.0, "parafuso_T"))
     feet = [(pv.read(os.path.join(OUT, "pes.stl")), "#3a3a3a", 1.0, "pes")]
     G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + scr + feet
     # step 9: the button heads (R25SL item 8), the LED ring, the two knobs
