@@ -1,0 +1,16 @@
+{
+ "teardrops": 72,
+ "candidatos": 72,
+ "refs_visiveis": 20,
+ "refs_escondidas": [],
+ "silk_cortada_removida": [
+  "J201",
+  "Y102"
+ ],
+ "drc": {
+  "erros": 0,
+  "avisos": 0,
+  "abertas": 0,
+  "paridade": 0
+ }
+}
