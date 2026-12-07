@@ -357,7 +357,8 @@ def configs():
     c["P1"] = dict(cfg=Cfg("P1: P0 + 28 travessas"), feet=A15_FEET, kfoot=K_FOOT)
     c["P1"]["cfg"].cb = cb
     c["P2"] = dict(cfg=Cfg("P2: 16 pes, sem travessas"), feet=FEET16)
-    c["P3"] = dict(cfg=Cfg("P3: MODELO APLICADO: 16 pes + 28 travessas (PA12 1,6)", cb=cb), feet=FEET16)
+    c["P3"] = dict(cfg=Cfg("P3: MODELO APLICADO: %d pes + 28 travessas (PA12 1,6)" % len(FEET16), cb=cb), feet=FEET16)
+    c["P3m"] = dict(cfg=Cfg("P3m: P3 com pes mais macios (75 N/mm, sensibilidade da cupula)", cb=cb), feet=FEET16, kfoot=75.0)
     c["P3T"] = dict(cfg=Cfg("P3T: P3 + pilares AMARRADOS a um teto rigido (limite superior)", cb=cb), feet=FEET16, pillars=True)
     c["P4"] = dict(cfg=Cfg("P4: P3 com piso de FR-4 1,6", fE=E_FR4, fnu=0.15, cb=cb), feet=FEET16)
     return c

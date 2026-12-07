@@ -1,7 +1,0 @@
-referencias,qtd,peca,lcsc,onde
-H101,1,9774025151R,C7496631,"casa (face de baixo, SMD, ferro)"
-J202,1,BAT_PADS,-,casa (fios da bateria soldados nos pads)
-J301,1,PJ-320A (XKB),C2884926,"casa (face de cima, furo passante)"
-SW401,1,SRBV170501,C470375,"casa (face de cima, furo passante)"
-RV401,1,RK117111400C,-,"casa (face de cima, furo passante)"
-D401,1,XL-2012SURUGC,C965845,casa (face de cima)

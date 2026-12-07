@@ -1,3 +1,22 @@
+## C4 retomada (SPEC R46SL, 7 dez 2026): fixações, pés, 3D
+
+- **Módulo:** Accu SHCL-M2.5-3-A2 (STEP da Accu). Folga ao piso do rebaixo **0,65 mm** nominal, **0,55 mm** com cartão de 0,8 e cabeça no máximo; assento 0,5 mm de cada lado do meio-furo D3,5 (`case/out/folga_modulo_c4.json`, 21:27).
+- **Pés:** o de (−60; 24) saiu; **15** FIX-RF8-2A (modelo construído, exceção aprovada R46SL). Rigidez na mesa com 15 pés igual à de 16: 0,062 mm (1 tecla, 3 N) e 0,210 mm (acorde de 5), dentro de 0,1 / 0,3; 32 teclas 0,278 (`case/out/bandeja_a16.json`). No colo o critério continua não atendido, como antes. Sensibilidade com pés mais moles (75 N/mm): 0,068 / 0,237 / 0,389 mm, ainda dentro (21:39:07).
+- **Parafusos do case:** Accu SIK-M2-8-A2 (5) e SIK-M2-14-A2 (1); assento cônico impresso, boca D4,2 no fundo do rebaixo do pé (z 0,5; face do cone z 0,7): cabeça 0,2 mm sob o pé. M2×8 rosqueia 6,1 mm na torre; ponta do M2×14 em z 14,7 (piloto até 16). O instrumento fica 0,5 mm mais alto (pé sai 1,5 mm).
+- `case/out/fit_check.json` (21:36:15): 542 pares, 0 interferências (agora com pés e parafusos do case).
+- **3D:** knob/chave dos registros e MicroMod (colorido por componente) refeitos; renders olhados.
+
+## C4 (SPEC R45SL 8.34, 7 dez 2026): PARADA na etapa 2
+
+**Parafuso do modulo:** a panela M2,5 x 3 de catalogo (Accu SPP-M2.5-3-A2, D5,0, H 2,12 +0/-0,24) deixa **0,28 mm** ao piso com cartao de 0,8 e cabeca no maximo (0,38 com os 0,7 do STEP; 0,52 com cabeca minima), abaixo do limite de 0,3 (`case/out/folga_modulo_c4.json`, 20:42:01; `estudos/c4_parafuso/`). Nada foi mudado no case.
+Opcoes: (a, **recomendada**) SHCL-M2.5-3-A2 (ISO 14580, Torx T8 baixa, D4,5, H 1,85 +0/-0,14, GBP 0,11 a 50): 0,55 mm; (b) manter a panela e afundar o rebaixo para 0,55 (piso 1,05): 0,33 mm; (c) aceitar 0,28.
+
+**Pes FIX-RF8-2A (D8 x 2,0):** o pe sob o rebaixo do modulo, (-60; 24), nao tem rebaixo no fundo; com pe de 2,0 ele sobra 2,0 e os outros 15 sobram 1,5: o instrumento balancaria. Opcoes: (a, recomendada) tirar esse pe (ficam 15) e refazer a conta de rigidez; (b) rebaixo de 0,5 tambem ali (piso cai para 0,6); (c) mudar o pe de lugar.
+
+**STEP que o J precisa baixar (Accu exige login):** SHCL-M2.5-3-A2 (ou SPP-M2.5-3-A2) https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 ; SIK-M2-8-A2 https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; SIK-M2-14-A2 https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2 . Pe: https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ (13 100 em estoque, multiplos de 100, US$ 8,53; so ha o desenho FIX-RF-002.pdf, sem STEP: aprovar modelo construido?).
+
+**Adiantado da etapa 3 (causa achada):** a "chapa" do knob dos registros era o corpo da SW401: `posicao_principal.json` guardava a numeracao dos pads anterior a correcao da C3 e o ajuste do modelo degenerava num plano. JSON corrigido (`pcb/principal/sync_posicao_c4.py`); renders ainda nao refeitos. O modulo "vermelho" e o STEP inteiro pintado de uma cor so; o STEP tem componentes nomeados que podem ser coloridos.
+
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
 ## C3 (SPEC R44SL §8.33, 7 dez 2026): PRS11R, knob do volume, parafusos Accu

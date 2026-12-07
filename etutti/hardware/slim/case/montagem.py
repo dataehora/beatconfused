@@ -6,12 +6,12 @@
 Run first: case.py, cena_principal.py's inputs (pcb/principal/posicao_principal.json), pcb/regua/posiciona_regua.py (positions).
 Steps (the order is justified in FIT_CHECK.md):
   1  the base with the 8 nuts in their pockets (one per guide)
-  2  (A18) FIRST, at the bench: the headphone jack J301 (XKB PJ-320A, through-hole, top face) is soldered to the main board by hand, with the LED ring D401, the knobs' pots and the switch; then the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, then the main board on its posts, the wires soldered to the pads J202 from below (the FFC connectors J601..J604 face +x, open towards the rulers)
+  2  (A18) FIRST, at the bench: the headphone jack J301 (XKB PJ-320A, through-hole, top face) is soldered to the main board by hand, with the LED ring D401, the knobs' pots and the switch; then the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, the wires soldered to the pads J202 on the BOTTOM face with the board still OUT of the tray (slack left), then the board laid on its posts (the FFC connectors J601..J604 face +x, open towards the rulers)
   2a (R40SL / A19, at the bench, before the board goes into the tray) the MicroMod module plugged into J101 and screwed (M2.5) to the standoff H101
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
-  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), with the 6 feet
+  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 15 stick-on feet (R46SL)
   9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
 EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (a box from the datasheet drawing) and its two wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
@@ -159,20 +159,23 @@ def build_groups():
             m.translate((k["x"] - CR.SW_AXIS[0], k["y"] - CR.SW_AXIS[1], ri["z_top"] - CR.SW_SEAT), inplace=True)
             sws.append((m, COL["ks"], 1.0, "ks_%s_%d" % (k["note"], r)))
     G[7] = sws
-    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 6 silicone feet
+    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 15 silicone feet
     scr = []
-    for (sx, sy), ln in [(q, 8.0) for q in C_T_SCREWS] + [(C_TP, 14.0)]:      # M2 x 8 under the T (floor 1.6 + boss 1.0 + 5.4 in the tower); M2 x 14 under the T+P (board's top at z 8.0 + 6 in the tower)
-        shank = pv.Cylinder(center=(sx, sy, ln / 2), direction=(0, 0, 1), radius=1.0, height=ln, resolution=24)
-        head = pv.Cone(center=(sx, sy, 0.5), direction=(0, 0, 1), height=1.0, radius=2.1, resolution=24, capping=True)
-        scr += [(shank, COL["ferr"], 1.0, "parafuso_T"), (head, COL["ferr"], 1.0, "parafuso_T")]
+    for (sx, sy), pn in [(q, "SIK-M2-8-A2") for q in C_T_SCREWS] + [(C_TP, "SIK-M2-14-A2")]:      # R46SL: Accu's STEPs (z 0 = head face, screw to -L): head up into the tray from below
+        m = CR.step_mesh(os.path.join(CR.ACCU, pn + ".stp"), pn.lower().replace("-", "_")).copy()
+        p_ = np.array(m.points)
+        m.points = np.column_stack([sx + p_[:, 0], sy - p_[:, 1], _C.SEAT_Z - p_[:, 2]])
+        scr.append((m, COL["ferr"], 1.0, "parafuso_T"))
     feet = [(pv.read(os.path.join(OUT, "pes.stl")), "#3a3a3a", 1.0, "pes")]
     G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + scr + feet
     # step 9: the button heads (R25SL item 8), the LED ring, the two knobs
     btn = pv.read(os.path.join(HW, "estudos", "botao", "botao.stl"))
+    btnt = pv.read(os.path.join(HW, "estudos", "botao", "botao_textura.stl"))
     heads = []
     for r in range(4):
         for k in ENV["fileiras"][r]["keys"]:
-            heads.append((btn.translate((k["x"], k["y"], L.BTN_BASE[r]), inplace=False), "#b26a00", 1.0, "botao%d" % r))
+            sharp, cf = "#" in k["note"], k["note"][:-1] in ("C", "F")                     # 14 black, 12 plain white, 6 textured white (C and F)
+            heads.append(((btnt if cf else btn).translate((k["x"], k["y"], L.BTN_BASE[r]), inplace=False), "#222222" if sharp else "#e4ddc8", 1.0, "botao%d" % r))
     G[9] = heads + CP.led_ring() + CP.knobs()
     return G, cables
 

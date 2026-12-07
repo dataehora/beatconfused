@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T19:34:20")
+		(date "2026-12-07T21:53:09")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -4746,7 +4746,7 @@
 			(value "PJ-320A (XKB)")
 			(footprint "slim:Jack_3.5mm_PJ-320A_THT")
 			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
-			(description "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
+			(description "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (R45SL: ligada ao HP_VGND, junto do pino 2; nada de ponte em casa). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			(fields
 				(field
 					(name "Codigo") "F2")
@@ -4759,7 +4759,7 @@
 				(field
 					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/94455eb652dbe284b4343cce73aa335a.pdf")
 				(field
-					(name "Description") "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (sem ligacao). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
+					(name "Description") "A18/R36SL: XKB PJ-320A (LCSC C2884926, 5955 em estoque, US$ 0,146 a 5 un.), THT, soldada em casa na face de CIMA, boca na parede esquerda; eixo 2,5 mm acima da placa, corpo 14,2 x 6,1 x 5,0, rabos 1,7 mm abaixo do assento (0,5 mm abaixo da placa de 1,2). TRRS de 4 polos SEM chave de ponta: pino 4 ponta (L), 3 anel 1 (R), 2 anel 2 (HP_VGND, nunca no GND), 5 luva (R45SL: ligada ao HP_VGND, junto do pino 2; nada de ponte em casa). Conferido (B3d) no desenho XKB, no simbolo EasyEDA e no footprint keebio; CONFERIR COM A PECA (anel/ponta trocados = L e R trocados).")
 			)
 			(libsource
 				(lib "slim")
@@ -10029,6 +10029,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J301")
+				(pin "5")
+				(pinfunction "S_5")
+				(pintype "passive")
+			)
+			(node
 				(ref "U301")
 				(pin "2")
 				(pinfunction "HP_VGND_2")
@@ -11541,17 +11547,6 @@
 		)
 		(net
 			(code "101")
-			(name "unconnected-(J301-S-Pad5)")
-			(class "Default")
-			(node
-				(ref "J301")
-				(pin "5")
-				(pinfunction "S_5")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "102")
 			(name "unconnected-(SW401-NC9-Pad9)")
 			(class "Default")
 			(node
@@ -11562,7 +11557,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "102")
 			(name "unconnected-(U202-TMR-Pad14)")
 			(class "Default")
 			(node
@@ -11573,7 +11568,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "103")
 			(name "unconnected-(U301-I2S_DOUT-Pad16)")
 			(class "Default")
 			(node
@@ -11584,7 +11579,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "104")
 			(name "unconnected-(U301-LINEIN_L-Pad9)")
 			(class "Default")
 			(node
@@ -11595,7 +11590,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "105")
 			(name "unconnected-(U301-LINEIN_R-Pad8)")
 			(class "Default")
 			(node
@@ -11606,7 +11601,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "106")
 			(name "unconnected-(U301-LINEOUT_L-Pad7)")
 			(class "Default")
 			(node
@@ -11617,7 +11612,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "107")
 			(name "unconnected-(U301-LINEOUT_R-Pad6)")
 			(class "Default")
 			(node
@@ -11628,7 +11623,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "108")
 			(name "unconnected-(U301-MIC-Pad10)")
 			(class "Default")
 			(node
@@ -11639,7 +11634,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "109")
 			(name "unconnected-(U301-MIC_BIAS-Pad11)")
 			(class "Default")
 			(node
