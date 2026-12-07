@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R38SL
+# eTutti Slim — SPEC R39SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -17,6 +17,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R38SL (7 dez 2026)
+
+Resposta à B3e (PR #302, mesclado): **placa principal roteada**, DRC 0 erros / 0 avisos, paridade 0, 0 abertas, 0 pontas soltas, 0 ilhas, 457 vias, sem via em pad (`rota/kicad/slim_principal_roteada.kicad_pcb`); USB igualado pad a pad (diferença 0,081 mm, 91,2 Ω); rótulos do fone corrigidos (ERC 0/0). O J decidiu:
+
+1. **P2 aceito:** as 4 vias térmicas no pad central do U301 ficam, tampadas por máscara no lado oposto ao codec (conferir nos Gerbers).
+2. **P1 (cristais) resolvido antes de fabricar, sem revisão depois.** Um oscilador ativo no XTALI **não** é caminho (a documentação da NXP sobre clock externo no RT1060 é contraditória; fonte nominal de 1,1 V). Caminho: **conferir o circuito dos cristais contra o guia de hardware da NXP** (Hardware Development Guide MIMXRT1050/1060, AN12253, Tabela 4 do oscilador de 24 MHz; no fórum da NXP a correção típica de cristal que não oscila no RT106x foi seguir essa tabela e **pôr o resistor junto da bola XTALI**; hoje o R102 está junto do cristal, a ~8 mm da bola) e **calcular a margem de partida** com a capacitância medida das trilhas. Sessão C0 (§8.29).
+3. **Se a C0 achar solução local que mantém a placa fechada** (DRC 0/0, paridade 0, 0 abertas, sem reabrir o roteamento fora da região dos cristais), **segue na mesma sessão para a preparação de fabricação (C1)**. Se a solução exigir mudança maior (mover SW401, refazer a região do BGA, trocar o tipo de oscilador), **para** com as opções e os números.
+
+---
 
 ## Mudanças desde a R37SL (6 dez 2026)
 
@@ -1298,3 +1308,25 @@ Continue na branch `slim-3b3d` (commit 872e6ee), a partir da placa escolhida da 
 7. **Imagens (sempre):** planta com regiões, placa inteira F.Cu / In1 / In2 / B.Cu, região do BGA, região do codec antes/depois, par USB com as medidas, cristais, mapa das abertas antes/depois, comparação das alternativas.
 8. Arquivo final da placa no git. `ROTEAMENTO.md`, `RESTRICOES_CASE.md` atualizados. Fechando: envie a branch, commit → PR → merge (leva também a A18-etapa 0 e a B3d). Não fechando: envie a branch, sem merge. Pare.
 9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.29 Sessão C0 + C1 — cristais conferidos e preparação para fabricar [Eletrônica + Roteamento + revisão independente]
+
+Branch nova `slim-c0c1` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo da SPEC.
+
+**C0 — cristais (R39SL item 2):**
+1. Ler o guia de hardware da NXP para o RT1050/1060 (AN12253, Tabela 4 e o que mais tratar do XTALOSC e do RTC), a datasheet/reference manual do RT1062 na parte do oscilador, e as datasheets de Y101 e Y102 (ESR máxima, CL, potência de excitação, tolerância). Fontes com link.
+2. Comparar ponto a ponto com o nosso circuito (R102/R103, C120–C123, posições, comprimentos medidos no cobre) e dizer cada diferença.
+3. **Margem de partida:** calcular, para Y101 e Y102, a capacitância parasita real (trilhas medidas, pads, bola), a carga resultante, a resistência negativa / margem de ganho com os dados do RT1062 (se a NXP der a transcondutância ou o critério; se não der, dizer qual critério foi usado e com que fonte) e a potência de excitação. Meta: margem ≥ 5× (critério usual), ou o que o guia mandar.
+4. **Correção local**, se precisar: mover o resistor para junto da bola, ajustar os capacitores, trocar o cristal por um de menor ESR no mesmo encapsulamento (código LCSC, estoque, Basic/Extended), só na região dos cristais. Depois: DRC 0/0, paridade 0, 0 abertas, `confere_travados` (USB igual; cristais: nova referência se mudarem), `check_placa.py`.
+5. **Decisão (R39SL item 3):** se a correção for local e a placa continuar fechada, siga para a C1; senão, **pare** com as opções e os números.
+
+**C1 — preparação para fabricar (só se a C0 fechar):**
+6. Teardrops; revisão da serigrafia (nada sobre pads, furos ou bordas; referências legíveis; texto da placa com nome e versão); vias do U301 tampadas no lado oposto (P2).
+7. **Arquivos da JLCPCB** para a placa principal e para a régua R8 (e a grade, se for placa): Gerbers + furos, BOM e CPL **só da face de baixo** (peças de cima ficam fora: soldadas em casa). **CPL pelo método da Student V01** (`cpl_jlc.py`: encaixar os pads do footprint EasyEDA de cada código LCSC nos pads da placa; lado de baixo espelhado): dizer quantas peças mudaram de rotação/posição em relação ao CPL ingênuo. Stack-up de 4 camadas da JLCPCB que dá os 90 Ω do USB (nome do stack-up).
+8. **Cada código LCSC da BOM** conferido: encapsulamento × footprint, estoque, Basic/Extended, preço de catálogo (sem cotar). Lista das peças soldadas em casa (fone, knobs, LED, botão… com código e ferramenta).
+9. **Revisão independente:** um agente separado (que não participou do roteamento) revisa esquema × placa, regras de fabricação da JLCPCB (furos, anéis, folgas, máscara, serigrafia, contorno), USB, cristais, alimentação (larguras e vias das redes de potência), fone (rótulos e terra virtual nunca no GND), e os arquivos (Gerbers abertos num visualizador, CPL × placa). Achados com gravidade; os reais são corrigidos e reverificados.
+10. Nada é comprado nem cotado; nenhum pedido é feito. Os arquivos ficam prontos em `fab/` para o J decidir.
+
+**Imagens (sempre):** cristais antes/depois com as medidas; placa com teardrops; vista dos Gerbers (frente e verso, máscara, serigrafia); vista do CPL sobreposto à placa (marcadores de pino 1 e rotação); planta com regiões; montado com botões.
+
+**Final:** envie a branch, commit → PR → merge (se a C0 parou, envie a branch sem merge). Pare. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
