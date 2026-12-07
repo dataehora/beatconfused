@@ -110,7 +110,7 @@ def plan(bottom):
         for (sx, sy) in C.FEET:
             ax.add_patch(Circle((sx, sy), C.TUNE_FOOT_D / 2, fc="#37474f55", ec="#37474f", lw=1.0))
             ax.add_patch(Circle((sx, sy), C.FOOT_RECESS[0] / 2, fc="none", ec="#37474f", lw=0.5, ls=":"))
-        ax.text(0, C.FRONT + 9, "16 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d7%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0); 28 travessas (vermelho tracejado, por dentro) ; furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D), ha="center", fontsize=8)
+        ax.text(0, C.FRONT + 9, "15 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d7%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0); 28 travessas (vermelho tracejado, por dentro) ; furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D), ha="center", fontsize=8)
         ax.invert_xaxis()
     ax.set_xlim((C.RIGHT + 8, C.LEFT - 4) if bottom else (C.LEFT - 4, C.RIGHT + 8))
     ax.set_ylim(C.FRONT - 7, C.BACK + 5)
@@ -230,7 +230,7 @@ def bandeja_figs(meshes):
     M = B.build(cfg)
     keys = [(x, y, r) for r, k, x, y in C.key_xy()]
     fig, axs = plt.subplots(2, 1, figsize=(19, 7.6))
-    for ax, (modo, sup) in zip(axs, (("MESA: 16 p\u00e9s (150 N/mm)", [(B.node(M, p), B.K_FOOT) for p in C.FEET]), ("COLO: apoio no per\u00edmetro (s\u00f3 registro)", [(s_, B.K_EDGE) for s_ in B.perimeter_nodes(M)]))):
+    for ax, (modo, sup) in zip(axs, (("MESA: 15 p\u00e9s (150 N/mm)", [(B.node(M, p), B.K_FOOT) for p in C.FEET]), ("COLO: apoio no per\u00edmetro (s\u00f3 registro)", [(s_, B.K_EDGE) for s_ in B.perimeter_nodes(M)]))):
         sol = B.solver(M, sup)
         f, nodes = B.key_loads(M, keys)
         w, *_r = sol(f)
@@ -297,7 +297,7 @@ def main():
     ax.set_xlim(lims[0], lims[1] + 46)
     ax.set_ylim(lims[2], lims[3])
     ax.set_aspect("equal")
-    ax.set_title("modelo C5 / R47SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 16 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
+    ax.set_title("modelo C5 / R47SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 15 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
     f = os.path.join(REN, "a18_desenho_frontal.png")
     fig.tight_layout()
     fig.savefig(f, dpi=105)
