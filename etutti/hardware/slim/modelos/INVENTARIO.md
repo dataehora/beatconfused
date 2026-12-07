@@ -1,6 +1,6 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R41SL)
 
-Gerado por `modelos/inventario.py` em 2026-12-07 13:36. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-07 13:39. Não editar à mão.
 
 **51 itens** (tipos de peça). Modelo 3D: aproximação 9, baixado 34, faltando 3, fornecido pelo J 1, próprio 4. Com especificação: 44.
 

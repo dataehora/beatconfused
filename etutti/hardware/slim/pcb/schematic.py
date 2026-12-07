@@ -460,8 +460,9 @@ part("J101", "MicroMod_M.2_E", "91302-42-067RCE", p1_nets(), "P1", fp="slim:%s" 
           "modulo SparkFun MicroMod Teensy DEV-16402 (comprado a parte) encaixado em casa. O modulo NAO tem regulador: recebe 3,3 V nos pads 2 e 74 (esquema da SparkFun v13)",
      datasheet="https://datasheet.lcsc.com/datasheet/pdf/fa57621554b717c54a395d0658cff748.pdf?productCode=C48985906")
 part("H101", sym("MountingHole_Pad", "Mechanical"), "9774025151R", {"1": "GND"}, "P1", fp="slim:Standoff_SMD_M2.5_H2.5", lcsc="C7496631",
-     cls="estendida", price=0.60, status="conferir",
-     note="espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa",
+     cls="fora da JLCPCB", price=0.60, status="conferir", mount="casa (face de baixo, SMD, ferro)",
+     note="espacador SMD M2.5 x 2,5 mm Wurth WA-SMSI (o da SparkFun), a (+4,0; -20,0) do J101 no footprint; parafuso M2.5 x 3 cabeca chata em casa. "
+          "R41SL (P2 -> i): SOLDADO EM CASA, fora do CPL/BOM da JLCPCB (a montagem fica Economic); instrucao em fornecimento/EM_CASA.md",
      datasheet="https://www.we-online.com/components/products/datasheet/9774025151R.pdf")
 C("C101", "10uF", "+3V3", "GND", "P1", "0805", note="reservatorio do 3,3 V do modulo, junto do pad 2 do J101 (o modulo nao tem capacitor no trilho dos pads)")
 C("C102", "100nF", "+3V3", "GND", "P1", note="desacoplamento do pad 2 do J101 (3,3 V)")
