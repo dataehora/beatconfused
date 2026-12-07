@@ -345,6 +345,8 @@ def write_all():
     old = os.path.join(PRETTY, "BGA-196_12x12mm_P0.8mm_RT1062.kicad_mod")      # the chip-down BGA (archived, in git)
     if os.path.exists(old):
         os.remove(old)
+    import pasta_c2                                             # C2: the three thermal-pad footprints with the paste cut round the vias
+    names += pasta_c2.write_all()
     return names, 67
 
 

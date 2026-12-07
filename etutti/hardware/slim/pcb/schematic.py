@@ -489,7 +489,7 @@ C("C212", "100nF", "VBUS", "GND", "E2", note="R40SL: 100 nF no pino VBUS (5) do 
 part("U202", sym("BQ24075RGT", "Battery_Management"), "BQ24075RGTR",
      {"1": "BAT_NTC", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GND", "6": "CHG_EN1", "7": "PGOOD_N", "8": "GND",
       "9": "CHG_STAT", "10": "VSYS", "11": "VSYS", "12": "CHG_ILIM", "13": "VBUS", "14": "NC", "15": "SYSOFF",
-      "16": "CHG_ISET", "17": "GND"}, "E3", fp="Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+      "16": "CHG_ISET", "17": "GND"}, "E3", fp="slim:VQFN-16_EP1.6_Paste_C2",
      lcsc="C15464", cls="estendida", price=0.9, status="final",
      note="USB500 (EN2=0, EN1=1), ICHG 0,4 A, TS = NTC da bateria, TMR aberto (timers de fabrica 0,5 h / 5 h); OUT regulado a 5,5 V com USB; "
           "SYSOFF tem pull-up interno de ~5 Mohm no VBAT: sem acionamento externo a bateria fica DESLIGADA do OUT (e nao carrega com adaptador)",
@@ -523,7 +523,7 @@ R("R257", "100k", "VBUS_G", "GND", "E4")
 R("R259", "10k", "BAT_NTC", "GND", "E3", note="A11: a bateria e de 2 fios e SEM NTC: o TS do BQ24075 recebe 10 k fixo ao VSS (TI SLUS810N p. 9, 29 e 35), o que da um nivel valido e mantem a carga; perde-se o corte por temperatura (a PCM da bateria continua)")
 part("U204", sym("TPS63001", "Regulator_Switching"), "TPS63001DRCR",
      {"1": "+3V3", "2": "BB_L2", "3": "GND", "4": "BB_L1", "5": "VSYS", "6": "VSYS", "7": "GND",
-      "8": "BB_VINA", "9": "GND", "10": "+3V3", "11": "GND"}, "E5", fp="Package_SON:Texas_DRC0010J",
+      "8": "BB_VINA", "9": "GND", "10": "+3V3", "11": "GND"}, "E5", fp="slim:Texas_DRC0010J_Paste_C2",
      lcsc="C28060", cls="estendida", price=1.40, status="final", note="3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia",
      datasheet="https://www.ti.com/lit/ds/symlink/tps63001.pdf")
 part("L201", sym("L", "Device"), "2.2uH", {"1": "BB_L1", "2": "BB_L2"}, "E5", fp="Inductor_SMD:L_Changjiang_FNR3015S",
@@ -546,7 +546,7 @@ part("U301", sym("SGTL5000XNLA3", "Audio"), "SGTL5000XNLA3R2",
      {"1": "HP_R", "2": "HP_VGND", "3": "SGTL_VDDA", "4": "HP_L", "5": "SGTL_VAG", "6": "NC", "7": "NC",
       "8": "NC", "9": "NC", "10": "NC", "11": "NC", "12": "+3V3", "13": "AUD_MCLK", "14": "I2S_LRCLK",
       "15": "I2S_BCLK", "16": "NC", "17": "I2S_TX", "18": "I2C_SDA", "19": "I2C_SCL", "20": "SGTL_VDDD",
-      "21": "GND"}, "F1", fp="Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm", lcsc="C2651833",
+      "21": "GND"}, "F1", fp="slim:QFN-20_EP1.65_Paste_C2", lcsc="C2651833",
      cls="estendida", price=9.35, status="final",
      note="QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A",
      datasheet="https://www.pjrc.com/teensy/SGTL5000.pdf")

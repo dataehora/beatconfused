@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T13:37:30")
+		(date "2026-12-07T17:46:18")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -3880,7 +3880,7 @@
 		(comp
 			(ref "U202")
 			(value "BQ24075RGTR")
-			(footprint "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm")
+			(footprint "slim:VQFN-16_EP1.6_Paste_C2")
 			(datasheet "https://www.ti.com/lit/ds/symlink/bq24075.pdf")
 			(description "USB500 (EN2=0, EN1=1), ICHG 0,4 A, TS = NTC da bateria, TMR aberto (timers de fabrica 0,5 h / 5 h); OUT regulado a 5,5 V com USB; SYSOFF tem pull-up interno de ~5 Mohm no VBAT: sem acionamento externo a bateria fica DESLIGADA do OUT (e nao carrega com adaptador)")
 			(fields
@@ -3891,7 +3891,7 @@
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm")
+					(name "Footprint") "slim:VQFN-16_EP1.6_Paste_C2")
 				(field
 					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/bq24075.pdf")
 				(field
@@ -3997,7 +3997,7 @@
 		(comp
 			(ref "U204")
 			(value "TPS63001DRCR")
-			(footprint "Package_SON:Texas_DRC0010J")
+			(footprint "slim:Texas_DRC0010J_Paste_C2")
 			(datasheet "https://www.ti.com/lit/ds/symlink/tps63001.pdf")
 			(description "3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia")
 			(fields
@@ -4008,7 +4008,7 @@
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Package_SON:Texas_DRC0010J")
+					(name "Footprint") "slim:Texas_DRC0010J_Paste_C2")
 				(field
 					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps63001.pdf")
 				(field
@@ -4958,7 +4958,7 @@
 		(comp
 			(ref "U301")
 			(value "SGTL5000XNLA3R2")
-			(footprint "Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm")
+			(footprint "slim:QFN-20_EP1.65_Paste_C2")
 			(datasheet "https://www.pjrc.com/teensy/SGTL5000.pdf")
 			(description "QFN-20 (C2651833, 952 em estoque; o C511764 do Viaggio era a variante QFN-32); sem microfone nem entrada de linha; I2C fixo 0x0A")
 			(fields
@@ -4969,7 +4969,7 @@
 				(field
 					(name "Montagem") "JLC")
 				(field
-					(name "Footprint") "Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm")
+					(name "Footprint") "slim:QFN-20_EP1.65_Paste_C2")
 				(field
 					(name "Datasheet") "https://www.pjrc.com/teensy/SGTL5000.pdf")
 				(field
