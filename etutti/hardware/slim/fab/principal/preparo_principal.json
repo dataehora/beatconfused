@@ -77,6 +77,14 @@
   "J201",
   "Y102"
  ],
+ "correcoes_revisao": {
+  "vias_termicas_U202": 2,
+  "textos_aumentados": 0,
+  "silk_fora_da_placa": [
+   "J301",
+   "J201"
+  ]
+ },
  "drc": {
   "erros": 0,
   "avisos": 0,

@@ -59,6 +59,131 @@ def copy_project(c, d):
     shutil.copy2(c["dru"], os.path.join(d, c["out"] + ".kicad_dru"))
 
 
+# ---------------------------------------------------------------- local fixes asked by the independent review
+def new_via(b, like, x, y):
+    v = pcbnew.PCB_VIA(b)
+    v.SetPosition(pcbnew.VECTOR2I(x, y))
+    v.SetWidth(like[0])
+    v.SetDrill(like[1])
+    v.SetViaType(pcbnew.VIATYPE_THROUGH)
+    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+    v.SetNet(like[2])
+    b.Add(v)
+    KEEP.append(v)
+
+
+def vias_off_pads(b, refs):
+    """ruler: a via inside a small solder pad moves just outside it; stubs on both faces keep what ended at the old spot connected"""
+    outline = pcbnew.SHAPE_POLY_SET()
+    b.GetBoardPolygonOutlines(outline, True)
+    pads = [(p, f.GetReference()) for f in b.GetFootprints() for p in f.Pads()]
+    vias = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    holes = [(mm(v.GetPosition().x), mm(v.GetPosition().y), v.GetNetname()) for v in vias]
+    moved, left = [], []
+    for v in vias:
+        vx, vy = mm(v.GetPosition().x), mm(v.GetPosition().y)
+        r = mm(v.GetWidth(pcbnew.F_Cu)) / 2
+        inpad = [(p, ref) for p, ref in pads if ref in refs and not p.HasHole() and p.HitTest(v.GetPosition())
+                 and not (ref == "U9" and mm(min(p.GetSize().x, p.GetSize().y)) > 0.8)]
+        if not inpad:
+            continue
+        p, ref = inpad[0]
+        found = None
+        for dist in [0.1 * k for k in range(4, 26)]:
+            for a in range(0, 360, 15):
+                x, y = vx + dist * math.cos(math.radians(a)), vy + dist * math.sin(math.radians(a))
+                if any(math.hypot(max(bx[0] - x, 0, x - bx[2]), max(bx[1] - y, 0, y - bx[3])) < r + (0.05 if q.GetNetname() == v.GetNetname() else 0.2)
+                       for q, bx in ((q, box(q.GetBoundingBox())) for q, _ in pads)):
+                    continue
+                if any(math.hypot(x - hx, y - hy) < r + 0.5 for hx, hy, _ in holes if (hx, hy) != (vx, vy)):
+                    continue
+                ok = outline.Collide(pcbnew.VECTOR2I(M(x), M(y)))
+                for t in b.GetTracks():
+                    if ok and t.Type() != pcbnew.PCB_VIA_T and t.GetNetname() != v.GetNetname():
+                        ax, ay, cx, cy = mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y)
+                        L = (cx - ax) ** 2 + (cy - ay) ** 2
+                        u = max(0, min(1, ((x - ax) * (cx - ax) + (y - ay) * (cy - ay)) / L)) if L else 0
+                        ok = math.hypot(x - ax - u * (cx - ax), y - ay - u * (cy - ay)) > r + mm(t.GetWidth()) / 2 + 0.16
+                if ok:
+                    found = (x, y)
+                    break
+            if found:
+                break
+        if not found:
+            left.append((ref, p.GetNumber()))
+            continue
+        like = (v.GetWidth(pcbnew.F_Cu), v.GetDrill(), v.GetNet())
+        layers = {t.GetLayer() for t in b.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and v.GetPosition() in (t.GetStart(), t.GetEnd())}
+        layers |= {pcbnew.F_Cu, pcbnew.B_Cu}
+        for lay in layers:
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(v.GetPosition())
+            t.SetEnd(pcbnew.VECTOR2I(M(found[0]), M(found[1])))
+            t.SetWidth(M(0.2))
+            t.SetLayer(lay)
+            t.SetNet(v.GetNet())
+            b.Add(t)
+            KEEP.append(t)
+        new_via(b, like, M(found[0]), M(found[1]))
+        holes.append((found[0], found[1], v.GetNetname()))
+        b.Remove(v)
+        KEEP.append(v)
+        moved.append((ref, p.GetNumber()))
+    return moved, left
+
+
+def thermal_vias(b, ref):
+    """4 GND vias (0.5/0.3, 0.35 mm off centre) in the exposed pad; a spot whose copper on another layer is a different net is skipped"""
+    f = b.FindFootprintByReference(ref)
+    ep = max(f.Pads(), key=lambda p: p.GetSize().x * p.GetSize().y)
+    net = ep.GetNet()
+    c = ep.GetPosition()
+    n = 0
+    for dx in (-0.38, 0.38):
+        for dy in (-0.38, 0.38):
+            x, y = mm(c.x) + dx, mm(c.y) + dy
+            ok = True
+            for t in b.GetTracks():
+                if t.GetNetname() == net.GetNetname():
+                    ok = ok and not (t.Type() == pcbnew.PCB_VIA_T and math.hypot(mm(t.GetPosition().x) - x, mm(t.GetPosition().y) - y) < 0.55)
+                    continue
+                a, z = (t.GetPosition(), t.GetPosition()) if t.Type() == pcbnew.PCB_VIA_T else (t.GetStart(), t.GetEnd())
+                w = mm(t.GetWidth(pcbnew.F_Cu) if t.Type() == pcbnew.PCB_VIA_T else t.GetWidth()) / 2
+                L = mm(z.x - a.x) ** 2 + mm(z.y - a.y) ** 2
+                u = max(0, min(1, ((x - mm(a.x)) * mm(z.x - a.x) + (y - mm(a.y)) * mm(z.y - a.y)) / L)) if L else 0
+                ok = ok and math.hypot(x - mm(a.x) - u * mm(z.x - a.x), y - mm(a.y) - u * mm(z.y - a.y)) > 0.25 + w + 0.16
+            if ok:
+                new_via(b, (M(0.5), M(0.3), net), M(x), M(y))
+                n += 1
+    return n
+
+
+def silk_fixes(b):
+    """no silk text under 1.0 mm; no footprint silk line left entirely off the board"""
+    outline = pcbnew.SHAPE_POLY_SET()
+    b.GetBoardPolygonOutlines(outline, True)
+    silkl = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    big, gone = 0, []
+    texts = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetLayer() in silkl]
+    for f in b.GetFootprints():
+        for g in list(f.GraphicalItems()):
+            if g.GetLayer() not in silkl:
+                continue
+            if g.GetClass() == "PCB_TEXT":
+                texts.append(g)
+            elif g.GetClass() == "PCB_SHAPE":
+                pts = [g.GetStart(), g.GetEnd(), g.GetBoundingBox().Centre()]
+                if not any(outline.Collide(q) for q in pts):
+                    f.Remove(g)
+                    KEEP.append(g)
+                    gone.append(f.GetReference())
+    for t in texts:
+        if t.GetTextSize().y < M(TXT_H):
+            t.SetTextSize(pcbnew.VECTOR2I(M(TXT_H * TXT_W), M(TXT_H)))
+            big += 1
+    return big, gone
+
+
 # ---------------------------------------------------------------- teardrops
 def teardrops(b):
     anchors = []
@@ -267,7 +392,14 @@ def main():
         shutil.copy2(c["pcb"], pcb)
         shutil.copy2(os.path.join(d, c["out"] + ".kicad_pro"), os.path.join(d, "_pro.bak"))
         b = pcbnew.LoadBoard(pcb)
+        fixes = {}
+        if name == "regua":
+            fixes["vias_tiradas_de_pads"], fixes["vias_que_ficaram"] = vias_off_pads(b, ["C%d" % i for i in range(1, 11)] + ["J1", "U9"])
+        else:
+            fixes["vias_termicas_U202"] = thermal_vias(b, "U202")
         shown, hidden, titles = silk(b, name)
+        fixes["textos_aumentados"], fixes["silk_fora_da_placa"] = silk_fixes(b)
+        print("%s correcoes: %s" % (name, fixes))
         tds = teardrops(b)
         total = len(tds)
         ds = b.GetDesignSettings()
@@ -296,7 +428,7 @@ def main():
         print("%s DRC: %s" % (name, res))
         for v in (viol + j.get("schematic_parity", []))[:25]:
             print("   ", v["severity"], v["type"], v["description"][:90], [(i["description"][:40], i["pos"]) for i in v["items"]][:2])
-        json.dump({"teardrops": len(tds), "candidatos": total, "refs_visiveis": shown, "refs_escondidas": hidden, "silk_cortada_removida": sorted(set(CLIP)), "drc": res},
+        json.dump({"teardrops": len(tds), "candidatos": total, "refs_visiveis": shown, "refs_escondidas": hidden, "silk_cortada_removida": sorted(set(CLIP)), "correcoes_revisao": fixes, "drc": res},
                   open(os.path.join(HERE, name, "preparo_%s.json" % name), "w", encoding="utf-8"), indent=1)
         V.exige([pcb, out], T0, "c1_prepara")
         if any(res.values()):
