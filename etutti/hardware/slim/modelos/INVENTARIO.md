@@ -1,25 +1,20 @@
-# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R43SL, sessão C2)
+# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-07 17:42. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-07 19:53. Não editar à mão.
 
-**52 itens** (tipos de peça). Modelo 3D: aproximação 9, baixado 34, construído (exceção aprovada R42SL) 1, faltando 1, fornecido pelo J 3, próprio 4. Com especificação: 47.
+**52 itens** (tipos de peça). Modelo 3D: aproximação 5, baixado 35, construído (exceção aprovada R42SL) 1, fornecido pelo J 6, próprio 5. Com especificação: 51.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
 Furos, pads de solda (J202) e pontos de teste não são peças.
 
 ## Faltando (o J busca)
 
-- **Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2 (a confirmar))**: STEP pede conta na Accu: o J baixa
 
 ## Aproximações que aguardam decisão do J
 
-- **Potenciômetro de volume com clique (Alps Alpine RK117111400C)**: STEP: tech.alpsalpine.com pede aceite de termos; sem código LCSC/EasyEDA
-- **Cabo FFC 8 vias 0,5 mm x 20 mm (sem PN de catálogo com 20 mm)**: o mais curto achado: Parlex 050R8-51B (50,8 mm), não cabe; pergunta ao J
-- **Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2)**: STEP pede conta com e-mail confirmado na Accu: o J baixa
-- **Espaçador D3,8 / D2,2 x 1,3 (sem PN de catálogo)**: nenhum de catálogo com essa medida achado; pergunta ao J (imprimir junto do case)
-- **M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN autoatarraxante achado (máquina: Accu SIK-M2-8-A2))**: pergunta ao J
-- **Parafuso M2,5 x 3 escareado (Accu SSK-M2.5-3-A2 (a confirmar))**: STEP pede conta na Accu: o J baixa
-- **Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (mais próximo: 3M Bumpon SJ5402 (D7,9 x 2,2))**: 0,7 mm mais alto; sem STEP público achado; pergunta ao J
+- **Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo))**: preço, mínimo e prazo não publicados: só com cotação (não pedida)
+- **M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN M2 escareado com STEP (Accu formadores começam em M2,5; FastenRight M1,8 / M2,2))**: pergunta ao J
+- **Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (sem PN de 1,5 mm com STEP; mais próximo FIX&FASTEN FIX-RF8-2A (silicone D8 x 2,0); reserva 3M SJ5402 (D7,9 x 2,2))**: 0,5 mm mais alto; pergunta ao J
 - **Fios da própria bateria (da bateria)**: tubos em case/fios_a12.py
 - **Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar))**: STEP não obtido; pergunta ao J
 
@@ -51,9 +46,9 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | principal | R270, R409 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF3300TCE (C25104) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25847-0402WGF3300TCE/C25104 ; cópia local C25104.pdf |
 | principal | R271 R272 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF1001TCE (C11702) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/12256-0402WGF1001TCE/C11702 ; cópia local C11702.pdf |
 | principal | R275 R277 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF4701TCE (C25900) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26643-0402WGF4701TCE/C25900 ; cópia local C25900.pdf |
-| principal | R286 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF2200TCE (C25091) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25834-0402WGF2200TCE/C25091 ; cópia local C25091.pdf |
+| principal | R286 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF4700TCE (C25117) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25117 ; cópia local C25117.pdf |
 | principal | R410 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF330JTCE (C25105) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25848-0402WGF330JTCE/C25105 ; cópia local C25105.pdf |
-| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. ATENÇÃO: o footprint da placa tem os terminais 6..10 espelhados (ELETRONICA.md C2) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
+| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
 | principal | SW403 | 1 | XKB Connection TS-1187A-B-A-B (C318884) | baixado | modelos/baixados/botao_TS-1187A_C318884.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XKBConnection-TS_1187A_B_AB/C318884 ; cópia local C318884.pdf |
 | principal | U201 | 1 | STMicroelectronics USBLC6-2SC6 (C7519) | baixado | modelos/baixados/usblc6_U201_C7519.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519 ; cópia local C7519.pdf |
 | principal | U202 | 1 | Texas Instruments BQ24075RGTR (C15464) | baixado | modelos/baixados/bq24075_C15464.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/TexasInstruments-BQ24075RGTR/C15464 ; cópia local C15464.pdf |
@@ -63,16 +58,16 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | régua | régua:U1..U8 | 32 | Texas Instruments TMAG5253BA3IQDMRR (C22401868) | baixado | modelos/baixados/tmag5253_C22401868.step (EasyEDA (pelo código LCSC)) | https://www.ti.com/lit/ds/symlink/tmag5253.pdf ; cópia local C22401868.pdf |
 | régua | régua:U9 | 4 | Nexperia 74HC595BQ,115 (C730243) | baixado | modelos/baixados/hc595_dhvqfn_C730243.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/Nexperia-74HC595BQ115/C730243 ; cópia local C730243.pdf |
 | principal | J101 (módulo) | 1 | MicroMod Teensy Processor (SparkFun DEV-16402) | fornecido pelo J | student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step (cartão com as peças) | https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor |
-| principal | RV401 | 1 | Potenciômetro de volume com clique (Alps Alpine RK117111400C) | aproximação | sólidos construídos em case/cena_principal.py (corpo 13 x 11,7 x 6,5, bucha, eixo) | fornecimento/datasheets/alps/Alps_RK117_catalogo_p28-31.pdf ; falta: STEP: tech.alpsalpine.com pede aceite de termos; sem código LCSC/EasyEDA |
+| principal | RV401 | 1 | Potenciômetro de volume com clique (Bourns PRS11R-415F-S103B1) | baixado | modelos/baixados/prs11r_C17371045.step (EasyEDA) | https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672 |
 | principal | J202 (bateria) | 1 | Bateria LiPo 1S 1000 mAh com PCM (Cellevia LP803040 (= Akyga AKY0571)) | construído (exceção aprovada R42SL) | construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5) | https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf) |
 | régua | SW1-SW8 (x4) | 32 | Switch magnético baixo (com o ímã) (Gateron KS-33D) | baixado | fornecimento/gateron/KS-33D_FB_POM_Mini.stp | fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf |
-| montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sem PN de catálogo com 20 mm) | aproximação | fita desenhada em case/montagem.py | não há ; falta: o mais curto achado: Parlex 050R8-51B (50,8 mm), não cabe; pergunta ao J |
-| montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | aproximação | sólidos por medidas padrão (case/cena_regua.py) | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 ; falta: STEP pede conta com e-mail confirmado na Accu: o J baixa |
-| montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (sem PN de catálogo) | aproximação | anel (case/cena_regua.py) | não há ; falta: nenhum de catálogo com essa medida achado; pergunta ao J (imprimir junto do case) |
-| montagem | M2 do case | 6 | M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN autoatarraxante achado (máquina: Accu SIK-M2-8-A2)) | aproximação | cilindro + cone (case/montagem.py) | https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; falta: pergunta ao J |
-| montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2 (a confirmar)) | faltando | não desenhado como peça própria | não há ; falta: STEP pede conta na Accu: o J baixa |
-| montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 escareado (Accu SSK-M2.5-3-A2 (a confirmar)) | aproximação | cilindro (case/cena_principal.py) | não há ; falta: STEP pede conta na Accu: o J baixa |
-| montagem | pés | 16 | Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (mais próximo: 3M Bumpon SJ5402 (D7,9 x 2,2)) | aproximação | case/out/pes.stl (cilindros) | https://www.3m.com/3M/en_US/p/dc/v000093481/ ; falta: 0,7 mm mais alto; sem STEP público achado; pergunta ao J |
+| montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
+| montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
+| montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (desenho nosso) | próprio | impresso com o case (anel em case/cena_regua.py) | SPEC R44SL P4 |
+| montagem | M2 do case | 6 | M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN M2 escareado com STEP (Accu formadores começam em M2,5; FastenRight M1,8 / M2,2)) | aproximação | cilindro + cone (case/montagem.py) | https://accu-components.com/us/torx-countersunk-thread-forming-screws/164710-SHKR-M2-5-6-A2-BL ; https://www.fastenright.com/general-fixings/pozi-countersunk-head-thread-forming-screw-plastic/tfs06 ; falta: pergunta ao J |
+| montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
+| montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 escareado, fenda cruzada (Accu SIK-M2.5-3-A2) | fornecido pelo J | accu/SIK-M2.5-3-A2.stp | SPEC R44SL P3 |
+| montagem | pés | 16 | Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm (sem PN de 1,5 mm com STEP; mais próximo FIX&FASTEN FIX-RF8-2A (silicone D8 x 2,0); reserva 3M SJ5402 (D7,9 x 2,2)) | aproximação | case/out/pes.stl (cilindros) | https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ ; falta: 0,5 mm mais alto; pergunta ao J |
 | montagem | fios da bateria | 2 | Fios da própria bateria (da bateria) | aproximação | tubos em case/fios_a12.py | folha da bateria |
 | montagem | luz do LED | 1 | Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)) | aproximação | case/out/luz_led.step (cilindro) | não há ; falta: STEP não obtido; pergunta ao J |
 | próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |

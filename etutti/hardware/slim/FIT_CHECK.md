@@ -1,5 +1,9 @@
 # eTutti Slim · FIT_CHECK (SPEC R26SL, sessão A15: USB-C e fone, rigidez da bandeja, apoios das FFC; abaixo as sessões anteriores)
 
+## C3 (SPEC R44SL §8.33, 7 dez 2026): PRS11R, knob do volume, parafusos Accu
+
+PRS11R (STEP C17371045): bucha até z 21,8, ponta do eixo 29,8, chato 5,0 desde 24,8. Knob do volume com rebaixo 0,65; traço girado (7 h no mínimo, pelo desenho da Bourns: conferir com a peça). Folga knob × tampo 1,1 mm solto, 0,6 apertado (0,2 no curso máximo de 0,9 da folha). Parafusos Accu na cena: SIK sob o módulo com a face 0,60 abaixo do cartão, 1,70 mm de rosca no espaçador, 1,81 mm até o piso; o cone assenta só na aresta do meio-furo D3,5 do cartão. `case/out/fit_check.json` (19:51:55): 511 pares, 0 interferências (a rosca M2 no piloto 1,75 dos 4 pilares é aceita de propósito). `case/out/folgas_c3.json` (19:52:23): menor folga das peças novas 1,10 mm (knob × tampo); SW401 × casca 0,71 continua a menor geral das trocadas.
+
 ## C2 (SPEC R43SL §8.32, 7 dez 2026): modelos novos
 
 Würth H101, Alps SRBV170501 (SW401) e bateria construída entraram na cena. `case/out/fit_check.json` (17:57:15): 503 pares, 0 interferências. `case/out/folgas_c2.json` (17:42:08): menor folga das peças trocadas 0,71 mm (bucha do SW401 × furo da casca); SW401 × bandeja 0,73; bateria × casca 1,45. Imagens de montagem, desenhos e vista com botões regerados. Erro de footprint do SW401: ver `ELETRONICA.md` C2.

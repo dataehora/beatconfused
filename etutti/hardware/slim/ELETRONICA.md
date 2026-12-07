@@ -1,5 +1,15 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## C3 (SPEC R44SL §8.33, 7 dez 2026): auditoria, correções, rota local, pacote
+
+O erro do SW401 (seção C2 abaixo) está **corrigido** (`pcb/footprints.py::srbv()`, `pcb/principal/aplica_c3.py`, `rota_c3.py`).
+
+- **Auditoria de footprints** (99 peças na principal, 30 na régua): `estudos/c3_auditoria/auditoria_c3.md`. Só o SW401 estava errado; H101 com pasta em anel (corrigido); KS-33D: montar com o logo GATERON do lado do sensor. M.2 × SparkFun: 67 pads, 0 diferenças.
+- **Correções:** SW401 terminais 6..10; RV401 = Bourns PRS11R-415F-S103B1 (mesmos furos); R286 470 Ω (C25117); H101 pasta em 4 setores (furo continua metalizado).
+- **Rota local:** REG_ADC 44,47 mm/1 via -> 40,41/2; REG_L5 35,42/1 -> 40,29/2; REG_L6 28,24/2 -> 33,37/2. Cobre das outras redes idêntico (1291 itens). DRC 0/0, paridade 0, 0 abertas, 0 pontas, 0 ilhas, 0 vias em pad (`build/aceite_c3.json`); `check_placa.py` 0 erros. Nenhum pino mudou (firmware não recompilado). As três redes não têm teardrops.
+- **Pacote:** `fab/principal_micromod/` (`fab/gera_c3.py`); custo em `custo_c3.json`. Parado no portão de fabricação: nada cotado, nada encomendado.
+- **Imagens:** `estudos/c3_imagens/`.
+
 ## C2 (SPEC R43SL §8.32, 7 dez 2026): modelos, RV401, pasta, vias, revisão
 
 **NÃO FABRICAR a placa principal: o footprint do SW401 está errado** (terminais 6..10 espelhados contra o catálogo Alps p.141 e a biblioteca da Alps; confirmado pela revisão independente). A placa liga o comum (1 e 10) direto em REG_L5: a chave de registros não funciona e o firmware não corrige.
