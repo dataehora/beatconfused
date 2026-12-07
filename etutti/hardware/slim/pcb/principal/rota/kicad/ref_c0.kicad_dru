@@ -1,0 +1,61 @@
+(version 1)
+# eTutti Slim main board -- routing rules of session B (R13SL 8.2), step B1. Written by pcb/principal/rota/prepara_b1.py: do not edit by hand.
+# 4 layers JLC04121H-7628 (1.2 mm): B.Cu parts + escape / In2 GND plane / In1 +3V3, VDD_SOC and inner escape / F.Cu free signal layer.
+
+# Tracks: 0.2 preferred, 0.127 (JLCPCB 4-layer limit is 0.09) only where the BGA channel asks for it.
+(rule "Trilhas: minimo 0,127; preferida 0,2"
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.127mm) (opt 0.2mm)))
+# (inside the BGA shadow the 0.127 neck of the next rule applies instead: B2 escape plan, a 0.3 track does not fit between two pads)
+(rule "Potencia: trilha >= 0,3"
+    (condition "A.Type == 'track' && A.NetClass == 'Potencia' && !A.insideArea('Zona escape')")
+    (constraint track_width (min 0.3mm) (opt 0.3mm)))
+# USB pair: 0.24 / 0.15 on B.Cu over the In2 ground plane = 91.2 ohm (viaggio/pcb/impedance.py, same symmetric stack-up).
+# Outside the BGA shadow only: the pair leaves the balls through two 0.45 mm channels as two 0.127 tracks 0.8 mm apart (B2 plan), then widens to 0.24 / 0.15.
+(rule "USB: trilha 0,24"
+    (condition "A.Type == 'track' && A.NetClass == 'USB' && !A.insideArea('Zona escape')")
+    (constraint track_width (min 0.24mm) (max 0.24mm)))
+(rule "USB: vao do par 0,15"
+    (condition "A.NetClass == 'USB' && A.inDiffPair('USB_D') && !A.insideArea('Zona escape')")
+    (constraint diff_pair_gap (min 0.15mm)))
+(rule "USB: so na B.Cu (salvo o salto de troca de lado)"
+    (condition "A.Type == 'track' && A.NetClass == 'USB' && A.Layer != 'B.Cu' && !A.insideArea('Troca USB')")
+    (constraint disallow track))
+(rule "USB: desvio entre D+ e D- <= 0,15 mm"
+    (condition "A.NetClass == 'USB'")
+    (constraint skew (max 0.15mm)))
+
+# Clearance: 0.127 for every net pair (the DRC floor of the board stays 0.1 because the footprints' own pad gaps are smaller).
+(rule "Folga de roteamento 0,127"
+    (condition "A.Type == 'track' || A.Type == 'via'")
+    (constraint clearance (min 0.127mm)))
+
+# Vias: 0.50 / 0.30 everywhere (JLCPCB standard size, no extra cost); 0.45 / 0.20 is a reserve only. Through vias only.
+(rule "Vias 0,50 / furo 0,30 (fora da zona de escape)"
+    (condition "A.Type == 'via' && !A.insideArea('Zona escape')")
+    (constraint via_diameter (min 0.5mm))
+    (constraint hole_size (min 0.3mm)))
+(rule "Vias 0,45 / furo 0,20 (dog-bone, dentro da zona de escape do BGA)"
+    (condition "A.Type == 'via' && A.insideArea('Zona escape')")
+    (constraint via_diameter (min 0.45mm))
+    (constraint hole_size (min 0.2mm)))
+(rule "Anel da via >= 0,1"
+    (condition "A.Type == 'via'")
+    (constraint annular_width (min 0.1mm)))
+
+# Inside the BGA shadow: one track of 0.127 between two ball pads (gap 0.45 = 0.127 + 2 x 0.127 + 0.069), no wider.
+(rule "Sombra do BGA: trilha <= 0,127"
+    (condition "A.Type == 'track' && A.insideArea('Sombra BGA')")
+    (constraint track_width (min 0.127mm) (max 0.127mm)))
+
+# Holes and edges (as the placed board)
+(rule "Furo a furo >= 0,25"
+    (constraint hole_to_hole (min 0.25mm)))
+
+# B3: a via of the BGA (0.45 round a square centre or in the escape zone) sits 0.4 from the track of the channel next to it: 0.4 - 0.225 - 0.0635 = 0.1115.
+# Hole edge to that track: 0.4 - 0.1 - 0.0635 = 0.2365 (board setup 0.25, 0.2 asked here).
+# That is above the 0.1 board floor and the JLCPCB 4-layer limit (0.09), below the 0.127 routing margin: accepted only for a via inside the escape zone.
+(rule "Via na zona de escape: folga 0,1"
+    (condition "A.Type == 'via' && A.insideArea('Zona escape')")
+    (constraint clearance (min 0.1mm))
+    (constraint hole_clearance (min 0.2mm)))

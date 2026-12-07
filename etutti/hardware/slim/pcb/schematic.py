@@ -479,8 +479,8 @@ bav70("D101", "+3V3", "+3V3", "VDD_SNVS_IN", "P1", note="Teensy D2: o SNVS vem d
 bav70("D102", "VDD_USB_CAP", "NC", "VDD_SNVS_IN", "P1", note="Teensy D1")
 R("R101", "100k", "PMIC_ON_REQ", "GND", "P1", note="Teensy R7 (sem sequenciamento por PMIC: o 3V3 sobe sozinho com o OUT do BQ24075)")
 part("Y101", sym("Crystal_GND24", "Device"), "24MHz 8pF", {"1": "XTALI", "2": "GND", "3": "XTALO", "4": "GND"}, "P5",
-     fp="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", lcsc="C524739", cls="estendida", price=0.12, status="conferir",
-     note="7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)")
+     fp="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", lcsc="C2901675", cls="estendida", price=0.10, status="conferir",
+     note="C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
 C("C120", "12pF", "XTALO", "GND", "P5", note="Teensy C1")
 C("C121", "12pF", "XTALI", "GND", "P5", note="Teensy C2")
 R("R102", "1M", "XTALI", "XTAL_B", "P5", note="A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %")

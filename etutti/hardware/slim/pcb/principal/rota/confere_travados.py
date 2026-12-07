@@ -2,7 +2,7 @@
 
     python etutti/hardware/slim/rodar_verificado.py -- "C:/Program Files/KiCad/10.0/bin/python.exe" etutti/hardware/slim/pcb/principal/rota/confere_travados.py <board.kicad_pcb> [reference.kicad_pcb]
 
-Reference = kicad/ref_b3e.kicad_pcb (USB + crystals + escape + planes; referencia_b3d.py). Compared per locked net (USB_DP, USB_DN, XTALI, XTALO, RTC_XTALI, RTC_XTALO):
+Reference = kicad/ref_c0.kicad_pcb (USB + crystals + escape + planes; referencia_b3d.py). Compared per locked net (USB_DP, USB_DN, XTALI, XTALO, RTC_XTALI, RTC_XTALO):
 every track (layer, width, both ends) and every via (position, size, drill) must exist in the board, and the board must have no extra copper on those nets
 (extra = anything that is not in the reference). Importable: `confere(board, ref) -> (ok, report)`. Exit 1 on any difference.
 """
@@ -12,7 +12,7 @@ import sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF = os.path.join(HERE, "kicad", "ref_b3e.kicad_pcb")      # B3e: tracked reference = ref_b3d (referencia_b3d.py) + usb_b3e.py
+REF = os.path.join(HERE, "kicad", "ref_c0.kicad_pcb")      # C0: ref_b3e with the corrected crystal region (ref_c0.py)
 NETS = ("USB_DP", "USB_DN", "XTALI", "XTALO", "RTC_XTALI", "RTC_XTALO")
 TOL = 1000     # 1 um, in nm
 

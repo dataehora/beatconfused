@@ -1,3 +1,21 @@
+# Sessão C0 (R39SL §8.29) — cristais conferidos e correção local (7 dez 2026)
+
+**Fontes lidas.** Folha do RT1062, IMXRT1060CEC Rev. 4 04/2024 (https://www.nxp.com/docs/en/nxp/data-sheets/IMXRT1060CEC.pdf); esquema do Teensy 4.1 (https://www.pjrc.com/teensy/schematic41.png); Y101 antigo (SJK 7U24000E08UCG, LCSC C524739), Y101 novo (SCTF 3X, C2901675), Y102 (Epson FC-135, C32346). **O guia de hardware da NXP (MIMXRT105060HDUG / AN12253) não pôde ser aberto:** 404 no nxp.com, a cópia da Mouser não respondeu (e a repetição foi recusada pelo controle de permissões), o fórum da NXP devolve 403. O que se sabe dele aqui vem só de trechos de busca (cópia em https://www.mouser.com/pdfdocs/NXP_iMX_RT1060_HDG.pdf): 2,2 MΩ do XTALI ao GND, montado junto da bola XTALI. **Não conferido contra a Tabela 4.**
+
+**Comparação.** NXP/Teensy × nosso: capacitores 12 pF (24 MHz) e 20 pF (32 kHz) iguais ao Teensy 4.1; polarização 2,2 MΩ × 2,0 MΩ (2 × 1 MΩ Basic, −9 %); sem resistor em série nos dois (igual); R102 a 8,0 mm da bola (corrigido: 3,6 mm); folha do RT1062 pede cristal de 24 MHz com potência máxima de 250 µW e ESR típica 80 Ω (o C524739 só declarava 10 µW típico, sem máximo); para o 32 kHz pede 100 kΩ / 10 pF (o FC-135 é 70 kΩ / 12,5 pF, como o par de 20 pF do Teensy). XTALO tem o C120 num ramo separado do cristal (19,0 mm de cobre no total): contado na parasita, não mudado.
+
+**Correção (local).** R102 de (158,00; 58,00) para (156,10; 61,94); XTAL_B refeita (8,9 mm, 2 vias); Y101 → **C2901675** (SX3B24.000F0810F30, mesmo pad, 8 pF, ESR 30 Ω máx., 100 µW máx.). Scripts `rota/c0_cristais.py`, `ref_c0.py`, `margem_c0.py`. Nova referência travada `rota/kicad/ref_c0.kicad_pcb`; contra a `ref_b3e` só o XTALI difere. DRC 0 erros / 0 avisos, 0 abertas, paridade 0 (`aceite_b3e.py`, ACEITE OK); `check_placa.py` 0 erros.
+
+| | Y101 antes | Y101 depois | Y102 |
+|---|---|---|---|
+| parasita por lado (calculada, pino 2 pF suposto) | 4,0 / 4,4 pF | 4,0 / 4,4 pF | 4,0 / 3,8 pF |
+| carga resultante (pino 1–3 pF) | 7,6–8,6 pF (alvo 8) | 7,6–8,6 pF | 11,4–12,4 pF (alvo 12,5) |
+| gm necessária para margem 5× | 2,25 mA/V | 1,69 mA/V | 9,9 µA/V |
+| folga sobre o pior cristal que a NXP admite | 1,96× | 2,61× | 1,03× |
+| potência de excitação (1,1–2,2 Vpp supostos; 32 kHz 0,5–1,1) | 17–68 µW (sem máximo em folha) | 13–51 µW (máx. 100) | 0,02–0,08 µW (máx. 0,5) |
+
+**A margem de 5× não pode ser provada:** a NXP não publica a transcondutância dos osciladores. Riscos que ficam: medir a partida no protótipo (24 MHz e 32 kHz); o Y102 fica no limite do que a NXP admite, mas se não partir o RT1062 usa sozinho o oscilador interno (folha, §4.1.4), e o Slim não usa o relógio de tempo real.
+
 # eTutti Slim · Eletrônica (SPEC R26SL, sessão A15)
 
 ## B3d (SPEC R37SL §8.27, 6 dez 2026): contorno, pilar do fone, pinos; roteamento nao fechou (nada comprado nem cotado)
