@@ -150,6 +150,18 @@ def grade_board(r):
     return g
 
 
+ACCU = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos", "accu"))
+
+
+def accu(pn):
+    return cq.importers.importStep(os.path.join(ACCU, pn + ".stp"))
+
+
+def nut_at(x, y, z0):
+    """Accu HPN-M2-A2, a corner on +x like the pocket in the tray."""
+    return accu("HPN-M2-A2").rotate((0, 0, 0), (0, 0, 1), 90).translate((x, y, z0))
+
+
 def hardware(r):
     """Spacers, M2 bolts and nuts of one ruler."""
     ri = ENV["fileiras"][r]
@@ -157,10 +169,8 @@ def hardware(r):
     for u, v in zip(ri["m2_u"], ri["m2_v"]):
         x, y = ri["x_left"] + u, ri["y"] + v
         sp = cq.Workplane("XY").workplane(offset=ri["z_top"]).center(x, y).circle(1.9).circle(1.1).extrude(L.SPACER_H)
-        head = cq.Workplane("XY").workplane(offset=ri["grade_z_bottom"] + L.GRADE_T).center(x, y).circle(1.9).extrude(1.6)
-        shank = cq.Workplane("XY").workplane(offset=ri["z_bottom"] - 2.0).center(x, y).circle(1.0).extrude(ri["grade_z_bottom"] + L.GRADE_T - ri["z_bottom"] + 2.0)
-        nut = cq.Workplane("XY").workplane(offset=ri["z_bottom"] - 1.6).center(x, y).polygon(6, 4.6).extrude(1.6)
-        out += [sp, head.union(shank), nut]
+        screw = accu("SPP-M2-6-A2").translate((x, y, ri["grade_z_bottom"] + L.GRADE_T))      # C3: Accu's own STEP (z 0 = under the head)
+        out += [sp, screw, nut_at(x, y, ri["z_bottom"] - 1.6)]
     return out
 
 

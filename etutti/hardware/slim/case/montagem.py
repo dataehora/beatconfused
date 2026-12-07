@@ -110,7 +110,7 @@ def build_groups():
     for r in range(4):
         ri = ENV["fileiras"][r]
         for u, v in zip(ri["m2_u"], ri["m2_v"]):
-            nuts.append((CR.stl_mesh(hexnut(ri["x_left"] + u, ri["y"] + v, ri["z_bottom"] - 1.6), "nut_%d_%d" % (r, int(u))), COL["porca"], 1.0, "porca%d" % r))
+            nuts.append((CR.stl_mesh(CR.nut_at(ri["x_left"] + u, ri["y"] + v, ri["z_bottom"] - 1.6), "nut_%d_%d" % (r, int(u))), COL["porca"], 1.0, "porca%d" % r))
     G[1] = [(base, COL["base"], 1.0, "base")] + nuts
     # step 2: battery + main board (everything from the main-board scene that belongs to it)
     allm = CP.build()

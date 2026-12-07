@@ -160,14 +160,13 @@ def shaft_mesh(cx, cy, z0, z1, name):
 def knobs():
     """A9/A11: the Keychron-style knob (case/knob_a9.py, D16 x 8.0, z 23.0..31.0), one file per knob (they differ only in the round counterbore).  Needs case/out/knob_a9_{volume,registros,linha}.stl."""
     out = []
-    kl = pv.read(os.path.join(OUT, "knob_a9_linha.stl"))
-    for nm, (cx, cy), f in (("knob_registros", C.REG, "knob_a9_registros.stl"), ("knob_volume", C.VOL, "knob_a9_volume.stl")):
-        a = pv.read(os.path.join(OUT, f))
-        a.translate((cx, cy, C.KNOB_Z), inplace=True)
-        b = kl.copy()
-        b.translate((cx, cy, C.KNOB_Z), inplace=True)
-        out.append((a, "#1a1a1a", 1.0, nm))
-        out.append((b, "#f5f5f5", 1.0, nm))
+    for nm, (cx, cy), f, lf, turn in (("knob_registros", C.REG, "knob_a9_registros.stl", "knob_a9_linha.stl", 0.0),
+                                     ("knob_volume", C.VOL, "knob_a9_volume.stl", "knob_a9_linha_volume.stl", -90.0)):   # C3: volume drawn at mid travel (line at 12 h, flat on -x)
+        for fn, col in ((f, "#1a1a1a"), (lf, "#f5f5f5")):
+            m = pv.read(os.path.join(OUT, fn))
+            m.rotate_z(turn, inplace=True)
+            m.translate((cx, cy, C.KNOB_Z), inplace=True)
+            out.append((m, col, 1.0, nm))
     return out
 
 
@@ -194,18 +193,27 @@ def wires():
     return out
 
 
-def rk117_mesh(x, y):
-    """A10/A11: the Alps RK117 (no manufacturer STEP): body 13 x 11.7 x 6.5 (long side along x: the part is turned 270 deg), bushing D7 up to z 21.5, shaft D6 to the cut tip z 30.1."""
-    z0 = C.BOARD_BOT + C.BOARD_T
-    body = cq.Workplane("XY").workplane(offset=z0).center(x, y).rect(13.0, 11.7).extrude(6.5)
-    bush = cq.Workplane("XY").workplane(offset=z0 + 6.5).center(x, y).circle(3.5).extrude(C.VOL_BUSH_TOP - (z0 + 6.5))
-    shaft = cq.Workplane("XY").workplane(offset=C.VOL_BUSH_TOP).center(x, y).circle(3.0).extrude(C.SHAFT_TIP_Z - C.VOL_BUSH_TOP)
-    flat = cq.Workplane("XY").box(8, 4, C.SHAFT_TIP_Z - 24.5 + 1, centered=(True, False, False)).translate((x, y - 1.5 - 4, 24.5))   # the shaft's flat (4.5 across, from z 24.5 up) on the -y side, as the knob's D-hole
-    return CR.stl_mesh(body.union(bush).union(shaft.cut(flat)), "rk117")
+POT_STEP = os.path.join(HW, "modelos", "baixados", "prs11r_C17371045.step")
+
+
+def pot_mesh(x, y):
+    """C3: Bourns PRS11R-4xxF-S (EasyEDA STEP C17371045). Its frame: z 0 = top of the body (board face at z -6.8, shaft tip +15), terminals 1-2-3 on -y; the footprint sits turned
+    -90 deg, so (X, Y) -> (Y, -X). The STEP's flat then faces -x: the shaft at mid travel."""
+    q = POS["pecas"]["RV401"]
+    if abs(q["rot"] + 90.0) > 0.1:
+        V.falha("RV401 is not at -90 deg: the pot mapping must be redone")
+    m = step_mesh(POT_STEP, "prs11r").copy()
+    p = np.array(m.points)
+    m.points = np.column_stack([x + p[:, 1], y - p[:, 0], C.BOARD_BOT + C.BOARD_T + 6.8 + p[:, 2]])
+    pads = {r["n"]: (r["x"], r["y"]) for r in POS["pads"] if r["ref"] == "RV401"}
+    print("RV401 STEP: z %.2f..%.2f (tip %.2f), x %.2f..%.2f; pad 1 at (%.2f, %.2f)" % (m.bounds[4], m.bounds[5], m.bounds[5], m.bounds[0], m.bounds[1], *pads["1"]))
+    return m
 
 
 MODULE_STEP = os.path.normpath(os.path.join(HW, "..", "student", "eTutti_3D.3dshapes", "SparkFun MicroMod Teensy Processor.step"))
 STANDOFF_H = 2.5
+SIK_STEP = os.path.join(HW, "modelos", "accu", "SIK-M2.5-3-A2.stp")
+SPP5_STEP = os.path.join(HW, "modelos", "accu", "SPP-M2-5-A2.stp")
 H101_STEP = os.path.join(HW, "modelos", "wurth_9774025151R", "3D", "9774025151R.stp")
 SW401_STEP = os.path.join(HW, "modelos", "alps_SRBV170501", "3D", "SRBV170501.stp")
 BATT_STEP = os.path.join(HW, "modelos", "construidos", "bateria_LP803040.step")
@@ -231,7 +239,17 @@ def module(drop=0.0):
     st.points = np.column_stack([h["x"] + p_[:, 0], h["y"] + p_[:, 1], BOARD_BOT - p_[:, 2]])
     if not drop:
         print("H101 STEP: z %.2f..%.2f (board %.2f..%.2f: spigot %.2f mm above the top face)" % (st.bounds[4], st.bounds[5], BOARD_BOT, BOARD_BOT + BOARD_T, st.bounds[5] - BOARD_BOT - BOARD_T))
-    scr = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H - 0.8 - 0.65 - 2 * drop), direction=(0, 0, 1), radius=2.25, height=1.3, resolution=32)
+    # C3: the module screw is Accu SIK-M2.5-3-A2 (STEP: head face z 0, D4.7, 90 deg countersink 0.75; tip z -3). Head down: its cone seats on the lower edge of the card's half notch (D3.5),
+    # where the cone is D3.5, i.e. 0.6 above the head face.
+    card_low = BOARD_BOT - STANDOFF_H - 0.7                     # the STEP's card is 0.7 thick (nominal 0.8)
+    z_head = card_low - (2.35 - 1.75) - 2 * drop
+    scr = step_mesh(SIK_STEP, "sik_m25").copy()
+    s_ = np.array(scr.points)
+    scr.points = np.column_stack([h["x"] + s_[:, 0], h["y"] - s_[:, 1], z_head - s_[:, 2]])
+    if not drop:
+        floor = C.L.FLOOR_T - C.MOD_RECESS[4]
+        print("SIK screw: head face z %.2f (%.2f below the card), tip z %.2f, in the standoff %.2f mm; head to recess floor %.2f (%.2f with a 0.8 card)" % (
+            scr.bounds[4], card_low - scr.bounds[4], scr.bounds[5], scr.bounds[5] - (BOARD_BOT - STANDOFF_H), scr.bounds[4] - floor, scr.bounds[4] - floor - 0.1))
     low = min(mod.bounds[4], scr.bounds[4])
     if not drop:
         fl = C.L.FLOOR_T - C.MOD_RECESS[4]           # B4: floor inside the recess
@@ -259,6 +277,18 @@ def module(drop=0.0):
         if under and under[0][0] < 0.15:
             V.falha("a part of the board is too tall under the module card: %s" % [u for u in under if u[0] < 0.15])
     return [(mod, "#b3261e", 1.0, "modulo"), (st, "#c9a04a", 1.0, "modulo_espacador"), (scr, "#9aa0a6", 1.0, "modulo_parafuso")]
+
+
+def board_screws():
+    """C3: 4 x Accu SPP-M2-5-A2 (STEP: z 0 = under the head) from above into the screwed pillars (every pillar that is neither support-only nor the T+P, which is screwed from below)."""
+    pil = ENVP["pilares"]
+    pts = [tuple(p) for p in pil["pontos"]] + [tuple(p) for p in C.NEW_POSTS]
+    skip = [tuple(p) for p in pil["so_apoio"]] + [tuple(pil["tp"])]
+    pts = [p for p in dict.fromkeys(pts) if all(math.dist(p, q) > 0.5 for q in skip)]
+    if len(pts) != 4:
+        V.falha("board screws: %d points, expected 4: %s" % (len(pts), pts))
+    m = step_mesh(SPP5_STEP, "spp_m2_5")
+    return [(m.translate((x, y, BOARD_BOT + BOARD_T), inplace=False), "#9aa0a6", 1.0, "parafuso_placa") for x, y in pts]
 
 
 def build():
@@ -294,9 +324,9 @@ def build():
             col = {"C3216699": "#222222", "C165948": "#c9c9c9", "C49284723": "#2b2b2b", "C3250113": "#e8d9a8", "C273605": "#dddddd", "C470375": "#8d8d8d", "C470448": "#8d8d8d"}.get(lc, "#262626")
             report["modelos_reais"].append(ref)
         elif ref == "RV401":
-            mesh = rk117_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"])
+            mesh = pot_mesh(POS["pecas"][ref]["x"], POS["pecas"][ref]["y"])
             col = "#8d8d8d"
-            report["modelos_reais"].append(ref + " (solido do desenho Alps)")
+            report["modelos_reais"].append(ref + " (STEP C17371045)")
         else:
             key = next((k for k in KICAD_PASSIVE if fpn.startswith(k)), None)
             if key and A is not None:
@@ -311,6 +341,7 @@ def build():
                 report["caixas"].append("%s (%s)" % (ref, fpn))
         meshes.append((mesh, col, 1.0, ref))
     meshes += module()
+    meshes += board_screws()
     meshes.append((battery(), "#c7b9a5", 1.0, "bateria"))
     meshes += wires()
     for sm in shafts:

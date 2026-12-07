@@ -34,13 +34,13 @@ BOARD_BOT, BOARD_T = 6.8, 1.2
 REG = (float(os.environ.get("SLIM_REG_X", -50.7)), 48.06)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
 VOL = (float(os.environ.get("SLIM_VOL_X", -76.9)), 48.06)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
 LED_RING = (float(os.environ.get("SLIM_LED_X", -63.8)), float(os.environ.get("SLIM_LED_Y", 56.06)))                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
-VOL_BUSH_TOP = 21.5                                          # A9/A10: RK117 bushing D7 x 7 on its 6.5 mm body: z 14.5..21.5
+VOL_BUSH_TOP = 21.8                                          # C3: Bourns PRS11R-415F-S: body 6.8 over the board (z 8.0) + bushing M7 x 7 = z 21.8; shaft tip z 29.8, flat 5.0 from z 24.8
 BUSH_D, BUSH_TOP = 9.0, 22.5                                 # both parts: M9 x 0.75 bushing, 7 mm tall on the 7.5 mm body (board top z 8.0): z 15.5 .. 22.5 (Alps SRBV p.141: L_B 7; RK09L p.307: L_B 7 for L1 = 20)
 KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 24.15                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
 SHAFT_TIP_Z = 31.25                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
 RING_R = 11.0                                                # LED ring: centre radius (D401 sits on it)
 SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
-VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11: RK117 bushing D7 + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
+VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11 / C3: the pot's M7 bushing + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
 REG_HOLE_D = 10.4                                            # M9 bushing + MJF +-0.3 + board-to-lid alignment (see FIT_CHECK A8)
 PLAT_TOP, PLAT_SKIN, POCKET_M = 16.8, 1.0, 0.8               # A6 proposal (exterior): flat top z 16.8, skin 1.0, 0.8 mm plan margin round the block
 KNOB_Z0 = PLAT_TOP + 0.5                                     # knob bottom (proposal)
@@ -258,7 +258,7 @@ def build_lid():
     # knobs: the plane is horizontal at y 48.06 (z 23.65); both parts have a M9 bushing (z ..22.5) that passes through a hole in the lid; the knob (bottom z 24.15) covers it
     lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
     lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, S(VOL[1]) + 5, VOL_HOLE_D))
-    lid = lid.cut(cyl(VOL[0], VOL[1], S(VOL[1]) - VOL_RECESS[1], S(VOL[1]) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (RK117's 0.5 mm push)
+    lid = lid.cut(cyl(VOL[0], VOL[1], S(VOL[1]) - VOL_RECESS[1], S(VOL[1]) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (PRS11R's push, 0.5 +0.4/-0.3 mm)
     lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # one simple LED: a D3.0 window with a light pipe
     for (tx0, ty0, tx1, ty1, tw, ang) in marks():
         zt = S((ty0 + ty1) / 2)
