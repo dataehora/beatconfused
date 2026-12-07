@@ -1,4 +1,16 @@
-# eTutti Slim · Firmware (SPEC R20SL, sessão A11: sem mudança de firmware)
+# eTutti Slim · Firmware (SPEC R40SL, sessão A19: SparkFun MicroMod Teensy, 7 dez 2026)
+
+## A19 · Pinos e firmware
+
+- **Todos os 23 sinais cabem no módulo** (`pcb/PINOS.md`, gravado 2026-12-07 11:47). Mesmos números de pino do chip-down, com **uma troca: LED_R 13 → 9** (o pino 13 acende o LED azul do módulo; com o nosso LED de ânodo comum, o pino 13 não serve).
+- Sketch: `PIN_LED_R 9` e comentários. Nenhuma outra linha de lógica mudou. USB continua forçada a 12 Mbit/s (o par da carrier não é de impedância controlada; MIDI não precisa de mais).
+- **Compila** `teensy:avr:teensyMM:usb=midi,speed=396` ("Teensy MicroMod", 7 dez 11:47–11:48): FLASH code 78 208 + data 1 208 632 B, RAM1 variáveis 61 984 B, RAM2 22 400 B. Bancada `teensy40`: code 73 088, data 1 207 528 B.
+- Testes no PC: 23 318 verificações, 0 falhas (11:49). `check_pins.py`: 17 pinos, 0 errados.
+- Não rodou no módulo (J ainda não o tem; nada se compra).
+
+---
+
+## (histórico) eTutti Slim · Firmware (SPEC R20SL, sessão A11: sem mudança de firmware)
 
 ## A11 · Firmware
 

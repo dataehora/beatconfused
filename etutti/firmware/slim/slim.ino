@@ -1,8 +1,8 @@
 /* ============================================================
    eTutti Slim firmware (SPEC R8SL 8.2, gate F-1). Own sketch; the sound engine is COPIED from etutti_synth (frozen).
 
-   Production: the Slim board's chip-down RT1062 ("Teensy 4.1 on the board"):
-     arduino-cli compile --fqbn teensy:avr:teensy41:usb=midi,speed=396 etutti/firmware/slim
+   Production (R40SL): the Slim board with the SparkFun MicroMod Teensy module (board "Teensy MicroMod"):
+     arduino-cli compile --fqbn teensy:avr:teensyMM:usb=midi,speed=396 etutti/firmware/slim
    Bench (no Slim board): the J's Teensy 4.0 + PJRC Audio Board Rev D. The Teensy 4.0 build switches SLIM_BANCADA on by itself:
      arduino-cli compile --fqbn teensy:avr:teensy40:usb=midi,speed=396 etutti/firmware/slim
    (-DSLIM_BANCADA=0 / =1 forces either way.) In SLIM_BANCADA the key scan, the knobs and the power chain are replaced by simulated ones:
@@ -24,7 +24,7 @@
    CC 26 register, CC 14 recalibrate the keys, CC 120 / 123; SLIM_BANCADA also takes Note On/Off and CC 7.
    Keep CC 7 / 26 in step with etutti/etuttino/script.js.
 
-   LED of the ring: COMMON ANODE (R7SL): the anodes sit on +3V3, the cathodes go to pins 13 (R) and 5 (G) through series resistors, so
+   LED of the ring: COMMON ANODE (R7SL): the anodes sit on +3V3, the cathodes go to pins 9 (R) and 5 (G) through series resistors, so
    a pin LOW = lit, HIGH = dark; a pin left floating (reset, before setup()) lights nothing either (no path to ground).
    Pin map = pcb/PINOS.md (checked by check_pins.py, check_placa.py).
    ============================================================ */
@@ -56,7 +56,7 @@
 #error "SLIM_BENCH_PRINT prints on the serial port: build with usb=serialmidi"
 #endif
 
-// ---------------------------------------------------------------- pins (Teensy 4.1 numbers)
+// ---------------------------------------------------------------- pins (Teensy MicroMod numbers)
 #define PIN_CHG_STAT   0     // ~CHG of the BQ24075 (low = charging)
 #define PIN_PGOOD_N    1     // ~PGOOD of the BQ24075 (low = USB present)
 #define PIN_SCAN_DATA  2
@@ -65,7 +65,7 @@
 #define PIN_LED_G      5     // common anode: LOW = lit
 #define PIN_KILL       10    // pulse high: resets the power latch (auto-off)
 #define PIN_SET        6     // pulse high: sets the power latch
-#define PIN_LED_R      13    // common anode: LOW = lit
+#define PIN_LED_R      9     // common anode: LOW = lit (R40SL: pin 13 is the MicroMod module's own blue LED)
 #define PIN_VBAT_S     16    // VBAT / 2
 #define PIN_VOL_ADC    17    // volume pot RK117 wiper (A3), 12 bit; the top of the pot is +3V3 itself = full scale 4095
 #define PIN_PUSH_N     25    // volume knob push switch: LOW = pressed (Q212 pulls it down), internal pull-up
@@ -492,7 +492,7 @@ static void onNoteOn(byte ch, byte note, byte vel) { (void)ch; if (vel == 0) key
 static void onNoteOff(byte ch, byte note, byte vel) { (void)ch; (void)vel; keyUp(note); }
 #endif
 
-// USB at 12 Mbit/s, forced (SPEC 4: the 30-35 mm pair is not controlled-impedance). The core calls this hook 300 ms after usb_init()
+// USB at 12 Mbit/s, forced (SPEC 4: the board's pair is not controlled-impedance; MIDI needs no more). The core calls this hook 300 ms after usb_init()
 // (core 1.62: 20 ms + 280 ms of delay); by then a host has long finished its first reset and the port runs at High Speed, so setting
 // PFSC alone changes nothing (measured on the bench: PSPD still 2 = High Speed). The hook therefore does a soft disconnect (RS = 0),
 // sets PFSC and reconnects: the host enumerates again, now at 12 Mbit/s (64-byte MIDI packets, which the core handles).
