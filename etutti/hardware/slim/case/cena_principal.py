@@ -26,6 +26,7 @@ HW = os.path.normpath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import case as C  # noqa: E402
 import cena_regua as CR
+import micromod_step as MM  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
 import verificacao as V  # noqa: E402
 import layout_slim as L  # noqa: E402
@@ -212,7 +213,7 @@ def pot_mesh(x, y):
 
 MODULE_STEP = os.path.normpath(os.path.join(HW, "..", "student", "eTutti_3D.3dshapes", "SparkFun MicroMod Teensy Processor.step"))
 STANDOFF_H = 2.5
-SIK_STEP = os.path.join(HW, "modelos", "accu", "SIK-M2.5-3-A2.stp")
+SHCL_STEP = os.path.join(HW, "modelos", "accu", "SHCL-M2.5-3-A2.stp")
 SPP5_STEP = os.path.join(HW, "modelos", "accu", "SPP-M2-5-A2.stp")
 H101_STEP = os.path.join(HW, "modelos", "wurth_9774025151R", "3D", "9774025151R.stp")
 SW401_STEP = os.path.join(HW, "modelos", "alps_SRBV170501", "3D", "SRBV170501.stp")
@@ -239,17 +240,17 @@ def module(drop=0.0):
     st.points = np.column_stack([h["x"] + p_[:, 0], h["y"] + p_[:, 1], BOARD_BOT - p_[:, 2]])
     if not drop:
         print("H101 STEP: z %.2f..%.2f (board %.2f..%.2f: spigot %.2f mm above the top face)" % (st.bounds[4], st.bounds[5], BOARD_BOT, BOARD_BOT + BOARD_T, st.bounds[5] - BOARD_BOT - BOARD_T))
-    # C3: the module screw is Accu SIK-M2.5-3-A2 (STEP: head face z 0, D4.7, 90 deg countersink 0.75; tip z -3). Head down: its cone seats on the lower edge of the card's half notch (D3.5),
-    # where the cone is D3.5, i.e. 0.6 above the head face.
+    # R46SL: the module screw is Accu SHCL-M2.5-3-A2 (ISO 14580; STEP: z 0 = under the head, head +z 1.85, D4.5, shank to -3). Head down, bearing on the card around the D3.5 half notch.
     card_low = BOARD_BOT - STANDOFF_H - 0.7                     # the STEP's card is 0.7 thick (nominal 0.8)
-    z_head = card_low - (2.35 - 1.75) - 2 * drop
-    scr = step_mesh(SIK_STEP, "sik_m25").copy()
+    scr = step_mesh(SHCL_STEP, "shcl_m25").copy()
     s_ = np.array(scr.points)
-    scr.points = np.column_stack([h["x"] + s_[:, 0], h["y"] - s_[:, 1], z_head - s_[:, 2]])
+    scr.points = np.column_stack([h["x"] + s_[:, 0], h["y"] - s_[:, 1], card_low - s_[:, 2] - 2 * drop])
     if not drop:
         floor = C.L.FLOOR_T - C.MOD_RECESS[4]
-        print("SIK screw: head face z %.2f (%.2f below the card), tip z %.2f, in the standoff %.2f mm; head to recess floor %.2f (%.2f with a 0.8 card)" % (
+        print("SHCL screw: head z %.2f (%.2f below the card), tip z %.2f, in the standoff %.2f mm; head to recess floor %.2f (%.2f with a 0.8 card)" % (
             scr.bounds[4], card_low - scr.bounds[4], scr.bounds[5], scr.bounds[5] - (BOARD_BOT - STANDOFF_H), scr.bounds[4] - floor, scr.bounds[4] - floor - 0.1))
+        if scr.bounds[4] - floor - 0.1 < 0.3:
+            V.falha("module screw closer than 0.3 mm to the recess floor")
     low = min(mod.bounds[4], scr.bounds[4])
     if not drop:
         fl = C.L.FLOOR_T - C.MOD_RECESS[4]           # B4: floor inside the recess
@@ -276,7 +277,17 @@ def module(drop=0.0):
         print("parts under the card: %d | clearance (mm), part, its height, module part under it:" % len(under), under)
         if under and under[0][0] < 0.15:
             V.falha("a part of the board is too tall under the module card: %s" % [u for u in under if u[0] < 0.15])
-    return [(mod, "#b3261e", 1.0, "modulo"), (st, "#c9a04a", 1.0, "modulo_espacador"), (scr, "#9aa0a6", 1.0, "modulo_parafuso")]
+    parts = []
+    for cat, colour, mm_ in MM.meshes(MODULE_STEP):              # R46SL: SparkFun's STEP coloured by its named components
+        q_ = np.array(mm_.points)
+        mm_ = mm_.copy()
+        mm_.points = np.column_stack([j["x"] + (q_[:, 0] - 11.0), h["y"] + 22.0 - q_[:, 1], BOARD_BOT - STANDOFF_H - q_[:, 2] - drop])
+        parts.append((mm_, colour, 1.0, "modulo"))
+    lo_ = np.min([[p[0].bounds[0], p[0].bounds[2], p[0].bounds[4]] for p in parts], axis=0)
+    hi_ = np.max([[p[0].bounds[1], p[0].bounds[3], p[0].bounds[5]] for p in parts], axis=0)
+    if not np.allclose([lo_[0], hi_[0], lo_[1], hi_[1], lo_[2], hi_[2]], mod.bounds, atol=0.1):
+        V.falha("modulo por componente fora do lugar: %s %s x %s" % (lo_, hi_, mod.bounds))
+    return parts + [(st, "#c9a04a", 1.0, "modulo_espacador"), (scr, "#9aa0a6", 1.0, "modulo_parafuso")]
 
 
 def board_screws():
@@ -304,6 +315,8 @@ def build():
         lc = LCSC.get(ref, "")
         fpn = q["fp"]
         A = affine_for(ref)
+        if A is not None and not np.allclose(A[:, :2] @ A[:, :2].T, np.eye(2), atol=0.05):      # C4: a stale pad numbering gave a squashed fit (SW401 drawn as a flat plate)
+            V.falha("%s: o ajuste do modelo aos pads nao e rigido: %s" % (ref, np.round(A[:, :2], 3).tolist()))
         mesh = None
         yflip = False
         if ref == "SW401":
