@@ -1,5 +1,15 @@
 # eTutti Slim · Registro de restrições do case (SPEC R12SL §3.1; **A8 / R17SL: R75–R80 novos, R66–R74 superados no que diz respeito à posição e ao platô: o par fica no pé da placa com tampo plano**; **sessão A6 / R15SL: knobs comerciais, itens R09–R16, R39, R40 superados, R66–R74 novos no fim da tabela**)
 
+## B4 (R41SL, 7 dez 2026): rebaixo (a2) sob o módulo
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R112 | Rebaixo no piso da bandeja | x −66,3…−43,55, y 4,5…31,5 (**22,75 × 27**), fundo **0,5**, cantos R2; piso local **1,1** (`case.MOD_RECESS`) | módulo → piso **1,02 mm** (0,92 com cartão de 0,8 mm); a borda direita fica 0,05 mm fora do pilar (−40,5; 8,5) e a esquerda 0,5 mm da parede da baia | aplicado |
+| R113 | Pé sob o rebaixo | o pé em (−60; 24) tinha rebaixo de 0,5 no fundo: somado ao novo, o piso ficaria com 0,6 mm (flecha 0,19–0,53 mm a 5 N). **Esse pé fica sem rebaixo e usa um pé de 1,0 mm** (mesma saliência de 1,0 dos outros; `case.FEET_FLAT`) | os outros 15 pés não mudam (1,5 num rebaixo de 0,5) | **a confirmar pelo J** |
+| R114 | Rigidez local do piso | placa de 22,75 × 27 × 1,1 (PA12 1700 MPa), 5 N no pé: **0,031 mm (bordas engastadas) a 0,086 mm (apoiadas)**, 3,9 MPa; sem rebaixo 0,010–0,028 mm (`case/rigidez_rebaixo_b4.py`, solver conferido contra a placa quadrada de livro) | sem ponto fraco: nenhum pilar dentro do rebaixo | aplicado |
+
+O que diz a linha da A19 abaixo (0,52 mm; "piso não pode subir") passa a valer com o piso em z 1,1 nessa área.
+
 ## A19 (R40SL, 7 dez 2026)
 
 Módulo MicroMod sob a placa (x −65,8…−43,8, y 8…30): **0,52 mm** até o piso da bandeja; piso ali não pode subir nem ganhar nervura. Encaixe e parafuso M2.5 só com a placa fora da bandeja. Conferir no protótipo a flexão com as teclas vizinhas.

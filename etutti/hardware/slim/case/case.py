@@ -65,6 +65,8 @@ BATT_Y0 = -13.0                                              # battery's front e
 BATT_X0 = -99.5                                              # battery's left edge: 0.15 mm from the tray rim's inner face (-99.65; the rim is 1.2 thick, 0.15 inside the shell wall at -101), 1.5 mm from the wall (R34SL asked 0.75: the rim is in the way); right edge -68.5
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
 RECESS = (-99.65, -13.5, -68.25, 29.75, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
+MOD_RECESS = (-66.3, 4.5, -43.55, 31.5, 0.5, 2.0)          # B4 (R41SL, option a2): recess under the MicroMod card: x0, y0, x1, y1, depth, corner R; floor 1.6 -> 1.1 (right edge 0.05 clear of the pillar at (-40.5; 8.5))
+FEET_FLAT = [(-60.0, 24.0)]                                  # B4: the foot under the module recess has NO recess in the tray's bottom (0.5 + 0.5 would leave 0.6 mm of floor): a 1.0 mm foot there, same 1.0 mm stand-off
 TIE = (-71.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
 WIRE_SLOT = (-87.0, -79.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
 POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-98.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
@@ -307,8 +309,11 @@ def build_tray(screws=True, rim_on=True):
     except Exception as e:  # noqa: BLE001
         print("chanfro da bandeja falhou:", e)
     # A18: no cut in the tray in front of the jack (the jack hole is closed below, z 6.2..14.8)
+    x0m, y0m, x1m, y1m, dm, rm_ = MOD_RECESS                 # B4: recess in the floor under the module card
+    tray = tray.cut(box(x0m, y0m, L.FLOOR_T - dm, x1m, y1m, L.FLOOR_T + 0.2).edges("|Z").fillet(rm_))
     for x, y in FEET:
-        tray = tray.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
+        if (x, y) not in FEET_FLAT:
+            tray = tray.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
     if screws:
         for x, y in T_SCREWS:
             tray = tray.union(cyl(x, y, L.FLOOR_T - 0.05, L.FLOOR_T + BOSS_H, BOSS_D))
@@ -323,7 +328,8 @@ def feet():
     """six stick-on silicone feet D8 x 1.5 under the screw heads (the T+P foot is moved 1.5 mm inwards: the shell's bottom edge is rounded there)"""
     out = None
     for x, y in FEET:
-        f = cyl(x, y, FOOT_RECESS[1] - TUNE_FOOT_H, FOOT_RECESS[1], TUNE_FOOT_D)      # top 0.5 inside the recess, bottom 1.0 below z 0
+        top = 0.0 if (x, y) in FEET_FLAT else FOOT_RECESS[1]
+        f = cyl(x, y, FOOT_RECESS[1] - TUNE_FOOT_H, top, TUNE_FOOT_D)      # bottom 1.0 below z 0; top 0.5 inside the recess (flat foot: on the bottom face)
         out = f if out is None else out.union(f)
     return out
 

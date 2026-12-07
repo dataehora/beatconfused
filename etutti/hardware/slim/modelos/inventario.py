@@ -39,7 +39,7 @@ MEC = [
     ("montagem", "M2 do case", 6, "M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm)", "sem PN", "aproximação", "cilindro + cone (case/montagem.py)", "não há", "falta PN"),
     ("montagem", "M2 da placa", 3, "Parafuso M2 da placa principal", "sem PN", "faltando", "não desenhado como peça própria", "não há", "falta PN e comprimento conferido"),
     ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 cabeça chata", "sem PN", "aproximação", "cilindro (case/cena_principal.py)", "não há", "falta PN"),
-    ("montagem", "pés", 16, "Pé autocolante de silicone D8 x 1,5", "sem PN", "aproximação", "case/out/pes.stl (cilindros)", "não há", "falta PN e dureza"),
+    ("montagem", "pés", 16, "Pé autocolante de silicone D8: 15 de 1,5 mm e 1 de 1,0 mm (sob o módulo)", "sem PN", "aproximação", "case/out/pes.stl (cilindros)", "não há", "falta PN e dureza"),
     ("montagem", "fios da bateria", 2, "Fios da própria bateria", "da bateria", "aproximação", "tubos em case/fios_a12.py", "folha da bateria", ""),
     ("montagem", "luz do LED", 1, "Guia de luz D2,9", "sem PN (nosso desenho)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "decidir: peça comprada (PN) ou impressa"),
     ("próprio", "case", 2, "Casca e bandeja", "desenho nosso", "próprio", "case/case.py -> case/out/{tampo,base}.step", "SPEC + RESTRICOES_CASE.md", ""),

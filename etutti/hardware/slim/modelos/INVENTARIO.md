@@ -1,6 +1,6 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R41SL)
 
-Gerado por `modelos/inventario.py` em 2026-12-07 13:31. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-07 13:36. Não editar à mão.
 
 **51 itens** (tipos de peça). Modelo 3D: aproximação 9, baixado 34, faltando 3, fornecido pelo J 1, próprio 4. Com especificação: 44.
 
@@ -21,7 +21,7 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 - **Parafuso M2 + porca M2 + espaçador (sem PN)**: falta escolher PN (parafuso, porca, espaçador)
 - **M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN)**: falta PN
 - **Parafuso M2,5 x 3 cabeça chata (sem PN)**: falta PN
-- **Pé autocolante de silicone D8 x 1,5 (sem PN)**: falta PN e dureza
+- **Pé autocolante de silicone D8: 15 de 1,5 mm e 1 de 1,0 mm (sob o módulo) (sem PN)**: falta PN e dureza
 - **Fios da própria bateria (da bateria)**: tubos em case/fios_a12.py
 - **Guia de luz D2,9 (sem PN (nosso desenho))**: decidir: peça comprada (PN) ou impressa
 
@@ -73,7 +73,7 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | montagem | M2 do case | 6 | M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm) (sem PN) | aproximação | cilindro + cone (case/montagem.py) | não há ; falta: falta PN |
 | montagem | M2 da placa | 3 | Parafuso M2 da placa principal (sem PN) | faltando | não desenhado como peça própria | não há ; falta: falta PN e comprimento conferido |
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça chata (sem PN) | aproximação | cilindro (case/cena_principal.py) | não há ; falta: falta PN |
-| montagem | pés | 16 | Pé autocolante de silicone D8 x 1,5 (sem PN) | aproximação | case/out/pes.stl (cilindros) | não há ; falta: falta PN e dureza |
+| montagem | pés | 16 | Pé autocolante de silicone D8: 15 de 1,5 mm e 1 de 1,0 mm (sob o módulo) (sem PN) | aproximação | case/out/pes.stl (cilindros) | não há ; falta: falta PN e dureza |
 | montagem | fios da bateria | 2 | Fios da própria bateria (da bateria) | aproximação | tubos em case/fios_a12.py | folha da bateria |
 | montagem | luz do LED | 1 | Guia de luz D2,9 (sem PN (nosso desenho)) | aproximação | case/out/luz_led.step (cilindro) | não há ; falta: decidir: peça comprada (PN) ou impressa |
 | próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |

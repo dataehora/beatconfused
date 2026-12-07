@@ -3,7 +3,7 @@
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/case.py             (first: the case)
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/cena_principal.py
 
-R40SL/A19: the SparkFun MicroMod Teensy (SparkFun's STEP from the J's untracked folder) under the board on its 2.5 mm standoff; the M.2 socket is a box of its courtyard, 4.2 tall.
+R40SL/A19: the SparkFun MicroMod Teensy (SparkFun's STEP from the J's untracked folder) under the board on its 2.5 mm standoff; the M.2 socket is the UMAX STEP (B4: pegs matched to the footprint's two holes, seating plane at STEP z -1.7).
 Realistic models where they exist: USB-C, P2 jack, FFC, TMAG5273 x2, DRV5032, SGTL5000, BQ24075, TPS63001, FNR3015, crystal (EasyEDA STEP by LCSC code,
 modelos/baixados/), the 0402/0603/0805 passives (KiCad 3D library), the VARTA 523450 battery (manufacturer STEP, fornecimento/bateria/), the KS-33D (Gateron STEP).  Parts without a STEP
 (W25Q64 flash, MKL02, JST SH, small SOT-23 / SOD / QFN) are BOXES from their courtyard and height: listed in the report.  The knobs are simple solids from the Design's numbers.
@@ -56,7 +56,7 @@ for _f in glob.glob(BX + "/*_C*.step"):                      # R12SL: every Easy
         STEP_BY_LCSC.setdefault(_code, _f)
 KICAD_PASSIVE = {"C_0402": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step", "C_0603": "Capacitor_SMD.3dshapes/C_0603_1608Metric.step", "C_0805": "Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
                  "R_0402": "Resistor_SMD.3dshapes/R_0402_1005Metric.step", "R_0603": "Resistor_SMD.3dshapes/R_0603_1608Metric.step"}
-CENTER = {"FFC_8P_0.5_KH-H1.0": (0.0, 0.45), "Jack_3.5mm_PJ-320A_THT": (0.0, -5.1)}      # A18: the XKB STEP is centred on its body (mouth at y -7.1); the footprint has its origin on pad row 1 (collar y -2..0): x mirrors, y + 5.1
+CENTER = {"FFC_8P_0.5_KH-H1.0": (0.0, 0.45), "M.2_E_H4.2_UMAX_91302-42-067": (0.0, 0.37), "Jack_3.5mm_PJ-320A_THT": (0.0, -5.1)}      # A18: the XKB STEP is centred on its body (mouth at y -7.1); the footprint has its origin on pad row 1 (collar y -2..0): x mirrors, y + 5.1
 BOXES = []                                       # parts drawn as boxes (reported)
 
 
@@ -111,11 +111,11 @@ def affine_for(ref):
     return None
 
 
-Z_OFF = {"C49284723": 2.8, "C2884926": 2.5, "C470376": 0.5, "C470375": 0.5, "C470448": 4.95}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
+Z_OFF = {"C48985906": 1.7, "C49284723": 2.8, "C2884926": 2.5, "C470376": 0.5, "C470375": 0.5, "C470448": 4.95}                  # R12SL: the PJ-327A STEP has its z = 0 on the barrel's AXIS (body z -2.9..2.5); the axis sits 2.8 below the board's face (R01), so the model drops 2.8 more
 
 
-YFLIP = {"C2884926", "C470376", "C470375", "C470448"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
-PRE_ROT = {"C49284723": 90.0, "C2884926": 180.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
+YFLIP = {"C48985906", "C2884926", "C470376", "C470375", "C470448"}                              # A6: the SRBV STEP has its long side (+10.5) on +y like the Alps drawing; the placed footprint wants it flipped (checked: block y -7.85..12.0)
+PRE_ROT = {"C48985906": 180.0, "C49284723": 90.0, "C2884926": 180.0}                    # R12SL: the PJ-327A STEP comes turned 90 degrees against its footprint (checked: with +90 its body fills the placed courtyard and faces the wall hole)
 
 
 def place(mesh, A, center_fp=(0, 0), yflip=False, top=False, zoff=0.0, prerot=0.0):
@@ -228,8 +228,13 @@ def module(drop=0.0):
     scr = pv.Cylinder(center=(h["x"], h["y"], BOARD_BOT - STANDOFF_H - 0.8 - 0.65 - 2 * drop), direction=(0, 0, 1), radius=2.25, height=1.3, resolution=32)
     low = min(mod.bounds[4], scr.bounds[4])
     if not drop:
-        print("module: x %.2f..%.2f y %.2f..%.2f, lowest point z %.2f (%.2f mm below the board; tray floor top z %.2f -> %.2f mm clear)" % (
-            mod.bounds[0], mod.bounds[1], mod.bounds[2], mod.bounds[3], low, BOARD_BOT - low, C.L.FLOOR_T, low - C.L.FLOOR_T))
+        fl = C.L.FLOOR_T - C.MOD_RECESS[4]           # B4: floor inside the recess
+        x0m, y0m, x1m, y1m = C.MOD_RECESS[:4]
+        if not (mod.bounds[0] >= x0m and mod.bounds[1] <= x1m and mod.bounds[2] >= y0m and mod.bounds[3] <= y1m and scr.bounds[2] >= y0m):
+            V.falha("module or screw outside the floor recess")
+        print("module: x %.2f..%.2f y %.2f..%.2f, lowest point z %.2f (%.2f mm below the board; recess floor z %.2f -> %.2f mm clear nominal, %.2f with a 0.8 mm card)" % (
+            mod.bounds[0], mod.bounds[1], mod.bounds[2], mod.bounds[3], low, BOARD_BOT - low, fl, low - fl, low - fl - 0.1))
+
     if not drop:                                    # parts of the carrier under the card: part height against the module's own parts on the face turned to the board
         tri = np.array(mod.points)[mod.triangulate().faces.reshape(-1, 4)[:, 1:]]      # whole triangles (their boxes), so a flat face between vertices is not missed
         lo, hi = tri.min(axis=1), tri.max(axis=1)
