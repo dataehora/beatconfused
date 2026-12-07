@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R43SL
+# eTutti Slim — SPEC R44SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,20 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R43SL (7 dez 2026)
+
+Resposta à C2 (PR #311, mesclado pelo Chat depois da decisão do J; o erro da SW401 já existia no `main`): pasta dos pads térmicos recortada (U204 70,9 %, U202 67,9 %, U301 64,5 %), 253 vias cobertas nas duas faces salvo as 14 térmicas do lado das peças, DRC 0/0, paridade 0, fit check 503/0. A revisão independente achou um **erro grave**: na SW401 os terminais 6..10 estão espelhados. O J decidiu (todas as recomendações):
+
+1. **P1 → (a):** corrigir o footprint da SW401 e rotear de novo **só** as redes afetadas (REG_ADC, REG_L5, REG_L6 e o que a correção pedir).
+2. **P2 → RV401 = Bourns PRS11R-415F-S103B1** (Farnell 5002672; STEP EasyEDA C17371045; folha bourns.com prs11r.pdf), no lugar do RK117111400C descontinuado — **depois da conferência pino a pino contra a folha da Bourns** (potenciômetro 1-2-3, chave, orelhas). Knob: chato do eixo 5,0 mm (era 6,75); rebaixo 0,35 → 0,65.
+3. **P3:** o J baixou da Accu e estão em `modelos/accu/`: SPP-M2-6-A2 (régua), HPN-M2-A2 (porca da régua), SPP-M2-5-A2 (placa). O do módulo veio como **SSK-M2.5-8-A2 (8 mm)**, não o SSK-M2.5-3-A2 escolhido: **o 8 mm não serve** (passaria pela placa); fica pendente até o J baixar o de 3 mm. Parafusos do case (autoatarraxantes): o Code procura PN com STEP (EJOT PT, Würth, Böllhoff, Accu).
+4. **P4:** espaçador impresso com o case; FFC de 20 mm sob medida (fornecedor e pedido mínimo a levantar); pé de silicone de 1,5 mm a procurar (o SJ5402 fica como reserva).
+5. **P5:** pasta do H101 em 4 setores como a folha da Würth; furo metalizado mantido.
+6. **P6:** R286 220 Ω → **470 Ω** (só o valor).
+7. **P7 (nova, do Chat): auditoria de todos os footprints** da placa principal e da régua contra o desenho ou a biblioteca do fabricante, pino a pino, **antes** do pacote de fabricação; inclui o que ficou fora da revisão da C2 (USB-C, KS-33D, J202, TS-1187A, contorno do FFC, pinagem do MicroMod contra o esquema da SparkFun). Erro achado é corrigido no mesmo passo de rota local.
+
+---
 
 ## Mudanças desde a R42SL (7 dez 2026)
 
@@ -1433,3 +1447,18 @@ Branch nova `slim-c2` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_ve
 6. **Imagens** (todas, listadas no bloco): pasta e máscara dos três pads térmicos (antes/depois); comparação dos candidatos ao RV401 (planta do pé da placa e corte pelo knob com cada um); cena e montagem com os modelos novos; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
 7. **Para antes do pacote de fabricação:** o J escolhe o RV401. Envie a branch, commit → PR → merge. Pare.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.33 Sessão C3 — auditoria de footprints, correções, rota local e pacote de fabricação da placa principal [Eletrônica + Roteamento + Design + revisão independente]
+
+Branch nova `slim-c3` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo (roteamento, desacoplamento e revisão independente, modelos 3D e especificações, resposta ao Chat). Depois do roteamento, mudanças são **locais**: uma peça por vez, sem rodar o posicionador inteiro; **só as redes afetadas** são roteadas de novo, com `confere_travados` + `restaura`. Se uma correção exigir mover peça ou mexer em rede que não é a afetada, **pare** com opções e números.
+
+1. **Auditoria de footprints (P7), antes de qualquer mudança:** para **cada** footprint da placa principal e da régua R8, comparar com o desenho do fabricante ou a biblioteca oficial (SamacSys/Ultra Librarian/fabricante; EasyEDA só se for a do código LCSC e conferida contra a folha): posição e tamanho de cada pad, numeração, **qual pino é cada função** (esquema × folha), furos, máscara, pasta, polaridade/pino 1, lado (as peças de baixo espelhadas). Incluir USB-C, KS-33D, J202, TS-1187A, conectores FFC (contorno e numeração), jack, chaves, LEDs, CIs, e a **pinagem do conector M.2 contra o esquema MicroMod Teensy v13 da SparkFun** (todos os 75 pads usados). Resultado em tabela (peça, referência usada, o que bate, o que não bate, gravidade) em `ELETRONICA.md` e `auditoria_c3.json`.
+2. **Correções** (uma por vez, cada uma com DRC/paridade): SW401 (terminais 6..10 na ordem certa); **RV401 → PRS11R-415F-S103B1** (pegada conferida pino a pino; se os furos não baterem exatamente, parar); **R286 = 470 Ω**; **H101** com pasta em 4 setores (furo mantido); qualquer erro achado na etapa 1.
+3. **Rota local** só das redes afetadas (REG_ADC, REG_L5, REG_L6 e as da etapa 2), pela regra permanente de roteamento; aceite DRC 0 erros / 0 avisos, paridade 0, 0 abertas, 0 pontas soltas, 0 ilhas, 0 vias em pad (exceto as 14 térmicas), `check_placa.py` 0; firmware compilado se algum pino mudar.
+4. **Modelos e case:** STEP da PRS11R na cena; knob do volume com chato de 5,0 mm e rebaixo 0,65; parafusos Accu de `modelos/accu/` na cena; procurar PN com STEP para os autoatarraxantes do case e para um pé de silicone de 1,5 mm; levantar fornecedor de FFC 0,5 mm 8 vias × 20 mm sob medida (preço, mínimo, prazo — sem pedir); espaçador marcado "impresso com o case". Fit check de novo. Inventário atualizado.
+5. **Pacote de fabricação** (`fab/principal_micromod/`): Gerbers + furação, empilhamento JLC04121H-7628 1,2 mm, BOM e **CPL pela pegada EasyEDA de cada código (método da Student V01, lado de baixo espelhado)**, lista de peças em casa com instrução, custo de catálogo por placa (sem cotar no portal). Cada código LCSC: encapsulamento × footprint, estoque para 2 placas, Basic/Extended. Régua R8 e grade: dizer se o pacote delas está atual e o que falta.
+6. **Revisão independente** de tudo o que mudou e do pacote (Gerbers × placa, CPL rotação e pino 1, BOM × esquema, pasta e máscara, peças em casa, auditoria). Corrigir e repetir.
+7. **Imagens** (todas, listadas no bloco): footprints corrigidos antes/depois; rota local antes/depois; as 4 camadas; Gerbers de frente e verso; CPL sobreposta à placa com o pino 1 marcado; corte pelo volume com a PRS11R e o knob novo; cena e montagem; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
+8. **Para no portão de fabricação:** nada cotado no portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
+9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
