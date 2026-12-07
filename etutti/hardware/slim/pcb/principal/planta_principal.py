@@ -16,7 +16,7 @@ ENV = json.load(open(os.path.join(HW, "case", "envelope_principal.json"), encodi
 OUT = os.path.join(HERE, "img")
 os.makedirs(OUT, exist_ok=True)
 INK, BLUE, RED, GREY = "#1d1d1f", "#1f5fa8", "#b3261e", "#8b8b8b"
-BLOCK = {"P": ("#cfe3f7", "Processador (RT1062, flash, boot, cristais)"), "E": ("#f7d9c4", "Energia e USB (BQ24075, TPS63001, latch, USB-C)"), "F": ("#d9f0d2", "Audio (SGTL5000, P2)"),
+BLOCK = {"P": ("#cfe3f7", "Processador (modulo MicroMod: conector M.2 J101 + espacador H101)"), "E": ("#f7d9c4", "Energia e USB (BQ24075, TPS63001, latch, USB-C)"), "F": ("#d9f0d2", "Audio (SGTL5000, P2)"),
          "I": ("#f3e3a7", "Knobs (volume, registros), amostrador de OFF, LED, PROG"), "R": ("#e3d1f0", "Reguas (4 FFC, series do scan)")}
 SC = 11.0
 X0, Y1 = -100.0, 72.0                       # the page's left edge (x) and top (y)
@@ -47,7 +47,7 @@ def build():
     def C(x, y, d, fill="none", stroke=INK, w=1.0, dash=None):
         o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>' % (px(x), py(y), d / 2 * SC, fill, stroke, w, ' stroke-dasharray="%s"' % dash if dash else ""))
 
-    T("eTutti Slim - placa principal (SPEC R17SL, sessao A8): posicionamento SEM rotas. Vista de CIMA (frente/jogador embaixo, y para tras); pecas na face de baixo, knobs e LED do anel na de cima; mm.", 20, 20, 14)
+    T("eTutti Slim - placa principal (SPEC R40SL, sessao A19): posicionamento SEM rotas. Vista de CIMA (frente/jogador embaixo, y para tras); pecas na face de baixo, knobs e LED do anel na de cima; mm.", 20, 20, 14)
     # context: case walls, bay, rulers' left ends
     c = ENV["paredes_internas"]
     R(c["esquerda_x"], c["frente_y"], -20.0, c["tras_y"], "none", "#bbbbbb", 1.0, "6 3")
@@ -60,10 +60,10 @@ def build():
     # board outline
     poly = POS["placa"]["contorno"]
     o.append('<polygon points="%s" fill="#f1f7ec" stroke="#2f6b3a" stroke-width="2"/>' % " ".join("%.1f,%.1f" % (px(x), py(y)) for x, y in poly))
-    # escape zone
-    e = POS["escape_bga"]["retangulo"]
-    R(e[0], e[1], e[2], e[3], "none", RED, 1.2, "5 3")
-    T("zona de escape do BGA (2,5 mm)", px(e[0]) + 3, py(e[3]) - 4, 10, RED)
+    # A19: the module's card, 2.5 mm under the board
+    e = POS["modulo"]["cartao"]
+    R(e[0], e[1], e[2], 30.0, "none", RED, 1.2, "5 3")
+    T("cartao do modulo MicroMod 22 x 22", px(e[0]) + 3, py(e[1]) - 4, 10, RED)
     # posts: the Design's five (brown) and the two reserved NEW ones (orange, 3.4 mm free disc)
     for (x, y) in POS["pilares"]["usados"]:
         C(x, y, 6.8, "none", "#7a5a2a", 1.0, "3 2")
@@ -125,7 +125,7 @@ def build():
         T(name, lx + 20, ly + 12, 11)
         ly += 22
     T("Notas:", lx, ly + 14, 12, INK, "start", 'font-weight="bold"')
-    for i, t in enumerate(["Todas as pecas na face de baixo (JLCPCB). Placa em z 6,8, 1,2 mm.", "Tracejado vermelho = zona de escape do RT1062; castanho = pilares D6 (M2).",
+    for i, t in enumerate(["Todas as pecas na face de baixo (JLCPCB). Placa em z 6,8, 1,2 mm.", "Tracejado vermelho = cartao do modulo (sob a placa); castanho = pilares D6 (M2).",
                            "Verde claro = pontas esquerdas das 4 reguas; FFC reto, boca da placa para +x.", "Vermelho tracejado = corpo do knob; cinza = tampa D15; amarelo = raio 11 do anel de LED.",
                            "Laranja = pilares NOVOS reservados (disco livre D6,8) e alternativas (pontos); marrom = os 5 do Design."]):
         T(t, lx, ly + 34 + i * 16, 10)

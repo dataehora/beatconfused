@@ -1,4 +1,4 @@
-"""eTutti Slim (R4SL, stage 2b): the MAIN board PLACED, with NO tracks. KiCad python.
+"""eTutti Slim (R4SL stage 2b; R40SL / A19 MicroMod): the MAIN board PLACED, with NO tracks. KiCad python.
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" etutti/hardware/slim/pcb/posiciona_principal.py
 
@@ -9,10 +9,11 @@ the 3D scene and the routing stage). Never routes. Never run over a board that h
 Frame: the file uses KiCad's page frame X = 200 + x, Y = 100 - y (x, y = the instrument's frame, y towards the BACK), i.e. the board seen from ABOVE (the player's side down).
 Every part sits on the BOTTOM face (JLCPCB bottom assembly).  Method:
   1. fixed parts (their place is decided by the case): FFC x4 on the outline's edge facing +x, the two angle sensors on the knob axes, the Hall switch under the OFF magnet,
-     the LED on the ring, the USB-C and the P2 jack at their wall holes, the battery plug J202, the RT1062 first (orientation = the one that minimises the wire length
-     to the connectors, USB, I2S and flash), then the program button;
+     the LED on the ring, the USB-C and the P2 jack at their wall holes, the MicroMod socket J101 + its standoff H101 (A19: a fixed pose, the module card towards the front,
+     under the board);
   2. every other part, by sector, big to small: a search on a 0.5 mm grid around the anchor, four orientations, cost = weighted distance of its pads to the placed pads on the same
-     nets (power nets: only the pads of its anchor IC), no courtyard overlap (0.2 mm gap), 0.3 mm from the outline, nothing inside the BGA's escape zone (2.5 mm all round) or a post's disc.
+     nets (power nets: only the pads of its anchor IC), no courtyard overlap (0.2 mm gap), 0.3 mm from the outline, nothing inside a post's disc. The decoupling / filter capacitors and the buck-boost inductor go in a pass of their own, right at the pin they serve (R40SL: pad edge to
+     pad edge <= 2 mm, with a GND via spot beside the ground pad); every distance is measured and printed, and a miss fails the run.
 """
 import json
 import math
@@ -36,7 +37,17 @@ ENV = json.load(open(os.environ.get("SLIM_ENVELOPE") or os.path.join(HW, "case",
 M, T = pcbnew.FromMM, pcbnew.ToMM
 OXK, OYK = 200.0, 100.0
 GRAVE = []
-ESCAPE = 2.5
+MOD_X, MOD_Y = -54.8, float(os.environ.get("SLIM_MM_Y", 28.0))   # A19: J101's footprint origin (instrument frame), rot 0 on the bottom face = the card runs towards -y (front)
+LIM = 2.0                                     # R40SL: pad edge to pad edge, mm, when the datasheet gives no number
+# (part, IC, pins of the IC, limit mm or None = just as near as possible). The order is the order of placement: the 100 nF before the bulk of the same pin
+DECAP = [("L201", "U204", ("2",), LIM), ("C207", "U204", ("5",), LIM), ("C208", "U204", ("1",), LIM), ("C209", "U204", ("1",), LIM),
+         ("C102", "J101", ("2",), LIM), ("C103", "J101", ("74",), LIM), ("C101", "J101", ("2",), LIM),
+         ("C210", "U204", ("8",), LIM), ("C211", "U204", ("10",), LIM),
+         ("C201", "U202", ("13",), LIM), ("C202", "U202", ("10", "11"), LIM), ("C203", "U202", ("2", "3"), LIM),
+         ("C302", "U301", ("3",), LIM), ("C301", "U301", ("3",), LIM), ("C307", "U301", ("5",), LIM), ("C304", "U301", ("12",), LIM), ("C303", "U301", ("12",), LIM), ("C306", "U301", ("20",), LIM),
+         ("C305", "U302", ("3",), LIM), ("C308", "U302", ("2",), LIM), ("C212", "U201", ("5",), LIM),
+         ("C204", "J101", ("20",), LIM), ("C253", "J101", ("22",), LIM), ("C254", "J101", ("49",), LIM),
+         ("R105", "J101", ("58",), None), ("R605", "J101", ("47",), None), ("R606", "J101", ("32",), None), ("R607", "J101", ("10",), None)]
 EDGE_MARGIN = 0.3
 GAP = 0.1                                     # half of the 0.2 mm courtyard gap
 
@@ -361,55 +372,23 @@ def main():
         placed["J301"] = tuple(float(v) for v in os.environ["SLIM_J301_RECT"].split(","))
     fixed = ["J601", "J602", "J603", "J604", "J201", "J301"]      # A8: D401 is placed after the knob pair (it follows the volume axis)
 
-    # ---------------------------------------------------------------- 2. the RT1062: the orientation that minimises the wire length to the fixed parts
-    U = fps["U101"]
-    BGA_DY = float(os.environ.get("SLIM_BGA_DY", -3.7))             # R23SL item 4: the RT1062 block moves ~3.7 mm to the FRONT so the SRBV's front pins (y 38.1) fall outside the escape zone
-    bx, by = -47.25, 33.0 + BGA_DY
-    tgt = {}
-    for pnum, n in pins["U101"].items():
-        pts = []
-        for r2, p2 in nets.get(n, []):
-            if r2 in fixed and n not in BIG:
-                q = fps[r2].FindPadByNumber(p2)
-                pts.append(I(T(q.GetPosition().x), T(q.GetPosition().y)))
-        if pts:
-            tgt[pnum] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
-    best = None
-    for rot in (0, 90, 180, 270):
-        set_pose(U, bx, by, rot)
-        c = sum(math.hypot(I(T(U.FindPadByNumber(p).GetPosition().x), T(U.FindPadByNumber(p).GetPosition().y))[0] - t[0],
-                           I(T(U.FindPadByNumber(p).GetPosition().x), T(U.FindPadByNumber(p).GetPosition().y))[1] - t[1]) for p, t in tgt.items())
-        if best is None or c < best[0]:
-            best = (c, rot)
-    set_pose(U, bx, by, best[1])
-    rot_bga = best[1]
-    placed["U101"] = grow(rect_i(U), GAP)
-    esc = (bx - 6.0 - ESCAPE, by - 6.0 - ESCAPE, bx + 6.0 + ESCAPE, by + 6.0 + ESCAPE)       # the balls span +-5.8, the body +-6.0
-    keepouts.append((esc, "zona de escape do BGA"))
-    del placed["U101"]
-    placed["U101"] = grow(rect_i(U), GAP)
-
-    # ---- A18 (R36SL item 5): what B3 locked stays where it was: the parts on the USB pair and the four crystal nets (their copper is locked in the routing stage) take their poses from the
-    # placed board of B3c (pcb/principal/poses_b3c.json, written by poses_a18.py); RT1062 + escape do not move either (same BGA pose, checked at the end).  SLIM_NO_LOCK=1 turns it off (study).
+    # ---------------------------------------------------------------- 2. A19: the MicroMod socket J101 and the module's standoff H101 (the footprint puts them (4.0, -20.0) apart), the card under the board
+    set_pose(fps["J101"], MOD_X, MOD_Y, 0)
+    p1_, p2_ = pad_xy(fps["J101"], "1"), pad_xy(fps["J101"], "2")
+    if not (p2_[1] < MOD_Y < p1_[1]):
+        V.falha("J101: the even pads (card side) are not on the front side: pad1 %s pad2 %s" % (p1_, p2_), 2)
+    placed["J101"] = grow(rect_i(fps["J101"]), GAP)
+    set_pose(fps["H101"], MOD_X + 4.0, MOD_Y - 20.0, 0)
+    placed["H101"] = grow(rect_i(fps["H101"]), GAP)
+    CARD = (MOD_X - 11.0, MOD_Y - 22.0, MOD_X + 11.0, MOD_Y - 2.675)            # the module's card (2.5 mm under the board): only parts <= 1.9 mm under it
+    for (px, py) in POSTS:
+        if overlap((px - 3.0, py - 3.0, px + 3.0, py + 3.0), CARD):
+            V.falha("post (%.2f, %.2f) runs into the module card %s: NOTHING was written" % (px, py, CARD), 2)
+    if not rect_inside(CARD, poly, 0.2):
+        V.falha("the module card %s leaves the board outline: NOTHING was written" % (CARD,), 2)
+    MODULE = (min(CARD[0], placed["J101"][0]), CARD[1], max(CARD[2], placed["J101"][2]), placed["J101"][3])
+    print("J101 at (%.2f, %.2f) rot 0 | H101 at (%.2f, %.2f) | card x %.2f..%.2f y %.2f..%.2f" % (MOD_X, MOD_Y, MOD_X + 4.0, MOD_Y - 20.0, CARD[0], CARD[2], CARD[1], CARD[3]), flush=True)
     LOCKED = []
-    lock_path = os.environ.get("SLIM_LOCK_POSES") or os.path.join(OUTD, "poses_b3c.json")
-    if os.path.exists(lock_path) and not os.environ.get("SLIM_NO_LOCK"):
-        LP = json.load(open(lock_path, encoding="utf-8"))
-        lock_refs = sorted({r_ for n_ in ("USB_DP", "USB_DN", "XTALI", "XTALO", "XTAL_B", "RTC_XTALI", "RTC_XTALO") for r_, _ in nets.get(n_, [])} - {"J201", "U101", "J301"})
-        for r_ in lock_refs:
-            q_ = LP[r_]
-            set_pose(fps[r_], q_["x"], q_["y"], q_["rot"])
-            placed[r_] = grow(rect_i(fps[r_]), GAP)
-            LOCKED.append(r_)
-        print("locked from %s: %s" % (os.path.basename(lock_path), " ".join(LOCKED)), flush=True)
-    # routing channel round the BGA's escape zone (A18): no OTHER part inside a band of this width on the left / right / front / back of the zone (SLIM_CHANNEL="l,r,f,b" in mm)
-    CH = [float(v) for v in (os.environ.get("SLIM_CHANNEL") or "0,0,0,0").split(",")]
-    if any(v > 0 for v in CH):
-        keepouts.append(((esc[0] - CH[0], esc[1], esc[0], esc[3]), "canal esquerdo do RT1062"))
-        keepouts.append(((esc[2], esc[1], esc[2] + CH[1], esc[3]), "canal direito do RT1062"))
-        keepouts.append(((esc[0], esc[1] - CH[2], esc[2], esc[1]), "canal da frente do RT1062"))
-        keepouts.append(((esc[0], esc[3], esc[2], esc[3] + CH[3]), "canal de tras do RT1062"))
-        print("channel round the escape zone (l, r, front, back): %s mm" % CH, flush=True)
 
     # ---- R17SL / A8: the PAIR of through-hole knobs at the FOOT of the board (top face; their pins cross the board). The Design's envelope has no axis points for this spot (the A7 study found 2 714 valid
     # plan positions with the bodies alone): the pair is searched here, on a 0.5 mm grid, against the REAL bottom parts already placed (FFC, USB-C, P2 jack, RT1062 + its escape zone), the board
@@ -422,10 +401,8 @@ def main():
             q = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
             if not inside_poly(q, poly) or dist_to_edge(q, poly) < r_ + 0.35:
                 return "borda"
-            for r2, nm in keepouts:
-                if nm == "zona de escape do BGA":
-                    if q[0] > r2[0] - r_ and q[0] < r2[2] + r_ and q[1] > r2[1] - r_ and q[1] < r2[3] + r_:
-                        return nm
+            if q[0] > MODULE[0] - r_ and q[0] < MODULE[2] + r_ and q[1] > MODULE[1] - r_ and q[1] < MODULE[3] + r_:   # a THT pin's tip comes out under the board: not into the module
+                return "modulo MicroMod"
             bb_ = pd.GetBoundingBox()                          # A10: the REAL extent of an oval lug pad (2.8 x 3.6), not a circle of its longest side
             hx_, hy_ = T(bb_.GetWidth()) / 2.0, T(bb_.GetHeight()) / 2.0
             for ref2, r2 in placed.items():                   # the pin's hole and ring cross the board: no bottom part (nor its pads) there
@@ -535,7 +512,6 @@ def main():
     LED_MIN = DJ["led"]["dist_min_ao_eixo_knob"]                # knob radius 8 + 2 + LED window radius 1.5
     print("line: xc %.3f yb %.2f | knob axes >= %.1f apart, LED >= %.1f from each axis" % (XC, YB, SEP_MIN, LED_MIN), flush=True)
     RK = PA8.Ranker(poly, POSTS)                          # the sag model: built once (5 posts of the Design's contract)
-    esc_box = esc
     led = fps["D401"]
     def pad_list(ref):
         return [(I(T(pd.GetPosition().x), T(pd.GetPosition().y)), T(max(pd.GetSize().x, pd.GetSize().y)) / 2.0) for pd in fps[ref].Pads()]
@@ -557,10 +533,10 @@ def main():
                 no("borda")
                 continue
             box = (px - 3.4, py - 3.4, px + 3.4, py + 3.4)
-            if overlap(box, esc_box):
-                no("escape do BGA")
+            if overlap(box, MODULE):
+                no("modulo MicroMod")
                 continue
-            if any(overlap(box, placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101") if r_ in placed):
+            if any(overlap(box, placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "J101", "H101") if r_ in placed):
                 no("peca fixa")
                 continue
             if min(math.hypot(px - min(max(px, t_[0]), t_[2]), py - min(max(py, t_[1]), t_[3])) for t_ in list(bodies) + [led_rc]) < 2.2:
@@ -583,7 +559,7 @@ def main():
             return None
         if any(overlap(grow(rcl, 0.5), t_) for t_ in taken_):
             return None
-        if any(overlap(grow(rcl, 0.6), placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "U101") if r_ in placed):
+        if any(overlap(grow(rcl, 0.6), placed[r_]) for r_ in ("J601", "J602", "J603", "J604", "J201", "J301", "J101", "H101") if r_ in placed):
             return None
         post_clear = min(math.hypot(px - min(max(px, rcl[0]), rcl[2]), py - min(max(py, rcl[1]), rcl[3])) for (px, py) in POSTS)
         if post_clear < 2.2:
@@ -762,7 +738,9 @@ def main():
         _r3 = RK._best(_Gb, _ns, cs, avoid=new_posts)
         if not _r3:
             V.falha("no spot for the extra pillar of the registers: NOTHING was written", 2)
-        _p3 = _r3[0][1]
+        _p3 = tuple(ENV["pilares"]["novos"]["H8"])      # A19: the case's third post stays where the Design put it (the module freed spots that would move it)
+        if not any(math.hypot(_p3[0] - c_[0], _p3[1] - c_[1]) < 1.0 for c_ in cs):
+            print("  note: H8 of the contract (%.2f, %.2f) is not on the 1 mm candidate ring; kept as the Design set it" % _p3)
         _G3 = _add(_Gb, _pl.node(_p3))
         new_posts.append(_p3)
         rank["registros"]["com3"] = _F * _G3[_ns, _ns]
@@ -791,11 +769,16 @@ def main():
     JACK_TOP_RECT = placed.pop("J301")                   # the courtyard (top face) stays only as the reference for the report
     keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
 
+    # A19: the battery pads and the Program button keep their A12 poses (the case's wire path and its access are built round them)
+    for r_, (x_, y_, rot_) in (("J202", (-70.0, 55.5, 0)), ("SW403", (-93.5, 58.5, 180))):
+        set_pose(fps[r_], x_, y_, rot_)
+        if not free(grow(rect_i(fps[r_]), GAP)):
+            V.falha("%s no longer fits at its fixed spot (%.2f, %.2f): NOTHING was written" % (r_, x_, y_), 2)
+        commit(r_, x_, y_, rot_)
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
-    ANCHOR = {"P1": "U101", "P2": "U101", "P3": "U101", "P5": "U101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
-              "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "U101"}
-    HOME = {"U202": (-50.0, 57.0), "U204": (-50.0, 62.0), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0), "U102": (-44.0, 14.0),
-            "U103": (-50.0, 14.0), "Y101": (-45.0, 40.8), "Y102": (-51.0, 40.8)}
+    ANCHOR = {"P1": "J101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
+              "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "J101"}
+    HOME = {"U202": tuple(float(v) for v in os.environ.get("SLIM_U202", "-55,52").split(",")), "U204": tuple(float(v) for v in os.environ.get("SLIM_U204", "-41,45").split(",")), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0)}
     todo = [r for r in comps if r not in placed and r not in thr and r not in TOPTH]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
     off = {}                                                               # courtyard rectangle of every part at the origin, for each rotation (the pose only shifts it)
@@ -806,21 +789,22 @@ def main():
             off[(r, rot)] = grow(rect_i(c0), GAP)
         rr = off[(r, 0)]
         area[r] = (rr[2] - rr[0] - 2 * GAP) * (rr[3] - rr[1] - 2 * GAP)
-    # first the ICs and connectors (large), then the parts of the RT1062's own groups (decoupling next to the BGA must not lose its spot to a displaced part), then the other passives
+    # first the ICs and connectors (large), then the DECAP pass (at the pins), then the module's own group, then the other passives
     def prio(r):
         code = comps[r]["fields"].get("Codigo", "")
         return 0 if area[r] > 8.0 else (1 if code[:1] == "P" else 2)
     todo.sort(key=lambda r: (prio(r), -area[r]))
     # place anchors needed before their dependants
-    SPECIAL = ("U301", "U502", "U501", "Q205", "Q210", "Q211", "J202", "U202", "U204", "SW403", "U201", "U102", "U103", "Y101", "Y102", "L201", "L102", "Q201")
-    big = [r for r in todo if area[r] > 8.0]
+    SPECIAL = ("U202", "U204", "U301", "U302", "U201", "J202", "SW403", "Q205", "Q201")
+    DREFS = [d[0] for d in DECAP]
+    big = [r for r in todo if area[r] > 8.0 and r not in DREFS]
     big.sort(key=lambda r: (SPECIAL.index(r) if r in SPECIAL else 99, -area[r]))
-    small = [r for r in todo if area[r] <= 8.0]
+    small = [r for r in todo if area[r] <= 8.0 and r not in DREFS]
     small.sort(key=lambda r: (SPECIAL.index(r) if r in SPECIAL else 99, prio(r), -area[r]))
-    order = big + small
+    first = [r for r in big if r[0] in "UJS"]            # A19: ICs, connectors and the button, THEN the parts at the pins, THEN the transistors and the rest (they must not take the capacitors' spots)
+    order = first + DREFS + [r for r in big if r not in first] + small
     HALO = 1.6                                                             # R17SL: while the ICs and connectors are placed each keeps a 1.6 mm halo free, so its decoupling / ladder parts find room next to it
-    big_set = set(big)
-    halos = {r for r in big if r[0] in "UJYL"}                               # ICs, connectors, crystals, inductors (not the SOT-23s)
+    halos = {r for r in big if r[0] in "UJL"}                               # ICs, connectors, crystals, inductors (not the SOT-23s)
     # ---- occupancy raster (0.25 mm): a fast PRE-filter (outside the board / 0.3 mm from its edge, keep-outs, placed parts); the exact `free()` still decides every candidate it lets through
     import numpy as np
     RES, GX0, GY0 = 0.25, -103.0, -11.0
@@ -861,8 +845,145 @@ def main():
         mark(r_)
     gridpts = [(GX0 + 0.5 * i, GY0 + 0.5 * j) for i in range(int(74.0 / 0.5) + 1) for j in range(int(82.0 / 0.5) + 1)]
     report = {}
+    DIST = []                                                  # (part, ic, pin, gap mm, limit, GND via spot)
+
+    def pbox(pd):                                              # pad rectangle in the instrument frame
+        bb_ = pd.GetBoundingBox()
+        x0_, y0_ = I(T(bb_.GetX()), T(bb_.GetY() + bb_.GetHeight()))
+        return (x0_, y0_, x0_ + T(bb_.GetWidth()), y0_ + T(bb_.GetHeight()))
+
+    def gap_of(a_, b_):
+        return math.hypot(max(0.0, a_[0] - b_[2], b_[0] - a_[2]), max(0.0, a_[1] - b_[3], b_[1] - a_[3]))
+
+    def all_pads():
+        return [pbox(pd) for r_ in list(placed) + list(thr) + ["J301"] if r_ in fps for pd in fps[r_].Pads()]
+
+    def via_spot(fp, pd, pads_now):
+        """A free spot for a 0.5 mm via right beside the ground pad `pd` of `fp` (0.1 mm clear of every pad, outside keep-outs and other courtyards' pads)."""
+        b_ = pbox(pd)
+        cx_, cy_ = (b_[0] + b_[2]) / 2, (b_[1] + b_[3]) / 2
+        own = [pbox(q) for q in fp.Pads()]
+        for d_ in (0.4, 0.55, 0.75):
+            for vx, vy in ((b_[0] - d_, cy_), (b_[2] + d_, cy_), (cx_, b_[1] - d_), (cx_, b_[3] + d_)):
+                v_ = (vx - 0.25, vy - 0.25, vx + 0.25, vy + 0.25)
+                if any(overlap(grow(v_, 0.1), q) for q in pads_now + own):
+                    continue
+                if any(overlap(v_, k_) for k_, _ in keepouts) or not rect_inside(v_, poly, 0.3):
+                    continue
+                return v_
+        return None
+
+    def decap_candidates(ref, ic, ic_pins, limit, group=False):
+        fp = fps[ref]
+        targets = []                                           # (net, [(pin, rect)])
+        if ref == "L201":
+            targets = [[("2", pbox(fps[ic].FindPadByNumber("2")))], [("4", pbox(fps[ic].FindPadByNumber("4")))]]
+        else:
+            targets = [[(p_, pbox(fps[ic].FindPadByNumber(p_))) for p_ in ic_pins]]
+        wanted = []
+        for pinset in targets:
+            n_ = pins[ic][pinset[0][0]]
+            mine = [q for q, nn in pins[ref].items() if nn == n_]
+            if not mine:
+                V.falha("%s has no pad on the net %s of %s.%s" % (ref, n_, ic, pinset[0][0]), 2)
+            wanted.append((mine[0], pinset))
+        gnd = [q for q, nn in pins[ref].items() if nn == "GND"]
+        pads_now = all_pads()
+        ax = sum((g[0][1][0] + g[0][1][2]) / 2 for _, g in wanted) / len(wanted)
+        ay = sum((g[0][1][1] + g[0][1][3]) / 2 for _, g in wanted) / len(wanted)
+        step, span = 0.2, 6.0 if limit else 16.0
+        n_ = int(span / step)
+        cands = sorted(((ax + step * i, ay + step * j) for i in range(-n_, n_ + 1) for j in range(-n_, n_ + 1)), key=lambda q: math.hypot(q[0] - ax, q[1] - ay))
+        best = None
+        found = []
+        for cx, cy in cands:
+            if not group and best is not None and math.hypot(cx - ax, cy - ay) > best[5] + 2.0:
+                break
+            for rot in (0, 90, 180, 270):
+                o_ = off[(ref, rot)]
+                if not raster_free((o_[0] + cx, o_[1] + cy, o_[2] + cx, o_[3] + cy)):
+                    continue
+                set_pose(fp, cx, cy, rot)
+                if not free(grow(rect_i(fp), GAP)):
+                    continue
+                gaps = []
+                for mine, pinset in wanted:
+                    mb = pbox(fp.FindPadByNumber(mine))
+                    gaps.append(min((gap_of(mb, rc_), p_) for p_, rc_ in pinset))
+                via = None
+                if gnd:
+                    via = via_spot(fp, fp.FindPadByNumber(gnd[0]), pads_now)
+                    if via is None:
+                        continue
+                score = sum(g for g, _ in gaps) + 0.15 * max(g for g, _ in gaps) + 0.05 * math.hypot(cx - ax, cy - ay)
+                if limit and max(g for g, _ in gaps) > limit:
+                    score += 100.0
+                if best is None or score < best[0]:
+                    best = (score, cx, cy, rot, via, math.hypot(cx - ax, cy - ay), gaps)
+                if group and score < 100.0:
+                    found.append((score, cx, cy, rot, via, math.hypot(cx - ax, cy - ay), gaps, grow(rect_i(fp), GAP), [pbox(q) for q in fp.Pads()]))
+        if group:
+            return sorted(found, key=lambda t: t[0])
+        if best is None:
+            print("DEBUG %s at %s | %s at %s" % (ref, (round(ax, 2), round(ay, 2)), ic, [round(v, 2) for v in rect_i(fps[ic])]))
+            for r2, rc2 in sorted(placed.items()):
+                if overlap(rc2, (ax - 5, ay - 5, ax + 5, ay + 5)):
+                    print("   placed %s %s" % (r2, [round(v, 2) for v in rc2]))
+            for rc2, nm2 in keepouts:
+                if overlap(rc2, (ax - 5, ay - 5, ax + 5, ay + 5)):
+                    print("   keepout %s %s" % (nm2, [round(v, 2) for v in rc2]))
+            V.falha("%s: no free spot near %s.%s (NOTHING was written)" % (ref, ic, "/".join(ic_pins)), 2)
+        return best
+
+    def keep_decap(ref, ic, best):
+        limit = DEC[ref][3]
+        commit(ref, best[1], best[2], best[3])
+        mark(placed[ref])
+        if best[4]:
+            keepouts.append((best[4], "via GND " + ref))
+            mark(best[4])
+        for (g_, p_) in best[6]:
+            DIST.append({"peca": ref, "ci": ic, "pino": p_, "rede": pins[ic][p_], "mm": round(g_, 2), "limite_mm": limit,
+                         "via_gnd": [round((best[4][0] + best[4][2]) / 2, 2), round((best[4][1] + best[4][3]) / 2, 2)] if best[4] else None})
+    def clash(a, b):                                           # two candidates of the same group: courtyards, and each via against the other's pads / via
+        if overlap(a[7], b[7]):
+            return True
+        for x, y in ((a, b), (b, a)):
+            if x[4] and (any(overlap(grow(x[4], 0.1), q) for q in y[8]) or (y[4] and overlap(x[4], y[4]))):
+                return True
+        return False
+
+    def place_group(refs):
+        """The parts that fight for one side of an IC (TPS63001: inductor, input and output capacitors on pins 1-5): searched TOGETHER, all within the limit."""
+        lists = [decap_candidates(*DEC[r_], group=True) for r_ in refs]
+        print("group %s: candidates within the limit %s" % (" ".join(refs), [len(v) for v in lists]), flush=True)
+        budget = [3000000]
+
+        def dfs(k, chosen):
+            if k == len(refs):
+                return chosen
+            for c_ in lists[k]:
+                budget[0] -= 1
+                if budget[0] < 0:
+                    return None
+                if any(clash(c_, o_) for o_ in chosen):
+                    continue
+                rest = chosen + [c_]
+                if any(all(clash(d_, c_) for d_ in lists[m]) for m in range(k + 1, len(refs))):
+                    continue
+                got = dfs(k + 1, rest)
+                if got:
+                    return got
+            return None
+        got = dfs(0, [])
+        if not got:
+            V.falha("no joint placement of %s within %.1f mm (candidates %s): NOTHING was written" % (refs, LIM, [len(v) for v in lists]), 2)
+        for r_, c_ in zip(refs, got):
+            keep_decap(r_, DEC[r_][1], c_)
+    DEC = {d[0]: d for d in DECAP}
+    GROUPS = [["L201", "C207", "C208", "C209"], ["C201", "C202", "C203"]]
     for ref in order:
-        if halos and ref not in big_set:                                   # the ICs and connectors are all placed: shrink their halos and rebuild the raster
+        if halos and ref not in first:                                   # the ICs and connectors are all placed: shrink their halos and rebuild the raster
             for r_ in halos:
                 placed[r_] = grow(rect_i(fps[r_]), GAP)
             halos = set()
@@ -871,11 +992,17 @@ def main():
                 mark(r_)
             for r_ in placed.values():
                 mark(r_)
+        if ref in DEC:
+            heads = [g_ for g_ in GROUPS if ref == g_[0]]
+            if heads:
+                place_group(heads[0])
+            elif not any(ref in g_ for g_ in GROUPS):
+                keep_decap(ref, DEC[ref][1], decap_candidates(*DEC[ref]))
+            continue
         code = comps[ref]["fields"].get("Codigo", "")
-        anchor_ref = ANCHOR.get(code, "U101")
-        anchor_ref = {"C120": "Y101", "C121": "Y101", "R102": "Y101", "R103": "Y101", "C122": "Y102", "C123": "Y102"}.get(ref, anchor_ref)   # A17: load caps and bias resistors follow their crystal
+        anchor_ref = ANCHOR.get(code, "J101")
         if anchor_ref not in placed and anchor_ref not in thr and anchor_ref not in TOPTH:
-            anchor_ref = "U101"
+            anchor_ref = "J101"
         if ref in HOME:
             ax, ay = HOME[ref]
         else:
@@ -916,6 +1043,21 @@ def main():
         report[ref] = {"custo": round(best[0], 1)}
         if _t.time() - _t0 > 5:
             print('  slow part %s: %.0f s, spot (%.1f, %.1f), %.1f mm from its anchor' % (ref, _t.time() - _t0, best[1], best[2], math.hypot(best[1] - ax, best[2] - ay)), flush=True)
+
+    # ---- R40SL: the distances, measured on the final poses
+    print("desacoplamento (borda do pad a borda do pad, mm):")
+    bad = []
+    for d_ in DIST:
+        ok_ = d_["limite_mm"] is None or d_["mm"] <= d_["limite_mm"]
+        print("  %-5s -> %s.%-3s %-10s %5.2f  %s  via GND %s" % (d_["peca"], d_["ci"], d_["pino"], d_["rede"], d_["mm"],
+                                                        ("ok" if ok_ else "FORA") if d_["limite_mm"] else "(sem limite)", d_["via_gnd"]))
+        if not ok_:
+            bad.append(d_["peca"])
+    for r_, rr in placed.items():                              # under the module card: only parts <= 1.9 mm (SW403 must stay reachable)
+        if r_ in ("J201", "J202", "SW403", "SW401", "RV401") and overlap(rect_i(fps[r_]), CARD):
+            bad.append(r_ + " sob o cartao do modulo")
+    if bad:
+        V.falha("decoupling / module rules not met: %s (NOTHING was written)" % bad, 2)
 
     # ---------------------------------------------------------------- 4. holes, keep-outs, silk
     for k, (px, py) in enumerate(POSTS + (new_posts if FIXED else [])):      # R24SL: the new pillars (H6, H7, H8) get their M2 hole too: the case's posts are screwed like the others
@@ -967,13 +1109,13 @@ def main():
                            "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []}
     json.dump(pro, open(pro_path, "w"), indent=2)
 
-    HEIGHT = {"BGA": 1.6, "TYPE-C": 3.25, "Jack": 5.0, "SH_SM03B": 2.9, "FFC": 1.0, "SOIC": 1.75, "FNR3015": 1.5, "L_0805": 1.3, "L_0603": 0.9, "C_0805": 1.45, "C_0603": 0.9,
+    HEIGHT = {"M.2_E": 4.2, "Standoff": 2.5, "TYPE-C": 3.25, "Jack": 5.0, "SH_SM03B": 2.9, "FFC": 1.0, "SOIC": 1.75, "FNR3015": 1.5, "L_0805": 1.3, "L_0603": 0.9, "C_0805": 1.45, "C_0603": 0.9,
               "C_0402": 0.55, "Rotary_Alps_SRBV": 7.5, "Pot_Alps_RK09L": 7.45, "R_0402": 0.45, "R_0603": 0.55, "SOT-23": 1.1, "QFN": 1.0, "Crystal_SMD_3225": 0.8, "Crystal_SMD_3215": 0.9, "VQFN": 1.0, "Texas": 1.0, "SW_Push": 1.5, "SOD": 1.0, "LED": 0.7}
-    rec = {"revisao": "R4SL", "quadro": "instrumento (x direita, y TRAS); no KiCad: X = 200 + x, Y = 100 - y", "pecas": {}, "pads": [], "orientacao": {"bga_rot": rot_bga, "ffc": {r["ref"]: r["rot"] for r in rows}},
-           "escape_bga": {"retangulo": [round(v, 2) for v in esc], "largura_mm": ESCAPE}, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved,
+    rec = {"revisao": "R4SL", "quadro": "instrumento (x direita, y TRAS); no KiCad: X = 200 + x, Y = 100 - y", "pecas": {}, "pads": [], "orientacao": {"j101_rot": 0, "ffc": {r["ref"]: r["rot"] for r in rows}},
+           "modulo": {"j101": [MOD_X, MOD_Y], "standoff": [MOD_X + 4.0, MOD_Y - 20.0], "cartao": [round(v, 2) for v in CARD]}, "desacoplamento": DIST, "placa": {"contorno": poly, "z_baixo": ENV["placa"]["z_baixo"]}, "pilares": {"contrato_do_design": [list(p_) for p_ in POSTS0], "usados": [list(p_) for p_ in POSTS], "movidos": moved,
                                                                                   "novos_reservados": dict({"registros": list(new_posts[0]), "volume": list(new_posts[1])}, **({"registros_extra": list(new_posts[2])} if len(new_posts) > 2 else {})),
                                                                                   "flecha_10N_mm": {k_: {"sem": round(v_["sem"], 4), "com": round(v_["com"], 4), "com3": (round(v_["com3"], 4) if "com3" in v_ else None), "alternativas": [[a_, list(c_)] for a_, c_ in v_["alternativas"]]} for k_, v_ in rank.items()},
-                                                                                  "reserva_raio_mm": 3.4}, "knobs_passantes": thr, "travados_b3c": LOCKED, "canal_mm": CH}
+                                                                                  "reserva_raio_mm": 3.4}, "knobs_passantes": thr}
     for ref, fp in fps.items():
         c = rect_i(fp)
         h = ""
@@ -990,7 +1132,7 @@ def main():
             px, py = I(T(pd.GetPosition().x), T(pd.GetPosition().y))
             rec["pads"].append({"ref": ref, "n": pd.GetNumber(), "net": pd.GetNetname(), "x": round(px, 3), "y": round(py, 3), "w": round(T(sz.x), 3), "h": round(T(sz.y), 3), "furo": round(T(pd.GetDrillSize().x), 2)})
     json.dump(rec, open(os.path.join(OUTD, "posicao_principal.json"), "w", encoding="utf-8"), indent=1)
-    print("pecas", len(comps), "BGA rot", rot_bga)
+    print("pecas", len(comps))
     V.exige([out_pcb, pro_path, os.path.join(OUTD, "posicao_principal.json")], T0, "posiciona_principal")
     for r in rows:
         print(r["ref"], "rot", r["rot"], "pino1-pino8 em y", r["pino1_y_relativo"])
