@@ -1,23 +1,26 @@
 {
  "data": "7 dez 2026",
- "linhas": 39,
+ "linhas": 41,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 440.5,
- "total_gbp": 338.84,
+ "total_usd": 493.65,
+ "total_gbp": 379.73,
  "usd_por_status": {
-  "catálogo": 115.82,
-  "estimado": 307.18,
-  "cotação pendente": 17.5
+  "catálogo": 129.17,
+  "estimado": 364.47,
+  "cotação pendente": 0
  },
  "por_fornecedor": {
   "JLCPCB": {
    "USD": 207.22
   },
   "LCSC": {
-   "USD": 16.23
+   "USD": 19.89
   },
-  "Farnell": {
-   "GBP": 2.7
+  "The Pi Hut (ou DigiKey)": {
+   "GBP": 1.8
+  },
+  "DigiKey UK": {
+   "GBP": 5.66
   },
   "SparkFun (ou revendedor no Reino Unido)": {
    "USD": 24.95
@@ -25,8 +28,8 @@
   "Ormix": {
    "EUR": 9.0
   },
-  "Gateron (revendedor a definir)": {
-   "USD": 17.5
+  "UKeebs": {
+   "USD": 59.5
   },
   "JLC3DP": {
    "USD": 84.6
@@ -37,11 +40,11 @@
   "TME": {
    "USD": 20.53
   },
-  "Farnell / DigiKey": {
+  "RS / Farnell / DigiKey": {
    "GBP": 1.6
   },
   "Ferragista / Amazon UK": {
-   "GBP": 31.0
+   "GBP": 32.0
   }
  },
  "sem_preco": [
@@ -172,7 +175,7 @@
    "total": 1.26,
    "status": "catálogo",
    "link": "https://www.lcsc.com/product-detail/C7496631.html",
-   "nota": "preço visto na biblioteca JLCPCB"
+   "nota": "preço visto na biblioteca JLCPCB; 2º = 2º jogo"
   },
   {
    "n": 5,
@@ -180,13 +183,13 @@
    "peca": "Chave de registros, 7 posições (SW401)",
    "pn": "Alps SRBV170501 (C470375)",
    "usa": 1,
-   "compra": 1,
+   "compra": 2,
    "preco_un": 3.5058,
    "moeda": "USD",
-   "total": 3.51,
+   "total": 7.01,
    "status": "catálogo",
    "link": "https://www.lcsc.com/product-detail/C470375.html",
-   "nota": "estoque 310"
+   "nota": "estoque 310; 2º jogo para a 2ª placa"
   },
   {
    "n": 6,
@@ -200,7 +203,7 @@
    "total": 0.73,
    "status": "catálogo",
    "link": "https://www.lcsc.com/product-detail/C2884926.html",
-   "nota": "mínimo 5"
+   "nota": "mínimo 5 (cobre o 2º jogo)"
   },
   {
    "n": 7,
@@ -214,7 +217,35 @@
    "total": 0.73,
    "status": "catálogo",
    "link": "https://www.lcsc.com/product-detail/C965845.html",
-   "nota": "mínimo estimado 20"
+   "nota": "mínimo estimado 20 (cobre o 2º jogo)"
+  },
+  {
+   "n": 26,
+   "fornecedor": "LCSC",
+   "peca": "Conector da bateria na placa (J202), furo passante, face de cima",
+   "pn": "JST B2B-PH-K-S (C131337)",
+   "usa": 1,
+   "compra": 5,
+   "preco_un": 0.032,
+   "moeda": "USD",
+   "total": 0.16,
+   "status": "catálogo",
+   "link": "https://www.lcsc.com/product-detail/C131337.html",
+   "nota": "mínimo estimado 5; cobre o 2º jogo"
+  },
+  {
+   "n": 27,
+   "fornecedor": "The Pi Hut (ou DigiKey)",
+   "peca": "Rabicho de bateria com plugue PH 2 vias, 100 mm, AWG26",
+   "pn": "Adafruit 261",
+   "usa": 1,
+   "compra": 2,
+   "preco_un": 0.9,
+   "moeda": "GBP",
+   "total": 1.8,
+   "status": "catálogo",
+   "link": "https://thepihut.com/collections/adafruit-cables/products/jst-ph-2-pin-jumper-cable-100mm-long",
+   "nota": "conector compatível (não é JST original); conferir a polaridade com multímetro; 2º = 2º jogo; frete não incluído"
   },
   {
    "n": null,
@@ -232,17 +263,17 @@
   },
   {
    "n": 8,
-   "fornecedor": "Farnell",
+   "fornecedor": "DigiKey UK",
    "peca": "Potenciômetro de volume com chave (RV401)",
    "pn": "Bourns PRS11R-415F-S103B1 (Farnell 5002672)",
    "usa": 1,
-   "compra": 1,
-   "preco_un": 2.7,
+   "compra": 2,
+   "preco_un": 2.83,
    "moeda": "GBP",
-   "total": 2.7,
-   "status": "estimado",
-   "link": "https://uk.farnell.com/5002672",
-   "nota": "a página recusou a consulta (403): preço estimado"
+   "total": 5.66,
+   "status": "catálogo",
+   "link": "https://www.digikey.co.uk/en/products/detail/bourns-inc/PRS11R-415F-S103B1/13981053",
+   "nota": "sem IVA; estoque 1653; a Farnell recusou a consulta (403); 2º = 2º jogo; frete não incluído"
   },
   {
    "n": 9,
@@ -270,21 +301,21 @@
    "total": 9.0,
    "status": "catálogo",
    "link": "https://ormix.lv/en/product/35361",
-   "nota": "estoque 4; vem com plugue SYR-02T: cortar e soldar os fios; frete não incluído"
+   "nota": "estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído"
   },
   {
    "n": 11,
-   "fornecedor": "Gateron (revendedor a definir)",
-   "peca": "Switch magnético baixo (com ímã)",
-   "pn": "KS-33D (KS-33DD10B060NW-D276)",
+   "fornecedor": "UKeebs",
+   "peca": "Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro",
+   "pn": "Gateron KS-33D (KS-33DD10B060NW-D276)",
    "usa": 32,
-   "compra": 35,
-   "preco_un": 0.5,
+   "compra": 70,
+   "preco_un": 0.85,
    "moeda": "USD",
-   "total": 17.5,
-   "status": "cotação pendente",
-   "link": "https://www.gateron.com",
-   "nota": "não está na loja oficial: pedir preço/mínimo a revendedor; 3 de reserva"
+   "total": 59.5,
+   "status": "estimado",
+   "link": "https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set",
+   "nota": "pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): conferir que é KS-33D, o estoque e o frete"
   },
   {
    "n": 12,
@@ -498,7 +529,7 @@
   },
   {
    "n": 24,
-   "fornecedor": "Nicomatic ou PCBInsider",
+   "fornecedor": "Fornecimento do J",
    "peca": "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida",
    "pn": "texto em fornecimento/PEDIDO_FFC.md",
    "usa": 4,
@@ -506,23 +537,23 @@
    "preco_un": null,
    "moeda": "USD",
    "total": null,
-   "status": "cotação pendente",
-   "link": "https://pcbinsider.com/services/ffc-cable-assembly",
-   "nota": "preço e mínimo não publicados; fora dos totais"
+   "status": "fornecimento do J, sem preço",
+   "link": "",
+   "nota": "especificação em PEDIDO_FFC.md; fora dos totais"
   },
   {
    "n": 25,
-   "fornecedor": "Farnell / DigiKey",
-   "peca": "Guia de luz D2,9 (cortar em ~14,6)",
-   "pn": "Bivar PLP2 ou Dialight 515 (PN e comprimento a confirmar)",
+   "fornecedor": "RS / Farnell / DigiKey",
+   "peca": "Guia de luz 3 mm, 15,9 mm (cortar em ~14,6)",
+   "pn": "Bivar PLP2-625",
    "usa": 1,
    "compra": 2,
    "preco_un": 0.8,
    "moeda": "GBP",
    "total": 1.6,
    "status": "estimado",
-   "link": "https://uk.farnell.com",
-   "nota": ""
+   "link": "https://uk.rs-online.com/web/p/led-light-pipes/7134721",
+   "nota": "comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403)"
   },
   {
    "n": null,
@@ -569,16 +600,16 @@
   {
    "n": null,
    "fornecedor": "Ferragista / Amazon UK",
-   "peca": "Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria)",
+   "peca": "Termoencolhível D2 e D3 (emendas do rabicho)",
    "pn": "-",
    "usa": 1,
-   "compra": 100,
-   "preco_un": 0.02,
+   "compra": 1,
+   "preco_un": 3.0,
    "moeda": "GBP",
-   "total": 2.0,
+   "total": 3.0,
    "status": "estimado",
    "link": "",
-   "nota": "pacote de 100"
+   "nota": ""
   },
   {
    "n": null,

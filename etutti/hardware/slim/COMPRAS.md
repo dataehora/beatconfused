@@ -21,21 +21,30 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Espaçador SMD M2,5 do módulo (H101) | [Würth 9774025151R (C7496631)](https://www.lcsc.com/product-detail/C7496631.html) | 1 | 2 | 0,63 | USD 1,26 | catálogo | preço visto na biblioteca JLCPCB |
-| 5 | Chave de registros, 7 posições (SW401) | [Alps SRBV170501 (C470375)](https://www.lcsc.com/product-detail/C470375.html) | 1 | 1 | 3,51 | USD 3,51 | catálogo | estoque 310 |
-| 6 | Conector de fone 3,5 mm (J301) | [XKB PJ-320A (C2884926)](https://www.lcsc.com/product-detail/C2884926.html) | 1 | 5 | 0,15 | USD 0,73 | catálogo | mínimo 5 |
-| 7 | LED bicolor 0805 (D401) | [XINGLIGHT XL-2012SURUGC (C965845)](https://www.lcsc.com/product-detail/C965845.html) | 1 | 20 | 0,0367 | USD 0,73 | catálogo | mínimo estimado 20 |
+| 4 | Espaçador SMD M2,5 do módulo (H101) | [Würth 9774025151R (C7496631)](https://www.lcsc.com/product-detail/C7496631.html) | 1 | 2 | 0,63 | USD 1,26 | catálogo | preço visto na biblioteca JLCPCB; 2º = 2º jogo |
+| 5 | Chave de registros, 7 posições (SW401) | [Alps SRBV170501 (C470375)](https://www.lcsc.com/product-detail/C470375.html) | 1 | 2 | 3,51 | USD 7,01 | catálogo | estoque 310; 2º jogo para a 2ª placa |
+| 6 | Conector de fone 3,5 mm (J301) | [XKB PJ-320A (C2884926)](https://www.lcsc.com/product-detail/C2884926.html) | 1 | 5 | 0,15 | USD 0,73 | catálogo | mínimo 5 (cobre o 2º jogo) |
+| 7 | LED bicolor 0805 (D401) | [XINGLIGHT XL-2012SURUGC (C965845)](https://www.lcsc.com/product-detail/C965845.html) | 1 | 20 | 0,0367 | USD 0,73 | catálogo | mínimo estimado 20 (cobre o 2º jogo) |
+| 26 | Conector da bateria na placa (J202), furo passante, face de cima | [JST B2B-PH-K-S (C131337)](https://www.lcsc.com/product-detail/C131337.html) | 1 | 5 | 0,0320 | USD 0,16 | catálogo | mínimo estimado 5; cobre o 2º jogo |
 |  | Frete | [-](https://www.lcsc.com) |  | 1 | 10,00 | USD 10,00 | estimado | pode ir no mesmo envio da JLCPCB |
 
-**Total LCSC:** USD 16,23
+**Total LCSC:** USD 19,89
 
-## Farnell
+## The Pi Hut (ou DigiKey)
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Potenciômetro de volume com chave (RV401) | [Bourns PRS11R-415F-S103B1 (Farnell 5002672)](https://uk.farnell.com/5002672) | 1 | 1 | 2,70 | GBP 2,70 | estimado | a página recusou a consulta (403): preço estimado |
+| 27 | Rabicho de bateria com plugue PH 2 vias, 100 mm, AWG26 | [Adafruit 261](https://thepihut.com/collections/adafruit-cables/products/jst-ph-2-pin-jumper-cable-100mm-long) | 1 | 2 | 0,90 | GBP 1,80 | catálogo | conector compatível (não é JST original); conferir a polaridade com multímetro; 2º = 2º jogo; frete não incluído |
 
-**Total Farnell:** GBP 2,70
+**Total The Pi Hut (ou DigiKey):** GBP 1,80
+
+## DigiKey UK
+
+| n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Potenciômetro de volume com chave (RV401) | [Bourns PRS11R-415F-S103B1 (Farnell 5002672)](https://www.digikey.co.uk/en/products/detail/bourns-inc/PRS11R-415F-S103B1/13981053) | 1 | 2 | 2,83 | GBP 5,66 | catálogo | sem IVA; estoque 1653; a Farnell recusou a consulta (403); 2º = 2º jogo; frete não incluído |
+
+**Total DigiKey UK:** GBP 5,66
 
 ## SparkFun (ou revendedor no Reino Unido)
 
@@ -49,17 +58,17 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 10 | Bateria LiPo 1S 1000 mAh com PCM e fios | [Cellevia LP803040](https://ormix.lv/en/product/35361) | 1 | 1 | 9,00 | EUR 9,00 | catálogo | estoque 4; vem com plugue SYR-02T: cortar e soldar os fios; frete não incluído |
+| 10 | Bateria LiPo 1S 1000 mAh com PCM e fios | [Cellevia LP803040](https://ormix.lv/en/product/35361) | 1 | 1 | 9,00 | EUR 9,00 | catálogo | estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído |
 
 **Total Ormix:** EUR 9,00
 
-## Gateron (revendedor a definir)
+## UKeebs
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 11 | Switch magnético baixo (com ímã) | [KS-33D (KS-33DD10B060NW-D276)](https://www.gateron.com) | 32 | 35 | 0,50 | USD 17,50 | cotação pendente | não está na loja oficial: pedir preço/mínimo a revendedor; 3 de reserva |
+| 11 | Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro | [Gateron KS-33D (KS-33DD10B060NW-D276)](https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set) | 32 | 70 | 0,85 | USD 59,50 | estimado | pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): conferir que é KS-33D, o estoque e o frete |
 
-**Total Gateron (revendedor a definir):** USD 17,50
+**Total UKeebs:** USD 59,50
 
 ## JLC3DP
 
@@ -97,21 +106,21 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 
 **Total TME:** USD 20,53
 
-## Nicomatic ou PCBInsider
+## Fornecimento do J
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 24 | Cabo FFC 8 vias 0,5 mm x 20 mm sob medida | [texto em fornecimento/PEDIDO_FFC.md](https://pcbinsider.com/services/ffc-cable-assembly) | 4 | 6 | - | USD - | cotação pendente | preço e mínimo não publicados; fora dos totais |
+| 24 | Cabo FFC 8 vias 0,5 mm x 20 mm sob medida | texto em fornecimento/PEDIDO_FFC.md | 4 | 6 | - | USD - | fornecimento do J, sem preço | especificação em PEDIDO_FFC.md; fora dos totais |
 
-**Total Nicomatic ou PCBInsider:** sem preço
+**Total Fornecimento do J:** sem preço
 
-## Farnell / DigiKey
+## RS / Farnell / DigiKey
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 25 | Guia de luz D2,9 (cortar em ~14,6) | [Bivar PLP2 ou Dialight 515 (PN e comprimento a confirmar)](https://uk.farnell.com) | 1 | 2 | 0,80 | GBP 1,60 | estimado |  |
+| 25 | Guia de luz 3 mm, 15,9 mm (cortar em ~14,6) | [Bivar PLP2-625](https://uk.rs-online.com/web/p/led-light-pipes/7134721) | 1 | 2 | 0,80 | GBP 1,60 | estimado | comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403) |
 
-**Total Farnell / DigiKey:** GBP 1,60
+**Total RS / Farnell / DigiKey:** GBP 1,60
 
 ## Ferragista / Amazon UK
 
@@ -120,21 +129,23 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 |  | Chave Torx T8 | [-](https://www.accu.co.uk) | 1 | 1 | 3,00 | GBP 3,00 | estimado | necessária para o parafuso do módulo |
 |  | Chave Pozi PZ0 (se não tiver) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
-|  | Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria) | - | 1 | 100 | 0,0200 | GBP 2,00 | estimado | pacote de 100 |
+|  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 31,00
+**Total Ferragista / Amazon UK:** GBP 32,00
 
 ## Total geral
 
-**US$ 440,50 (≈ £ 338,84)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 115,82; estimado US$ 307,18; cotação pendente US$ 17,50 (switches; os cabos FFC não têm valor).
+**US$ 493,65 (≈ £ 379,73)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 129,17; estimado US$ 364,47; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
 
 ## O que falta para fechar o protótipo
 
-1. Enviar o pedido de cotação das FFC (`fornecimento/PEDIDO_FFC.md`).
-2. Escolher o revendedor do KS-33D e confirmar o preço e o mínimo.
-3. Confirmar o PN e o comprimento do guia de luz.
+1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).
+2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.
+3. Guia de luz Bivar PLP2-625: baixar a folha e o STEP e conferir cabeça e furo na casca.
 4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.
-Compra-se 1 de cada peça de casa e 1 módulo: a 2ª placa montada pela JLC fica sem peças (reserva só da placa).
+Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.
+
+**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.

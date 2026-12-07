@@ -43,7 +43,7 @@ MEC = [
     ("montagem", "pés", 15, "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", "construído (exceção aprovada R46SL)", "construidos/pe_FIX-RF8-2A.step", "https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", ""),
     ("montagem", "plugue + rabicho da bateria", 1, "Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm)", "JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)", "fornecido pelo J", "jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py",
      "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261", ""),
-    ("montagem", "luz do LED", 1, "Guia de luz D2,9 x ~14,6", "candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "STEP não obtido; pergunta ao J"),
+    ("montagem", "luz do LED", 1, "Guia de luz D2,9 x ~14,6", "Bivar PLP2-625 (15,9 mm, cortar em ~14,6)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "folha e STEP não obtidos (páginas 403); pergunta ao J"),
     ("próprio", "case", 2, "Casca e bandeja", "desenho nosso", "próprio", "case/case.py -> case/out/{tampo,base}.step", "SPEC + RESTRICOES_CASE.md", ""),
     ("próprio", "botões", 32, "Cabeça de botão", "desenho nosso", "próprio", "estudos/botao/botao.py", "SPEC", ""),
     ("próprio", "knobs", 2, "Knobs de volume e registros", "desenho nosso", "próprio", "case/knob_a9.py", "SPEC", ""),
