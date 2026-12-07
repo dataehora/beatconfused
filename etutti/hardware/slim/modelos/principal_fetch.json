@@ -76,5 +76,16 @@
   "arquivo": "mkl02_U102_C2056583.step",
   "bytes": 1322304,
   "titulo": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.9"
+ },
+ "standoff_H101": {
+  "lcsc": "C7496631",
+  "erro": "sem modelo 3D no EasyEDA",
+  "titulo": "9774025151R_C7496631"
+ },
+ "fb_600R_FB301": {
+  "lcsc": "C1002",
+  "arquivo": "fb_600R_FB301_C1002.step",
+  "bytes": 1387465,
+  "titulo": "L0603_L1.6-W0.8-H0.5_BEAD"
  }
 }
