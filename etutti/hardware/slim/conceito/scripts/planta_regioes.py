@@ -23,7 +23,7 @@ GRP={'P':('#ffb74d','Processador: módulo SparkFun MicroMod Teensy (conector M.2
      'I':('#ba68c8','Interface: knobs, LED, botão'),
      'R':('#e57373','Réguas: conectores das fitas (FFC)')}
 NAMES={'J101':'M.2 (MicroMod)','H101':'M2.5','J201':'USB-C','U201':'Carregador','U204':'Conversor','L201':'L201','J202':'Bateria (con.)','U301':'Codec','U302':'LDO 1,8 V','J301':'Fone','SW401':'Registros','RV401':'Volume','D401':'LED','SW403':'Botão','J601':'FFC 1','J602':'FFC 2','J603':'FFC 3','J604':'FFC 4','U202':'U202'}
-CARD=(-65.8,8.0,-43.8,30.0)
+CARD=(-65.8,8.0,-43.8,30.0)  # end edge on the standoff
 def hull(pts):
     pts=sorted(set(pts))
     def cr(o,a,b): return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])

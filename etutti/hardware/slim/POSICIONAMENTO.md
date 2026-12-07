@@ -1,5 +1,63 @@
 # eTutti Slim · Posicionamento (SPEC R40SL, sessão A19: MicroMod, 7 dez 2026)
 
+## A19 · Etapas 4 e 5: posicionamento final (portão; nada roteado)
+
+Gravado em 7 dez 2026 12:56:24. DRC 0 erros / 0 avisos, 267 ligações abertas (esperado, sem rota), paridade 0; `check_placa.py` 0 erros; fit check 503 pares, 0 interferências (12:59:12). Contorno sem mudança; área livre da placa 69 % → 71 %. USB (Manhattan, J201 → U201 → J101): D+ 48,6 mm, D− 47,6 mm.
+
+Sob o cartão do módulo: 11 peças, menor folga 0,49 mm (C101 e C601). Módulo → piso da bandeja: 0,52 mm.
+
+### Desacoplamento (borda de pad a borda de pad, mm)
+
+| Peça | CI.pino | Rede | mm | Limite |
+|---|---|---|---|---|
+| L201 | U204.2 | BB_L2 | 0.96 | 2.0 |
+| L201 | U204.4 | BB_L1 | 0.96 | 2.0 |
+| C207 | U204.11 | GND (retorno) | 0.98 | 2.0 |
+| C207 | U204.5 | VSYS | 1.59 | 2.0 |
+| C208 | U204.11 | GND (retorno) | 0.97 | 2.0 |
+| C208 | U204.1 | +3V3 | 1.55 | 2.0 |
+| C209 | U204.1 | +3V3 | 1.98 | 2.0 |
+| C102 | J101.2 | +3V3 | 0.86 | 2.0 |
+| C103 | J101.74 | +3V3 | 0.86 | 2.0 |
+| C101 | J101.2 | +3V3 | 1.35 | 2.0 |
+| C210 | U204.8 | BB_VINA | 0.74 | 2.0 |
+| C211 | U204.10 | +3V3 | 0.74 | 2.0 |
+| C201 | U202.13 | VBUS | 1.48 | 2.0 |
+| C202 | U202.11 | VSYS | 0.84 | 2.0 |
+| C203 | U202.3 | VBAT | 0.84 | 2.0 |
+| C302 | U301.3 | SGTL_VDDA | 0.86 | 2.0 |
+| C301 | U301.3 | SGTL_VDDA | 1.43 | 2.0 |
+| C307 | U301.5 | SGTL_VAG | 1.74 | 2.0 |
+| C304 | U301.12 | +3V3 | 0.86 | 2.0 |
+| C303 | U301.12 | +3V3 | 1.43 | 2.0 |
+| C306 | U301.20 | SGTL_VDDD | 0.81 | 2.0 |
+| C305 | U302.3 | +3V3 | 0.78 | 2.0 |
+| C308 | U302.2 | SGTL_VDDD | 0.78 | 2.0 |
+| C212 | U201.5 | VBUS | 0.78 | 2.0 |
+| C204 | J101.20 | VBAT_S | 0.86 | 2.0 |
+| C253 | J101.22 | VOL_ADC | 0.96 | 2.0 |
+| C254 | J101.49 | REG_ADC | 0.87 | 2.0 |
+| R105 | J101.58 | AUD_MCLK_P | 0.85 | sem limite (resistor série) |
+| R605 | J101.47 | SCAN_DATA_P | 0.91 | sem limite (resistor série) |
+| R606 | J101.32 | SCAN_CLK_P | 0.91 | sem limite (resistor série) |
+| R607 | J101.10 | SCAN_LATCH_P | 0.85 | sem limite (resistor série) |
+
+### Revisão independente (agente separado)
+
+Nenhum achado grave. Conferidos: orientação do conector, mapa de pinos, netlist, DRC, firmware.
+
+| # | Gravidade | Achado | Situação |
+|---|---|---|---|
+| 1 | média | GND de C207/C208/C209 longe do terra do U204 (3,3 / 3,6 / 2,8 mm) | corrigido em C207 (0,98) e C208 (0,97); C209 é o segundo capacitor de saída e não coube junto |
+| 2 | baixa | D+/D− cruzados entre J101 e U201 | corrigido: U201 girado 180° |
+| 3 | baixa | vias de GND dos EP não reservadas; GND de C212 e C305 a ~4 mm do GND do CI | regra para o roteamento (abaixo) |
+| 4 | baixa | desenho do cartão M.2 errado e checagem de altura só em vértices | corrigidos (footprint e `cena_principal.py`) |
+| 5 | baixa | divisor VBAT/2 injeta ~2 µA no pino 16 com o módulo desligado (herdado) | aceito, fica como risco |
+
+**Para o roteamento:** vias de GND nos EP de U204 (e pino 3), U202 e U301; ligação curta e larga do GND de C212 ao pino 2 do U201 e do C305 ao pino 1 do U302; via própria ao lado de cada capacitor da tabela.
+
+**Não conferido:** geometria da peça real (com cartão de 0,8 mm a folga do piso cai para ~0,42 mm), corrente do módulo (medir), rotação do J101 no CPL (só no pedido).
+
 ## A19 · Etapa 3: altura e lugar do módulo
 
 Números: face de baixo da placa z 6,8; piso da bandeja z 1,6 → **5,2 mm** sob a placa. O módulo encaixado vai até **4,68 mm** abaixo da placa (conector 4,2; medido no modelo 3D da Student V01). Face de cima da placa z 8,0; forro do tampo em y 6 / 18 / 30 / 34 = 17,48 / 19,13 / 20,77 / 21,32.
@@ -13,7 +71,7 @@ Números: face de baixo da placa z 6,8; piso da bandeja z 1,6 → **5,2 mm** sob
 
 **Recomendada: (a).** Um lado só, sem mudar o case. O 0,52 mm é folga real mas pequena: se o protótipo mostrar o piso encostando (flexão com 3–5 N sobre as teclas próximas), (a2) é só um rebaixo no modelo da bandeja.
 
-Lugar: J101 em (−54,8; 28,0), cartão para a frente (x −65,8…−43,8, y 6,0…25,3), espaçador H101 em (−50,8; 8,0). Contorno da placa **sem mudança**.
+Lugar: J101 em (−54,8; 28,0), cartão para a frente (x −65,8…−43,8, y 8,0…30,0), espaçador H101 em (−50,8; 8,0). Contorno da placa **sem mudança**.
 
 ---
 

@@ -39,6 +39,7 @@ OXK, OYK = 200.0, 100.0
 GRAVE = []
 MOD_X, MOD_Y = -54.8, float(os.environ.get("SLIM_MM_Y", 28.0))   # A19: J101's footprint origin (instrument frame), rot 0 on the bottom face = the card runs towards -y (front)
 LIM = 2.0                                     # R40SL: pad edge to pad edge, mm, when the datasheet gives no number
+RETURN = {"C207": "11", "C208": "11"}      # A19 review: the converter's hot loops: the capacitor's GND pad must also be <= LIM from the IC's ground (EP = pad 11)
 # (part, IC, pins of the IC, limit mm or None = just as near as possible). The order is the order of placement: the 100 nF before the bulk of the same pin
 DECAP = [("L201", "U204", ("2",), LIM), ("C207", "U204", ("5",), LIM), ("C208", "U204", ("1",), LIM), ("C209", "U204", ("1",), LIM),
          ("C102", "J101", ("2",), LIM), ("C103", "J101", ("74",), LIM), ("C101", "J101", ("2",), LIM),
@@ -380,7 +381,7 @@ def main():
     placed["J101"] = grow(rect_i(fps["J101"]), GAP)
     set_pose(fps["H101"], MOD_X + 4.0, MOD_Y - 20.0, 0)
     placed["H101"] = grow(rect_i(fps["H101"]), GAP)
-    CARD = (MOD_X - 11.0, MOD_Y - 22.0, MOD_X + 11.0, MOD_Y - 2.675)            # the module's card (2.5 mm under the board): only parts <= 1.9 mm under it
+    CARD = (MOD_X - 11.0, MOD_Y - 20.0, MOD_X + 11.0, MOD_Y + 2.0)              # the module's card (2.5 mm under the board; its end edge, with the screw notch, is on the standoff); heights checked in cena_principal.py
     for (px, py) in POSTS:
         if overlap((px - 3.0, py - 3.0, px + 3.0, py + 3.0), CARD):
             V.falha("post (%.2f, %.2f) runs into the module card %s: NOTHING was written" % (px, py, CARD), 2)
@@ -770,7 +771,7 @@ def main():
     keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
 
     # A19: the battery pads and the Program button keep their A12 poses (the case's wire path and its access are built round them)
-    for r_, (x_, y_, rot_) in (("J202", (-70.0, 55.5, 0)), ("SW403", (-93.5, 58.5, 180))):
+    for r_, (x_, y_, rot_) in (("J202", (-70.0, 55.5, 0)), ("SW403", (-93.5, 58.5, 180)), ("U201", (-58.5, 61.0, 90))):      # U201 turned 180 deg (A19 review): D+ / D- in the same order as J101, no crossover
         set_pose(fps[r_], x_, y_, rot_)
         if not free(grow(rect_i(fps[r_]), GAP)):
             V.falha("%s no longer fits at its fixed spot (%.2f, %.2f): NOTHING was written" % (r_, x_, y_), 2)
@@ -778,7 +779,7 @@ def main():
     # ---------------------------------------------------------------- 3. the rest, by sector, big to small
     ANCHOR = {"P1": "J101", "E1": "J201", "E2": "J201", "E3": "U202", "E4": "U202", "E5": "U204", "E6": "J202",
               "F1": "U301", "F2": "J301", "I1": "SW401", "I2": "RV401", "I3": "D401", "I4": "J202", "I5": "RV401", "R1": "J601", "R2": "J602", "R3": "J603", "R4": "J604", "R5": "J101"}
-    HOME = {"U202": tuple(float(v) for v in os.environ.get("SLIM_U202", "-55,52").split(",")), "U204": tuple(float(v) for v in os.environ.get("SLIM_U204", "-41,45").split(",")), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0)}
+    HOME = {"U202": tuple(float(v) for v in os.environ.get("SLIM_U202", "-55,52").split(",")), "U204": tuple(float(v) for v in os.environ.get("SLIM_U204", "-43,47").split(",")), "J202": (-77.0, 50.5), "U301": (-86.0, 59.0), "SW403": (-84.0, 56.0), "U201": (-62.0, 62.0)}
     todo = [r for r in comps if r not in placed and r not in thr and r not in TOPTH]       # the through-hole knobs are already placed (their body is on the top face: it must not block the bottom parts)
     area = {}
     off = {}                                                               # courtyard rectangle of every part at the origin, for each rotation (the pose only shifts it)
@@ -910,6 +911,9 @@ def main():
                 for mine, pinset in wanted:
                     mb = pbox(fp.FindPadByNumber(mine))
                     gaps.append(min((gap_of(mb, rc_), p_) for p_, rc_ in pinset))
+                ret = None
+                if ref in RETURN:
+                    ret = gap_of(pbox(fp.FindPadByNumber(gnd[0])), pbox(fps[ic].FindPadByNumber(RETURN[ref])))
                 via = None
                 if gnd:
                     via = via_spot(fp, fp.FindPadByNumber(gnd[0]), pads_now)
@@ -918,6 +922,10 @@ def main():
                 score = sum(g for g, _ in gaps) + 0.15 * max(g for g, _ in gaps) + 0.05 * math.hypot(cx - ax, cy - ay)
                 if limit and max(g for g, _ in gaps) > limit:
                     score += 100.0
+                if ret is not None:
+                    score += ret
+                    if ret > LIM:
+                        score += 100.0
                 if best is None or score < best[0]:
                     best = (score, cx, cy, rot, via, math.hypot(cx - ax, cy - ay), gaps)
                 if group and score < 100.0:
@@ -942,6 +950,10 @@ def main():
         if best[4]:
             keepouts.append((best[4], "via GND " + ref))
             mark(best[4])
+        if ref in RETURN:
+            g0 = [q for q, nn in pins[ref].items() if nn == "GND"][0]
+            r_ = gap_of(pbox(fps[ref].FindPadByNumber(g0)), pbox(fps[ic].FindPadByNumber(RETURN[ref])))
+            DIST.append({"peca": ref, "ci": ic, "pino": RETURN[ref], "rede": "GND (retorno)", "mm": round(r_, 2), "limite_mm": LIM, "via_gnd": None})
         for (g_, p_) in best[6]:
             DIST.append({"peca": ref, "ci": ic, "pino": p_, "rede": pins[ic][p_], "mm": round(g_, 2), "limite_mm": limit,
                          "via_gnd": [round((best[4][0] + best[4][2]) / 2, 2), round((best[4][1] + best[4][3]) / 2, 2)] if best[4] else None})

@@ -1,5 +1,11 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## A19 (SPEC R40SL §8.30, 7 dez 2026): MicroMod Teensy
+
+A placa principal mudou: **os arquivos de `fab/principal` e as rotas em `pcb/principal/rota` são da placa antiga (RT1062 na placa). Não encomendar.** Régua e grade continuam válidas. Etapa 1 (componentes) abaixo; pinos em `pcb/PINOS.md`; posicionamento e revisão independente em `POSICIONAMENTO.md`.
+
+**Perguntas para o design:** (1) folga de 0,52 mm sob o módulo ou rebaixo de 0,5 mm no piso; (2) H101 soldado em casa ou montagem Standard.
+
 ## Etapa 1: revisão de componentes
 
 **ERC 0 erros / 0 avisos; netlist = esquema declarado** (`bom_esquema.csv`, `build/slim_netlist.net` gravados 2026-12-07 11:42). A placa chip-down (B3e/C1) fica arquivada no git (commit f383f48: esquema; `pcb/principal/rota/`, `fab/`: não encomendar).

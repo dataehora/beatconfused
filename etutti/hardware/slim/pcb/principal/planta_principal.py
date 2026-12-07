@@ -62,7 +62,7 @@ def build():
     o.append('<polygon points="%s" fill="#f1f7ec" stroke="#2f6b3a" stroke-width="2"/>' % " ".join("%.1f,%.1f" % (px(x), py(y)) for x, y in poly))
     # A19: the module's card, 2.5 mm under the board
     e = POS["modulo"]["cartao"]
-    R(e[0], e[1], e[2], 30.0, "none", RED, 1.2, "5 3")
+    R(e[0], e[1], e[2], e[3], "none", RED, 1.2, "5 3")
     T("cartao do modulo MicroMod 22 x 22", px(e[0]) + 3, py(e[1]) - 4, 10, RED)
     # posts: the Design's five (brown) and the two reserved NEW ones (orange, 3.4 mm free disc)
     for (x, y) in POS["pilares"]["usados"]:

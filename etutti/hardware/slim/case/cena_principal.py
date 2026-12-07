@@ -231,7 +231,8 @@ def module(drop=0.0):
         print("module: x %.2f..%.2f y %.2f..%.2f, lowest point z %.2f (%.2f mm below the board; tray floor top z %.2f -> %.2f mm clear)" % (
             mod.bounds[0], mod.bounds[1], mod.bounds[2], mod.bounds[3], low, BOARD_BOT - low, C.L.FLOOR_T, low - C.L.FLOOR_T))
     if not drop:                                    # parts of the carrier under the card: part height against the module's own parts on the face turned to the board
-        pts = np.array(mod.points)
+        tri = np.array(mod.points)[mod.triangulate().faces.reshape(-1, 4)[:, 1:]]      # whole triangles (their boxes), so a flat face between vertices is not missed
+        lo, hi = tri.min(axis=1), tri.max(axis=1)
         face = BOARD_BOT - STANDOFF_H
         under = []
         for ref, q in POS["pecas"].items():
@@ -239,8 +240,8 @@ def module(drop=0.0):
             if ref in ("J101", "H101") or q["lado"] != "baixo" or ref.startswith("H") or x1 < mod.bounds[0] or x0 > mod.bounds[1] or y1 < mod.bounds[2] or y0 > mod.bounds[3]:
                 continue
             hgt = float(q["altura_mm"] or 1.0)
-            sel = (pts[:, 0] > x0) & (pts[:, 0] < x1) & (pts[:, 1] > y0) & (pts[:, 1] < y1)
-            top = max(face, float(pts[sel, 2].max()) if sel.any() else face)
+            sel = (hi[:, 0] > x0) & (lo[:, 0] < x1) & (hi[:, 1] > y0) & (lo[:, 1] < y1)
+            top = max(face, float(hi[sel, 2].max()) if sel.any() else face)
             under.append((round(BOARD_BOT - hgt - top, 2), ref, hgt, round(top - face, 2)))
         under.sort()
         print("parts under the card: %d | clearance (mm), part, its height, module part under it:" % len(under), under)
