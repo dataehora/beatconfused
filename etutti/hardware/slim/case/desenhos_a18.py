@@ -32,8 +32,8 @@ COLK = dict(D.COLK, parafuso="#8e24aa", pe="#37474f")
 def scene():
     meshes = D.scene()
     for (sx, sy), ln in [(q, 8.0) for q in C.T_SCREWS] + [(C.TP, 14.0)]:      # M2 x 8 under the T, M2 x 14 under the T+P
-        shank = pv.Cylinder(center=(sx, sy, ln / 2), direction=(0, 0, 1), radius=1.0, height=ln, resolution=24)
-        head = pv.Cone(center=(sx, sy, 0.5), direction=(0, 0, 1), height=1.0, radius=2.1, resolution=24, capping=True)
+        shank = pv.Cylinder(center=(sx, sy, C.SEAT_Z + ln / 2), direction=(0, 0, 1), radius=1.0, height=ln, resolution=24)   # C4: SIK head face on the printed seat
+        head = pv.Cone(center=(sx, sy, C.SEAT_Z + 0.47), direction=(0, 0, 1), height=0.93, radius=1.9, resolution=24, capping=True)
         meshes += [(shank, "parafuso"), (head, "parafuso")]
     meshes.append((pv.read(os.path.join(OUT, "pes.stl")), "pe"))
     return meshes
@@ -221,7 +221,7 @@ def bandeja_figs(meshes):
     ax.set_ylim(-3, 26)
     ax.set_aspect("equal")
     ax.grid(alpha=0.15)
-    ax.set_title("A16 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
+    ax.set_title("C4 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
     f1 = os.path.join(REN, "a18_desenho_corte_bandeja.png")
     fig.tight_layout()
     fig.savefig(f1, dpi=105)
@@ -305,7 +305,7 @@ def main():
     files.append(f)
     tp, t1 = C.TP, C.T_SCREWS[1]
     files.append(section(meshes, "a18_desenho_corte_TP.png", (1, 0, 0), (tp[0], 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
-                         "Corte pelo T+P: x = %.1f, ao longo de y. M2\u00d714 de baixo (p\u00e9 \u00d88\u00d71,5), pelo piso, pelo pilar H5 e pela placa, na torre da casca" % tp[0]))
+                         "Corte pelo T+P: x = %.1f, ao longo de y. M2\u00d714 de baixo (p\u00e9 \u00d88\u00d72,0), pelo piso, pelo pilar H5 e pela placa, na torre da casca" % tp[0]))
     files.append(section(meshes, "a18_desenho_corte_T.png", (1, 0, 0), (t1[0], 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
                          "Corte por um T: x = %.1f (o T da frente e o de tr\u00e1s est\u00e3o neste plano)" % t1[0]))
     files.append(rear(meshes))
