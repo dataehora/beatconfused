@@ -29,14 +29,14 @@ OUT = os.path.join(HERE, NAME)
 SRC = os.path.join(SLIM, "pcb", "kicad_principal")
 KD = os.path.join(OUT, "kicad")
 PCB = os.path.join(KD, "slim_principal.kicad_pcb")
-P.VERSION = "v0.2 C3  2026-12"
+P.VERSION = "v0.3 C4  2026-12"
 mm = pcbnew.ToMM
 BOM = list(csv.DictReader(open(os.path.join(SLIM, "pcb", "bom_esquema.csv"), encoding="utf-8")))
 HOME = {r for row in BOM if row["montagem"].startswith("casa") for r in row["referencias"].split()}
 HOWTO = {
     "H101": "face de BAIXO. Antes da bateria. O pino do espaçador entra no furo; pasta (ou fio de solda) no anel; ferro 3 s por lado, conferir que assentou plano.",
     "J202": "face de BAIXO. Fios da bateria: vermelho no pad marcado + (olhando a face de baixo, o da DIREITA), preto no pad - (conferir a serigrafia E o multimetro antes). Um fio de cada vez; nunca cortar os dois juntos.",
-    "J301": "face de CIMA (furo passante). ANTES de soldar, com um plugue enfiado, medir se os pinos 2 e 5 se tocam na luva (senao, jumper 2-5). Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto.",
+    "J301": "face de CIMA (furo passante). Pinos 2 e 5 (luva) ja ligados na placa (R45SL): nenhuma ponte em casa. Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto.",
     "SW401": "face de CIMA (furo passante). Aba anti-giro no seu furo; os 10 terminais + 2 MP. Eixo cortado em casa (ponta z 31,25 = 23,25 mm acima da placa).",
     "RV401": "face de CIMA (furo passante). Bourns PRS11R-415F-S103B1: 3 terminais, 2 da chave, 2 abas. Corpo encostado na placa. Eixo NAO se corta.",
     "D401": "face de CIMA (SMD 0805, 4 pads). Pino 1 pela marca da placa; testar vermelho e verde antes de fechar.",

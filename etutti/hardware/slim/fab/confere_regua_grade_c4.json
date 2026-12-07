@@ -1,0 +1,43 @@
+{
+ "regua_fonte_x_pacote": {
+  "pecas": {
+   "fonte": 30,
+   "pacote": 30,
+   "so_na_fonte": 0,
+   "so_no_pacote": 0
+  },
+  "pads": {
+   "fonte": 113,
+   "pacote": 113,
+   "so_na_fonte": 0,
+   "so_no_pacote": 0
+  },
+  "trilhas_e_vias": {
+   "fonte": 337,
+   "pacote": 359,
+   "so_na_fonte": 11,
+   "so_no_pacote": 22
+  },
+  "contorno": {
+   "fonte": 4,
+   "pacote": 4,
+   "so_na_fonte": 0,
+   "so_no_pacote": 0
+  }
+ },
+ "regua_posicionada_igual_a_roteada": {
+  "pecas": true,
+  "pads": true,
+  "contorno": true
+ },
+ "regua_gerbers": {
+  "arquivos_comparados": 10,
+  "diferencas": []
+ },
+ "grade_gerbers": {
+  "arquivos_comparados": 9,
+  "diferencas": []
+ },
+ "grade_fonte": "pcb\\regua\\rota\\kicad\\grade\\slim_grade.kicad_pcb",
+ "grade_fonte_igual_a_pcb_kicad_regua": true
+}
