@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R40SL
+# eTutti Slim — SPEC R41SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -14,6 +14,13 @@
 1. **Todo capacitor de desacoplamento, de filtro ou de bootstrap fica colado no pino que serve**, na distância que a datasheet ou o guia do fabricante pedir (sem número na folha: **≤ 2 mm** do pad ao pad, com via de GND própria junto). O posicionamento **mede e lista** essa distância para cada um; a regra entra no aceite de todo posicionamento e roteamento. O mesmo para indutores e capacitores de conversores (laço quente o menor possível, como na datasheet).
 2. **Todo portão de posicionamento e todo pacote de fabricação** passa por **revisão de um agente independente** (que não fez o trabalho), antes de chegar ao J.
 
+## Regra permanente: modelos 3D e especificações (R41SL, vale daqui em diante)
+
+1. **Todo componente eletrônico e mecânico tem modelo 3D detalhado e especificação (datasheet/desenho do fabricante) achados e guardados no repositório** (ou com o link exato, quando a licença não deixa guardar). Sem isso a peça não está conferida.
+2. **Ordem de busca:** (a) o Code ou o Chat baixam (EasyEDA pelo código LCSC, site do fabricante, distribuidores, SnapEDA/Ultra Librarian/SamacSys, GitHub do fabricante; usar o navegador embutido quando o download direto for recusado); (b) se não for possível, **o J busca**: o relatório traz o nome exato da peça, o fabricante, o PN, os sites já tentados e o que falta; (c) **só em último caso**, e **só com aprovação do J caso a caso**, um modelo 3D é construído a partir das informações disponíveis (desenho cotado da datasheet), marcado como "construído" no inventário.
+3. **Nada é ignorado nem substituído por caixa ou aproximação sem autorização do J.** Peça sem modelo ou sem especificação é uma pergunta ao J no bloco, nunca uma suposição silenciosa.
+4. O inventário `modelos/INVENTARIO.md` lista cada peça: referência, PN/LCSC, origem do modelo 3D (baixado / fornecido pelo J / construído com aprovação), arquivo da especificação ou link, data. Toda sessão que muda peças atualiza o inventário.
+
 ## Regra permanente: a resposta do Code ao Chat (vale para toda sessão daqui em diante)
 
 O J cola no Chat **só um bloco**. Por isso:
@@ -22,6 +29,18 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R40SL (7 dez 2026)
+
+Resposta à A19 (PR #306, mesclado): Slim com o MicroMod Teensy, ERC 0/0, DRC 0/0 (267 ligações abertas, sem rota), paridade 0, `check_placa` 0, fit check 0 interferências em 503 pares, desacoplamento todo ≤ 2,0 mm, revisão independente sem achado grave. Custo: placa US$ 15,99 + módulo US$ 24,95 (antes US$ 38,96 com RT1062 e MKL02 consignados). O J decidiu:
+
+1. **Portão de posicionamento P da placa principal: aprovado.** Segue o roteamento (sessão B4, §8.31).
+2. **P1 → (a2):** rebaixo de 0,5 mm no piso da bandeja sob o cartão do módulo (~23 × 28 mm, piso local 1,1 mm), folga ~1,0 mm. Aplicar no modelo antes de rotear (o posicionamento da placa não muda).
+3. **P2 → (i):** o espaçador H101 é **soldado em casa** (1 peça SMD por placa): sai do CPL e da montagem JLCPCB, entra na lista de peças em casa; a montagem fica Economic.
+4. **Nova regra permanente** (topo): modelos 3D detalhados e especificações de todos os componentes são achados; só com autorização do J podem ser ignorados; o J busca o que o Code/Chat não conseguirem baixar; modelo construído só como exceção aprovada.
+5. Faltou na A19 e entra na B4: a render do montado com botões (`conceito/scripts/montado_botoes.py`) e a vista frontal esquemática.
+
+---
 
 ## Mudanças desde a R39SL (7 dez 2026)
 
@@ -921,7 +940,7 @@ Regra: **qualquer item que mude o lado de fora do case** (contorno, altura, pare
 
 ## 7. Modelos 3D (STEP)
 
-Sempre modelos realistas e detalhados. O que faltar vai para o `FIT_CHECK.md` para o J fornecer.
+Sempre modelos realistas e detalhados, pela regra permanente do topo (R41SL): achar, senão o J busca, construir só com aprovação; inventário em `modelos/INVENTARIO.md`. A tabela abaixo é histórica (R2SL); o inventário manda.
 
 | Peça | Situação (R2SL) |
 |---|---|
@@ -1359,3 +1378,17 @@ Branch nova `slim-a19` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_v
 5. **Revisão independente** do posicionamento (regra do topo): esquema × placa, desacoplamento, alimentação, USB (o par sai do módulo: comprimento previsto), fone, réguas.
 6. **Para no portão de posicionamento: nada de rota.** Imagens: planta com regiões (`planta_regioes.py`) antes/depois, planta e cortes pelo módulo (esquemáticos), vistas, montagem (passo novo: encaixar o módulo), montado com botões. Envie a branch, commit → PR → merge. Pare.
 7. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.31 Sessão B4 — rebaixo do módulo, inventário de modelos e roteamento da placa principal com o MicroMod [Design + Eletrônica + Roteamento + revisão independente]
+
+Branch nova `slim-b4` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo (roteamento, desacoplamento e revisão independente, **modelos e especificações**, resposta ao Chat). **Nenhuma peça da placa se move** no roteamento (o posicionamento aprovado no portão P é o da A19, `slim_principal.kicad_pcb`); se a rota exigir mover algo, **pare** e traga as opções com números. A rota antiga (chip-down, B3e/C1) é só referência: não reaproveitar trilhas.
+
+1. **Inventário de modelos e especificações (Eletrônica + Design):** criar `modelos/INVENTARIO.md` com **todas** as peças da placa principal, do módulo MicroMod (modelo do cartão com as peças), da régua R8, da grade e do case (parafusos, espaçador, bateria, fitas, knobs, switches, ímãs). Para cada uma: modelo 3D (origem e arquivo), especificação (arquivo ou link). O que faltar: tentar baixar pela ordem da regra; o que não for possível vai ao J no bloco com nome, fabricante, PN, sites tentados. **Não construir modelo nem usar caixa sem aprovação**; os modelos aproximados que já existem (ex.: ímãs, anel do LED, FFC desenhada, M2/porca/espaçador por medidas padrão, preço estimado do H101) ficam listados como "aguardando decisão do J". Esta etapa **não bloqueia** o roteamento.
+2. **Rebaixo (a2) (Design):** rebaixo de 0,5 mm no piso da bandeja sob o cartão do módulo (~23 × 28 mm, piso local 1,1 mm, cantos arredondados), sem mexer no case por fora. Folga módulo–piso medida (nominal e com cartão de 0,8 mm). Rigidez local do piso conferida (o rebaixo não pode criar ponto fraco sob pilar ou trajeto de carga). Fit check 0 interferências. `RESTRICOES_CASE.md` atualizado.
+3. **H101 soldado em casa (Eletrônica):** fora do CPL/BOM da JLCPCB, na lista de peças em casa com o PN e a instrução de solda (pad e ferro); custo por placa refeito.
+4. **Roteamento da placa principal (4 camadas, 1,2 mm, JLC04121H-7628), pela regra permanente:** primeiro as partes delicadas, travadas: (a) **par USB** J101 → U201 → J201 por script, impedância diferencial calculada no empilhamento, comprimentos iguais medidos **pad a pad**, sem vias desnecessárias, referência de GND contínua; (b) **3,3 V do módulo** (pads 2 e 74) com C101–C103, C204, C253, C254 e **via de GND própria junto de cada capacitor**; (c) **retornos de GND** anotados na A19: C209 do U204, vias de GND dos pads centrais (U204, U301, U302 etc.), retornos de C212 e C305; laço quente do conversor mínimo; (d) áudio (I²S, fone, terra analógico como na placa anterior). Depois o resto. Testar **mais de uma alternativa** onde importa e comparar com números (DRC, comprimentos, vias, abertas). `confere_travados` + `restaura` depois de toda execução de autorouter. Pós-processamento (larguras, pontas e vias soltas, nenhuma via sobre pad, zonas sem ilhas, teardrops). Aceite: **DRC 0 erros / 0 avisos, paridade 0, 0 ligações abertas, 0 pontas soltas, 0 ilhas, 0 vias em pad**, desacoplamento (distância e retorno) medido e listado de novo depois da rota, `check_placa.py` 0.
+5. **Revisão independente** da placa roteada (regra do topo): esquema × placa, USB, alimentação do módulo, retornos, áudio, réguas. Corrigir, repetir as conferências.
+6. **Imagens** (todas, listadas no bloco): as 4 camadas da placa inteira; região do módulo; par USB com as medidas; mapa das ligações abertas antes/depois; comparação das alternativas; corte pelo módulo com o rebaixo; desenhos esquemáticos (planta, **vista frontal**, cortes); montagem atualizada; **montado com botões** (`conceito/scripts/montado_botoes.py`).
+7. **Para no portão C** (roteamento): **nada de pacote de fabricação**. Envie a branch, commit → PR → merge. Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
