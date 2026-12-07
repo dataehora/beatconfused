@@ -20,7 +20,7 @@ EASY = "EasyEDA (pelo código LCSC)"
 KICAD = "biblioteca 3D do KiCad 10"
 # LCSC parts whose model is not the maker's/EasyEDA's exact one
 NOTA = {
-    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. ATENÇÃO: o footprint da placa tem os terminais 6..10 espelhados (ELETRONICA.md C2)"),
+    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10)"),
     "C7496631": ("fornecido pelo J", "wurth_9774025151R/3D/9774025151R.stp (biblioteca SamacSys, 7 dez 2026)"),
 }
 PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")
@@ -29,18 +29,18 @@ PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")
 MEC = [
     ("principal", "J101 (módulo)", 1, "MicroMod Teensy Processor", "SparkFun DEV-16402", "fornecido pelo J", "student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step (cartão com as peças)",
      "https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor", ""),
-    ("principal", "RV401", 1, "Potenciômetro de volume com clique", "Alps Alpine RK117111400C", "aproximação", "sólidos construídos em case/cena_principal.py (corpo 13 x 11,7 x 6,5, bucha, eixo)",
-     "fornecimento/datasheets/alps/Alps_RK117_catalogo_p28-31.pdf", "STEP: tech.alpsalpine.com pede aceite de termos; sem código LCSC/EasyEDA"),
+    ("principal", "RV401", 1, "Potenciômetro de volume com clique", "Bourns PRS11R-415F-S103B1", "baixado", "modelos/baixados/prs11r_C17371045.step (EasyEDA)",
+     "https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672", ""),
     ("principal", "J202 (bateria)", 1, "Bateria LiPo 1S 1000 mAh com PCM", "Cellevia LP803040 (= Akyga AKY0571)", "construído (exceção aprovada R42SL)", "construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5)",
      "https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf)", ""),
     ("régua", "SW1-SW8 (x4)", 32, "Switch magnético baixo (com o ímã)", "Gateron KS-33D", "baixado", "fornecimento/gateron/KS-33D_FB_POM_Mini.stp", "fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf", ""),
-    ("montagem", "cabo FFC", 4, "Cabo FFC 8 vias 0,5 mm x 20 mm", "sem PN de catálogo com 20 mm", "aproximação", "fita desenhada em case/montagem.py", "não há", "o mais curto achado: Parlex 050R8-51B (50,8 mm), não cabe; pergunta ao J"),
-    ("montagem", "M2 da régua", 8, "Parafuso M2 x 6 pan + porca M2", "Accu SPP-M2-6-A2 + HPN-M2-A2", "aproximação", "sólidos por medidas padrão (case/cena_regua.py)", "https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2", "STEP pede conta com e-mail confirmado na Accu: o J baixa"),
-    ("montagem", "espaçador da régua", 8, "Espaçador D3,8 / D2,2 x 1,3", "sem PN de catálogo", "aproximação", "anel (case/cena_regua.py)", "não há", "nenhum de catálogo com essa medida achado; pergunta ao J (imprimir junto do case)"),
-    ("montagem", "M2 do case", 6, "M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm)", "sem PN autoatarraxante achado (máquina: Accu SIK-M2-8-A2)", "aproximação", "cilindro + cone (case/montagem.py)", "https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2", "pergunta ao J"),
-    ("montagem", "M2 da placa", 4, "Parafuso M2 x 5 pan (por cima, no pilar)", "Accu SPP-M2-5-A2 (a confirmar)", "faltando", "não desenhado como peça própria", "não há", "STEP pede conta na Accu: o J baixa"),
-    ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 escareado", "Accu SSK-M2.5-3-A2 (a confirmar)", "aproximação", "cilindro (case/cena_principal.py)", "não há", "STEP pede conta na Accu: o J baixa"),
-    ("montagem", "pés", 16, "Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm", "mais próximo: 3M Bumpon SJ5402 (D7,9 x 2,2)", "aproximação", "case/out/pes.stl (cilindros)", "https://www.3m.com/3M/en_US/p/dc/v000093481/", "0,7 mm mais alto; sem STEP público achado; pergunta ao J"),
+    ("montagem", "cabo FFC", 4, "Cabo FFC 8 vias 0,5 mm x 20 mm", "sob medida (sem PN de catálogo)", "aproximação", "fita desenhada em case/montagem.py", "https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly", "preço, mínimo e prazo não publicados: só com cotação (não pedida)"),
+    ("montagem", "M2 da régua", 8, "Parafuso M2 x 6 pan + porca M2", "Accu SPP-M2-6-A2 + HPN-M2-A2", "fornecido pelo J", "accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp", "https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2", ""),
+    ("montagem", "espaçador da régua", 8, "Espaçador D3,8 / D2,2 x 1,3", "desenho nosso", "próprio", "impresso com o case (anel em case/cena_regua.py)", "SPEC R44SL P4", ""),
+    ("montagem", "M2 do case", 6, "M2 autoatarraxante escareado (5 x 8 mm, 1 x 14 mm)", "sem PN M2 escareado com STEP (Accu formadores começam em M2,5; FastenRight M1,8 / M2,2)", "aproximação", "cilindro + cone (case/montagem.py)", "https://accu-components.com/us/torx-countersunk-thread-forming-screws/164710-SHKR-M2-5-6-A2-BL ; https://www.fastenright.com/general-fixings/pozi-countersunk-head-thread-forming-screw-plastic/tfs06", "pergunta ao J"),
+    ("montagem", "M2 da placa", 4, "Parafuso M2 x 5 pan (por cima, no pilar)", "Accu SPP-M2-5-A2", "fornecido pelo J", "accu/SPP-M2-5-A2.stp", "SPEC R44SL P3", ""),
+    ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 escareado, fenda cruzada", "Accu SIK-M2.5-3-A2", "fornecido pelo J", "accu/SIK-M2.5-3-A2.stp", "SPEC R44SL P3", ""),
+    ("montagem", "pés", 16, "Pé autocolante D8: 15 de 1,5 mm e 1 de 1,0 mm", "sem PN de 1,5 mm com STEP; mais próximo FIX&FASTEN FIX-RF8-2A (silicone D8 x 2,0); reserva 3M SJ5402 (D7,9 x 2,2)", "aproximação", "case/out/pes.stl (cilindros)", "https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", "0,5 mm mais alto; pergunta ao J"),
     ("montagem", "fios da bateria", 2, "Fios da própria bateria", "da bateria", "aproximação", "tubos em case/fios_a12.py", "folha da bateria", ""),
     ("montagem", "luz do LED", 1, "Guia de luz D2,9 x ~14,6", "candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)", "aproximação", "case/out/luz_led.step (cilindro)", "não há", "STEP não obtido; pergunta ao J"),
     ("próprio", "case", 2, "Casca e bandeja", "desenho nosso", "próprio", "case/case.py -> case/out/{tampo,base}.step", "SPEC + RESTRICOES_CASE.md", ""),
@@ -121,7 +121,7 @@ def main():
     if bad:
         print("FALHA: peças sem modelo/folha e sem justificativa:", bad)
         return 1
-    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R43SL, sessão C2)", "",
+    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)", "",
             "Gerado por `modelos/inventario.py` em %s. Não editar à mão." % t, "",
             "**%d itens** (tipos de peça). Modelo 3D: %s. Com especificação: %d." % (total, ", ".join("%s %d" % (k, v) for k, v in sorted(count.items())), nspec), "",
             "Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.",

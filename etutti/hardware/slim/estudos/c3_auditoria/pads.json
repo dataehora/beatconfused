@@ -1,0 +1,6155 @@
+{
+"principal:D401": {
+"fp": "LED_0805_RG_4pad",
+"value": "XL-2012SURUGC",
+"lcsc": "C965845",
+"bottom": false,
+"pos": [
+136.2,
+43.94
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -0.775,
+"y": -0.4,
+"w": 0.55,
+"h": 0.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LED_R_K",
+"fn": ""
+},
+{
+"n": "2",
+"x": 0.775,
+"y": -0.4,
+"w": 0.55,
+"h": 0.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.775,
+"y": 0.4,
+"w": 0.55,
+"h": 0.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LED_G_K",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.775,
+"y": 0.4,
+"w": 0.55,
+"h": 0.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+}
+]
+},
+"principal:H101": {
+"fp": "Standoff_SMD_M2.5_H2.5",
+"value": "9774025151R",
+"lcsc": "C7496631",
+"bottom": true,
+"pos": [
+149.2,
+92.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": 0.0,
+"y": -0.0,
+"w": 6.0,
+"h": 6.0,
+"rot": 0.0,
+"drill": [
+3.7,
+3.7
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J101": {
+"fp": "M.2_E_H4.2_UMAX_91302-42-067",
+"value": "91302-42-067RCE",
+"lcsc": "C48985906",
+"bottom": true,
+"pos": [
+145.2,
+72.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -10.0,
+"y": -0.0,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+1.6,
+1.6
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 10.0,
+"y": -0.0,
+"w": 1.1,
+"h": 1.1,
+"rot": 0.0,
+"drill": [
+1.1,
+1.1
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "1",
+"x": 9.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": 9.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "3",
+"x": 8.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DP",
+"fn": ""
+},
+{
+"n": "4",
+"x": 8.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101A-3.3V_EN_(28)-Pad4)",
+"fn": ""
+},
+{
+"n": "5",
+"x": 8.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DN",
+"fn": ""
+},
+{
+"n": "6",
+"x": 8.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101A-RESET#_(ONOFF)-Pad6)",
+"fn": ""
+},
+{
+"n": "7",
+"x": 7.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "8",
+"x": 7.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R4",
+"fn": ""
+},
+{
+"n": "9",
+"x": 7.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "10",
+"x": 7.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_LATCH_P",
+"fn": ""
+},
+{
+"n": "11",
+"x": 6.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PROG",
+"fn": ""
+},
+{
+"n": "12",
+"x": 6.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2C_SDA",
+"fn": ""
+},
+{
+"n": "13",
+"x": 6.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-RTS1-Pad13)",
+"fn": ""
+},
+{
+"n": "14",
+"x": 6.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2C_SCL",
+"fn": ""
+},
+{
+"n": "15",
+"x": 5.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-CTS1-Pad15)",
+"fn": ""
+},
+{
+"n": "16",
+"x": 5.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-I2C_INT#_(29)-Pad16)",
+"fn": ""
+},
+{
+"n": "17",
+"x": 5.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PGOOD_N",
+"fn": ""
+},
+{
+"n": "18",
+"x": 5.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LED_G",
+"fn": ""
+},
+{
+"n": "19",
+"x": 4.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CHG_STAT",
+"fn": ""
+},
+{
+"n": "20",
+"x": 4.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBAT_S",
+"fn": ""
+},
+{
+"n": "21",
+"x": 4.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SWDCK-Pad21)",
+"fn": ""
+},
+{
+"n": "22",
+"x": 4.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VOL_ADC",
+"fn": ""
+},
+{
+"n": "23",
+"x": 3.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SWDIO-Pad23)",
+"fn": ""
+},
+{
+"n": "32",
+"x": 1.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_CLK_P",
+"fn": ""
+},
+{
+"n": "33",
+"x": 1.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "34",
+"x": 1.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R1",
+"fn": ""
+},
+{
+"n": "35",
+"x": 0.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-USBHOST_D+_(USB2_D+)-Pad35)",
+"fn": ""
+},
+{
+"n": "36",
+"x": 0.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "37",
+"x": 0.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-USBHOST_D-_(USB2_D-)-Pad37)",
+"fn": ""
+},
+{
+"n": "38",
+"x": 0.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R2",
+"fn": ""
+},
+{
+"n": "39",
+"x": -0.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "40",
+"x": -0.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G0_(40)-Pad40)",
+"fn": ""
+},
+{
+"n": "41",
+"x": -0.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-CAN_RX_(30)-Pad41)",
+"fn": ""
+},
+{
+"n": "42",
+"x": -1.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G1_(41)-Pad42)",
+"fn": ""
+},
+{
+"n": "43",
+"x": -1.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-CAN_TX_(31)-Pad43)",
+"fn": ""
+},
+{
+"n": "44",
+"x": -1.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G2_(42)-Pad44)",
+"fn": ""
+},
+{
+"n": "45",
+"x": -1.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "46",
+"x": -2.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G3_(43)-Pad46)",
+"fn": ""
+},
+{
+"n": "47",
+"x": -2.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_DATA_P",
+"fn": ""
+},
+{
+"n": "48",
+"x": -2.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G4_(44)-Pad48)",
+"fn": ""
+},
+{
+"n": "49",
+"x": -2.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "REG_ADC",
+"fn": ""
+},
+{
+"n": "50",
+"x": -3.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_BCLK",
+"fn": ""
+},
+{
+"n": "51",
+"x": -3.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PUSH_N",
+"fn": ""
+},
+{
+"n": "52",
+"x": -3.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_LRCLK",
+"fn": ""
+},
+{
+"n": "53",
+"x": -3.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-I2C_SCL1_(24{slash}A10)-Pad53)",
+"fn": ""
+},
+{
+"n": "54",
+"x": -4.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-AUD_IN_(8)-Pad54)",
+"fn": ""
+},
+{
+"n": "55",
+"x": -4.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "KILL",
+"fn": ""
+},
+{
+"n": "56",
+"x": -4.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_TX",
+"fn": ""
+},
+{
+"n": "57",
+"x": -4.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SPI_SCK_(13)-Pad57)",
+"fn": ""
+},
+{
+"n": "58",
+"x": -5.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "AUD_MCLK_P",
+"fn": ""
+},
+{
+"n": "59",
+"x": -5.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SPI_SDO_(11)-Pad59)",
+"fn": ""
+},
+{
+"n": "60",
+"x": -5.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_SCK_(36)-Pad60)",
+"fn": ""
+},
+{
+"n": "61",
+"x": -5.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SPI_SDI_(12)-Pad61)",
+"fn": ""
+},
+{
+"n": "62",
+"x": -6.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_CMD_(37)-Pad62)",
+"fn": ""
+},
+{
+"n": "63",
+"x": -6.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G10_(33)-Pad63)",
+"fn": ""
+},
+{
+"n": "64",
+"x": -6.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_DATA0_(35)-Pad64)",
+"fn": ""
+},
+{
+"n": "65",
+"x": -6.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G9_(32)-Pad65)",
+"fn": ""
+},
+{
+"n": "66",
+"x": -7.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_DATA1_(34)-Pad66)",
+"fn": ""
+},
+{
+"n": "67",
+"x": -7.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R3",
+"fn": ""
+},
+{
+"n": "68",
+"x": -7.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_DATA2_(39)-Pad68)",
+"fn": ""
+},
+{
+"n": "69",
+"x": -7.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LED_R",
+"fn": ""
+},
+{
+"n": "70",
+"x": -8.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-SDIO_DATA3_(38)-Pad70)",
+"fn": ""
+},
+{
+"n": "71",
+"x": -8.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SET",
+"fn": ""
+},
+{
+"n": "72",
+"x": -8.5,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101A-RTC_3V_(VBAT_SNVS)-Pad72)",
+"fn": ""
+},
+{
+"n": "73",
+"x": -8.75,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J101B-G5_(45)-Pad73)",
+"fn": ""
+},
+{
+"n": "74",
+"x": -9.0,
+"y": -2.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "75",
+"x": -9.25,
+"y": 5.275,
+"w": 0.3,
+"h": 1.55,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -10.35,
+"y": 4.5,
+"w": 1.2,
+"h": 2.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 10.35,
+"y": 4.5,
+"w": 1.2,
+"h": 2.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J201": {
+"fp": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+"value": "TYPE-C-31-M-12",
+"lcsc": "C165948",
+"bottom": true,
+"pos": [
+134.0,
+34.295
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -2.89,
+"y": -2.6,
+"w": 0.65,
+"h": 0.65,
+"rot": 0.0,
+"drill": [
+0.65,
+0.65
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 2.89,
+"y": -2.6,
+"w": 0.65,
+"h": 0.65,
+"rot": 0.0,
+"drill": [
+0.65,
+0.65
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "A1",
+"x": -3.25,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "A4",
+"x": -2.45,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "A5",
+"x": -1.25,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CC1",
+"fn": ""
+},
+{
+"n": "A6",
+"x": -0.25,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DP",
+"fn": ""
+},
+{
+"n": "A7",
+"x": 0.25,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DN",
+"fn": ""
+},
+{
+"n": "A8",
+"x": 1.25,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J201-SBU1-PadA8)",
+"fn": ""
+},
+{
+"n": "A9",
+"x": 2.45,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "A12",
+"x": 3.25,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "B1",
+"x": 3.25,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "B4",
+"x": 2.45,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "B5",
+"x": 1.75,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CC2",
+"fn": ""
+},
+{
+"n": "B6",
+"x": 0.75,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DP",
+"fn": ""
+},
+{
+"n": "B7",
+"x": -0.75,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DN",
+"fn": ""
+},
+{
+"n": "B8",
+"x": -1.75,
+"y": -4.045,
+"w": 0.3,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(J201-SBU2-PadB8)",
+"fn": ""
+},
+{
+"n": "B9",
+"x": -2.45,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "B12",
+"x": -3.25,
+"y": -4.045,
+"w": 0.6,
+"h": 1.45,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "SH",
+"x": -4.32,
+"y": 1.05,
+"w": 1.0,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.6,
+1.2
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "SH",
+"x": -4.32,
+"y": -3.13,
+"w": 1.0,
+"h": 2.1,
+"rot": 0.0,
+"drill": [
+0.6,
+1.7
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "SH",
+"x": 4.32,
+"y": 1.05,
+"w": 1.0,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.6,
+1.2
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "SH",
+"x": 4.32,
+"y": -3.13,
+"w": 1.0,
+"h": 2.1,
+"rot": 0.0,
+"drill": [
+0.6,
+1.7
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J202": {
+"fp": "Bat_Solder_Pads_2",
+"value": "BAT_PADS",
+"lcsc": "",
+"bottom": true,
+"pos": [
+130.0,
+44.5
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -2.0,
+"y": -0.0,
+"w": 3.0,
+"h": 4.0,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBAT",
+"fn": ""
+},
+{
+"n": "2",
+"x": 2.0,
+"y": -0.0,
+"w": 3.0,
+"h": 4.0,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J301": {
+"fp": "Jack_3.5mm_PJ-320A_THT",
+"value": "PJ-320A (XKB)",
+"lcsc": "C2884926",
+"bottom": false,
+"pos": [
+101.545,
+58.0
+],
+"ang": 90.0,
+"pads": [
+{
+"n": "",
+"x": 0.0,
+"y": 1.6,
+"w": 1.4,
+"h": 1.4,
+"rot": 0.0,
+"drill": [
+1.4,
+1.4
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 8.6,
+"w": 1.4,
+"h": 1.4,
+"rot": 0.0,
+"drill": [
+1.4,
+1.4
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "2",
+"x": 2.4,
+"y": 3.2,
+"w": 1.2,
+"h": 2.2,
+"rot": 0.0,
+"drill": [
+0.5,
+1.5
+],
+"npth": false,
+"paste": false,
+"net": "HP_VGND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 2.4,
+"y": 6.2,
+"w": 1.2,
+"h": 2.2,
+"rot": 0.0,
+"drill": [
+0.5,
+1.5
+],
+"npth": false,
+"paste": false,
+"net": "HP_R",
+"fn": ""
+},
+{
+"n": "4",
+"x": 2.4,
+"y": 10.2,
+"w": 1.2,
+"h": 2.2,
+"rot": 0.0,
+"drill": [
+0.5,
+1.5
+],
+"npth": false,
+"paste": false,
+"net": "HP_L",
+"fn": ""
+},
+{
+"n": "5",
+"x": -2.4,
+"y": 11.2,
+"w": 1.2,
+"h": 2.2,
+"rot": 0.0,
+"drill": [
+0.5,
+1.5
+],
+"npth": false,
+"paste": false,
+"net": "unconnected-(J301-S-Pad5)",
+"fn": ""
+}
+]
+},
+"principal:J601": {
+"fp": "FFC_8P_0.5_KH-H1.0",
+"value": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+"lcsc": "C3250113",
+"bottom": true,
+"pos": [
+170.905,
+100.0
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_LATCH",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_CLK",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_DATA",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R1",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J602": {
+"fp": "FFC_8P_0.5_KH-H1.0",
+"value": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+"lcsc": "C3250113",
+"bottom": true,
+"pos": [
+161.355,
+83.979
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_LATCH",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_CLK",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_DATA",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R2",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J603": {
+"fp": "FFC_8P_0.5_KH-H1.0",
+"value": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+"lcsc": "C3250113",
+"bottom": true,
+"pos": [
+170.905,
+67.957
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_LATCH",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_CLK",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_DATA",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R3",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:J604": {
+"fp": "FFC_8P_0.5_KH-H1.0",
+"value": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+"lcsc": "C3250113",
+"bottom": true,
+"pos": [
+161.355,
+51.936
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_LATCH",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_CLK",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SCAN_DATA",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT_R4",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:L201": {
+"fp": "L_Changjiang_FNR3015S",
+"value": "2.2uH",
+"lcsc": "C167747",
+"bottom": true,
+"pos": [
+151.0,
+55.0
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.15,
+"y": -0.0,
+"w": 0.8,
+"h": 2.7,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BB_L1",
+"fn": ""
+},
+{
+"n": "2",
+"x": 1.15,
+"y": -0.0,
+"w": 0.8,
+"h": 2.7,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BB_L2",
+"fn": ""
+}
+]
+},
+"principal:Q201": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+150.5,
+48.5
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARM",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SYSOFF",
+"fn": ""
+}
+]
+},
+"principal:Q203": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+144.0,
+55.5
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARMB",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARM",
+"fn": ""
+}
+]
+},
+"principal:Q204": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+137.0,
+48.5
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARM",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARMB",
+"fn": ""
+}
+]
+},
+"principal:Q205": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+122.0,
+51.5
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SETG",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARMB",
+"fn": ""
+}
+]
+},
+"principal:Q206": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+145.5,
+39.5
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SET",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARMB",
+"fn": ""
+}
+]
+},
+"principal:Q207": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+154.5,
+46.5
+],
+"ang": 90.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "KILL",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "ARM",
+"fn": ""
+}
+]
+},
+"principal:Q208": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+150.0,
+39.5
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS_G",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SYSOFF",
+"fn": ""
+}
+]
+},
+"principal:Q212": {
+"fp": "SOT-23",
+"value": "AO3400A",
+"lcsc": "C20917",
+"bottom": true,
+"pos": [
+128.5,
+58.0
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -0.938,
+"y": -0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PUSH_G",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.938,
+"y": 0.95,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.938,
+"y": -0.0,
+"w": 1.475,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PUSH_N",
+"fn": ""
+}
+]
+},
+"principal:RV401": {
+"fp": "Pot_Alps_RK117_Push_Vertical",
+"value": "RK117111400C",
+"lcsc": "",
+"bottom": false,
+"pos": [
+123.1,
+51.94
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -2.5,
+"y": 7.5,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.0,
+1.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": 0.0,
+"y": 7.5,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.0,
+1.0
+],
+"npth": false,
+"paste": false,
+"net": "VOL_W",
+"fn": ""
+},
+{
+"n": "3",
+"x": 2.5,
+"y": 7.5,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.0,
+1.0
+],
+"npth": false,
+"paste": false,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -4.65,
+"y": 0.0,
+"w": 2.8,
+"h": 3.6,
+"rot": 0.0,
+"drill": [
+1.8,
+2.6
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 4.65,
+"y": 0.0,
+"w": 2.8,
+"h": 3.6,
+"rot": 0.0,
+"drill": [
+1.8,
+2.6
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "S1",
+"x": -2.5,
+"y": -7.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.0,
+1.0
+],
+"npth": false,
+"paste": false,
+"net": "PUSH_V",
+"fn": ""
+},
+{
+"n": "S2",
+"x": 2.5,
+"y": -7.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.0,
+1.0
+],
+"npth": false,
+"paste": false,
+"net": "PUSH_G",
+"fn": ""
+}
+]
+},
+"principal:SW401": {
+"fp": "Rotary_Alps_SRBV_Vertical",
+"value": "SRBV170501",
+"lcsc": "C470375",
+"bottom": false,
+"pos": [
+149.3,
+51.94
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": 5.0,
+"y": 9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_ADC",
+"fn": ""
+},
+{
+"n": "2",
+"x": 2.5,
+"y": 9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L1",
+"fn": ""
+},
+{
+"n": "3",
+"x": 0.0,
+"y": 9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L2",
+"fn": ""
+},
+{
+"n": "4",
+"x": -2.5,
+"y": 9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L3",
+"fn": ""
+},
+{
+"n": "5",
+"x": -5.0,
+"y": 9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L4",
+"fn": ""
+},
+{
+"n": "6",
+"x": 5.0,
+"y": -9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L5",
+"fn": ""
+},
+{
+"n": "7",
+"x": 2.5,
+"y": -9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L6",
+"fn": ""
+},
+{
+"n": "8",
+"x": 0.0,
+"y": -9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_L7",
+"fn": ""
+},
+{
+"n": "9",
+"x": -2.5,
+"y": -9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "unconnected-(SW401-NC9-Pad9)",
+"fn": ""
+},
+{
+"n": "10",
+"x": -5.0,
+"y": -9.15,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.9,
+0.9
+],
+"npth": false,
+"paste": false,
+"net": "REG_ADC",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -8.0,
+"y": -1.1,
+"w": 3.0,
+"h": 3.0,
+"rot": 0.0,
+"drill": [
+2.0,
+2.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 8.0,
+"y": -1.1,
+"w": 3.0,
+"h": 3.0,
+"rot": 0.0,
+"drill": [
+2.0,
+2.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:SW403": {
+"fp": "SW_Push_1P1T_XKB_TS-1187A",
+"value": "Program",
+"lcsc": "C318884",
+"bottom": true,
+"pos": [
+106.5,
+41.5
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": -3.0,
+"y": -1.875,
+"w": 1.0,
+"h": 0.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PROG",
+"fn": ""
+},
+{
+"n": "1",
+"x": 3.0,
+"y": -1.875,
+"w": 1.0,
+"h": 0.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PROG",
+"fn": ""
+},
+{
+"n": "2",
+"x": -3.0,
+"y": 1.875,
+"w": 1.0,
+"h": 0.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": 3.0,
+"y": 1.875,
+"w": 1.0,
+"h": 0.75,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:U201": {
+"fp": "SOT-23-6",
+"value": "USBLC6-2SC6",
+"lcsc": "C7519",
+"bottom": true,
+"pos": [
+141.5,
+39.0
+],
+"ang": 90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.137,
+"y": -0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DP",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.137,
+"y": -0.0,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -1.137,
+"y": 0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DN",
+"fn": ""
+},
+{
+"n": "4",
+"x": 1.137,
+"y": 0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DN",
+"fn": ""
+},
+{
+"n": "5",
+"x": 1.137,
+"y": -0.0,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "6",
+"x": 1.137,
+"y": -0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "USB_DP",
+"fn": ""
+}
+]
+},
+"principal:U202": {
+"fp": "VQFN-16_EP1.6_Paste_C2",
+"value": "BQ24075RGTR",
+"lcsc": "C15464",
+"bottom": true,
+"pos": [
+146.0,
+49.0
+],
+"ang": -90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.438,
+"y": -0.75,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BAT_NTC",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.438,
+"y": -0.25,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBAT",
+"fn": ""
+},
+{
+"n": "3",
+"x": -1.438,
+"y": 0.25,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBAT",
+"fn": ""
+},
+{
+"n": "4",
+"x": -1.438,
+"y": 0.75,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "5",
+"x": -0.75,
+"y": 1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "6",
+"x": -0.25,
+"y": 1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CHG_EN1",
+"fn": ""
+},
+{
+"n": "7",
+"x": 0.25,
+"y": 1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "PGOOD_N",
+"fn": ""
+},
+{
+"n": "8",
+"x": 0.75,
+"y": 1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "9",
+"x": 1.438,
+"y": 0.75,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CHG_STAT",
+"fn": ""
+},
+{
+"n": "10",
+"x": 1.438,
+"y": 0.25,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VSYS",
+"fn": ""
+},
+{
+"n": "11",
+"x": 1.438,
+"y": -0.25,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VSYS",
+"fn": ""
+},
+{
+"n": "12",
+"x": 1.438,
+"y": -0.75,
+"w": 0.875,
+"h": 0.25,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CHG_ILIM",
+"fn": ""
+},
+{
+"n": "13",
+"x": 0.75,
+"y": -1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VBUS",
+"fn": ""
+},
+{
+"n": "14",
+"x": 0.25,
+"y": -1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U202-TMR-Pad14)",
+"fn": ""
+},
+{
+"n": "15",
+"x": -0.25,
+"y": -1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SYSOFF",
+"fn": ""
+},
+{
+"n": "16",
+"x": -0.75,
+"y": -1.438,
+"w": 0.25,
+"h": 0.875,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CHG_ISET",
+"fn": ""
+},
+{
+"n": "17",
+"x": 0.0,
+"y": -0.0,
+"w": 1.6,
+"h": 1.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:U204": {
+"fp": "Texas_DRC0010J_Paste_C2",
+"value": "TPS63001DRCR",
+"lcsc": "C28060",
+"bottom": true,
+"pos": [
+155.0,
+55.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -0.25,
+"y": 1.53,
+"w": 0.25,
+"h": 0.34,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": -0.25,
+"y": -1.53,
+"w": 0.25,
+"h": 0.34,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.25,
+"y": 1.53,
+"w": 0.25,
+"h": 0.34,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.25,
+"y": -1.53,
+"w": 0.25,
+"h": 0.34,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "",
+"fn": ""
+},
+{
+"n": "1",
+"x": -1.4,
+"y": -1.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.4,
+"y": -0.5,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BB_L2",
+"fn": ""
+},
+{
+"n": "3",
+"x": -1.4,
+"y": -0.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "4",
+"x": -1.4,
+"y": 0.5,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BB_L1",
+"fn": ""
+},
+{
+"n": "5",
+"x": -1.4,
+"y": 1.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VSYS",
+"fn": ""
+},
+{
+"n": "6",
+"x": 1.4,
+"y": 1.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "VSYS",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.4,
+"y": 0.5,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.4,
+"y": -0.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "BB_VINA",
+"fn": ""
+},
+{
+"n": "9",
+"x": 1.4,
+"y": -0.5,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "10",
+"x": 1.4,
+"y": -1.0,
+"w": 0.6,
+"h": 0.24,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "11",
+"x": 0.0,
+"y": -0.0,
+"w": 1.65,
+"h": 2.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:U301": {
+"fp": "QFN-20_EP1.65_Paste_C2",
+"value": "SGTL5000XNLA3R2",
+"lcsc": "C2651833",
+"bottom": true,
+"pos": [
+114.5,
+41.5
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "1",
+"x": -1.45,
+"y": -0.8,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "HP_R",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.45,
+"y": -0.4,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "HP_VGND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -1.45,
+"y": -0.0,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SGTL_VDDA",
+"fn": ""
+},
+{
+"n": "4",
+"x": -1.45,
+"y": 0.4,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "HP_L",
+"fn": ""
+},
+{
+"n": "5",
+"x": -1.45,
+"y": 0.8,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SGTL_VAG",
+"fn": ""
+},
+{
+"n": "6",
+"x": -0.8,
+"y": 1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-LINEOUT_R-Pad6)",
+"fn": ""
+},
+{
+"n": "7",
+"x": -0.4,
+"y": 1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-LINEOUT_L-Pad7)",
+"fn": ""
+},
+{
+"n": "8",
+"x": 0.0,
+"y": 1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-LINEIN_R-Pad8)",
+"fn": ""
+},
+{
+"n": "9",
+"x": 0.4,
+"y": 1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-LINEIN_L-Pad9)",
+"fn": ""
+},
+{
+"n": "10",
+"x": 0.8,
+"y": 1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-MIC-Pad10)",
+"fn": ""
+},
+{
+"n": "11",
+"x": 1.45,
+"y": 0.8,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-MIC_BIAS-Pad11)",
+"fn": ""
+},
+{
+"n": "12",
+"x": 1.45,
+"y": 0.4,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "13",
+"x": 1.45,
+"y": -0.0,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "AUD_MCLK",
+"fn": ""
+},
+{
+"n": "14",
+"x": 1.45,
+"y": -0.4,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_LRCLK",
+"fn": ""
+},
+{
+"n": "15",
+"x": 1.45,
+"y": -0.8,
+"w": 0.85,
+"h": 0.2,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_BCLK",
+"fn": ""
+},
+{
+"n": "16",
+"x": 0.8,
+"y": -1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U301-I2S_DOUT-Pad16)",
+"fn": ""
+},
+{
+"n": "17",
+"x": 0.4,
+"y": -1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2S_TX",
+"fn": ""
+},
+{
+"n": "18",
+"x": 0.0,
+"y": -1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2C_SDA",
+"fn": ""
+},
+{
+"n": "19",
+"x": -0.4,
+"y": -1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "I2C_SCL",
+"fn": ""
+},
+{
+"n": "20",
+"x": -0.8,
+"y": -1.45,
+"w": 0.2,
+"h": 0.85,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SGTL_VDDD",
+"fn": ""
+},
+{
+"n": "21",
+"x": 0.0,
+"y": -0.0,
+"w": 1.65,
+"h": 1.65,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": false,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"principal:U302": {
+"fp": "SOT-23-3",
+"value": "XC6206P182MR",
+"lcsc": "C347373",
+"bottom": true,
+"pos": [
+120.5,
+42.0
+],
+"ang": 90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.137,
+"y": -0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.137,
+"y": 0.95,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "SGTL_VDDD",
+"fn": ""
+},
+{
+"n": "3",
+"x": 1.137,
+"y": -0.0,
+"w": 1.325,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+}
+]
+},
+"regua:J1": {
+"fp": "FFC_8P_0.5_KH-H1.0",
+"value": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+"lcsc": "C3250113",
+"bottom": true,
+"pos": [
+22.2,
+30.0
+],
+"ang": 90.0,
+"pads": [
+{
+"n": "1",
+"x": -1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "DATA",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CLK",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LATCH",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.75,
+"y": -1.25,
+"w": 0.3,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": -2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "MP",
+"x": 2.75,
+"y": 1.25,
+"w": 0.4,
+"h": 0.8,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:SW1": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+42.75,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW2": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+61.25,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW3": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+79.75,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW4": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+98.25,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW5": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+116.75,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW6": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+135.25,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW7": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+153.75,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:SW8": {
+"fp": "KS33D_holes",
+"value": "KS-33D (furos)",
+"lcsc": "",
+"bottom": false,
+"pos": [
+172.25,
+30.0
+],
+"ang": 0.0,
+"pads": [
+{
+"n": "",
+"x": -5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 0.0,
+"y": 0.0,
+"w": 5.2,
+"h": 5.2,
+"rot": 0.0,
+"drill": [
+5.2,
+5.2
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+},
+{
+"n": "",
+"x": 5.075,
+"y": 0.0,
+"w": 1.7,
+"h": 1.7,
+"rot": 0.0,
+"drill": [
+1.7,
+1.7
+],
+"npth": true,
+"paste": false,
+"net": "",
+"fn": ""
+}
+]
+},
+"regua:U1": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+42.75,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN1",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U2": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+61.25,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN2",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U3": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+79.75,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN3",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U4": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+98.25,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN4",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U5": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+116.75,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN5",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U6": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+135.25,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN6",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U7": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+153.75,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN7",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U8": {
+"fp": "TMAG5253_X2SON4_EE",
+"value": "TMAG5253BA3IQDMRR",
+"lcsc": "C22401868",
+"bottom": true,
+"pos": [
+172.25,
+34.3
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": 0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "2",
+"x": -0.7,
+"y": -0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN8",
+"fn": ""
+},
+{
+"n": "4",
+"x": 0.7,
+"y": 0.25,
+"w": 0.22,
+"h": 0.4,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "OUT",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.0,
+"y": -0.0,
+"w": 0.8,
+"h": 0.6,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+},
+"regua:U9": {
+"fp": "HC595_DHVQFN16_EE",
+"value": "74HC595BQ,115",
+"lcsc": "C730243",
+"bottom": true,
+"pos": [
+27.7,
+30.0
+],
+"ang": 180.0,
+"pads": [
+{
+"n": "1",
+"x": -1.658,
+"y": 0.25,
+"w": 0.665,
+"h": 0.28,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN2",
+"fn": ""
+},
+{
+"n": "2",
+"x": -1.25,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN3",
+"fn": ""
+},
+{
+"n": "3",
+"x": -0.75,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN4",
+"fn": ""
+},
+{
+"n": "4",
+"x": -0.25,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN5",
+"fn": ""
+},
+{
+"n": "5",
+"x": 0.25,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN6",
+"fn": ""
+},
+{
+"n": "6",
+"x": 0.75,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN7",
+"fn": ""
+},
+{
+"n": "7",
+"x": 1.25,
+"y": 1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN8",
+"fn": ""
+},
+{
+"n": "8",
+"x": 1.658,
+"y": 0.25,
+"w": 0.665,
+"h": 0.28,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "9",
+"x": 1.658,
+"y": -0.25,
+"w": 0.665,
+"h": 0.28,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "unconnected-(U9-QH'-Pad9)",
+"fn": ""
+},
+{
+"n": "10",
+"x": 1.25,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "11",
+"x": 0.75,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "CLK",
+"fn": ""
+},
+{
+"n": "12",
+"x": 0.25,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "LATCH",
+"fn": ""
+},
+{
+"n": "13",
+"x": -0.25,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+},
+{
+"n": "14",
+"x": -0.75,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "DATA",
+"fn": ""
+},
+{
+"n": "15",
+"x": -1.25,
+"y": -1.157,
+"w": 0.28,
+"h": 0.665,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "EN1",
+"fn": ""
+},
+{
+"n": "16",
+"x": -1.658,
+"y": -0.25,
+"w": 0.665,
+"h": 0.28,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "+3V3",
+"fn": ""
+},
+{
+"n": "17",
+"x": 0.0,
+"y": -0.0,
+"w": 2.0,
+"h": 1.0,
+"rot": 0.0,
+"drill": [
+0.0,
+0.0
+],
+"npth": false,
+"paste": true,
+"net": "GND",
+"fn": ""
+}
+]
+}
+}

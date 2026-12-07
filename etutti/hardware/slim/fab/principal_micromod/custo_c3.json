@@ -1,0 +1,23 @@
+{
+ "linhas": 29,
+ "pecas": 88,
+ "basic": 20,
+ "extended": 9,
+ "taxa_extended_usd_por_pedido": 27.81,
+ "sem_estoque_para_2": [],
+ "pecas_jlc_usd_por_placa": 15.38,
+ "pecas_em_casa_usd_por_placa": 9.01,
+ "em_casa": {
+  "H101": 0.6,
+  "J202": 0.0,
+  "J301": 0.15,
+  "SW401": 4.71,
+  "RV401": 3.5,
+  "D401": 0.05
+ },
+ "modulo_usd": 24.95,
+ "preco_estimado_sem_catalogo": [
+  "C1002"
+ ],
+ "nota": "preco de 1 unidade (LCSC); modulo = SparkFun US$ 24,95 (visto 15 nov 2026); nada cotado"
+}

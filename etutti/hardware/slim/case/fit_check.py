@@ -107,10 +107,12 @@ def main():
                 continue
             n_tests += 1
             c, dmin = inside_count(pts, sol)
+            if c and nm == "parafuso_placa" and sn == "base" and -dmin <= 0.15:      # C3: M2 thread (D2) in the D1.75 pilot, by design
+                continue
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R43SL/C2", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump({"revisao": "R44SL/C3", "rosca_no_piloto_aceita": "parafuso_placa na base ate 0,15 mm (M2 em piloto 1,75)", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     V.exige([os.path.join(M.OUT, "fit_check%s.json" % VAR)], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:

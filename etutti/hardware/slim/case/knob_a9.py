@@ -3,9 +3,11 @@
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/knob_a9.py   -> case/out/knob_a9_{volume,registros}.{step,stl}, knob_a9_linha.{step,stl}, knob_a9.json
 
 Local frame: axis on z, z = 0 at the knob's bottom face; the D-hole's flat is on the -y side, the indicator line points to +y.  The SAME look on both knobs; they differ only in the depth of the round
-counterbore under the D-hole (the round part of the shaft below its flat): VOLUME (Alps RK117, stock L1 = 20: flat starts z 24.5) 1.5 mm, REGISTERS (SRBV170501: flat starts z 23.5) 0.5 mm.
+counterbore under the D-hole (the round part of the shaft below its flat): VOLUME (C3: Bourns PRS11R-415F: flat 5.0 from z 24.8 to the tip z 29.8) 0.65 mm, REGISTERS (SRBV170501) none.
 Printed like the buttons (PA12, MJF).  Convex only: top edge R0.8, bottom edge 0.4 chamfer; 36 knurl flutes (D0.9 grooves at 10 deg), 0.3 mm deep.
-Heights (instrument frame, board top z 8.0): RK117 bushing top 21.5, shaft tip 34.5 (L1 = 20) / 29.5 (L1 = 15, custom order), flat 10 mm long down from the tip; SRBV bushing top 22.5, tip 35.5 uncut, flat from 23.5.
+Heights (instrument frame, board top z 8.0): PRS11R bushing top 21.8, shaft tip 29.8, flat 5 mm down from the tip;
+The volume's indicator line is turned (local 180 deg): the PRS11R's flat at full CCW (datasheet, 30 deg off the terminal axis) puts it at 7 o'clock, 300 deg of travel to 5 o'clock.
+ SRBV bushing top 22.5, tip 35.5 uncut, flat from 23.5.
 """
 import json
 import math
@@ -31,13 +33,13 @@ HOLE_FLAT = FLAT_ACROSS - SHAFT_D / 2 + 0.05   # 1.55 from the axis
 CB_D = 6.3                                     # round counterbore
 FLUTES, FLUTE_D, FLUTE_DEEP = 36, 0.9, 0.3
 LINE_W, LINE_R0, LINE_R1, LINE_DEEP = 0.9, 2.8, 7.0, 0.4
-PUSH_TRAVEL = 0.5                              # RK117 switch travel
+PUSH_TRAVEL = 0.5                              # PRS11R switch travel (0.5 +0.4/-0.3; 0.9 worst case)
 LID_TOP_MAX = 23.65                           # highest point of the lid's top surface (case.S, y = 62)
-PARTS = {"volume": {"cb": 0.35, "flat_from_z": 24.5, "tip_stock": 34.5, "tip_L15": 29.5, "tip_cut": 31.25},
-         "registros": {"cb": 0.0, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 31.25}}
+PARTS = {"volume": {"cb": 0.65, "flat_from_z": 24.8, "tip_stock": 29.8, "tip_L15": None, "tip_cut": 29.8, "line_deg": 180.0},   # C3: PRS11R-415F: not cut; line at 7 o'clock at full CCW
+         "registros": {"cb": 0.0, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 31.25, "line_deg": 90.0}}
 
 
-def build(cb):
+def build(cb, line_deg=90.0):
     body = cq.Workplane("XY").circle(D / 2).extrude(H)
     body = body.faces(">Z").edges().fillet(0.8)
     body = body.faces("<Z").edges().chamfer(0.4)
@@ -51,8 +53,8 @@ def build(cb):
     dh = dh.cut(cq.Workplane("XY").workplane(offset=cb - 0.1).box(HOLE_D + 2, HOLE_D, H, centered=(True, False, False)).translate((0, -HOLE_FLAT - HOLE_D, 0)))
     body = body.cut(dh)
     ln = cq.Workplane("XY").workplane(offset=H - LINE_DEEP).rect(LINE_R1 - LINE_R0, LINE_W, centered=(False, True)).extrude(LINE_DEEP + 0.5)
-    ln = ln.translate((LINE_R0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), 90.0)
-    inlay = cq.Workplane("XY").workplane(offset=H - LINE_DEEP).rect(LINE_R1 - LINE_R0, LINE_W, centered=(False, True)).extrude(LINE_DEEP).translate((LINE_R0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), 90.0)
+    ln = ln.translate((LINE_R0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), line_deg)
+    inlay = cq.Workplane("XY").workplane(offset=H - LINE_DEEP).rect(LINE_R1 - LINE_R0, LINE_W, centered=(False, True)).extrude(LINE_DEEP).translate((LINE_R0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), line_deg)
     return body.cut(ln), inlay
 
 
@@ -63,13 +65,13 @@ def export(name, wp):
 
 def main():
     T0 = V.inicio()
-    nums = {"revisao": "R23SL/A13", "estilo": "Keychron Q0 Max (so a aparencia): cilindro baixo serrilhado", "d_mm": D, "altura_mm": H, "z_base": Z_BOT, "z_topo": Z_TOP, "teto_mm": ROOF,
+    nums = {"revisao": "R44SL/C3", "estilo": "Keychron Q0 Max (so a aparencia): cilindro baixo serrilhado", "d_mm": D, "altura_mm": H, "z_base": Z_BOT, "z_topo": Z_TOP, "teto_mm": ROOF,
             "serrilha": {"estrias": FLUTES, "d": FLUTE_D, "fundo_mm": FLUTE_DEEP}, "folga_ao_botao_mais_alto_mm": round(32.35 - Z_TOP, 2),
             "folga_ao_tampo_em_repouso_mm": round(Z_BOT - LID_TOP_MAX, 3), "folga_ao_tampo_apertado_mm": round(Z_BOT - PUSH_TRAVEL - LID_TOP_MAX, 3), "curso_da_chave_mm": PUSH_TRAVEL,
             "furo": {"d": HOLE_D, "chato_a_partir_do_eixo": HOLE_FLAT, "fundo_redondo_d": CB_D}, "pecas": {}}
     out_ok = []
     for nm, pr in PARTS.items():
-        body, inlay = build(pr["cb"])
+        body, inlay = build(pr["cb"], pr["line_deg"])
         if not (body.val().isValid() and inlay.val().isValid()):
             V.falha("knob %s invalido" % nm)
         out_ok.append((nm, body, inlay, pr))
@@ -84,10 +86,11 @@ def main():
             d["variante_L1_15_encomenda_especial"] = {"ponta_z": pr["tip_L15"], "chato_comeca_z": pr["tip_L15"] - 10.0, "corte_mm": 0,
                                                       "encaixe_do_chato_mm": round(pr["tip_L15"] - (Z_BOT + 0.5), 2), "contrabore_mm": 0.5}
         nums["pecas"][nm] = d
-    export("knob_a9_linha", out_ok[0][2])
+    export("knob_a9_linha", out_ok[1][2])
+    export("knob_a9_linha_volume", out_ok[0][2])
     json.dump(nums, open(os.path.join(OUT, "knob_a9.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(nums, indent=1, ensure_ascii=False))
-    V.exige([os.path.join(OUT, n) for n in ("knob_a9_volume.step", "knob_a9_registros.step", "knob_a9_linha.step", "knob_a9.json")], T0, "knob_a9")
+    V.exige([os.path.join(OUT, n) for n in ("knob_a9_volume.step", "knob_a9_registros.step", "knob_a9_linha.step", "knob_a9_linha_volume.step", "knob_a9.json")], T0, "knob_a9")
 
 
 if __name__ == "__main__":
