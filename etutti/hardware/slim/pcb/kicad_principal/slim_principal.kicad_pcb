@@ -130,7 +130,7 @@
 				)
 			)
 		)
-		(property "Description" "R18SL: volume = Alps RK117 com chave de empurrar momentanea de 0,5 mm (RK117111400C: 10 kohm 1B linear, sem detente, eixo chato D L1 = 20 a cortar; a variante RK1171114-F15-C0-B103 tem L1 = 15). Desenho cotado lido (catalogo Alps RK117, p.31, desenho 3): corpo 11,7 x 13 x 6,5 mm sobre a placa, bucha D7 x 7, eixo D6 com chato de 4,5 x 10 mm, ponta a 26,5 mm da face de montagem, 300 graus com batentes (2 a 25 mN.m), chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (R286 de 270 ohm da o contato molhado), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; S1 = PUSH_V (VBAT por R286), S2 = PUSH_G; as 2 orelhas (MP) no GND. NAO ha LCSC nem estoque JLCPCB (busca de 1 dez 2026): compra em distribuidor, soldado em casa. Direcao 1/3 e orelhas: conferir com a peca."
+		(property "Description" "R18SL: volume = Alps RK117 com chave de empurrar momentanea de 0,5 mm (RK117111400C: 10 kohm 1B linear, sem detente, eixo chato D L1 = 20 a cortar; a variante RK1171114-F15-C0-B103 tem L1 = 15). Desenho cotado lido (catalogo Alps RK117, p.31, desenho 3): corpo 11,7 x 13 x 6,5 mm sobre a placa, bucha D7 x 7, eixo D6 com chato de 4,5 x 10 mm, ponta a 26,5 mm da face de montagem, 300 graus com batentes (2 a 25 mN.m), chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (C2: o circuito NAO da os 10 mA, o contato trabalha seco; ver estudos/rv401), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; S1 = PUSH_V (VBAT por R286), S2 = PUSH_G; as 2 orelhas (MP) no GND. NAO ha LCSC nem estoque JLCPCB (busca de 1 dez 2026): compra em distribuidor, soldado em casa. Direcao 1/3 e orelhas: conferir com a peca."
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6654,7 +6654,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada"
+		(property "Description" "limita o pico ao apertar (19 mA a 4,2 V por ~2 us, carga dos gates); em regime ~4 uA (R287): a chave NAO recebe os 10 mA de contato molhado"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

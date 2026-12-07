@@ -9,6 +9,7 @@ Alturas em z do instrumento (face de cima da placa = 8,0; knob de 24,15 a 32,15)
 | Estoque / preço (7 dez 2026) | Farnell UK 5002672: **977, £2,69**; DigiKey UK (trecho de busca, sem data): 1488, £2,42 | LCSC C470537: 339, US$ 2,80 | LCSC C402817: 0 | só corretores: ComSIT (DE) 800 pç num agregador (Findchips), preço sob consulta |
 | Ciclo de vida | à venda; a Farnell marca "new product" | "normal" (LCSC) | **"stop_product"** (LCSC) | descontinuado (SPEC R43SL) |
 | Chave: curso / força | 0,5 ± 0,4 mm / 600 ± 300 gf | 1,5 ± 0,5 mm / 4 ± 2 N | 0,5 / 5 ± 2 N | 0,5 mm / 6,3 N |
+| Vida útil (folha) | 15 000 ciclos de giro, 20 000 da chave | não conferida | não conferida | não conferida |
 | Chave: carga | 10 mA a 5 V CC | 0,1 A 5 V CC (mín. 0,1 mA) | idem | 3 A 16 V (mín. 10 mA) |
 | Resistência / curva | 10 kΩ / B1 linear | 10 kΩ / 1B linear | idem | 10 kΩ / 1B linear |
 | Corpo / ponta do eixo | 6,8 mm / 21,8 (z 29,8) | 5 mm / 20 (z 28,0) | idem | 6,5 mm / 26,5 (cortado a z 31,25) |
@@ -27,7 +28,7 @@ PRS11R-425F-S103B1 e -225F (eixo 25 mm: sobraria 1,45 mm de chato depois do cort
 preço e prazo desconhecidos, sem reposição para um produto, sem STEP (o modelo continuaria aproximado). Nada foi cotado.
 
 **Corrente da chave (vale para qualquer escolha):** o esquema diz que R286 (220 Ω) dá 13,6–19 mA de "contato molhado", mas não há esse caminho: depois da chave só há R287 (1 MΩ), C260 e portas.
-Em regime passam ~4 µA; os 19 mA são só o pico de carga do C260 (~2 µs). Para o PRS11R (10 mA máx.) trocar R286 para 470 Ω (pico 9 mA; só o valor na BOM, mesmo 0402) é opcional.
+Em regime passam ~4 µA; os 19 mA são só o pico de carga das portas (~2 µs; o C260 está em série com 1 MΩ). Para o PRS11R (10 mA máx.) trocar R286 para 470 Ω (pico 9 mA; só o valor na BOM, mesmo 0402) é opcional.
 Para o RK117 (mínimo 10 mA) a nota do esquema está errada: o contato trabalha seco.
 
 **A conferir com a peça:** sentido dos pinos 1/3 (o firmware inverte se preciso) e a orientação do chato do eixo em relação ao traço do knob.

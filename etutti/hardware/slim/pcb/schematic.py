@@ -582,7 +582,7 @@ part("RV401", "RK117_POT", "RK117111400C", {"1": "GND", "2": "VOL_W", "3": "+3V3
      fp="slim:Pot_Alps_RK117_Push_Vertical", lcsc="", cls="fora da JLCPCB", price=2.5, status="conferir", mount="casa (face de cima, furo passante)",
      note="R18SL: volume = Alps RK117 com chave de empurrar momentanea de 0,5 mm (RK117111400C: 10 kohm 1B linear, sem detente, eixo chato D L1 = 20 a cortar; a variante RK1171114-F15-C0-B103 tem L1 = 15). "
           "Desenho cotado lido (catalogo Alps RK117, p.31, desenho 3): corpo 11,7 x 13 x 6,5 mm sobre a placa, bucha D7 x 7, eixo D6 com chato de 4,5 x 10 mm, ponta a 26,5 mm da face de montagem, 300 graus com batentes (2 a 25 mN.m), "
-          "chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (R286 de 270 ohm da o contato molhado), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; "
+          "chave SPST momentanea 3 A 16 V DC, MINIMO 10 mA (C2: o circuito NAO da os 10 mA, o contato trabalha seco; ver estudos/rv401), forca de acionamento 6,3 N, 100 mohm. Pino 1 (extremo anti-horario) no GND, pino 3 no +3V3 (o pot e alimentado so com o instrumento ligado), cursor 2 -> VOL_W; "
           "S1 = PUSH_V (VBAT por R286), S2 = PUSH_G; as 2 orelhas (MP) no GND. NAO ha LCSC nem estoque JLCPCB (busca de 1 dez 2026): compra em distribuidor, soldado em casa. Direcao 1/3 e orelhas: conferir com a peca.",
      datasheet="https://www.meditronik.com.pl/doc/plus/11_metal_low_profile.pdf")
 R("R262", "10k", "VOL_W", "VOL_ADC", "I2", note="A8: 1 k -> 10 k: filtro do cursor (com C253: fc = 160 Hz, de sobra para volume) e protecao do pino 17 contra os pulsos do amostrador quando o RT1062 esta sem energia")
@@ -611,10 +611,10 @@ part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-20
      datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
 R("R409", "330", "LED_R", "LED_R_K", "I3")
 R("R410", "33", "LED_G", "LED_G_K", "I3", note="A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
-# --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 270 ohm (wetting current >= 10 mA) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
+# --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 220 ohm (limits the gate-charging peak; steady current ~4 uA, no wetting) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
 # (a) its EDGE through C260 sets the power latch (Q205, sheet E4); (b) its LEVEL turns Q212 on, which pulls PUSH_N (RT1062 pin 25, internal pull-up to 3V3) LOW so the firmware sees the press and
 # the 3 s hold -> KILL.  Open = 0 uA through the switch; the MCU pin never sees more than 3V3.
-R("R286", "220", "VBAT", "PUSH_V", "I5", note="contato molhado: a chave da Alps pede >= 10 mA; 220 ohm (Basic; a de 270 era 0603 Extended) = 13,6 mA a 3,0 V, 19 mA a 4,2 V, so enquanto apertada")
+R("R286", "220", "VBAT", "PUSH_V", "I5", note="limita o pico ao apertar (19 mA a 4,2 V por ~2 us, carga dos gates); em regime ~4 uA (R287): a chave NAO recebe os 10 mA de contato molhado")
 R("R287", "1M", "PUSH_G", "GND", "I5", note="mantem PUSH_G em 0 com a chave aberta (0 uA: nada conduz)")
 nmos("Q212", "PUSH_G", "GND", "PUSH_N", "I5", note="leitura da chave pelo firmware: apertada, PUSH_G ~ VBAT liga o Q212 e o PUSH_N (pull-up interno do pino 25, 3V3) cai a 0; o pino nunca passa de 3V3")
 part("SW403", sym("SW_Push", "Switch"), "Program", {"1": "PROG", "2": "GND"}, "I4",

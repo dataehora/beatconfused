@@ -1,5 +1,28 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## C2 (SPEC R43SL §8.32, 7 dez 2026): modelos, RV401, pasta, vias, revisão
+
+**NÃO FABRICAR a placa principal: o footprint do SW401 está errado** (terminais 6..10 espelhados contra o catálogo Alps p.141 e a biblioteca da Alps; confirmado pela revisão independente). A placa liga o comum (1 e 10) direto em REG_L5: a chave de registros não funciona e o firmware não corrige.
+
+| Furo (x relativo) | Terminal físico | Rede hoje | Rede certa |
+|---|---|---|---|
+| -5 | 6 | REG_ADC | REG_L5 |
+| -2,5 | 7 | NC | REG_L6 |
+| 0 | 8 | REG_L7 | ok |
+| +2,5 | 9 (virtual) | REG_L6 | NC |
+| +5 | 10 (comum) | REG_L5 | REG_ADC |
+
+Trilhas envolvidas: REG_ADC 44,5 mm (23 trechos, 1 via), REG_L5 35,4 mm (15, 1), REG_L6 28,2 mm (11, 2). Opções: (a, **recomendada**) corrigir `footprints.py::srbv()` (pad `10 - i` -> `6 + i`) e rotear de novo só essas três redes numa sessão curta; (b) cortar e fazer jumpers na placa pronta (5 placas, frágil).
+
+- **Pasta dos pads térmicos** (`pcb/pasta_c2.py`, `pcb/principal/aplica_pasta_c2.py`): U204 70,9 % (TI: 72), U202 67,9 % (TI: 68), U301 64,5 % (NXP não dá; ~65). Só a pasta mudou. Ponte de estêncil 0,13 mm e 0,075 mm da pasta ao furo: fabricável, sem folga. Imagem `estudos/c2_pasta/pasta_antes_depois.png`.
+- **Máscara nas vias** (`pcb/principal/mascara_c2.py`, `build/mascara_c2.json`, 17:48:34): 253 vias, cobertas nas duas faces; exceção: as 14 térmicas no lado das peças (U204 6, U202 4, U301 4). 75 vias a menos de 0,05 mm de pad SMD (a revisão antiga contou 69 com outro método), todas cobertas.
+- **RV401:** estudo em `estudos/rv401/ESTUDO.md`; recomendado Bourns PRS11R-415F-S103B1 (mesmos furos). Nada aplicado.
+- **Modelos e footprints:** `modelos/INVENTARIO.md`, `modelos/FOOTPRINTS_C2.md`. H101: furo metalizado (a Würth pede não metalizado) e pasta em anel inteiro (a Würth desenha 4 setores); não mudados.
+- **Revisão independente:** 1 grave (SW401), 0 médias, 5 baixas (textos corrigidos; vida do PRS11R acrescentada; ponte da pasta fica como risco). Não conferidas por ela: USB-C, KS-33D, J202, TS-1187A, contorno do FFC, pinagem completa do MicroMod.
+- **DRC** depois de tudo: 0 erros, 0 avisos, 0 abertas, paridade 0 (placa gravada 17:57:21, `drc_principal_raw.json` 17:57:24). ERC 0/0.
+
+**Perguntas para o design:** (1) autorizar a correção do SW401 com reroteamento das 3 redes; (2) RV401: PRS11R-415F-S103B1?; (3) baixar na conta Accu os STEP dos parafusos, ou aprovar os modelos de norma.
+
 ## A19 (SPEC R40SL §8.30, 7 dez 2026): MicroMod Teensy
 
 A placa principal mudou: **os arquivos de `fab/principal` e as rotas em `pcb/principal/rota` são da placa antiga (RT1062 na placa). Não encomendar.** Régua e grade continuam válidas. Etapa 1 (componentes) abaixo; pinos em `pcb/PINOS.md`; posicionamento e revisão independente em `POSICIONAMENTO.md`.
