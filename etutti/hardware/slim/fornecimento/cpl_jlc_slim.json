@@ -1,0 +1,177 @@
+{
+ "principal": {
+  "pecas": 119,
+  "mudaram": [
+   {
+    "ref": "D101",
+    "lcsc": "C68978",
+    "valor": "BAV70",
+    "rot_ingenua": 90.0,
+    "rot": 270,
+    "desloc_mm": 0.055
+   },
+   {
+    "ref": "D102",
+    "lcsc": "C68978",
+    "valor": "BAV70",
+    "rot_ingenua": 90.0,
+    "rot": 270,
+    "desloc_mm": 0.055
+   },
+   {
+    "ref": "J201",
+    "lcsc": "C165948",
+    "valor": "TYPE-C-31-M-12",
+    "rot_ingenua": 180.0,
+    "rot": 180,
+    "desloc_mm": 1.542
+   },
+   {
+    "ref": "L201",
+    "lcsc": "C167747",
+    "valor": "2.2uH",
+    "rot_ingenua": 180.0,
+    "rot": 0,
+    "desloc_mm": 0.0
+   },
+   {
+    "ref": "Q201",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 180.0,
+    "rot": 0,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q203",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 270.0,
+    "rot": 90,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q204",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 270.0,
+    "rot": 90,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q205",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 180.0,
+    "rot": 0,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q206",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 90.0,
+    "rot": 270,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q207",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 90.0,
+    "rot": 270,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q208",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 270.0,
+    "rot": 90,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "Q212",
+    "lcsc": "C20917",
+    "valor": "AO3400A",
+    "rot_ingenua": 270.0,
+    "rot": 90,
+    "desloc_mm": 0.021
+   },
+   {
+    "ref": "U101",
+    "lcsc": "C3216699",
+    "valor": "MIMXRT1062DVJ6B",
+    "rot_ingenua": 180.0,
+    "rot": 90,
+    "desloc_mm": 0.0
+   },
+   {
+    "ref": "U103",
+    "lcsc": "C5362615",
+    "valor": "W25Q64JVSSIM",
+    "rot_ingenua": 90.0,
+    "rot": 0,
+    "desloc_mm": 0.0
+   },
+   {
+    "ref": "U201",
+    "lcsc": "C7519",
+    "valor": "USBLC6-2SC6",
+    "rot_ingenua": 270.0,
+    "rot": 180,
+    "desloc_mm": 0.0
+   },
+   {
+    "ref": "U301",
+    "lcsc": "C2651833",
+    "valor": "SGTL5000XNLA3R2",
+    "rot_ingenua": 180.0,
+    "rot": 90,
+    "desloc_mm": 0.0
+   },
+   {
+    "ref": "U302",
+    "lcsc": "C347373",
+    "valor": "XC6206P182MR",
+    "rot_ingenua": 90.0,
+    "rot": 270,
+    "desloc_mm": 0.012
+   },
+   {
+    "ref": "Y102",
+    "lcsc": "C32346",
+    "valor": "32.768kHz",
+    "rot_ingenua": 0.0,
+    "rot": 180,
+    "desloc_mm": 0.0
+   }
+  ],
+  "ambiguas": [
+   {
+    "ref": "SW403",
+    "lcsc": "C318884",
+    "erro_mm": 0.025,
+    "como": "posicoes",
+    "outras_rot": [
+     180
+    ]
+   }
+  ],
+  "sem_footprint": [],
+  "footprint_emprestado": [
+   [
+    "Y101",
+    "C2901675",
+    "C524739"
+   ]
+  ]
+ },
+ "regua": {
+  "pecas": 20,
+  "mudaram": [],
+  "ambiguas": [],
+  "sem_footprint": [],
+  "footprint_emprestado": []
+ }
+}

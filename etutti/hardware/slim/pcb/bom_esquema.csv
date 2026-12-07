@@ -20,7 +20,7 @@ P3,U103,1,W25Q64JVSSIM,SOIC-8_5.3x5.3mm_P1.27mm,C5362615,estendida,2.970,JLC,fin
 P5,C120 C121,2,12pF,C_0402_1005Metric,C1547,basica,0.001,JLC,conferir,Teensy C1
 P5,R102 R103,2,1M,R_0402_1005Metric,C26083,basica,0.001,JLC,final,"A11/S4: Teensy R5 = 2,2 M; nao existe 2,2 M Basic na JLCPCB (0402 e 0603 sao todas Extended): dois 1 M Basic em serie (R102 + R103) = 2,0 M, -9 %"
 P5,C122 C123,2,20pF,C_0402_1005Metric,C1554,basica,0.001,JLC,conferir,Teensy C3
-P5,Y101,1,24MHz 8pF,Crystal_SMD_3225-4Pin_3.2x2.5mm,C524739,estendida,0.120,JLC,conferir,7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)
+P5,Y101,1,24MHz 8pF,Crystal_SMD_3225-4Pin_3.2x2.5mm,C2901675,estendida,0.100,JLC,conferir,"C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo"
 P5,Y102,1,32.768kHz,Crystal_SMD_3215-2Pin_3.2x1.5mm,C32346,basica,0.150,JLC,conferir,"Teensy Y2, opcional (o RTC so serve com o SNVS; aqui sem pilha, ele reinicia a cada partida)"
 E1,R201 R202,2,5.1k,R_0402_1005Metric,C25905,basica,0.001,JLC,final,
 E1,J201,1,TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,estendida,0.150,JLC,final,"HRO TYPE-C-31-M-12 (a mesma da V4), face de baixo, borda da placa, montada pela JLCPCB; STEP: 8,94 x 7,9 x 4,1 mm, z -0,85...3,25"

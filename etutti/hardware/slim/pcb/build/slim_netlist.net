@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-06T20:30:09")
+		(date "2026-12-07T00:27:55")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -3778,12 +3778,12 @@
 			(ref "Y101")
 			(value "24MHz 8pF")
 			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
-			(description "7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)")
+			(description "C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
 			(fields
 				(field
 					(name "Codigo") "P5")
 				(field
-					(name "LCSC") "C524739")
+					(name "LCSC") "C2901675")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -3792,7 +3792,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "7U24000E08UCG (3410 em estoque); o C431156 do Viaggio ficou sem estoque; 8 pF de carga com 12 pF + ~3 pF de placa (conferir ESR)")
+					(name "Description") "C0/R39SL: SCTF SX3B24.000F0810F30 (ESR 30 ohm max, C0 3 pF, DL 100 uW max, 8 pF); substitui o C524739, cuja folha nao declara DL maximo")
 			)
 			(libsource
 				(lib "slim")
@@ -3805,7 +3805,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C524739")
+				(value "C2901675")
 			)
 			(property
 				(name "Montagem")

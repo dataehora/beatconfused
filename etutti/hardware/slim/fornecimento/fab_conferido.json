@@ -1,0 +1,2094 @@
+{
+ "C1002": {
+  "valor": "600R@100MHz 200mA GZ1608D601TF",
+  "refs": {
+   "principal": [
+    "FB301"
+   ]
+  },
+  "footprint": "L_0603_1608Metric",
+  "baixo": true,
+  "peca": "GZ1608D601TF",
+  "encapsulamento": "0603",
+  "estoque_lcsc": null,
+  "estoque_jlc": 1099535,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [],
+  "precos_jlc": [
+   [
+    1,
+    0.0105
+   ],
+   [
+    200,
+    0.0084
+   ],
+   [
+    600,
+    0.0074
+   ]
+  ]
+ },
+ "C11702": {
+  "valor": "1k",
+  "refs": {
+   "principal": [
+    "R271",
+    "R272"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1001TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 12339900,
+  "estoque_jlc": 25240001,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.001
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.001
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ]
+ },
+ "C12530": {
+  "valor": "2.2uF",
+  "refs": {
+   "principal": [
+    "C108",
+    "C301",
+    "C303",
+    "C306"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05A225MQ5NSNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1706900,
+  "estoque_jlc": 3347718,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.005
+   ],
+   [
+    1000,
+    0.0037
+   ],
+   [
+    3000,
+    0.0031
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.005
+   ],
+   [
+    1000,
+    0.0037
+   ],
+   [
+    3000,
+    0.0031
+   ]
+  ]
+ },
+ "C14709": {
+  "valor": "120R@100MHz 2A",
+  "refs": {
+   "principal": [
+    "L101"
+   ]
+  },
+  "footprint": "L_0603_1608Metric",
+  "baixo": true,
+  "peca": "BLM18PG121SN1D",
+  "encapsulamento": "0603",
+  "estoque_lcsc": 908150,
+  "estoque_jlc": 1530573,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    50,
+    0.0153
+   ],
+   [
+    500,
+    0.012
+   ],
+   [
+    1500,
+    0.0106
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0151
+   ],
+   [
+    500,
+    0.0119
+   ],
+   [
+    1500,
+    0.0105
+   ]
+  ]
+ },
+ "C15195": {
+  "valor": "10nF",
+  "refs": {
+   "principal": [
+    "C107",
+    "C111",
+    "C260"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05B103KB5NNNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1963700,
+  "estoque_jlc": 6838433,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0039
+   ],
+   [
+    1000,
+    0.0031
+   ],
+   [
+    3000,
+    0.0027
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0038
+   ],
+   [
+    1000,
+    0.003
+   ],
+   [
+    3000,
+    0.0027
+   ]
+  ]
+ },
+ "C1525": {
+  "valor": "100nF",
+  "refs": {
+   "principal": [
+    "C204",
+    "C210",
+    "C211",
+    "C253",
+    "C254",
+    "C302",
+    "C304",
+    "C305",
+    "C307"
+   ],
+   "regua": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05B104KO5NNNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 12895700,
+  "estoque_jlc": 44146032,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0021
+   ],
+   [
+    1000,
+    0.0016
+   ],
+   [
+    3000,
+    0.0014
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0021
+   ],
+   [
+    1000,
+    0.0016
+   ],
+   [
+    3000,
+    0.0014
+   ]
+  ]
+ },
+ "C15464": {
+  "valor": "BQ24075RGTR",
+  "refs": {
+   "principal": [
+    "U202"
+   ]
+  },
+  "footprint": "VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+  "baixo": true,
+  "peca": "BQ24075RGTR",
+  "encapsulamento": "QFN-16-EP(3x3)",
+  "estoque_lcsc": 23481,
+  "estoque_jlc": 24235,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    1.0308
+   ],
+   [
+    10,
+    0.8273
+   ],
+   [
+    30,
+    0.7263
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    1.0205
+   ],
+   [
+    10,
+    0.819
+   ],
+   [
+    30,
+    0.7191
+   ]
+  ]
+ },
+ "C1547": {
+  "valor": "12pF",
+  "refs": {
+   "principal": [
+    "C120",
+    "C121"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402CG120J500NT",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 482600,
+  "estoque_jlc": 1656045,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0019
+   ],
+   [
+    1000,
+    0.0015
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0019
+   ],
+   [
+    1000,
+    0.0014
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ]
+ },
+ "C15525": {
+  "valor": "10uF",
+  "refs": {
+   "principal": [
+    "C117"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05A106MQ5NUNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 3929100,
+  "estoque_jlc": 8398755,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0193
+   ],
+   [
+    1000,
+    0.0127
+   ],
+   [
+    3000,
+    0.0098
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.019
+   ],
+   [
+    1000,
+    0.0126
+   ],
+   [
+    3000,
+    0.0097
+   ]
+  ]
+ },
+ "C1554": {
+  "valor": "20pF",
+  "refs": {
+   "principal": [
+    "C122",
+    "C123"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402CG200J500NT",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 399500,
+  "estoque_jlc": 1146058,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0019
+   ],
+   [
+    1000,
+    0.0015
+   ],
+   [
+    3000,
+    0.0013
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0019
+   ],
+   [
+    1000,
+    0.0015
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ]
+ },
+ "C15850": {
+  "valor": "10uF",
+  "refs": {
+   "principal": [
+    "C201",
+    "C202",
+    "C203",
+    "C207",
+    "C208",
+    "C209",
+    "C601"
+   ],
+   "regua": [
+    "C10"
+   ]
+  },
+  "footprint": "C_0805_2012Metric",
+  "baixo": true,
+  "peca": "CL21A106KAYNNNE",
+  "encapsulamento": "0805",
+  "estoque_lcsc": 1776240,
+  "estoque_jlc": 9162088,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    20,
+    0.0224
+   ],
+   [
+    200,
+    0.0168
+   ],
+   [
+    600,
+    0.0144
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0222
+   ],
+   [
+    200,
+    0.0168
+   ],
+   [
+    600,
+    0.0142
+   ]
+  ]
+ },
+ "C165948": {
+  "valor": "TYPE-C-31-M-12",
+  "refs": {
+   "principal": [
+    "J201"
+   ]
+  },
+  "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "baixo": true,
+  "peca": "TYPE-C-31-M-12",
+  "encapsulamento": "SMD",
+  "estoque_lcsc": 332970,
+  "estoque_jlc": 356372,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1888
+   ],
+   [
+    50,
+    0.149
+   ],
+   [
+    150,
+    0.1296
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1871
+   ],
+   [
+    50,
+    0.1478
+   ],
+   [
+    150,
+    0.1285
+   ]
+  ]
+ },
+ "C16772": {
+  "valor": "220nF",
+  "refs": {
+   "principal": [
+    "C103",
+    "C106",
+    "C110",
+    "C113",
+    "C115",
+    "C116",
+    "C118",
+    "C119",
+    "C124",
+    "C125"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05B224KO5NNNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 16250,
+  "estoque_jlc": 317801,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    50,
+    0.0045
+   ],
+   [
+    500,
+    0.0034
+   ],
+   [
+    1500,
+    0.0029
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0045
+   ],
+   [
+    500,
+    0.0034
+   ],
+   [
+    1500,
+    0.0029
+   ]
+  ]
+ },
+ "C167747": {
+  "valor": "2.2uH",
+  "refs": {
+   "principal": [
+    "L201"
+   ]
+  },
+  "footprint": "L_Changjiang_FNR3015S",
+  "baixo": true,
+  "peca": "FNR3015S2R2MT",
+  "encapsulamento": "SMD,3x3mm",
+  "estoque_lcsc": 72620,
+  "estoque_jlc": 74526,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    20,
+    0.0735
+   ],
+   [
+    200,
+    0.0574
+   ],
+   [
+    600,
+    0.0484
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0443
+   ],
+   [
+    200,
+    0.0356
+   ],
+   [
+    600,
+    0.0312
+   ]
+  ]
+ },
+ "C19666": {
+  "valor": "4.7uF",
+  "refs": {
+   "principal": [
+    "C102",
+    "C105"
+   ]
+  },
+  "footprint": "C_0603_1608Metric",
+  "baixo": true,
+  "peca": "CL10A475KO8NNNC",
+  "encapsulamento": "0603",
+  "estoque_lcsc": 541830,
+  "estoque_jlc": 3551776,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    10,
+    0.0139
+   ],
+   [
+    100,
+    0.0105
+   ],
+   [
+    300,
+    0.0089
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0138
+   ],
+   [
+    100,
+    0.0104
+   ],
+   [
+    300,
+    0.0088
+   ]
+  ]
+ },
+ "C19702": {
+  "valor": "10uF",
+  "refs": {
+   "principal": [
+    "C101",
+    "C104"
+   ]
+  },
+  "footprint": "C_0603_1608Metric",
+  "baixo": true,
+  "peca": "CL10A106KP8NNNC",
+  "encapsulamento": "0603",
+  "estoque_lcsc": 453200,
+  "estoque_jlc": 9789424,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    20,
+    0.0112
+   ],
+   [
+    200,
+    0.0085
+   ],
+   [
+    600,
+    0.0073
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0111
+   ],
+   [
+    200,
+    0.0084
+   ],
+   [
+    600,
+    0.0072
+   ]
+  ]
+ },
+ "C20917": {
+  "valor": "AO3400A",
+  "refs": {
+   "principal": [
+    "Q201",
+    "Q203",
+    "Q204",
+    "Q205",
+    "Q206",
+    "Q207",
+    "Q208",
+    "Q212"
+   ]
+  },
+  "footprint": "SOT-23",
+  "baixo": true,
+  "peca": "AO3400A",
+  "encapsulamento": "SOT-23",
+  "estoque_lcsc": 446720,
+  "estoque_jlc": 1046934,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.0762
+   ],
+   [
+    50,
+    0.0595
+   ],
+   [
+    150,
+    0.0509
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0754
+   ],
+   [
+    50,
+    0.0589
+   ],
+   [
+    150,
+    0.0503
+   ]
+  ]
+ },
+ "C22401868": {
+  "valor": "TMAG5253BA3IQDMRR",
+  "refs": {
+   "regua": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8"
+   ]
+  },
+  "footprint": "TMAG5253_X2SON4_EE",
+  "baixo": true,
+  "peca": "TMAG5253BA3IQDMRR",
+  "encapsulamento": "X2SON-4-EP(1.1x1.4)",
+  "estoque_lcsc": 4660,
+  "estoque_jlc": 6658,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    0.6536
+   ],
+   [
+    10,
+    0.5559
+   ],
+   [
+    30,
+    0.4865
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.647
+   ],
+   [
+    10,
+    0.5504
+   ],
+   [
+    30,
+    0.4816
+   ]
+  ]
+ },
+ "C23733": {
+  "valor": "4.7uF",
+  "refs": {
+   "principal": [
+    "C109",
+    "C112",
+    "C114"
+   ]
+  },
+  "footprint": "C_0402_1005Metric",
+  "baixo": true,
+  "peca": "CL05A475MP5NRNC",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1472750,
+  "estoque_jlc": 4324504,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    50,
+    0.0095
+   ],
+   [
+    500,
+    0.0074
+   ],
+   [
+    1500,
+    0.0065
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0095
+   ],
+   [
+    500,
+    0.0074
+   ],
+   [
+    1500,
+    0.0064
+   ]
+  ]
+ },
+ "C25076": {
+  "valor": "100",
+  "refs": {
+   "principal": [
+    "R105",
+    "R217",
+    "R605",
+    "R606",
+    "R607"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1000TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 3212800,
+  "estoque_jlc": 8150631,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0011
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0011
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ]
+ },
+ "C25091": {
+  "valor": "220",
+  "refs": {
+   "principal": [
+    "R286"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF2200TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 226700,
+  "estoque_jlc": 1041249,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.002
+   ],
+   [
+    1000,
+    0.0015
+   ],
+   [
+    3000,
+    0.0013
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0019
+   ],
+   [
+    1000,
+    0.0015
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ]
+ },
+ "C25104": {
+  "valor": "330",
+  "refs": {
+   "principal": [
+    "R270",
+    "R409"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF3300TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 691600,
+  "estoque_jlc": 1644388,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0011
+   ],
+   [
+    1000,
+    0.0009
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0011
+   ],
+   [
+    1000,
+    0.0009
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ]
+ },
+ "C25105": {
+  "valor": "33",
+  "refs": {
+   "principal": [
+    "R410"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF330JTCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1319200,
+  "estoque_jlc": 4410572,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0009
+   ],
+   [
+    1000,
+    0.0007
+   ],
+   [
+    3000,
+    0.0006
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0009
+   ],
+   [
+    1000,
+    0.0007
+   ],
+   [
+    3000,
+    0.0006
+   ]
+  ]
+ },
+ "C25741": {
+  "valor": "100k",
+  "refs": {
+   "principal": [
+    "R101",
+    "R104",
+    "R106",
+    "R107",
+    "R254",
+    "R255",
+    "R256",
+    "R257",
+    "R601",
+    "R602",
+    "R603",
+    "R604"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1003TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 4400600,
+  "estoque_jlc": 12644222,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0013
+   ],
+   [
+    1000,
+    0.001
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0012
+   ],
+   [
+    1000,
+    0.001
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ]
+ },
+ "C25744": {
+  "valor": "10k",
+  "refs": {
+   "principal": [
+    "R205",
+    "R259",
+    "R262",
+    "R276"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1002TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 3435900,
+  "estoque_jlc": 25922379,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.001
+   ],
+   [
+    1000,
+    0.0007
+   ],
+   [
+    3000,
+    0.0006
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.001
+   ],
+   [
+    1000,
+    0.0007
+   ],
+   [
+    3000,
+    0.0006
+   ]
+  ]
+ },
+ "C25867": {
+  "valor": "1.5k",
+  "refs": {
+   "principal": [
+    "R204",
+    "R273"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1501TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 515000,
+  "estoque_jlc": 1347489,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0018
+   ],
+   [
+    1000,
+    0.0014
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0018
+   ],
+   [
+    1000,
+    0.0014
+   ],
+   [
+    3000,
+    0.0012
+   ]
+  ]
+ },
+ "C25879": {
+  "valor": "2.2k",
+  "refs": {
+   "principal": [
+    "R203",
+    "R274",
+    "R301",
+    "R302"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF2201TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1654600,
+  "estoque_jlc": 3448979,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0011
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0011
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ]
+ },
+ "C25900": {
+  "valor": "4.7k",
+  "refs": {
+   "principal": [
+    "R275",
+    "R277"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF4701TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 5570700,
+  "estoque_jlc": 13731730,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0012
+   ],
+   [
+    1000,
+    0.0009
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0012
+   ],
+   [
+    1000,
+    0.0009
+   ],
+   [
+    3000,
+    0.0008
+   ]
+  ]
+ },
+ "C25905": {
+  "valor": "5.1k",
+  "refs": {
+   "principal": [
+    "R201",
+    "R202"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF5101TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 2940800,
+  "estoque_jlc": 5903084,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.0008
+   ],
+   [
+    1000,
+    0.0006
+   ],
+   [
+    3000,
+    0.0005
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0008
+   ],
+   [
+    1000,
+    0.0006
+   ],
+   [
+    3000,
+    0.0005
+   ]
+  ]
+ },
+ "C26083": {
+  "valor": "1M",
+  "refs": {
+   "principal": [
+    "R102",
+    "R103",
+    "R208",
+    "R209",
+    "R251",
+    "R252",
+    "R253",
+    "R287"
+   ]
+  },
+  "footprint": "R_0402_1005Metric",
+  "baixo": true,
+  "peca": "0402WGF1004TCE",
+  "encapsulamento": "0402",
+  "estoque_lcsc": 1570800,
+  "estoque_jlc": 3600709,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    100,
+    0.001
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.001
+   ],
+   [
+    1000,
+    0.0008
+   ],
+   [
+    3000,
+    0.0007
+   ]
+  ]
+ },
+ "C2651833": {
+  "valor": "SGTL5000XNLA3R2",
+  "refs": {
+   "principal": [
+    "U301"
+   ]
+  },
+  "footprint": "QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm",
+  "baixo": true,
+  "peca": "SGTL5000XNLA3R2",
+  "encapsulamento": "QFN-20-EP(3x3)",
+  "estoque_lcsc": 163,
+  "estoque_jlc": 223,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    9.6017
+   ],
+   [
+    10,
+    8.4038
+   ],
+   [
+    30,
+    7.6718
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    9.518
+   ],
+   [
+    10,
+    8.3305
+   ],
+   [
+    30,
+    7.6049
+   ]
+  ]
+ },
+ "C28060": {
+  "valor": "TPS63001DRCR",
+  "refs": {
+   "principal": [
+    "U204"
+   ]
+  },
+  "footprint": "Texas_DRC0010J",
+  "baixo": true,
+  "peca": "TPS63001DRCR",
+  "encapsulamento": "VSON-10-EP(3x3)",
+  "estoque_lcsc": 10837,
+  "estoque_jlc": 10837,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    1.6462
+   ],
+   [
+    10,
+    1.3616
+   ],
+   [
+    30,
+    1.2045
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    1.6298
+   ],
+   [
+    10,
+    1.3481
+   ],
+   [
+    30,
+    1.1925
+   ]
+  ]
+ },
+ "C2884926": {
+  "valor": "PJ-320A (XKB)",
+  "refs": {
+   "principal": [
+    "J301"
+   ]
+  },
+  "footprint": "Jack_3.5mm_PJ-320A_THT",
+  "baixo": false,
+  "peca": "PJ-320A",
+  "encapsulamento": "Through Hole",
+  "estoque_lcsc": 5955,
+  "estoque_jlc": 5956,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1463
+   ],
+   [
+    50,
+    0.1168
+   ],
+   [
+    150,
+    0.102
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1448
+   ],
+   [
+    50,
+    0.1155
+   ],
+   [
+    150,
+    0.1009
+   ]
+  ]
+ },
+ "C2901675": {
+  "valor": "24MHz 8pF",
+  "refs": {
+   "principal": [
+    "Y101"
+   ]
+  },
+  "footprint": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "baixo": true,
+  "peca": "SX3B24.000F0810F30",
+  "encapsulamento": "SMD3225-4P",
+  "estoque_lcsc": 2265,
+  "estoque_jlc": 2267,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.094
+   ],
+   [
+    50,
+    0.0765
+   ],
+   [
+    150,
+    0.0678
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0931
+   ],
+   [
+    50,
+    0.0757
+   ],
+   [
+    150,
+    0.0672
+   ]
+  ]
+ },
+ "C318884": {
+  "valor": "Program",
+  "refs": {
+   "principal": [
+    "SW403"
+   ]
+  },
+  "footprint": "SW_Push_1P1T_XKB_TS-1187A",
+  "baixo": true,
+  "peca": "TS-1187A-B-A-B",
+  "encapsulamento": "SMD-4P,5.1x5.1mm",
+  "estoque_lcsc": 195060,
+  "estoque_jlc": 444186,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    20,
+    0.0198
+   ],
+   [
+    200,
+    0.0151
+   ],
+   [
+    600,
+    0.013
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0197
+   ],
+   [
+    200,
+    0.015
+   ],
+   [
+    600,
+    0.0129
+   ]
+  ]
+ },
+ "C3216699": {
+  "valor": "MIMXRT1062DVJ6B",
+  "refs": {
+   "principal": [
+    "U101"
+   ]
+  },
+  "footprint": "BGA-196_12x12mm_P0.8mm_RT1062",
+  "baixo": true,
+  "peca": "MIMXRT1062DVJ6B",
+  "encapsulamento": "LFBGA-196",
+  "estoque_lcsc": 0,
+  "estoque_jlc": 1,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    15.5835
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    15.575
+   ],
+   [
+    10,
+    15.575
+   ],
+   [
+    30,
+    15.575
+   ]
+  ]
+ },
+ "C32346": {
+  "valor": "32.768kHz",
+  "refs": {
+   "principal": [
+    "Y102"
+   ]
+  },
+  "footprint": "Crystal_SMD_3215-2Pin_3.2x1.5mm",
+  "baixo": true,
+  "peca": "Q13FC13500004",
+  "encapsulamento": "SMD3215-2P",
+  "estoque_lcsc": 329565,
+  "estoque_jlc": 483770,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1498
+   ],
+   [
+    50,
+    0.1144
+   ],
+   [
+    150,
+    0.0971
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1483
+   ],
+   [
+    50,
+    0.1132
+   ],
+   [
+    150,
+    0.096
+   ]
+  ]
+ },
+ "C3250113": {
+  "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+  "refs": {
+   "principal": [
+    "J601",
+    "J602",
+    "J603",
+    "J604"
+   ],
+   "regua": [
+    "J1"
+   ]
+  },
+  "footprint": "FFC_8P_0.5_KH-H1.0",
+  "baixo": true,
+  "peca": "KH-FPC0.5-H1.0SMT-8P-QCHF",
+  "encapsulamento": "SMD,P=0.5mm",
+  "estoque_lcsc": 2115,
+  "estoque_jlc": 2119,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1163
+   ],
+   [
+    50,
+    0.0916
+   ],
+   [
+    150,
+    0.0793
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1152
+   ],
+   [
+    50,
+    0.0908
+   ],
+   [
+    150,
+    0.0785
+   ]
+  ]
+ },
+ "C347373": {
+  "valor": "XC6206P182MR",
+  "refs": {
+   "principal": [
+    "U302"
+   ]
+  },
+  "footprint": "SOT-23-3",
+  "baixo": true,
+  "peca": "XC6206P182MR",
+  "encapsulamento": "SOT-23",
+  "estoque_lcsc": 71750,
+  "estoque_jlc": 71799,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    50,
+    0.021
+   ],
+   [
+    500,
+    0.0163
+   ],
+   [
+    3000,
+    0.0127
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.021
+   ],
+   [
+    500,
+    0.0163
+   ],
+   [
+    3000,
+    0.0127
+   ]
+  ]
+ },
+ "C470375": {
+  "valor": "SRBV170501",
+  "refs": {
+   "principal": [
+    "SW401"
+   ]
+  },
+  "footprint": "Rotary_Alps_SRBV_Vertical",
+  "baixo": false,
+  "peca": "SRBV170501",
+  "encapsulamento": "Through Hole",
+  "estoque_lcsc": 310,
+  "estoque_jlc": 310,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    3.5058
+   ],
+   [
+    10,
+    3.0042
+   ],
+   [
+    55,
+    2.7063
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    3.4692
+   ],
+   [
+    10,
+    2.9729
+   ],
+   [
+    55,
+    2.678
+   ]
+  ]
+ },
+ "C5362615": {
+  "valor": "W25Q64JVSSIM",
+  "refs": {
+   "principal": [
+    "U103"
+   ]
+  },
+  "footprint": "SOIC-8_5.3x5.3mm_P1.27mm",
+  "baixo": true,
+  "peca": "W25Q64JVSSIM",
+  "encapsulamento": "SOIC-8-208mil",
+  "estoque_lcsc": 2109,
+  "estoque_jlc": 2859,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    1,
+    2.7318
+   ],
+   [
+    10,
+    2.3206
+   ],
+   [
+    30,
+    2.0646
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    2.7092
+   ],
+   [
+    10,
+    2.3013
+   ],
+   [
+    30,
+    2.0474
+   ]
+  ]
+ },
+ "C63166": {
+  "valor": "4.7uH 800mA",
+  "refs": {
+   "principal": [
+    "L102"
+   ]
+  },
+  "footprint": "L_0805_2012Metric",
+  "baixo": true,
+  "peca": "MPL2012S4R7MHT",
+  "encapsulamento": "0805",
+  "estoque_lcsc": null,
+  "estoque_jlc": 41357,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [],
+  "precos_jlc": [
+   [
+    1,
+    0.0764
+   ],
+   [
+    100,
+    0.0621
+   ],
+   [
+    300,
+    0.0549
+   ]
+  ]
+ },
+ "C68978": {
+  "valor": "BAV70",
+  "refs": {
+   "principal": [
+    "D101",
+    "D102"
+   ]
+  },
+  "footprint": "SOT-23",
+  "baixo": true,
+  "peca": "BAV70",
+  "encapsulamento": "SOT-23",
+  "estoque_lcsc": 335250,
+  "estoque_jlc": 442706,
+  "classe": "Basic",
+  "preferred": false,
+  "precos": [
+   [
+    50,
+    0.0154
+   ],
+   [
+    500,
+    0.0118
+   ],
+   [
+    3000,
+    0.0102
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0153
+   ],
+   [
+    500,
+    0.0117
+   ],
+   [
+    3000,
+    0.0101
+   ]
+  ]
+ },
+ "C730243": {
+  "valor": "74HC595BQ,115",
+  "refs": {
+   "regua": [
+    "U9"
+   ]
+  },
+  "footprint": "HC595_DHVQFN16_EE",
+  "baixo": true,
+  "peca": "74HC595BQ,115",
+  "encapsulamento": "DHVQFN-16(2.5x3.5)",
+  "estoque_lcsc": 120680,
+  "estoque_jlc": 120681,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1772
+   ],
+   [
+    50,
+    0.1365
+   ],
+   [
+    150,
+    0.1191
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1757
+   ],
+   [
+    50,
+    0.1353
+   ],
+   [
+    150,
+    0.118
+   ]
+  ]
+ },
+ "C7519": {
+  "valor": "USBLC6-2SC6",
+  "refs": {
+   "principal": [
+    "U201"
+   ]
+  },
+  "footprint": "SOT-23-6",
+  "baixo": true,
+  "peca": "USBLC6-2SC6",
+  "encapsulamento": "SOT-23-6L",
+  "estoque_lcsc": 18885,
+  "estoque_jlc": 24160,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    5,
+    0.1752
+   ],
+   [
+    50,
+    0.1378
+   ],
+   [
+    150,
+    0.1195
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.1735
+   ],
+   [
+    50,
+    0.1365
+   ],
+   [
+    150,
+    0.1183
+   ]
+  ]
+ },
+ "C965845": {
+  "valor": "XL-2012SURUGC",
+  "refs": {
+   "principal": [
+    "D401"
+   ]
+  },
+  "footprint": "LED_0805_RG_4pad",
+  "baixo": false,
+  "peca": "XL-2012SURUGC",
+  "encapsulamento": "0805",
+  "estoque_lcsc": 6320,
+  "estoque_jlc": 6323,
+  "classe": "Extended",
+  "preferred": false,
+  "precos": [
+   [
+    20,
+    0.0367
+   ],
+   [
+    200,
+    0.0287
+   ],
+   [
+    600,
+    0.0243
+   ]
+  ],
+  "precos_jlc": [
+   [
+    1,
+    0.0364
+   ],
+   [
+    200,
+    0.0284
+   ],
+   [
+    600,
+    0.024
+   ]
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "teardrops": 94,
+ "candidatos": 94,
+ "refs_visiveis": 20,
+ "refs_escondidas": [],
+ "silk_cortada_removida": [
+  "J201",
+  "Y102"
+ ],
+ "correcoes_revisao": {
+  "vias_tiradas_de_pads": [
+   [
+    "C10",
+    "2"
+   ],
+   [
+    "C4",
+    "2"
+   ],
+   [
+    "J1",
+    "MP"
+   ],
+   [
+    "C2",
+    "2"
+   ],
+   [
+    "J1",
+    "MP"
+   ],
+   [
+    "C5",
+    "2"
+   ],
+   [
+    "C1",
+    "2"
+   ],
+   [
+    "C7",
+    "2"
+   ],
+   [
+    "C6",
+    "2"
+   ],
+   [
+    "C3",
+    "2"
+   ],
+   [
+    "C8",
+    "2"
+   ]
+  ],
+  "vias_que_ficaram": [],
+  "textos_aumentados": 10,
+  "silk_fora_da_placa": []
+ },
+ "drc": {
+  "erros": 0,
+  "avisos": 0,
+  "abertas": 0,
+  "paridade": 0
+ }
+}

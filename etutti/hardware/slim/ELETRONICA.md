@@ -1,3 +1,44 @@
+# Sessão C1 (R39SL §8.29) — arquivos de fabricação e revisão independente (7 dez 2026)
+
+**Resultado: os arquivos estão gerados e verificados, mas a placa principal NÃO deve ser encomendada.** A revisão independente achou dois bloqueios que exigem decisão.
+
+## Bloqueios
+1. **Desacoplamento e DCDC do RT1062 longe do chip.** Conferido na placa (linha reta, pad à bola): DCDC_IN 8,5–11,6 mm; L102 14 mm; VDD_SOC 12–14,5 mm; 3V3 9,5–15 mm; VDD_HIGH_CAP 20–21 mm; NVCC_PLL 17–20 mm; VDD_SNVS 19 mm. Pelo caminho roteado o revisor mediu até 79 mm. Risco de núcleo instável e de a placa não iniciar; não se corrige com retrabalho. A exigência da NXP de pôr essas peças junto das bolas vem do conhecimento do revisor (o guia não pôde ser aberto).
+2. **MIMXRT1062DVJ6B (C3216699):** estoque JLCPCB 1, LCSC 0. O pedido mínimo monta 2 placas. As variantes com estoque (ex.: CVL5B) são 10 × 10 mm, outra pegada.
+
+## Fabricação
+- `fab/principal`, `fab/regua`, `fab/grade`: Gerbers + furos em zip; BOM e CPL (face de baixo) da principal e da régua; `fab/em_casa.csv`.
+- Teardrops: 629 de 632 (principal), 94 de 94 (régua). Serigrafia: 56 referências visíveis e 69 escondidas na principal; 20/0 na régua; nome e versão. Vias tampadas: 459, nenhuma abertura de máscara na frente (U301 incluído), conferido no Gerber.
+- Stack-up JLC04121H-7628 1,2 mm; USB 0,24/0,15 mm em B.Cu = 91,2 ohm (cálculo); pescoço sob o BGA 151 ohm.
+- DRC: 0 erros, 0 avisos, 0 abertas, paridade 0 nas duas placas.
+- CPL pelo método da Student V01: 119 + 20 peças, pino 1 sobre o pad 1 (J201 só difere no nome dos pads da blindagem). 18 peças mudaram em relação ao CPL ingênuo (D101, D102, J201, L201, Q201, Q203–Q208, Q212, U101, U103, U201, U301, U302, Y102). Y101: o EasyEDA não tem o C2901675, usado o land do C524739 — conferir na pré-visualização.
+- BOM: principal 41 linhas / 119 peças, 29 Basic + 12 Extended, peças US$ 32,74; régua 5 linhas / 20 peças, 2 Basic + 3 Extended, US$ 5,51 (preço de catálogo; taxa de ~US$ 3,09 por tipo Extended é a das sessões anteriores).
+
+## Revisão independente
+Corrigido e reverificado: vias dentro de pads de solda na régua (11 movidas), textos de 0,8 mm (10), serigrafia fora da placa (J201, J301), 2 vias térmicas no U202 (as outras 2 posições esbarram em cobre).
+Fica em aberto (junto com o bloqueio 1, pois pede reposicionar): L201 a ~12 mm do U204 e VSYS/VBAT/BB_L com 0,15–0,2 mm; EP do U204 sem vias; U102 sem código (a placa não inicia sem ele).
+Riscos: USB longo (88–90 mm; Full Speed); NTC fixo (sem proteção térmica da bateria); saídas do 595 indefinidas ao ligar; trava de energia sem estado definido ao conectar a bateria; vias do U301 não preenchidas; vias no EP do U9 da régua; alma de ~0,6 mm na grade (estimativa).
+
+---
+
+# Sessão C0 (R39SL §8.29) — cristais conferidos e correção local (7 dez 2026)
+
+**Fontes lidas.** Folha do RT1062, IMXRT1060CEC Rev. 4 04/2024 (https://www.nxp.com/docs/en/nxp/data-sheets/IMXRT1060CEC.pdf); esquema do Teensy 4.1 (https://www.pjrc.com/teensy/schematic41.png); Y101 antigo (SJK 7U24000E08UCG, LCSC C524739), Y101 novo (SCTF 3X, C2901675), Y102 (Epson FC-135, C32346). **O guia de hardware da NXP (MIMXRT105060HDUG / AN12253) não pôde ser aberto:** 404 no nxp.com, a cópia da Mouser não respondeu (e a repetição foi recusada pelo controle de permissões), o fórum da NXP devolve 403. O que se sabe dele aqui vem só de trechos de busca (cópia em https://www.mouser.com/pdfdocs/NXP_iMX_RT1060_HDG.pdf): 2,2 MΩ do XTALI ao GND, montado junto da bola XTALI. **Não conferido contra a Tabela 4.**
+
+**Comparação.** NXP/Teensy × nosso: capacitores 12 pF (24 MHz) e 20 pF (32 kHz) iguais ao Teensy 4.1; polarização 2,2 MΩ × 2,0 MΩ (2 × 1 MΩ Basic, −9 %); sem resistor em série nos dois (igual); R102 a 8,0 mm da bola (corrigido: 3,6 mm); folha do RT1062 pede cristal de 24 MHz com potência máxima de 250 µW e ESR típica 80 Ω (o C524739 só declarava 10 µW típico, sem máximo); para o 32 kHz pede 100 kΩ / 10 pF (o FC-135 é 70 kΩ / 12,5 pF, como o par de 20 pF do Teensy). XTALO tem o C120 num ramo separado do cristal (19,0 mm de cobre no total): contado na parasita, não mudado.
+
+**Correção (local).** R102 de (158,00; 58,00) para (156,10; 61,94); XTAL_B refeita (8,9 mm, 2 vias); Y101 → **C2901675** (SX3B24.000F0810F30, mesmo pad, 8 pF, ESR 30 Ω máx., 100 µW máx.). Scripts `rota/c0_cristais.py`, `ref_c0.py`, `margem_c0.py`. Nova referência travada `rota/kicad/ref_c0.kicad_pcb`; contra a `ref_b3e` só o XTALI difere. DRC 0 erros / 0 avisos, 0 abertas, paridade 0 (`aceite_b3e.py`, ACEITE OK); `check_placa.py` 0 erros.
+
+| | Y101 antes | Y101 depois | Y102 |
+|---|---|---|---|
+| parasita por lado (calculada, pino 2 pF suposto) | 4,0 / 4,4 pF | 4,0 / 4,4 pF | 4,0 / 3,8 pF |
+| carga resultante (pino 1–3 pF) | 7,6–8,6 pF (alvo 8) | 7,6–8,6 pF | 11,4–12,4 pF (alvo 12,5) |
+| gm necessária para margem 5× | 2,25 mA/V | 1,69 mA/V | 9,9 µA/V |
+| folga sobre o pior cristal que a NXP admite | 1,96× | 2,61× | 1,03× |
+| potência de excitação (1,1–2,2 Vpp supostos; 32 kHz 0,5–1,1) | 17–68 µW (sem máximo em folha) | 13–51 µW (máx. 100) | 0,02–0,08 µW (máx. 0,5) |
+
+**A margem de 5× não pode ser provada:** a NXP não publica a transcondutância dos osciladores. Riscos que ficam: medir a partida no protótipo (24 MHz e 32 kHz); o Y102 fica no limite do que a NXP admite, mas se não partir o RT1062 usa sozinho o oscilador interno (folha, §4.1.4), e o Slim não usa o relógio de tempo real.
+
 # eTutti Slim · Eletrônica (SPEC R26SL, sessão A15)
 
 ## B3d (SPEC R37SL §8.27, 6 dez 2026): contorno, pilar do fone, pinos; roteamento nao fechou (nada comprado nem cotado)
