@@ -62229,4 +62229,34 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_line
+		(start 127.1000 47.9000)
+		(end 128.9000 47.9000)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000000")
+	)
+	(gr_line
+		(start 128.0000 47.0000)
+		(end 128.0000 48.8000)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000001")
+	)
+	(gr_line
+		(start 131.1000 47.9000)
+		(end 132.9000 47.9000)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000002")
+	)
 )

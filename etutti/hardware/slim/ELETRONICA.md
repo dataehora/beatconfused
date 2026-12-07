@@ -8,6 +8,7 @@ O erro do SW401 (seção C2 abaixo) está **corrigido** (`pcb/footprints.py::srb
 - **Correções:** SW401 terminais 6..10; RV401 = Bourns PRS11R-415F-S103B1 (mesmos furos); R286 470 Ω (C25117); H101 pasta em 4 setores (furo continua metalizado).
 - **Rota local:** REG_ADC 44,47 mm/1 via -> 40,41/2; REG_L5 35,42/1 -> 40,29/2; REG_L6 28,24/2 -> 33,37/2. Cobre das outras redes idêntico (1291 itens). DRC 0/0, paridade 0, 0 abertas, 0 pontas, 0 ilhas, 0 vias em pad (`build/aceite_c3.json`); `check_placa.py` 0 erros. Nenhum pino mudou (firmware não recompilado). As três redes não têm teardrops.
 - **Pacote:** `fab/principal_micromod/` (`fab/gera_c3.py`); custo em `custo_c3.json`. Parado no portão de fabricação: nada cotado, nada encomendado.
+- **Revisão independente:** grave: J202 sem marca de polaridade (corrigido: `pcb/principal/silk_j202_c3.py`, + e − na face de baixo; + à direita olhando por baixo). Médio, a conferir no pedido: o desenho JLC do J101 é de chave M (peça pedida RCE). Baixo: a luva do fone depende do contato do pino 2 (medir com plugue). Observações: pasta em H101/J202 (aceita), NTC fixo de 10 k (sem proteção térmica na carga), TPS63001 em power-save (ouvir ruído).
 - **Imagens:** `estudos/c3_imagens/`.
 
 ## C2 (SPEC R43SL §8.32, 7 dez 2026): modelos, RV401, pasta, vias, revisão
@@ -134,7 +135,7 @@ Riscos: USB longo (88–90 mm; Full Speed); NTC fixo (sem proteção térmica da
 
 ## A18 (SPEC R36SL §8.26, 6 dez 2026): fone THT por cima, USB-C fica embaixo, novo posicionamento (nada comprado nem cotado)
 
-**Fone:** XKB PJ-320A, LCSC C2884926 (THT, chave na ponta: pino 5 TN; 5955 em estoque, US$ 0,146 a 5 un.; fora da JLCPCB, soldado em casa; corpo 6,1 × 14,2, eixo 2,5 acima do assento, STEP do fabricante). Footprint próprio `slim:Jack_3.5mm_PJ-320A_THT` (pads 2/3/4/5 + 2 pinos de Ø1,4); **a ordem anel/ponta dos pinos 3/4 está lida do desenho e deve ser conferida com a peça**. J301 foi da face de baixo para a de cima **sem mudar de lugar** (−98,455; 42,0).
+**Fone:** XKB PJ-320A, LCSC C2884926 (THT, sem chave; no desenho XKB o pino 5 é a luva e o 2 o anel 2 (C3); 5955 em estoque, US$ 0,146 a 5 un.; fora da JLCPCB, soldado em casa; corpo 6,1 × 14,2, eixo 2,5 acima do assento, STEP do fabricante). Footprint próprio `slim:Jack_3.5mm_PJ-320A_THT` (pads 2/3/4/5 + 2 pinos de Ø1,4); **a ordem anel/ponta dos pinos 3/4 está lida do desenho e deve ser conferida com a peça**. J301 foi da face de baixo para a de cima **sem mudar de lugar** (−98,455; 42,0).
 
 **USB-C:** a atual (HRO TYPE-C-31-M-12, C165948) é Extended. Não há alternativa com pinos passantes ou passo ≥ 1,0 mm com STEP e pinagem confirmados (a TYPE-C-613-WDR, C25011962, não tem footprint nem STEP no EasyEDA: erro 404). **Fica embaixo**; taxa Extended poupada: US$ 0 (o fone, que era Extended, sai da montagem: US$ 3,09 por tipo, se nenhuma outra peça usar o mesmo código).
 

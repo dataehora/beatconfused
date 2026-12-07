@@ -6942,7 +6942,7 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R286"
-			(at 1.606501 0 0)
+			(at 0 1.183 90)
 			(layer "B.SilkS")
 			(uuid "6083d0ac-3a49-4330-ab7c-d04f3466688c")
 			(effects
@@ -24243,6 +24243,36 @@
 		)
 	)
 	(gr_line
+		(start 127.1 47.9)
+		(end 128.9 47.9)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000000")
+	)
+	(gr_line
+		(start 128 47)
+		(end 128 48.8)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000001")
+	)
+	(gr_line
+		(start 131.1 47.9)
+		(end 132.9 47.9)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "c3a00000-0000-4000-8000-000000000002")
+	)
+	(gr_line
 		(start 99.2 34.7)
 		(end 99.2 53.4)
 		(stroke
@@ -24455,7 +24485,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.2 C3  2026-12"
 		(at 118.15 39.7 0)
 		(layer "F.SilkS")
-		(uuid "55250eb0-e0d5-4161-ab6e-4c605ea697a3")
+		(uuid "c38124f8-e028-4e9a-8578-baca1ce25476")
 		(effects
 			(font
 				(size 1.2 1.02)
@@ -24466,7 +24496,7 @@
 	(gr_text "eTutti SLIM PRINCIPAL v0.2 C3  2026-12"
 		(at 149.65 97.2 0)
 		(layer "B.SilkS")
-		(uuid "b55c7d4e-eebb-4b06-b296-7a6c4681fcf3")
+		(uuid "de201a53-78e7-496a-bc7d-d21a91b5563e")
 		(effects
 			(font
 				(size 1 0.85)

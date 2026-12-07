@@ -2,6 +2,6 @@ ref,peca,LCSC,face,como soldar
 H101,9774025151R,C7496631,baixo,"face de BAIXO. Antes da bateria. O pino do espaçador entra no furo; pasta (ou fio de solda) no anel; ferro 3 s por lado, conferir que assentou plano."
 SW401,SRBV170501,C470375,cima,"face de CIMA (furo passante). Aba anti-giro no seu furo; os 10 terminais + 2 MP. Eixo cortado em casa (ponta z 31,25 = 23,25 mm acima da placa)."
 RV401,PRS11R-415F-S103B1,,cima,"face de CIMA (furo passante). Bourns PRS11R-415F-S103B1: 3 terminais, 2 da chave, 2 abas. Corpo encostado na placa. Eixo NAO se corta."
-J301,PJ-320A (XKB),C2884926,cima,"face de CIMA (furo passante). Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto."
+J301,PJ-320A (XKB),C2884926,cima,"face de CIMA (furo passante). ANTES de soldar, com um plugue enfiado, medir se os pinos 2 e 5 se tocam na luva (senao, jumper 2-5). Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto."
 D401,XL-2012SURUGC,C965845,cima,"face de CIMA (SMD 0805, 4 pads). Pino 1 pela marca da placa; testar vermelho e verde antes de fechar."
-J202,BAT_PADS,,baixo,"face de BAIXO. Fios da bateria: vermelho no pad +, preto no pad - (conferir a serigrafia E o multimetro antes). Um fio de cada vez; nunca cortar os dois juntos."
+J202,BAT_PADS,,baixo,"face de BAIXO. Fios da bateria: vermelho no pad marcado + (olhando a face de baixo, o da DIREITA), preto no pad - (conferir a serigrafia E o multimetro antes). Um fio de cada vez; nunca cortar os dois juntos."
