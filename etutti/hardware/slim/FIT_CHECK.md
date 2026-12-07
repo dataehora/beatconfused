@@ -1,7 +1,7 @@
 ## C4 retomada (SPEC R46SL, 7 dez 2026): fixações, pés, 3D
 
 - **Módulo:** Accu SHCL-M2.5-3-A2 (STEP da Accu). Folga ao piso do rebaixo **0,65 mm** nominal, **0,55 mm** com cartão de 0,8 e cabeça no máximo; assento 0,5 mm de cada lado do meio-furo D3,5 (`case/out/folga_modulo_c4.json`, 21:27).
-- **Pés:** o de (−60; 24) saiu; **15** FIX-RF8-2A (modelo construído, exceção aprovada R46SL). Rigidez na mesa com 15 pés igual à de 16: 0,062 mm (1 tecla, 3 N) e 0,210 mm (acorde de 5), dentro de 0,1 / 0,3; 32 teclas 0,278 (`case/out/bandeja_a16.json`). No colo o critério continua não atendido, como antes.
+- **Pés:** o de (−60; 24) saiu; **15** FIX-RF8-2A (modelo construído, exceção aprovada R46SL). Rigidez na mesa com 15 pés igual à de 16: 0,062 mm (1 tecla, 3 N) e 0,210 mm (acorde de 5), dentro de 0,1 / 0,3; 32 teclas 0,278 (`case/out/bandeja_a16.json`). No colo o critério continua não atendido, como antes. Sensibilidade com pés mais moles (75 N/mm): 0,068 / 0,237 / 0,389 mm, ainda dentro (21:39:07).
 - **Parafusos do case:** Accu SIK-M2-8-A2 (5) e SIK-M2-14-A2 (1); assento cônico impresso, boca D4,2 no fundo do rebaixo do pé (z 0,5; face do cone z 0,7): cabeça 0,2 mm sob o pé. M2×8 rosqueia 6,1 mm na torre; ponta do M2×14 em z 14,7 (piloto até 16). O instrumento fica 0,5 mm mais alto (pé sai 1,5 mm).
 - `case/out/fit_check.json` (21:36:15): 542 pares, 0 interferências (agora com pés e parafusos do case).
 - **3D:** knob/chave dos registros e MicroMod (colorido por componente) refeitos; renders olhados.

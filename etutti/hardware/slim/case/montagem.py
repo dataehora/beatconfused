@@ -11,7 +11,7 @@ Steps (the order is justified in FIT_CHECK.md):
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
-  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), with the 6 feet
+  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 15 stick-on feet (R46SL)
   9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
 EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (a box from the datasheet drawing) and its two wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
@@ -159,7 +159,7 @@ def build_groups():
             m.translate((k["x"] - CR.SW_AXIS[0], k["y"] - CR.SW_AXIS[1], ri["z_top"] - CR.SW_SEAT), inplace=True)
             sws.append((m, COL["ks"], 1.0, "ks_%s_%d" % (k["note"], r)))
     G[7] = sws
-    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 6 silicone feet
+    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 15 silicone feet
     scr = []
     for (sx, sy), pn in [(q, "SIK-M2-8-A2") for q in C_T_SCREWS] + [(C_TP, "SIK-M2-14-A2")]:      # R46SL: Accu's STEPs (z 0 = head face, screw to -L): head up into the tray from below
         m = CR.step_mesh(os.path.join(CR.ACCU, pn + ".stp"), pn.lower().replace("-", "_")).copy()
