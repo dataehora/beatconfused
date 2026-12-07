@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R44SL
+# eTutti Slim — SPEC R45SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,25 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R44SL (7 dez 2026)
+
+Resposta à C3 (PRs #314 e #315, mesclados): auditoria de 99 + 30 footprints (M.2 × SparkFun: 67 pads, 0 diferenças), SW401 corrigida, RV401 = PRS11R-415F-S103B1, R286 470 Ω, H101 pasta em 4 setores, rota local de 3 redes, DRC 0/0, paridade 0, pacote em `fab/principal_micromod/` (88 peças JLC, 9 Extended). O J aprovou todas as recomendações:
+
+1. **(a) Parafuso do módulo:** M2,5 × 3 **cabeça panela** (como a SparkFun) no lugar do SIK escareado (que apoia só na aresta do meio-furo D3,5). PN de catálogo com STEP (Accu ou outro); conferir a folga da cabeça ao piso (hoje 1,90 mm com o SIK; a panela desce ~1,1 mm a mais) e o assento no cartão.
+2. **(b) Parafusos do case e da placa:** **M2 de máquina** no furo-piloto D1,75 (5 × 8 mm, 1 × 14 mm, e os 4 SPP-M2-5 da placa), com STEP de catálogo. Reuso limitado aceito no protótipo.
+3. **(c) Pés:** **FIX&FASTEN FIX-RF8-2A** (silicone D8 × 2,0, TME); o instrumento sobe 0,5 mm; rebaixos do piso e fit check refeitos.
+4. **(d) FFC 0,5 mm 8 vias × 20 mm:** o Code prepara o **texto do pedido de cotação** (Nicomatic e PCBInsider) com a especificação completa; o J envia. Nada é comprado.
+5. **(e) J301:** ligar o **pino 5 (manga) à mesma rede do pino 2** (HP_VGND) no esquema e na placa, rota local curta; nada de ponte em casa.
+6. **(f) J101:** chave E confirmada na prévia do pedido e no recebimento (nota no `fab/LEIA-ME.md` e na lista de compras).
+7. **(g)** O J restaura o arquivo local da régua (`git checkout`).
+8. **(h) Bateria Cellevia LP803040 sem NTC:** resistor fixo de 10 kΩ no TS aceito **no protótipo**; NTC volta a ser requisito se virar produto (registrar em riscos).
+9. **Correções de 3D pedidas pelo J:**
+   - **Knob dos registros** aparece como uma chapa em vez de um corpo: corrigir o modelo/importação para o sólido inteiro (como o do volume) e conferir cada render.
+   - **Módulo MicroMod** aparece como bloco vermelho: usar o STEP da SparkFun que já está no repositório, `etutti/hardware/student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step` (o mesmo que a Student V01 renderizou bem em `student_v01/model3d/build.py`, que o converte em `micromod_teensy.stl`). Se não carregar, dizer o porquê e pedir ao J.
+   - **Vista explodida nova** no conjunto de imagens, com **todas as peças como chegam em casa para montar**: a placa principal e as réguas **já com os SMD montados pela JLC** (uma peça cada), módulo, parafusos, porcas, espaçador, pés, FFC, bateria, peças soldadas em casa, botões, knobs, guia de luz, casca e bandeja; numeradas, com legenda ligada à lista de compras.
+
+---
 
 ## Mudanças desde a R43SL (7 dez 2026)
 
@@ -1462,3 +1481,20 @@ Branch nova `slim-c3` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_ve
 7. **Imagens** (todas, listadas no bloco): footprints corrigidos antes/depois; rota local antes/depois; as 4 camadas; Gerbers de frente e verso; CPL sobreposta à placa com o pino 1 marcado; corte pelo volume com a PRS11R e o knob novo; cena e montagem; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
 8. **Para no portão de fabricação:** nada cotado no portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
 9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+
+### 8.34 Sessão C4 — fechamento da placa principal, correções de 3D, vista explodida e lista de compras do protótipo [Eletrônica + Roteamento + Design + revisão independente]
+
+Branch nova `slim-c4` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_verificado.py`; um commit por etapa. Regras permanentes do topo. Mudanças na placa são **locais** (uma peça por vez, só as redes afetadas, `confere_travados` + `restaura`); se algo exigir mover peça ou mexer em rede não afetada, **pare** com opções e números.
+
+1. **J301 (e):** pino 5 na rede HP_VGND (esquema + rota local); ERC 0/0, DRC 0/0, paridade 0, 0 abertas.
+2. **Fixações (a), (b), (c):** PN de catálogo com STEP baixado para o M2,5 × 3 cabeça panela do módulo, os M2 de máquina (8, 14 e os 4 da placa) e os pés FIX-RF8-2A; o que não baixar, o J busca (lista com links). Case: rebaixos dos pés para 2,0 mm, pilotos D1,75 mantidos. Fit check; folga da cabeça do parafuso do módulo ao piso (nominal e com cartão de 0,8) — se < 0,3 mm, parar com opções (cabeça baixa ISO 14580/7380, rebaixo local).
+3. **Correções de 3D:** knob dos registros como sólido; MicroMod com o STEP da SparkFun (`student/eTutti_3D.3dshapes/...`, método da `student_v01/model3d/build.py`). Conferir visualmente cada render novo e dizer no bloco que conferiu.
+4. **Pacote da placa principal refeito** (`fab/principal_micromod/`): Gerbers, BOM, CPL (método da Student V01), em casa, custo; nota da chave E do J101 e de 1,2 mm / JLC04121H-7628 no `fab/LEIA-ME.md`. Régua R8 e grade: pacotes conferidos contra as fontes atuais.
+5. **Lista de compras do protótipo inteiro** (`COMPRAS.md` + `compras.csv`), **sem encomendar nem cotar em portal**: para 1 instrumento (e o lote mínimo de cada fornecedor): placas JLC (principal, 4 réguas, grade) com montagem; peças soldadas em casa; módulo MicroMod; bateria; case impresso (casca, bandeja, espaçador; processo e fornecedor proposto); 32 botões e 2 knobs (processo); parafusos, porcas, pés; FFC (cotação pendente); guia de luz; ferramentas/consumíveis que faltarem (solda, fluxo). Cada linha: peça, PN, fornecedor, quantidade, preço de catálogo com data, link, status (catálogo / estimado / cotação pendente). Totais por fornecedor e total geral.
+6. **Texto do pedido de cotação das FFC (d)** para a Nicomatic e a PCBInsider, pronto para o J enviar (português ou inglês, especificação completa: passo, vias, comprimento, contatos do mesmo lado ou opostos, reforço, espessura, quantidade).
+7. **Vista explodida** com todas as peças como chegam em casa (placas com SMD), numerada, legenda ligada à lista de compras; também a montagem passo a passo atualizada.
+8. **Revisão independente** do que mudou (J301, fixações, pacote, lista de compras × BOM × inventário, renders). Corrigir e repetir.
+9. **Imagens** (todas, listadas no bloco): vista explodida; knob dos registros e módulo corrigidos (antes/depois); corte pelo módulo com o parafuso novo; Gerbers e CPL refeitos; montagem; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
+10. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
+11. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
