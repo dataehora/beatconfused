@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R46SL
+# eTutti Slim — SPEC R47SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R46SL (7 dez 2026)
+
+Resposta à C4 (PRs #318 e #319, mesclados). O J decidiu:
+
+1. **Peças de casa da 2ª placa (a = 1):** comprar um segundo jogo das peças soldadas em casa (H101, SW401, RV401, J301, D401 e o que vier da bateria, item 4), **sem** segundo módulo: se a 1ª placa falhar, o módulo passa para a 2ª. Cerca de US$ 9 a mais.
+2. **Espessura da régua e da grade (b = 2):** corrigir os arquivos KiCad para 1,2 mm e refazer os pacotes de fabricação das duas; a nota no LEIA-ME sozinha não basta.
+3. **Cabos FFC (c):** o fornecimento fica **por conta do J**: ele procura mais fornecedores e contata os sugeridos, com a especificação do Chat (cabo: tabela de `fornecimento/PEDIDO_FFC.md`; conector: Kinghelm KH-FPC0.5-H1.0SMT-8P-QCHF, LCSC C3250113, montado pela JLCPCB). Na lista de compras a linha das FFC fica "fornecimento do J, sem preço"; o Code não contata fornecedor.
+4. **Bateria com plugue, e modelo 3D real da ligação:** no 3D atual, o lado da bateria aparece como caixa/plano opaco e na placa só há os 2 pads de J202 (fios soldados direto, decisão da A11). O J quer, **se houver espaço**, um **conector na placa e um plugue no cabo da bateria**, para tirar e pôr a bateria sem solda. Estudar e, se couber, aplicar; os dois (conector e plugue com fios) **modelados de verdade** (regra permanente dos modelos 3D), para se conferir a interface e o encaixe nas imagens.
+5. **Pontos do Chat** para a mesma sessão: rigidez com 15 pés também no aperto do knob de volume (é o botão de ligar/desligar, apertado e segurado 3 s); bateria de reserva com as mesmas medidas (a Ormix mostrava 4 em estoque); confirmar que o KS-33D é o modelo magnético certo (ímã compatível com o TMAG5253) antes de indicar revendedor; PN e comprimento do guia de luz; preço do potenciômetro lido na Farnell pelo navegador.
 
 ## Mudanças desde a R45SL (7 dez 2026)
 
@@ -1513,3 +1523,21 @@ Branch nova `slim-c4` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_ve
 11. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
 
 **Retomada da C4 (R46SL):** continuar na branch `slim-c4` (fazer merge do `main` nela antes, para trazer esta SPEC e os STEP), a partir da **etapa 2**, com as decisões das "Mudanças desde a R45SL". A etapa 1 já está feita; a correção do `posicao_principal.json` vale. Na etapa 3, além do knob, colorir o MicroMod por componente. Na lista de compras, incluir a chave Torx T8 e os 15 pés (ou 16 se o pé mudar de lugar).
+
+### 8.35 Sessão C5 — fechamento para o portão de fabricação do protótipo [Eletrônica + Roteamento + Design + revisão independente]
+
+Branch `slim-c5` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit por etapa. Mudanças na placa principal só locais (em volta de J202); mover outra peça, mexer em rede não afetada ou piorar folga/rigidez abaixo dos critérios = parar e trazer números e opções.
+
+1. **Bateria com conector (item 4 das Mudanças desde a R46SL):**
+   - Levantar opções de conector de 2 vias na placa e de plugue no cabo: pelo menos JST SH (1,0), JST GH (1,25), JST PH (2,0) e o par do plugue que vem na Cellevia (SYR‑02T); para cada uma: medidas, altura, face (baixo pela JLCPCB, ou cima/baixo soldado em casa), corrente nominal ≥ pico da bateria, retenção (trava), Basic/Extended e custo, se existe rabicho já crimpado para emendar nos fios da bateria (crimpar à mão continua fora, R25SL/pergunta 5).
+   - Verificar o espaço real: placa, bandeja, bateria, casca, caminho dos fios, raio de dobra, folga do plugue entrando e saindo com a placa já parafusada (e na ordem de montagem). Se nenhum couber, dizer por quê com números e manter os pads.
+   - Se couber: aplicar a melhor (DRC 0/0, paridade 0, aceite, ERC), BOM/CPL, lista de compras e folha de montagem.
+   - **Modelos 3D reais** do conector e do plugue (STEP do fabricante ou EasyEDA pelo código LCSC; não achando, pedir ao J com o PN; construir só com aprovação), com os fios. Imagens: detalhe da ligação, plugue fora e encaixado, corte.
+2. **Régua e grade em 1,2 mm:** corrigir os arquivos KiCad, refazer os pacotes de fabricação, conferir que só a espessura mudou (Gerbers e furação iguais).
+3. **Segundo jogo de peças de casa** na lista de compras (sem módulo).
+4. **FFC:** linha "fornecimento do J"; manter `PEDIDO_FFC.md` como especificação; confirmar que a pegada do conector das FFC na régua e na placa principal é a do Kinghelm (a nota "placeholder Amphenol" em `pcb/regua/schematic_regua.py` deve sumir ou ser explicada).
+5. **Rigidez no aperto do knob de volume** (força do push do PRS11R pela folha, com 15 pés), além das teclas; critério de deslocamento a propor com base no dos botões.
+6. **Fornecimento:** bateria de reserva com as mesmas medidas (ou dizer que não há); KS-33D: confirmar modelo magnético compatível com o TMAG5253 e indicar revendedores com preço e mínimo; guia de luz com PN e comprimento; preço do potenciômetro na Farnell (navegador, se o acesso direto der 403). Nada encomendado.
+7. **Revisão independente** e **imagens** (todas, listadas no bloco, inclusive o montado com botões, a vista explodida atualizada e os desenhos esquemáticos: planta, vista frontal, cortes, com a ligação da bateria).
+8. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
+9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
