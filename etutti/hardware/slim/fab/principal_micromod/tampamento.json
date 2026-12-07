@@ -1,0 +1,21 @@
+{
+ "vias": 255,
+ "vias_com_abertura_F_Mask": 0,
+ "camadas_gerber": [
+  "slim_principal-B_Cu.gbl",
+  "slim_principal-B_Mask.gbs",
+  "slim_principal-B_Paste.gbp",
+  "slim_principal-B_Silkscreen.gbo",
+  "slim_principal-Edge_Cuts.gm1",
+  "slim_principal-F_Cu.gtl",
+  "slim_principal-F_Mask.gts",
+  "slim_principal-F_Silkscreen.gto",
+  "slim_principal-In1_Cu.g1",
+  "slim_principal-In2_Cu.g2",
+  "slim_principal-NPTH-drl_map.gbr",
+  "slim_principal-NPTH.drl",
+  "slim_principal-PTH-drl_map.gbr",
+  "slim_principal-PTH.drl",
+  "slim_principal-job.gbrjob"
+ ]
+}
