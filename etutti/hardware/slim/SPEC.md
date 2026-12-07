@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R45SL
+# eTutti Slim — SPEC R46SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R45SL (7 dez 2026)
+
+A C4 parou na etapa 2 (branch `slim-c4`, commit 573d269, sem merge): J301 pino 5 feito (ERC 0/0, DRC 0/0, paridade 0); causa da "chapa" do knob dos registros achada e corrigida no `posicao_principal.json` (numeração antiga dos pads da SW401); MicroMod carrega mas vem todo vermelho; cabeça panela do parafuso do módulo deixa 0,28 mm ao piso (< 0,3). O J aprovou as recomendações:
+
+1. **Parafuso do módulo: Accu SHCL-M2.5-3-A2** (ISO 14580, cabeça baixa Torx T8, D4,5 × 1,85 máx.): 0,55 mm ao piso com cartão de 0,8. STEP em `modelos/accu/SHCL-M2.5-3-A2.stp`. A **chave Torx T8** entra na lista de compras.
+2. **Pé sob o módulo, em (−60; 24): retirado** (ficam 15 pés FIX-RF8-2A), **se a conta de rigidez da bandeja passar**; se não passar, **mudar o pé de lugar** para fora do rebaixo do módulo (sem mexer em placa), com a conta refeita.
+3. **Parafusos do case: Accu SIK-M2-8-A2 (5 un.) e SIK-M2-14-A2 (1 un.)**, escareados DIN 965, M2 de máquina no piloto D1,75; o assento cônico sai **impresso** no case. STEP em `modelos/accu/`. Placa: SPP-M2-5-A2 (4 un.).
+4. **Pé FIX&FASTEN FIX-RF8-2A: exceção aprovada** — modelo **construído** pelo desenho FIX-RF-002.pdf da TME (D8 × 2,0), marcado "construído (exceção aprovada R46SL)".
+5. **MicroMod:** colorir o STEP da SparkFun por componente (placa verde, CIs pretos, conectores e passivos nas cores reais), usando os nomes dos componentes do STEP.
+6. **Atenção:** `fab/principal_micromod/` está desatualizado desde o J301; é refeito na etapa 4 e não deve ser usado antes.
+
+---
 
 ## Mudanças desde a R44SL (7 dez 2026)
 
@@ -1498,3 +1511,5 @@ Branch nova `slim-c4` a partir do `main`. Uma etapa por vez, tudo pelo `rodar_ve
 9. **Imagens** (todas, listadas no bloco): vista explodida; knob dos registros e módulo corrigidos (antes/depois); corte pelo módulo com o parafuso novo; Gerbers e CPL refeitos; montagem; desenhos esquemáticos (planta, vista frontal, cortes); **montado com botões**.
 10. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
 11. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+**Retomada da C4 (R46SL):** continuar na branch `slim-c4` (fazer merge do `main` nela antes, para trazer esta SPEC e os STEP), a partir da **etapa 2**, com as decisões das "Mudanças desde a R45SL". A etapa 1 já está feita; a correção do `posicao_principal.json` vale. Na etapa 3, além do knob, colorir o MicroMod por componente. Na lista de compras, incluir a chave Torx T8 e os 15 pés (ou 16 se o pé mudar de lugar).
