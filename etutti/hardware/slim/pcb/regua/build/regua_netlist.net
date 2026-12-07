@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad_regua\\slim_regua.kicad_sch")
-		(date "2026-11-25T11:31:51")
+		(date "2026-12-07T23:46:54")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "eTutti Slim · esquema")
 				(company "beatconfused.com")
 				(rev "Slim R1SL regua R8")
-				(date "2026-11-24")
+				(date "2026-12-07")
 				(source "slim_regua.kicad_sch")
 				(comment
 					(number "1")
@@ -60,7 +60,7 @@
 				(title "eTutti Slim · R · Regua")
 				(company "beatconfused.com")
 				(rev "Slim R1SL regua R8")
-				(date "2026-11-24")
+				(date "2026-12-07")
 				(source "slim_regua_R.kicad_sch")
 				(comment
 					(number "1")
@@ -826,7 +826,7 @@
 			(ref "J1")
 			(value "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)")
 			(footprint "slim:FFC_8P_0.5_KH-H1.0")
-			(description "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol")
+			(description "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)")
 			(fields
 				(field
 					(name "Codigo") "S10")
@@ -840,7 +840,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol")
+					(name "Description") "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)")
 			)
 			(libsource
 				(lib "slim")

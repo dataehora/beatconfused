@@ -1914,7 +1914,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol"
+		(property "Description" "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

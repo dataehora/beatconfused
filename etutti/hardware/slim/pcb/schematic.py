@@ -629,7 +629,7 @@ for k in range(1, 5):
          fp="slim:FFC_8P_0.5_KH-H1.0", lcsc="C3250113", cls="estendida",
          price=0.10, status="conferir",
          note="fileira %d: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; "
-              "footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)" % k)
+              "footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)" % k)
     R("R60%d" % k, "100k", "OUT_R%d" % k, "GND", "R%d" % k, note="pull-down da linha OUT da fileira (saidas dos TMAG5253 ficam em alta impedancia sem EN)")
 R("R605", "100", "SCAN_DATA_P", "SCAN_DATA", "R5", note="serie junto do processador (as 4 fileiras em paralelo)")
 R("R606", "100", "SCAN_CLK_P", "SCAN_CLK", "R5", note="serie junto do processador")

@@ -228,7 +228,7 @@
   "lcsc": "C3250113",
   "cls": "estendida",
   "mount": "JLC",
-  "note": "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol",
+  "note": "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)",
   "dnp": false,
   "sheet": "R",
   "price": 0.1,

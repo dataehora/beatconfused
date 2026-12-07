@@ -88,7 +88,7 @@ M.sym("Conn_01x08_MountingPin", "Connector_Generic_MountingPin")
 M.part("J1", "Conn_01x08_MountingPin", "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
        {"1": "GND", "2": "+3V3", "3": "OUT", "4": "DATA", "5": "CLK", "6": "LATCH", "7": "GND", "8": "GND", "MP": "GND"}, "S10",
        fp=FFC_FP, lcsc="C3250113", cls="estendida", price=0.10, status="conferir",
-       note="na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol")
+       note="na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)")
 for k in range(1, NPOS + 1):
     M.C("C%d" % k, "100nF", "+3V3", "GND", "S%d" % k, note="desacoplamento do TMAG5253 %d, junto do pino 1" % k)
 M.C("C9", "100nF", "+3V3", "GND", "S9", note="desacoplamento do 595")
