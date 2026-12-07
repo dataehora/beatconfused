@@ -283,5 +283,13 @@
   "bytes": 467557,
   "data": "2026-12-07",
   "nota": "folha da serie 0402WGF (a mesma do C25076)"
+ },
+ "C131337": {
+  "fabricante": "JST",
+  "pn": "B2B-PH-K-S(LF)(SN)",
+  "pagina": "https://jlcpcb.com/partdetail/JST-B2B_PH_K_S_LF_SN/C131337",
+  "pdf": "fornecimento/datasheets/baixados/C131337.pdf",
+  "bytes": 229376,
+  "data": "2026-12-07"
  }
 }

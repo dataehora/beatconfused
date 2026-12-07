@@ -24,7 +24,7 @@ E5,C210 C211,2,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,
 E5,C207 C208 C209,3,10uF,C_0805_2012Metric,C15850,basica,0.008,JLC,final,
 E5,L201,1,2.2uH,L_Changjiang_FNR3015S,C167747,estendida,0.080,JLC,final,"FNR3015S2R2MT, 3 x 3 x 1,5 mm, Isat 2 A (a carga media e ~0,15 A); era o FNR4020 de 2,6 mm (regra de alturas a)"
 E5,U204,1,TPS63001DRCR,Texas_DRC0010J_Paste_C2,C28060,estendida,1.400,JLC,final,"3,3 V fixo; EN em VSYS (sempre ligado com OUT); PS/SYNC baixo = economia"
-E6,J202,1,BAT_PADS,Bat_Solder_Pads_2,-,sem peca,0.000,casa (fios da bateria soldados nos pads),conferir,"A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)"
+E6,J202,1,B2B-PH-K-S,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,C131337,fora da JLCPCB,0.032,"casa (face de cima, furo passante)",conferir,"R47SL/C5: conector da bateria. JST PH 2 vias vertical (2 A, retencao por atrito) na face de CIMA, soldado em casa: o plugue entra por cima com a placa parafusada e a casca fora. No cabo: rabicho pronto PHR-2 AWG26 (Adafruit 261) emendado aos fios da bateria (corta-se o plugue SYR-02T), nada de crimpar em casa. Pino 1 = + : CONFERIR a polaridade do rabicho com multimetro antes de encaixar"
 F1,C302 C304 C307,3,100nF,C_0402_1005Metric,C1525,basica,0.001,JLC,final,"VDDA, pino 3"
 F1,C305 C308,2,1uF,C_0402_1005Metric,C52923,basica,0.002,JLC,final,"R40SL: CIN do XC6206 (U302), 1 uF como a folha pede; era 100 nF sem pino definido"
 F1,R301 R302,2,2.2k,R_0402_1005Metric,C25879,basica,0.001,JLC,conferir,

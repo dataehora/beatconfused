@@ -87,5 +87,11 @@
   "arquivo": "fb_600R_FB301_C1002.step",
   "bytes": 1387465,
   "titulo": "L0603_L1.6-W0.8-H0.5_BEAD"
+ },
+ "jst_B2B-PH-K_J202": {
+  "lcsc": "C131337",
+  "arquivo": "jst_B2B-PH-K_J202_C131337.step",
+  "bytes": 1676556,
+  "titulo": "CONN-TH_PH2.00-LI-2P"
  }
 }

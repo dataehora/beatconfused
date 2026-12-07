@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T21:53:09")
+		(date "2026-12-07T23:24:36")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -1973,24 +1973,23 @@
 		)
 		(comp
 			(ref "J202")
-			(value "BAT_PADS")
-			(footprint "slim:Bat_Solder_Pads_2")
-			(description "A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
+			(value "B2B-PH-K-S")
+			(footprint "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
+			(description "R47SL/C5: conector da bateria. JST PH 2 vias vertical (2 A, retencao por atrito) na face de CIMA, soldado em casa: o plugue entra por cima com a placa parafusada e a casca fora. No cabo: rabicho pronto PHR-2 AWG26 (Adafruit 261) emendado aos fios da bateria (corta-se o plugue SYR-02T), nada de crimpar em casa. Pino 1 = + : CONFERIR a polaridade do rabicho com multimetro antes de encaixar")
 			(fields
 				(field
 					(name "Codigo") "E6")
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C131337")
 				(field
-					(name "Montagem") "casa (fios da bateria soldados nos pads)")
+					(name "Montagem") "casa (face de cima, furo passante)")
 				(field
-					(name "Footprint") "slim:Bat_Solder_Pads_2")
+					(name "Footprint") "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
+					(name "Description") "R47SL/C5: conector da bateria. JST PH 2 vias vertical (2 A, retencao por atrito) na face de CIMA, soldado em casa: o plugue entra por cima com a placa parafusada e a casca fora. No cabo: rabicho pronto PHR-2 AWG26 (Adafruit 261) emendado aos fios da bateria (corta-se o plugue SYR-02T), nada de crimpar em casa. Pino 1 = + : CONFERIR a polaridade do rabicho com multimetro antes de encaixar")
 			)
 			(libsource
 				(lib "slim")
@@ -2003,11 +2002,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C131337")
 			)
 			(property
 				(name "Montagem")
-				(value "casa (fios da bateria soldados nos pads)")
+				(value "casa (face de cima, furo passante)")
 			)
 			(property
 				(name "Sheetname")

@@ -215,12 +215,9 @@ def build_base():
             base = base.cut(cyl(px, py, -1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
         elif (px, py) not in SUPPORT_ONLY:
             base = base.cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))     # the other screwed pillars: pilot for the board's M2 from above (thread-forming)
-    # A12: recess under the battery (floor 1.0 there) and the tie boss for its wires
+    # A12: recess under the battery (floor 1.0 there) (C5: the wires now run over the board, the A12 tie boss is gone)
     x0r, y0r, x1r, y1r, dr = RECESS
     base = base.cut(box(x0r, y0r, L.FLOOR_T - dr, x1r, y1r, L.FLOOR_T + 0.1))
-    tx, ty, td, tz = TIE
-    boss = cyl(tx, ty, L.FLOOR_T - 0.05, tz, td).cut(box(tx - 1.35, ty - td, 2.4, tx + 1.35, ty + td, 3.8))
-    base = base.union(boss)
     # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
     # A18: no pocket under the jack (it is soldered on the board's top face, mouth at z 10.5, wall closed below)
     # wall holes: USB-C (back wall) and P2 (left wall)
@@ -407,7 +404,7 @@ def main():
             "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
-            "recesso_piso": list(RECESS), "grampo_fios": list(TIE), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
+            "recesso_piso": list(RECESS), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
             "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
             "tampo_solidos": n_lid, "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}

@@ -771,7 +771,7 @@ def main():
     keepouts[:] = [(r_, nm) for (r_, nm) in keepouts if nm != "pilar"] + [((px - 3.4, py - 3.4, px + 3.4, py + 3.4), "pilar") for (px, py) in POSTS]
 
     # A19: the battery pads and the Program button keep their A12 poses (the case's wire path and its access are built round them)
-    for r_, (x_, y_, rot_) in (("J202", (-70.0, 55.5, 0)), ("SW403", (-93.5, 58.5, 180)), ("U201", (-58.5, 61.0, 90))):      # U201 turned 180 deg (A19 review): D+ / D- in the same order as J101, no crossover
+    for r_, (x_, y_, rot_) in (("J202", (-71.0, 57.7, 0)), ("SW403", (-93.5, 58.5, 180)), ("U201", (-58.5, 61.0, 90))):      # U201 turned 180 deg (A19 review): D+ / D- in the same order as J101, no crossover
         set_pose(fps[r_], x_, y_, rot_)
         if not free(grow(rect_i(fps[r_]), GAP)):
             V.falha("%s no longer fits at its fixed spot (%.2f, %.2f): NOTHING was written" % (r_, x_, y_), 2)

@@ -6,7 +6,9 @@
 Run first: case.py, cena_principal.py's inputs (pcb/principal/posicao_principal.json), pcb/regua/posiciona_regua.py (positions).
 Steps (the order is justified in FIT_CHECK.md):
   1  the base with the 8 nuts in their pockets (one per guide)
-  2  (A18) FIRST, at the bench: the headphone jack J301 (XKB PJ-320A, through-hole, top face) is soldered to the main board by hand, with the LED ring D401, the knobs' pots and the switch; then the battery in its recessed bay (floor 1.0), its two wires through the slot and tied to the boss, the wires soldered to the pads J202 on the BOTTOM face with the board still OUT of the tray (slack left), then the board laid on its posts (the FFC connectors J601..J604 face +x, open towards the rulers)
+  2  at the bench first: the home parts soldered on the board's top face (J301, D401, RV401, SW401, J202 = the battery header), H101 under it, and the pigtail spliced to the
+     battery (plug SYR-02T cut off, polarity checked with the meter). Then the battery in its recessed bay, the board on its posts with the 4 M2 x 5, and LAST the PHR-2 plug pushed into J202
+     from above (the wires run over the bay's back wall and over the board). To take the battery out: open the shell and pull the plug.
   2a (R40SL / A19, at the bench, before the board goes into the tray) the MicroMod module plugged into J101 and screwed (M2.5) to the standoff H101
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
@@ -14,7 +16,7 @@ Steps (the order is justified in FIT_CHECK.md):
   8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 15 stick-on feet (R46SL)
   9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
-EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (a box from the datasheet drawing) and its two wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
+EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (built from the datasheet drawing), the JST PH header and plug (STEP) and the wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
 D3.8 x 1.6, nut 4.0 AF x 1.6, spacer D3.8/D2.2 x 1.3).  The FFC CABLE has no maker's model (custom 20 mm): drawn as a 0.3 x 4.5 mm ribbon of the right length.
 """
 import json
@@ -210,7 +212,7 @@ def details(n):
         r = ENV["fileiras"][0]
         return (r["x_left"] + L.M2_ENDS[0], r["y"], 3.0), (r["x_left"] + L.M2_ENDS[1], r["y"], 3.0), 14
     if n == 2:
-        return (-66.0, 44.0, 5.0), (-78.0, 14.0, 5.0), 30      # A12: left = the wires' path from the slot to the pads, right = the battery in its recessed bay
+        return (-69.0, 52.0, 11.0), (-78.0, 18.0, 8.0), 26      # C5: left = the plug in J202, right = the battery in its recessed bay and the splices
     if n == 8:
         return (_C.TP[0], _C.TP[1], 6.0), (_C.T_SCREWS[1][0], _C.T_SCREWS[1][1], 6.0), 22      # left = the T+P (through H5, the board), right = a front T (tray boss, tower)
     if n == 9:
@@ -261,7 +263,7 @@ def main():
             cam = [(p[0] - 38, p[1] - 52, p[2] + 40), p, (0, 0, 1)]
             shot(ms, "montagem_p%d_%s" % (n, tag), cam, size=(1400, 900), scale=sc, labels=([q for q in notes if abs(q[0][0] - p[0]) < 30 and abs(q[0][1] - p[1]) < 14] if n == 7 else None))
     # A19: step 2a: the module goes into the board at the bench (the board seen from below; first apart, then screwed)
-    board = [m for m in G[2] if m[3] != "bateria" and not m[3].startswith("fio") and not m[3].startswith("modulo")]
+    board = [m for m in G[2] if m[3] not in ("bateria", "plugue_bateria") and not m[3].startswith("fio") and not m[3].startswith("termo") and not m[3].startswith("modulo")]
     cam = [(-175, -70, -105), (-60, 30, 4), (0, 0, -1)]
     shot(board + CP.module(drop=7.0), "montagem_p2a_antes", cam, size=(1600, 1100))
     shot(board + CP.module(), "montagem_p2a_depois", cam, size=(1600, 1100))

@@ -1,11 +1,11 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-07 21:27. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-07 23:42. Não editar à mão.
 
-**52 itens** (tipos de peça). Modelo 3D: aproximação 3, baixado 35, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 7, próprio 5. Com especificação: 51.
+**53 itens** (tipos de peça). Modelo 3D: aproximação 2, baixado 36, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 8, próprio 5. Com especificação: 52.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
-Furos, pads de solda (J202) e pontos de teste não são peças.
+Furos, e pontos de teste não são peças.
 
 ## Faltando (o J busca)
 
@@ -13,7 +13,6 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 ## Aproximações que aguardam decisão do J
 
 - **Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo))**: preço, mínimo e prazo não publicados: só com cotação (não pedida)
-- **Fios da própria bateria (da bateria)**: tubos em case/fios_a12.py
 - **Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar))**: STEP não obtido; pergunta ao J
 
 ## Todas as peças
@@ -30,6 +29,7 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | principal | H101 | 1 | Wurth Elektronik 9774025151R (C7496631) | fornecido pelo J | modelos/wurth_9774025151R/3D/9774025151R.stp: (biblioteca SamacSys, 7 dez 2026) | https://jlcpcb.com/partdetail/WurthElektronik-9774025151R/C7496631 ; cópia local C7496631.pdf |
 | principal | J101 | 1 | UMAX 91302-42-067RCE (C48985906) | baixado | modelos/baixados/m2_91302-42-067_C48985906.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/UMAX-91302_42067RCE/C48985906 ; cópia local C48985906.pdf |
 | principal | J201 | 1 | Korean Hroparts Elec TYPE-C-31-M-12 (C165948) | baixado | modelos/baixados/usbc_TYPE-C-31-M-12_C165948.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/Korean_HropartsElec-TYPE_C_31_M12/C165948 ; cópia local C165948.pdf |
+| principal | J202 | 1 | JST B2B-PH-K-S(LF)(SN) (C131337) | baixado | modelos/baixados/jst_B2B-PH-K_J202_C131337.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/JST-B2B_PH_K_S_LF_SN/C131337 ; cópia local C131337.pdf |
 | principal | J301 | 1 | XKB Connection PJ-320A (C2884926) | baixado | modelos/baixados/jack_PJ-320A_XKB_C2884926.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XKBConnection-PJ320A/C2884926 ; cópia local C2884926.pdf |
 | principal+régua | J601, J602, J603, J604, régua:J1 | 8 | Shenzhen Kinghelm Elec KH-FPC0.5-H1.0SMT-8P-QCHF (C3250113) | baixado | modelos/baixados/ffc_8p_05_h1_C3250113.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/3812972-KH_FPC0_5_H1_0SMT_8PQCHF/C3250113 ; cópia local C3250113.pdf |
 | principal | L201 | 1 | cjiang (Changjiang Microelectronics Tech) FNR3015S2R2MT (C167747) | baixado | modelos/baixados/ind_FNR3015_C167747.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/179130-FNR3015S2R2MT/C167747 ; cópia local C167747.pdf |
@@ -57,7 +57,7 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | régua | régua:U9 | 4 | Nexperia 74HC595BQ,115 (C730243) | baixado | modelos/baixados/hc595_dhvqfn_C730243.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/Nexperia-74HC595BQ115/C730243 ; cópia local C730243.pdf |
 | principal | J101 (módulo) | 1 | MicroMod Teensy Processor (SparkFun DEV-16402) | fornecido pelo J | student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step (cartão com as peças) | https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor |
 | principal | RV401 | 1 | Potenciômetro de volume com clique (Bourns PRS11R-415F-S103B1) | baixado | modelos/baixados/prs11r_C17371045.step (EasyEDA) | https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672 |
-| principal | J202 (bateria) | 1 | Bateria LiPo 1S 1000 mAh com PCM (Cellevia LP803040 (= Akyga AKY0571)) | construído (exceção aprovada R42SL) | construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5) | https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf) |
+| principal | bateria | 1 | Bateria LiPo 1S 1000 mAh com PCM (Cellevia LP803040 (= Akyga AKY0571)) | construído (exceção aprovada R42SL) | construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5) | https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf) |
 | régua | SW1-SW8 (x4) | 32 | Switch magnético baixo (com o ímã) (Gateron KS-33D) | baixado | fornecimento/gateron/KS-33D_FB_POM_Mini.stp | fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf |
 | montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
 | montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
@@ -66,7 +66,7 @@ Furos, pads de solda (J202) e pontos de teste não são peças.
 | montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |
 | montagem | pés | 15 | Pé autocolante de silicone D8 x 2,0 (FIX&FASTEN FIX-RF8-2A) | construído (exceção aprovada R46SL) | construidos/pe_FIX-RF8-2A.step | https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ |
-| montagem | fios da bateria | 2 | Fios da própria bateria (da bateria) | aproximação | tubos em case/fios_a12.py | folha da bateria |
+| montagem | plugue + rabicho da bateria | 1 | Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm) (JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)) | fornecido pelo J | jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py | https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261 |
 | montagem | luz do LED | 1 | Guia de luz D2,9 x ~14,6 (candidatos Bivar PLP2 / Dialight 515 (comprimento a confirmar)) | aproximação | case/out/luz_led.step (cilindro) | não há ; falta: STEP não obtido; pergunta ao J |
 | próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |
 | próprio | botões | 32 | Cabeça de botão (desenho nosso) | próprio | estudos/botao/botao.py | SPEC |

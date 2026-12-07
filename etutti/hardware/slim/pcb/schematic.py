@@ -535,10 +535,10 @@ R("R217", "100", "VSYS", "BB_VINA", "E5")
 C("C210", "100nF", "BB_VINA", "GND", "E5")
 C("C211", "100nF", "+3V3", "GND", "E5")
 sym("Conn_01x02", "Connector_Generic")
-part("J202", sym("Conn_01x02", "Connector_Generic"), "BAT_PADS",
-     {"1": "VBAT", "2": "GND"}, "E6", fp="slim:Bat_Solder_Pads_2", lcsc="", cls="sem peca", price=0.0, status="conferir", mount="casa (fios da bateria soldados nos pads)",
-     note="A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; "
-          "pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
+part("J202", sym("Conn_01x02", "Connector_Generic"), "B2B-PH-K-S",
+     {"1": "VBAT", "2": "GND"}, "E6", fp="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", lcsc="C131337", cls="fora da JLCPCB", price=0.032, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R47SL/C5: conector da bateria. JST PH 2 vias vertical (2 A, retencao por atrito) na face de CIMA, soldado em casa: o plugue entra por cima com a placa parafusada e a casca fora. "
+          "No cabo: rabicho pronto PHR-2 AWG26 (Adafruit 261) emendado aos fios da bateria (corta-se o plugue SYR-02T), nada de crimpar em casa. Pino 1 = + : CONFERIR a polaridade do rabicho com multimetro antes de encaixar")
 
 # ---------------------------------------------------------------- F: headphone codec
 CUR[0] = "F"
