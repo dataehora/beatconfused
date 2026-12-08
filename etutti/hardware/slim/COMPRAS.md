@@ -43,8 +43,9 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Potenciômetro de volume com chave (RV401) | [Bourns PRS11R-415F-S103B1 (Farnell 5002672)](https://www.digikey.co.uk/en/products/detail/bourns-inc/PRS11R-415F-S103B1/13981053) | 1 | 2 | 2,83 | GBP 5,66 | catálogo | sem IVA; estoque 1653; a Farnell recusou a consulta (403); 2º = 2º jogo; frete não incluído |
+| 25 | Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar) | [VCC LFB050CTP](https://www.digikey.co.uk) | 1 | 2 | 0,70 | GBP 1,40 | estimado | preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa |
 
-**Total DigiKey UK:** GBP 5,66
+**Total DigiKey UK:** GBP 7,06
 
 ## SparkFun (ou revendedor no Reino Unido)
 
@@ -114,14 +115,6 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 
 **Total Fornecimento do J:** sem preço
 
-## RS / Farnell / DigiKey
-
-| n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
-|---|---|---|---|---|---|---|---|---|
-| 25 | Guia de luz 3 mm, 15,9 mm (cortar em ~14,6) | [Bivar PLP2-625](https://uk.rs-online.com/web/p/led-light-pipes/7134721) | 1 | 2 | 0,80 | GBP 1,60 | estimado | comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403) |
-
-**Total RS / Farnell / DigiKey:** GBP 1,60
-
 ## Ferragista / Amazon UK
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
@@ -129,21 +122,22 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 |  | Chave Torx T8 | [-](https://www.accu.co.uk) | 1 | 1 | 3,00 | GBP 3,00 | estimado | necessária para o parafuso do módulo |
 |  | Chave Pozi PZ0 (se não tiver) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
+|  | Broca 3,0 mm (repassar o furo do guia de luz) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 32,00
+**Total Ferragista / Amazon UK:** GBP 34,00
 
 ## Total geral
 
-**US$ 493,65 (≈ £ 379,73)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 129,17; estimado US$ 364,47; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
+**US$ 495,99 (≈ £ 381,53)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 129,17; estimado US$ 366,81; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
 
 ## O que falta para fechar o protótipo
 
 1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).
 2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.
-3. Guia de luz Bivar PLP2-625: baixar a folha e o STEP e conferir cabeça e furo na casca.
+3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.
 4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.
 Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.

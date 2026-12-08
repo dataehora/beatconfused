@@ -22,7 +22,7 @@ ITEMS = {1: ("Placa principal com os SMD (JLC)", 1, 0), 2: ("Régua R8 com os SM
          9: ("Módulo MicroMod Teensy", 1, -28), 10: ("Bateria", 1, -22), 11: ("Switch KS-33D", 32, 96), 12: ("Casca", 1, 132), 13: ("Bandeja", 1, -62),
          14: ("Espaçador impresso da régua", 8, 56), 15: ("Cabeça de botão", 32, 178), 16: ("Knob", 2, 182), 17: ("Parafuso M2,5 Torx T8 (módulo)", 1, -44),
          18: ("Parafuso M2 x 8 escareado", 5, -84), 19: ("Parafuso M2 x 14 escareado", 1, -84), 20: ("Parafuso M2 x 5 (placa)", 4, 36), 21: ("Parafuso M2 x 6 (réguas)", 8, 82),
-         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 15, -104), 24: ("Cabo FFC 8 vias x 20 mm", 4, 28), 25: ("Guia de luz D2,9", 1, 96),
+         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 15, -104), 24: ("Cabo FFC 8 vias x 20 mm", 4, 28), 25: ("Guia de luz VCC LFB050CTP", 1, 96),
          26: ("Conector da bateria J202 (JST PH)", 1, 30), 27: ("Rabicho com plugue PHR-2 e emendas", 1, 52)}
 HOME = {"J301": 6, "SW401": 5, "eixo": 5, "RV401": 8, "D401": 7, "J202": 26}
 XY = {9: (45, -45), 17: (45, -45), 4: (45, -45), 10: (-45, 0), 27: (-62, 0), 26: (-10, 20)}          # sideways offsets so that the module is not hidden behind the battery

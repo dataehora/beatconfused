@@ -21,3 +21,4 @@ etutti/hardware/slim/pcb/regua/build/drc_*_raw.json
 etutti/firmware/slim/test/*.exe
 etutti/hardware/slim/fornecimento/datasheets/baixados/
 etutti/hardware/slim/modelos/jst/
+etutti/hardware/slim/modelos/vcc/

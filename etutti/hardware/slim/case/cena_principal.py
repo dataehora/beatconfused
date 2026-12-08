@@ -172,7 +172,7 @@ def knobs():
 
 
 def led_ring():
-    """A11: the simple LED's light pipe D2.9 (case/out/luz_led.stl)"""
+    """C5: the light pipe, the maker's model VCC LFB050CTP (case/out/luz_led.stl)"""
     return [(pv.read(os.path.join(OUT, "luz_led.stl")), "#f2f2ee", 0.85, "luz_led")]
 
 

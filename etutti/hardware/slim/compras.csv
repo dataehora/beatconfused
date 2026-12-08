@@ -34,9 +34,10 @@ n,fornecedor,peca,PN,usa,compra,preco_un,moeda,total,status,preco_visto_em,link,
 23,TME,"Pé autocolante de silicone D8 x 2,0",FIX&FASTEN FIX-RF8-2A,15,100,0.0853,USD,8.53,catálogo,7 dez 2026,https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/,mínimo 100; estoque 13 100
 ,TME,Frete,-,0,1,12.0,USD,12.0,estimado,,https://www.tme.eu,
 24,Fornecimento do J,"Cabo FFC 8 vias 0,5 mm x 20 mm sob medida",texto em fornecimento/PEDIDO_FFC.md,4,6,,USD,,"fornecimento do J, sem preço",,,especificação em PEDIDO_FFC.md; fora dos totais
-25,RS / Farnell / DigiKey,"Guia de luz 3 mm, 15,9 mm (cortar em ~14,6)",Bivar PLP2-625,1,2,0.8,GBP,1.6,estimado,,https://uk.rs-online.com/web/p/led-light-pipes/7134721,"comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403)"
+25,DigiKey UK,"Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)",VCC LFB050CTP,1,2,0.7,GBP,1.4,estimado,,https://www.digikey.co.uk,"preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa"
 ,Ferragista / Amazon UK,Chave Torx T8,-,1,1,3.0,GBP,3.0,estimado,,https://www.accu.co.uk,necessária para o parafuso do módulo
 ,Ferragista / Amazon UK,Chave Pozi PZ0 (se não tiver),-,1,1,4.0,GBP,4.0,estimado,,,
 ,Ferragista / Amazon UK,Chave Phillips PH0 (parafusos escareados do case),-,1,1,4.0,GBP,4.0,estimado,,,
+,Ferragista / Amazon UK,"Broca 3,0 mm (repassar o furo do guia de luz)",-,1,1,2.0,GBP,2.0,estimado,,,
 ,Ferragista / Amazon UK,Termoencolhível D2 e D3 (emendas do rabicho),-,1,1,3.0,GBP,3.0,estimado,,,
 ,Ferragista / Amazon UK,"Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)",-,1,1,18.0,GBP,18.0,estimado,,,

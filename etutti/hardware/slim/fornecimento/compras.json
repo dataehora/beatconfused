@@ -1,12 +1,12 @@
 {
  "data": "7 dez 2026",
- "linhas": 41,
+ "linhas": 42,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 493.65,
- "total_gbp": 379.73,
+ "total_usd": 495.99,
+ "total_gbp": 381.53,
  "usd_por_status": {
   "catálogo": 129.17,
-  "estimado": 364.47,
+  "estimado": 366.81,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -20,7 +20,7 @@
    "GBP": 1.8
   },
   "DigiKey UK": {
-   "GBP": 5.66
+   "GBP": 7.06
   },
   "SparkFun (ou revendedor no Reino Unido)": {
    "USD": 24.95
@@ -40,11 +40,8 @@
   "TME": {
    "USD": 20.53
   },
-  "RS / Farnell / DigiKey": {
-   "GBP": 1.6
-  },
   "Ferragista / Amazon UK": {
-   "GBP": 32.0
+   "GBP": 34.0
   }
  },
  "sem_preco": [
@@ -543,17 +540,17 @@
   },
   {
    "n": 25,
-   "fornecedor": "RS / Farnell / DigiKey",
-   "peca": "Guia de luz 3 mm, 15,9 mm (cortar em ~14,6)",
-   "pn": "Bivar PLP2-625",
+   "fornecedor": "DigiKey UK",
+   "peca": "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)",
+   "pn": "VCC LFB050CTP",
    "usa": 1,
    "compra": 2,
-   "preco_un": 0.8,
+   "preco_un": 0.7,
    "moeda": "GBP",
-   "total": 1.6,
+   "total": 1.4,
    "status": "estimado",
-   "link": "https://uk.rs-online.com/web/p/led-light-pipes/7134721",
-   "nota": "comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403)"
+   "link": "https://www.digikey.co.uk",
+   "nota": "preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa"
   },
   {
    "n": null,
@@ -593,6 +590,20 @@
    "preco_un": 4.0,
    "moeda": "GBP",
    "total": 4.0,
+   "status": "estimado",
+   "link": "",
+   "nota": ""
+  },
+  {
+   "n": null,
+   "fornecedor": "Ferragista / Amazon UK",
+   "peca": "Broca 3,0 mm (repassar o furo do guia de luz)",
+   "pn": "-",
+   "usa": 1,
+   "compra": 1,
+   "preco_un": 2.0,
+   "moeda": "GBP",
+   "total": 2.0,
    "status": "estimado",
    "link": "",
    "nota": ""

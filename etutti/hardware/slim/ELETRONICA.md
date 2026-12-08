@@ -8,7 +8,10 @@
 - **Aperto do knob de volume** (PRS11R 600 ± 300 gf), 15 pés: placa 0,042 mm (passa); bandeja sozinha 0,41 mm na mesa, 0,56 mm no colo (**não passa** 0,1). Limite superior: a casca parafusada não entra no modelo. Opção não aplicada: 2 pés a mais sob os pilares (0,049 / 0,063 mm). `case/out/rigidez_knob_c5.json`.
 - **KS-33D** magnético: 75 ± 10 Gs em repouso, 680 ± 70 Gs no fundo; TMAG5253BA3 ±80 mT cobre.
 - **Revisão independente:** sem bloqueio. Corrigido: comprimentos de corte e instrução de polaridade (`em_casa.csv`), ressalva da rigidez. Ficam: M2 do case são parafusos de máquina em piloto D1,75 (anterior à C5; testar na primeira impressão); a placa da grade de 1,2 mm tem tolerância ±0,12 contra +0,01/−0,05 do desenho do switch; 1,2 mm precisa ser escolhido no formulário.
-- **Aberto:** guia de luz Bivar PLP2-625 sem folha/STEP; páginas do KS-33D (UKeebs) e da bateria de reserva só vistas no resumo da busca.
+- **Guia de luz (item 6a):** VCC LFB050CTP, encaixe de pressão pela frente com nervuras, STEP do fabricante. Assento: rebaixo Ø3,7 (cabeça 1,0 abaixo do topo), furo Ø3,0 (repassar com broca), painel 1,5 num ressalto Ø6. Fim do guia 0,43 mm acima do D401 (0,17 a 0,68 com a tolerância de ±0,254; máximo do fabricante 0,51); ~82 % da luz captada (estimativa lambertiana). `case/guia_luz_c5.py`.
+- **Ressalvas do revisor (guia):** somando MJF em z (±0,3) e assentamento da placa (±0,2), a distância vai de −0,07 a 0,93 mm; a ponta do guia é côncava (R2,69), ~0,76 no eixo. Montar a seco, conferir se encosta no D401 e ajustar `LP_SINK` depois da primeira impressão. A retenção (nervuras Ø3,10 em furo 3,0) pode ficar frouxa com a dispersão do MJF: cola como reserva (ou o anel VCC RTN112, não estudado).
+- **D401:** continua soldado em casa (face de cima; a JLC monta só a de baixo): ponta fina, fluxo, pinça.
+- **Aberto:** preço e venda avulsa do LFB050CTP; páginas do KS-33D (UKeebs) e da bateria de reserva só vistas no resumo da busca.
 
 ## C4 (SPEC R45SL §8.34 + R46SL, 7 dez 2026): J301, pacote, compras, revisão
 

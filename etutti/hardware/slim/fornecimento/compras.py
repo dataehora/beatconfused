@@ -74,10 +74,11 @@ add(23, "TME", "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", 
 add(None, "TME", "Frete", "-", 0, 1, 12.0, "USD", est, "https://www.tme.eu")
 # FFC, light pipe, tools and consumables
 add(24, "Fornecimento do J", "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida", "texto em fornecimento/PEDIDO_FFC.md", 4, 6, None, "USD", "fornecimento do J, sem preço", "", "especificação em PEDIDO_FFC.md; fora dos totais")
-add(25, "RS / Farnell / DigiKey", "Guia de luz 3 mm, 15,9 mm (cortar em ~14,6)", "Bivar PLP2-625", 1, 2, 0.80, "GBP", est, "https://uk.rs-online.com/web/p/led-light-pipes/7134721", "comprimento 15,9 mm pelos distribuidores; cabeça e furo de painel NÃO conferidos (folha e STEP não baixados: páginas 403)")
+add(25, "DigiKey UK", "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)", "VCC LFB050CTP", 1, 2, 0.70, "GBP", est, "https://www.digikey.co.uk", "preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa")
 add(None, "Ferragista / Amazon UK", "Chave Torx T8", "-", 1, 1, 3.00, "GBP", est, "https://www.accu.co.uk", "necessária para o parafuso do módulo")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ0 (se não tiver)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Chave Phillips PH0 (parafusos escareados do case)", "-", 1, 1, 4.00, "GBP", est, "")
+add(None, "Ferragista / Amazon UK", "Broca 3,0 mm (repassar o furo do guia de luz)", "-", 1, 1, 2.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Termoencolhível D2 e D3 (emendas do rabicho)", "-", 1, 1, 3.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)", "-", 1, 1, 18.00, "GBP", est, "")
 
@@ -117,7 +118,7 @@ md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC e sem imp
        "Por status: catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (switches; os cabos FFC não têm valor)." % (br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
        "## O que falta para fechar o protótipo", "",
        "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
-       "3. Guia de luz Bivar PLP2-625: baixar a folha e o STEP e conferir cabeça e furo na casca.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
+       "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
        "Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
        "**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) "
        "ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.", ""]
