@@ -151,18 +151,20 @@ def board_mesh():
     return CR.stl_mesh(wp, "placa_principal")
 
 
-def shaft_mesh(cx, cy, z0, z1, name):
+def shaft_mesh(cx, cy, z0, z1, name, turn=0.0):
     """the cut shaft of a knob part: D6 with the flat 4.5 across (1.5 from the axis) on the -y side, from z0 to the cut tip z1 (A8: both parts end at z 29.1)"""
     sh = cq.Workplane("XY").workplane(offset=z0).center(cx, cy).circle(3.0).extrude(z1 - z0)
     sh = sh.cut(cq.Workplane("XY").box(8, 4, z1 - z0 - 23.5 + z0 + 1, centered=(True, False, False)).translate((cx, cy - 1.5 - 4, 23.5)))
+    if turn:
+        sh = sh.rotate((cx, cy, 0), (cx, cy, 1), turn)
     return CR.stl_mesh(sh, name)
 
 
 def knobs():
     """A9/A11: the Keychron-style knob (case/knob_a9.py, D16 x 8.0, z 23.0..31.0), one file per knob (they differ only in the round counterbore).  Needs case/out/knob_a9_{volume,registros,linha}.stl."""
     out = []
-    for nm, (cx, cy), f, lf, turn in (("knob_registros", C.REG, "knob_a9_registros.stl", "knob_a9_linha.stl", 0.0),
-                                     ("knob_volume", C.VOL, "knob_a9_volume.stl", "knob_a9_linha_volume.stl", -90.0)):   # C3: volume drawn at mid travel (line at 12 h, flat on -x)
+    for nm, (cx, cy), f, lf, turn in (("knob_registros", C.REG, "knob_a9_registros.stl", "knob_a9_linha.stl", -90.0),
+                                     ("knob_volume", C.VOL, "knob_a9_volume.stl", "knob_a9_linha_volume.stl", -90.0)):   # both drawn at mid travel (volume; registers = MM): line at 12 h, flat on -x
         for fn, col in ((f, "#1a1a1a"), (lf, "#f5f5f5")):
             m = pv.read(os.path.join(OUT, fn))
             m.rotate_z(turn, inplace=True)
@@ -345,10 +347,11 @@ def build():
             m0 = step_mesh(SW401_STEP, "sw401_alps").copy()
             p_ = np.array(m0.points)
             m0.points = np.column_stack([-p_[:, 0], p_[:, 2], p_[:, 1]])     # (x, up in the footprint, height)
-            mesh = place(m0, A, (0, 0), yflip=True, top=True)
+            mesh = place(m0, A, (0, 0), yflip=True, top=True, zoff=Z_OFF["C470375"])      # C6: the STEP seats on its four feet at y -0.5 (it was drawn 0.5 mm low)
             mesh.flip_faces(inplace=True)
             mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)     # the stock shaft (L 20) is cut at home
-            shafts.append(shaft_mesh(q["x"], q["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
+            print("SW401 STEP seated: bushing/shaft clip at z %.2f; body+feet z from %.2f" % (mesh.bounds[5], mesh.bounds[4]))
+            shafts.append(shaft_mesh(q["x"], q["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref, -90.0))
             col = "#8d8d8d"
             report["modelos_reais"].append(ref)
         elif ref == "J202":

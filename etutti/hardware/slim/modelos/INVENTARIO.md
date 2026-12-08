@@ -1,8 +1,8 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-08 00:06. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-08 01:32. Não editar à mão.
 
-**53 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 8, próprio 5. Com especificação: 53.
+**54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 9, próprio 5. Com especificação: 54.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
 Furos, e pontos de teste não são peças.
@@ -45,7 +45,7 @@ Furos, e pontos de teste não são peças.
 | principal | R275 R277 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF4701TCE (C25900) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26643-0402WGF4701TCE/C25900 ; cópia local C25900.pdf |
 | principal | R286 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF4700TCE (C25117) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25117 ; cópia local C25117.pdf |
 | principal | R410 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF330JTCE (C25105) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25848-0402WGF330JTCE/C25105 ; cópia local C25105.pdf |
-| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
+| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba do lado do eixo fica solta (não chega ao tampo). Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
 | principal | SW403 | 1 | XKB Connection TS-1187A-B-A-B (C318884) | baixado | modelos/baixados/botao_TS-1187A_C318884.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XKBConnection-TS_1187A_B_AB/C318884 ; cópia local C318884.pdf |
 | principal | U201 | 1 | STMicroelectronics USBLC6-2SC6 (C7519) | baixado | modelos/baixados/usblc6_U201_C7519.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519 ; cópia local C7519.pdf |
 | principal | U202 | 1 | Texas Instruments BQ24075RGTR (C15464) | baixado | modelos/baixados/bq24075_C15464.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/TexasInstruments-BQ24075RGTR/C15464 ; cópia local C15464.pdf |
@@ -61,6 +61,7 @@ Furos, e pontos de teste não são peças.
 | montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
 | montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
 | montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (desenho nosso) | próprio | impresso com o case (anel em case/cena_regua.py) | SPEC R44SL P4 |
+| montagem | autoatarraxante do case (reserva) | 5 | 2,2 x 8 escareado para plástico, Plas-Tech 30, PZ1, mesmo piloto 1,75 (Accu SPK30-2.2-8-CS-BZP) | fornecido pelo J | accu/987988-SPK30-2-2-8-CS-BZP.step | https://accu-components.com/us/30-degree-pozi-countersunk-self-tapping-screws/987988-SPK30-2-2-8-CS-BZP |
 | montagem | M2 do case | 6 | M2 de máquina escareado DIN 965 (5 x 8 mm, 1 x 14 mm), em piloto 1,75 (Accu SIK-M2-8-A2 + SIK-M2-14-A2) | fornecido pelo J | accu/SIK-M2-8-A2.stp + accu/SIK-M2-14-A2.stp | https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2 |
 | montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |

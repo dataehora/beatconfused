@@ -94,7 +94,7 @@ EDGE_R = 0.5                                                 # fillet between th
 R_TOP, R_BOT = 1.5, 1.5                                      # outer edges: top edges at the two ends, bottom edge all round (vertical corners stay R6)
 GAP, RIM_T, RIM_H = 0.15, 1.2, 4.0                           # tray: 0.15 mm gap to the shell's inner face, 1.2 x 4.0 rim against it, 0.4 chamfer on its bottom edge
 TRAY_CHAMFER = 0.4
-TOWER_D, PILOT, SCREW_D, BOSS_D, BOSS_H = 5.0, 1.75, 2.2, 6.0, 1.0   # shell towers D5 (pilot D1.75, thread-forming M2), tray hole D2.2, tray boss D6 x 1.0 under every T (floor 1.6 + 1.0 = 2.6)
+TOWER_D, PILOT, SCREW_D, BOSS_D, BOSS_H = 5.0, 1.75, 2.4, 6.0, 1.0   # shell towers D5 (pilot D1.75, for BOTH screws: M2 machine or the 2.2 Plas-Tech), tray hole D2.4 (C6: the 2.2 screw is 2.34 over the thread), tray boss D6 x 1.0 under every T (floor 1.6 + 1.0 = 2.6)
 T_SCREWS = [(-60.0, -13.0), (60.0, -13.0), (143.0, -13.0), (143.0, 65.0), (60.0, 64.0)]   # 5 x T (M2 from below into towers of the shell); the Chat's spots (-62;-14) (60;-14) (145;-14) (145;65) (60;64) moved 2.24 / 1.0 / 2.24 / 2.0 / 0.0 mm by torres_a14.py (clear of rulers, board, battery, rails, keys)
 TP = (-98.0, 52.0)                                           # T+P: M2 from below through post H5 and the board into a tower of the shell (the only point that holds tray, board and shell)
 FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]               # R26SL/A15: two support-only pillars under the tabs of J601 and J603 (6.4 mm disc clear of the connectors' courtyards, x -30.94)
@@ -106,7 +106,7 @@ FOOT_C, FOOT_DOME_D = 1.0, 7.5                               # disc height C; do
 SEAT_Z = 0.5 + (4.2 - 3.8) / 2                              # head face of the case screws (z)
 SEAT_MOUTH_D = 4.2                                           # R46SL: 90 deg seat of the DIN 965 M2 (head D3.8) in the tray, starting at the FOOT RECESS floor: the head ends 0.2 under it
 FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
-FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)]   # R46SL: 15 feet (5 T, T+P, 9 under the keyboard)
+FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)] + [(-88.9, 49.06), (-62.7, 46.06)]   # R46SL: 5 T, T+P, 9 under the keyboard; R48SL: +2 under the pillars that carry the volume push = 17 feet
 CB_W, CB_GAP, CB_V = 4.0, 0.1, 6.0                           # A16 crossbeams: width along x, clearance to the ruler's bottom face, half-length across (up to the rails' inner faces)
 
 
@@ -331,9 +331,9 @@ def build_tray(screws=True, rim_on=True):
 
 
 def seat(x, y):
-    """conical seat of a DIN 965 M2 under a foot: D4.2 -> D2.2 over 1.0, mouth on the foot recess floor"""
+    """conical seat (90 deg) of the countersunk screws under a foot: D4.2 -> D2.4 over 0.9, mouth on the foot recess floor"""
     z = FOOT_RECESS[1] - 0.01
-    return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=1.0).circle(SCREW_D / 2).loft()
+    return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=(SEAT_MOUTH_D - SCREW_D) / 2).circle(SCREW_D / 2).loft()
 
 
 def foot_solid():
@@ -347,7 +347,7 @@ def foot_solid():
 
 
 def feet():
-    """fifteen FIX-RF8-2A stuck on the floor of their recesses: they stand 1.5 mm below z 0"""
+    """seventeen FIX-RF8-2A stuck on the floor of their recesses: they stand 1.5 mm below z 0"""
     out = None
     one = foot_solid()
     for x, y in FEET:

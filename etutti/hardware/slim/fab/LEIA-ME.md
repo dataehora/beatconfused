@@ -1,6 +1,6 @@
-# Pacotes de fabricação (SPEC R47SL, sessão C5)
+# Pacotes de fabricação (SPEC R48SL; placas geradas na sessão C5, sem mudança na C6)
 
-**Parado no portão de fabricação do protótipo: nada cotado em portal, nada encomendado.**
+**Parado no portão de fabricação do protótipo: nada cotado em portal, nada encomendado.** Passo a passo dos pedidos: `../fornecimento/PORTAO_FABRICACAO.md`.
 
 - `principal_micromod/` — placa principal v0.3 C5 (versão MicroMod; J202 = conector da bateria na face de cima, soldado em casa): Gerbers + furação, BOM, CPL, peças soldadas em casa, custo de catálogo. Inclui o pino 5 do J301 ligado (R45SL).
 - `regua/` — régua R8 (4 por instrumento): pacote refeito na C5 com a espessura de 1,2 mm no KiCad. `confere_regua_grade_c5.json`: Gerbers e furação iguais aos anteriores; só a espessura mudou (arquivo .gbrjob).

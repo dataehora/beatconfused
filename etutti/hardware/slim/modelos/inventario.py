@@ -20,7 +20,7 @@ EASY = "EasyEDA (pelo código LCSC)"
 KICAD = "biblioteca 3D do KiCad 10"
 # LCSC parts whose model is not the maker's/EasyEDA's exact one
 NOTA = {
-    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10)"),
+    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba do lado do eixo fica solta (não chega ao tampo). Footprint corrigido na C3 (terminais 6..10)"),
     "C7496631": ("fornecido pelo J", "wurth_9774025151R/3D/9774025151R.stp (biblioteca SamacSys, 7 dez 2026)"),
 }
 PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")
@@ -37,6 +37,7 @@ MEC = [
     ("montagem", "cabo FFC", 4, "Cabo FFC 8 vias 0,5 mm x 20 mm", "sob medida (sem PN de catálogo)", "aproximação", "fita desenhada em case/montagem.py", "https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly", "preço, mínimo e prazo não publicados: só com cotação (não pedida)"),
     ("montagem", "M2 da régua", 8, "Parafuso M2 x 6 pan + porca M2", "Accu SPP-M2-6-A2 + HPN-M2-A2", "fornecido pelo J", "accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp", "https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2", ""),
     ("montagem", "espaçador da régua", 8, "Espaçador D3,8 / D2,2 x 1,3", "desenho nosso", "próprio", "impresso com o case (anel em case/cena_regua.py)", "SPEC R44SL P4", ""),
+    ("montagem", "autoatarraxante do case (reserva)", 5, "2,2 x 8 escareado para plástico, Plas-Tech 30, PZ1, mesmo piloto 1,75", "Accu SPK30-2.2-8-CS-BZP", "fornecido pelo J", "accu/987988-SPK30-2-2-8-CS-BZP.step", "https://accu-components.com/us/30-degree-pozi-countersunk-self-tapping-screws/987988-SPK30-2-2-8-CS-BZP", ""),
     ("montagem", "M2 do case", 6, "M2 de máquina escareado DIN 965 (5 x 8 mm, 1 x 14 mm), em piloto 1,75", "Accu SIK-M2-8-A2 + SIK-M2-14-A2", "fornecido pelo J", "accu/SIK-M2-8-A2.stp + accu/SIK-M2-14-A2.stp", "https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2", ""),
     ("montagem", "M2 da placa", 4, "Parafuso M2 x 5 pan (por cima, no pilar)", "Accu SPP-M2-5-A2", "fornecido pelo J", "accu/SPP-M2-5-A2.stp", "SPEC R44SL P3", ""),
     ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580)", "Accu SHCL-M2.5-3-A2", "fornecido pelo J", "accu/SHCL-M2.5-3-A2.stp", "https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85)", ""),

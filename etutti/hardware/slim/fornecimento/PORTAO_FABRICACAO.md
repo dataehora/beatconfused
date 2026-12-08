@@ -1,0 +1,140 @@
+# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R48SL §8.36)
+
+Para o J seguir sozinho. **Nada foi cotado em portal, nada encomendado, nenhum fornecedor contatado.**
+Caminhos a partir de `etutti/hardware/slim/`. Preços, links e notas: `COMPRAS.md` (o número `n` é o da vista explodida).
+Quantidades para **1 instrumento**, com reserva.
+
+`case/out/` não vai para o Git: os arquivos de impressão existem só no PC onde os scripts rodaram.
+
+## 0. Antes de pagar qualquer pedido
+
+1. **UKeebs (n 11):** abrir a página e confirmar que é o **Gateron KS-33D** (KS-33DD10B060NW-D276), preço, estoque e frete para Londres. Sem esse switch, a grade, a régua e o case não servem.
+2. **Bateria (n 10):** confirmar o estoque da Ormix (eram 4).
+3. **FFC (n 24):** enviar o texto de `fornecimento/PEDIDO_FFC.md` (Nicomatic e PCBInsider). Tipo A (contatos do mesmo lado), 8 vias, 0,5 mm, 20 mm. 4 usadas, pedir 6. É o item com prazo mais incerto.
+4. **Guia de luz (n 25):** VCC **LFB050CTP**, 2 unidades (1 usada). Por sua conta.
+
+## 1. JLCPCB: três pedidos (placa principal, régua, grade)
+
+No formulário, conferir sempre: **PCB Thickness = 1,2 mm** (o padrão do site é 1,6) e, na prévia dos Gerbers, as medidas.
+Acabamento: **ENIG** na principal e na régua (encapsulamentos pequenos e passo 0,5 mm); na grade tanto faz (HASL sem chumbo). Os preços de `COMPRAS.md` são estimativas e não incluem a diferença do ENIG.
+Cor da máscara: verde (não aparece). Vias: **tented**.
+Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamento, ou cobrar Standard: **pare** e traga a tela.
+
+### 1a. Placa principal, com montagem
+
+| Campo | Valor |
+|---|---|
+| Gerbers | `fab/principal_micromod/slim_principal_micromod_gerbers.zip` |
+| BOM | `fab/principal_micromod/slim_principal_micromod_bom.csv` |
+| CPL | `fab/principal_micromod/slim_principal_micromod_cpl.csv` |
+| Camadas / tamanho | 4 / 74,15 × 77,35 mm |
+| Espessura | **1,2 mm** |
+| Empilhamento | **JLC04121H-7628** (escolher à mão: "Specify stackup") |
+| Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
+| Quantidade | 5 placas, **2 montadas** |
+| Montagem | Economic, **só a face de baixo (Bottom)** |
+| Conteúdo | 88 peças por placa, 9 tipos Extended |
+
+**Na prévia da montagem, antes de confirmar:**
+- **J101 (C48985906):** o desenho da biblioteca JLC/EasyEDA é o da chave **M**; a peça tem de ser a **91302-42-067RCE (chave E)**. Conferir o código na lista e, se a imagem deixar dúvida, escrever no pedido "J101 must be 91302-42-067RCE, key E". Rotação do CPL: 0.
+- **J201** (USB-C, rotação 180): boca **para fora** da borda da placa.
+- **SW403** (botão Program, rotação 0): pads sobre os pads.
+- **Pino 1** de U201, U202 (270), U204 (180), U301 (90), U302 (270): ponto do componente no ponto da serigrafia.
+- Transistores Q201, Q203 a Q208, Q212: três pernas nos três pads.
+- J601 a J604 (FFC): boca para a borda direita da placa, voltada para as réguas, os quatro iguais.
+- Marcar **Confirm Parts Placement** (a JLC manda a prévia para aprovar) e ver onde ela põe os furos de ferramental, sobretudo na régua, que é estreita.
+- Nenhuma peça listada como sem estoque ou com quantidade 0. Não trocar peça por sugestão do site sem conferir comigo.
+
+**Ao receber:** conferir o entalhe **E** do J101 antes de encaixar o módulo.
+
+### 1b. Régua R8, com montagem
+
+| Campo | Valor |
+|---|---|
+| Gerbers | `fab/regua/slim_regua_gerbers.zip` |
+| BOM / CPL | `fab/regua/slim_regua_bom.csv` / `slim_regua_cpl.csv` |
+| Camadas / tamanho | 2 / 165 × 15,1 mm |
+| Espessura | **1,2 mm** |
+| Quantidade | 5 placas, **5 montadas** (4 usadas) |
+| Montagem | Economic, só a face de baixo |
+| Conteúdo | 20 peças (C1525, C15850, C3250113, C22401868 × 8, C730243) |
+
+**Na prévia:** pino 1 dos oito TMAG5253 (U1 a U8, todos iguais, rotação 0) e do 74HC595 (U9, rotação 0); J1 (FFC, rotação 90) com a boca para fora da ponta da régua.
+
+### 1c. Grade FR-4, sem montagem
+
+| Campo | Valor |
+|---|---|
+| Gerbers | `fab/grade/slim_grade_gerbers.zip` |
+| Camadas / tamanho | 2 / 154,9 × 16,1 mm |
+| Espessura | **1,2 mm** (é ela que segura o clipe do switch) |
+| Quantidade | 5 (4 usadas) |
+
+## 2. LCSC (peças soldadas em casa; pode ir no mesmo envio da JLCPCB)
+
+| n | Código | Peça | Comprar (usa) |
+|---|---|---|---|
+| 4 | C7496631 | espaçador do módulo H101 | 2 (1) |
+| 5 | C470375 | chave de registros SRBV170501 | 2 (1) |
+| 6 | C2884926 | fone PJ-320A | 5 (1) |
+| 7 | C965845 | LED bicolor 0805 | 20 (1) |
+| 26 | C131337 | JST B2B-PH-K-S | 5 (1) |
+
+Como soldar: `fab/principal_micromod/em_casa.csv`.
+
+## 3. Outros fornecedores
+
+| Fornecedor | Item (n) | Comprar (usa) | Atenção |
+|---|---|---|---|
+| DigiKey UK | Bourns PRS11R-415F-S103B1 (8) | 2 (1) | com chave (o "S103" é 10 k); sem IVA no preço |
+| The Pi Hut | Adafruit 261, rabicho PH (27) | 2 (1) | conferir a polaridade com multímetro |
+| SparkFun ou revendedor | DEV-16402, MicroMod Teensy (9) | 1 | |
+| Ormix | Cellevia LP803040 (10) | 1 | com PCM e fios |
+| UKeebs | KS-33D (11) | 1 pacote de 70 (32) | ver o passo 0 |
+| TME | FIX-RF8-2A, pé D8 × 2 (23) | 100, o mínimo (17) | |
+
+### Accu
+
+| n | Código | Comprar (usa) | Atenção |
+|---|---|---|---|
+| 17 | SHCL-M2.5-3-A2 | 2 (1) | módulo, Torx T8 |
+| 18 | SIK-M2-8-A2 | 6 (5) | case: usar primeiro |
+| 19 | SIK-M2-14-A2 | 2 (1) | case + placa |
+| 28 | SPK30-2.2-8-CS-BZP | 12 (reserva) | página dos EUA (accu-components.com/us) |
+| 20 | SPP-M2-5-A2 | 6 (4) | o link é o do 6 mm: **escolher 5 mm** |
+| 21 | SPP-M2-6-A2 | 12 (8) | réguas |
+| 22 | HPN-M2-A2 | 12 (8) | porcas das réguas |
+
+Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhível D2 e D3.
+
+## 4. JLC3DP (impressões)
+
+| n | Arquivo | Quantidade | Processo e cor |
+|---|---|---|---|
+| 12 | `case/out/tampo.step` (casca) | 1 | MJF PA12, preto |
+| 13 | `case/out/base.step` (bandeja) | 1 | MJF PA12, preto |
+| 14 | `case/out/espacador_regua.step` | 10 (usa 8) | MJF PA12 |
+| 15 | `estudos/botao/botao.step` | 16 | SLA resina resistente, **preta** (usa 14) |
+| 15 | `estudos/botao/botao.step` | 13 | SLA resina resistente, **branca** (usa 12) |
+| 15 | `estudos/botao/botao_textura.step` (C e F) | 7 | SLA resina resistente, **branca** (usa 6) |
+| 16 | `case/out/knob_a9_volume_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+| 16 | `case/out/knob_a9_registros_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+
+Knobs: três apertos (nervuras de 0, 0,08 e 0,15 mm), porque a tolerância da resina é maior que o aperto. Use o que entrar firme; não force o do volume (é o botão de ligar). Os furos de 2,4 da bandeja podem sair menores: repassar com broca 2,4.
+
+Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar a JLC3DP "reparar" ou escalar o modelo.
+
+## 5. Ordem sugerida
+
+1. Passo 0 (UKeebs, bateria, FFC, guia de luz).
+2. UKeebs e Ormix assim que confirmados.
+3. JLCPCB (1a, 1b, 1c) junto com a LCSC.
+4. SparkFun, DigiKey, The Pi Hut, TME, Accu.
+5. **JLC3DP por último**, depois que placas e switches chegarem e você conferir: o switch encaixa na grade e a placa tem as medidas esperadas. Isso custa cerca de duas semanas e evita reimprimir o case. Para ganhar tempo, pode pedir junto, aceitando esse risco.
+
+## 6. Ao receber, antes de energizar
+
+- Entalhe E do J101; espessura de 1,2 mm na régua e na grade (paquímetro).
+- FFC: os contatos do cabo do lado da mola do conector.
+- Bateria: medir a polaridade no plugue emendado **antes** de ligar no J202 (+ no pino esquerdo, visto de cima, com o USB para trás). Não confiar na cor do fio.
+- Eixo da chave de registros: cortar **pela altura**: a ponta fica a **23,25 mm acima da face de cima da placa** (paquímetro). São cerca de 4,25 mm, mas o eixo varia ±0,5: não cortar só pelo comprimento. O eixo do volume não se corta. A porca e a arruela da Alps não são usadas.

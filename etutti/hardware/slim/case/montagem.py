@@ -13,7 +13,7 @@ Steps (the order is justified in FIT_CHECK.md):
   3..6  ruler of row 1, 2, 3, 4: its 20 mm FFC cable already plugged into the ruler's J1 and into the main board's connector, the ruler laid on its guides/rails and
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
-  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 15 stick-on feet (R46SL)
+  8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 17 stick-on feet (R48SL)
   9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
 EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (built from the datasheet drawing), the JST PH header and plug (STEP) and the wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
@@ -161,13 +161,21 @@ def build_groups():
             m.translate((k["x"] - CR.SW_AXIS[0], k["y"] - CR.SW_AXIS[1], ri["z_top"] - CR.SW_SEAT), inplace=True)
             sws.append((m, COL["ks"], 1.0, "ks_%s_%d" % (k["note"], r)))
     G[7] = sws
-    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 15 silicone feet
+    # step 8 (R25SL): the shell comes down over the tray and its contents; 6 M2 screws from below (8 mm under the 5 T, 14 mm under the T+P) (countersunk heads in the tray's floor), with the 17 silicone feet
     scr = []
     for (sx, sy), pn in [(q, "SIK-M2-8-A2") for q in C_T_SCREWS] + [(C_TP, "SIK-M2-14-A2")]:      # R46SL: Accu's STEPs (z 0 = head face, screw to -L): head up into the tray from below
         m = CR.step_mesh(os.path.join(CR.ACCU, pn + ".stp"), pn.lower().replace("-", "_")).copy()
         p_ = np.array(m.points)
         m.points = np.column_stack([sx + p_[:, 0], sy - p_[:, 1], _C.SEAT_Z - p_[:, 2]])
         scr.append((m, COL["ferr"], 1.0, "parafuso_T"))
+    if os.environ.get("SLIM_PARAFUSO") == "pt":            # C6: the spare thread-forming screws under the 5 T (STEP: tip at z 0, head face at z 8)
+        scr = scr[-1:]
+        pt = CR.step_mesh(os.path.join(CR.ACCU, "987988-SPK30-2-2-8-CS-BZP.step"), "spk30_22_8")
+        for sx, sy in C_T_SCREWS:
+            m = pt.copy()
+            p_ = np.array(m.points)
+            m.points = np.column_stack([sx + p_[:, 0], sy - p_[:, 1], _C.SEAT_Z + 8.0 - p_[:, 2]])
+            scr.append((m, COL["ferr"], 1.0, "parafuso_T"))
     feet = [(pv.read(os.path.join(OUT, "pes.stl")), "#3a3a3a", 1.0, "pes")]
     G[8] = [(pv.read(os.path.join(OUT, "tampo.stl")), "#efe6d2", 1.0, "tampo")] + scr + feet
     # step 9: the button heads (R25SL item 8), the LED ring, the two knobs
@@ -198,7 +206,20 @@ def shot(meshes, name, cam, size=(1800, 1000), scale=None, labels=None):
         pts = np.array([p for p, _ in labels])
         pl.add_point_labels(pts, [t for _, t in labels], font_size=11, shape=None, text_color="black", always_visible=True, show_points=False)
     pl.camera_position = cam
-    if scale:
+    if scale == "fit":                 # C6: the whole scene inside the picture, never a cut end
+        pts = np.vstack([np.array(m.points) for m, *_ in meshes])
+        d = np.array(cam[1], float) - np.array(cam[0], float)
+        d /= np.linalg.norm(d)
+        right = np.cross(d, np.array(cam[2], float))
+        right /= np.linalg.norm(right)
+        up = np.cross(right, d)
+        u, v = pts @ right, pts @ up
+        mid = (u.max() + u.min()) / 2 * right + (v.max() + v.min()) / 2 * up + (np.array(cam[1], float) @ d) * d
+        pl.camera_position = [tuple(mid - d * 600), tuple(mid), cam[2]]
+        pl.camera.parallel_projection = True
+        pl.camera.parallel_scale = 1.06 * max((v.max() - v.min()) / 2, (u.max() - u.min()) / 2 * size[1] / size[0])
+        pl.reset_camera_clipping_range()
+    elif scale:
         pl.camera.parallel_projection = True
         pl.camera.parallel_scale = scale
     pl.show(screenshot=os.path.join(REN, name + ".png"))
@@ -255,7 +276,7 @@ def main():
     for n in range(1, 10):
         ms = scene_upto(G, n)
         lab = notes if n == 7 else None
-        shot(ms, "montagem_p%d_iso" % n, iso, labels=lab)
+        shot(ms, "montagem_p%d_iso" % n, iso, labels=lab, scale="fit")
         a, b, sc = details(n)
         for tag, p in (("esq", a), ("dir", b)):
             if n == 9 and tag == "dir":
@@ -265,8 +286,8 @@ def main():
     # A19: step 2a: the module goes into the board at the bench (the board seen from below; first apart, then screwed)
     board = [m for m in G[2] if m[3] not in ("bateria", "plugue_bateria") and not m[3].startswith("fio") and not m[3].startswith("termo") and not m[3].startswith("modulo")]
     cam = [(-175, -70, -105), (-60, 30, 4), (0, 0, -1)]
-    shot(board + CP.module(drop=7.0), "montagem_p2a_antes", cam, size=(1600, 1100))
-    shot(board + CP.module(), "montagem_p2a_depois", cam, size=(1600, 1100))
+    shot(board + CP.module(drop=7.0), "montagem_p2a_antes", cam, size=(1600, 1100), scale="fit")
+    shot(board + CP.module(), "montagem_p2a_depois", cam, size=(1600, 1100), scale="fit")
     allm = scene_upto(G, 9)
     ok = export_glb(allm, os.path.join(MONT, "conjunto.glb"))
     shutil.copy(os.path.join(OUT, "base.step"), os.path.join(MONT, "base.step"))
