@@ -1,0 +1,119 @@
+{
+ "revisao": "R49SL/C7",
+ "pn": "PRS11R-415F-S103B1",
+ "step_fabricante": "modelos/bourns_PRS11R/PRS11R-415F-Sxxxx.stp",
+ "folha": "fornecimento/datasheets/prs11r_bourns.pdf (REV 08/25)",
+ "folha_valores": {
+  "corpo_ate_a_bucha": 6.8,
+  "L": 15.0,
+  "LB": 7.0,
+  "L1": 5.0,
+  "eixo_d": 6.0,
+  "chato_entre_faces": 4.5,
+  "angulo_chato_no_fim_anti_horario_graus": 30.0,
+  "tolerancia_do_angulo": "+10/-5 (no angulo de 60 da folha)",
+  "curso_graus": 300.0,
+  "tolerancia_do_curso": 10.0,
+  "pinos_123": [
+   [
+    -2.5,
+    -7.5
+   ],
+   [
+    0.0,
+    -7.5
+   ],
+   [
+    2.5,
+    -7.5
+   ]
+  ],
+  "pinos_45": [
+   [
+    -2.5,
+    7.0
+   ],
+   [
+    2.5,
+    7.0
+   ]
+  ],
+  "rasgos_largura_x_altura": [
+   1.8,
+   2.6
+  ],
+  "rasgos_de_fora_a_fora": 11.1,
+  "furo_d": 1.0
+ },
+ "step_medido": {
+  "solidos": 11,
+  "volume_mm3": 975.8,
+  "ponta_z": 15.0,
+  "bucha_topo_z": 7.0,
+  "chato_comprimento": 5.0,
+  "eixo_d": 6.0,
+  "chato_entre_faces": 4.5,
+  "chato_azimute_no_quadro_da_peca": 180.0,
+  "pinos": [
+   [
+    -2.5,
+    -7.45
+   ],
+   [
+    -2.5,
+    7.0
+   ],
+   [
+    -0.0,
+    -7.45
+   ],
+   [
+    2.5,
+    -7.45
+   ],
+   [
+    2.5,
+    7.0
+   ]
+  ],
+  "abas_x_de_fora": 5.56,
+  "abas_altura": 2.5
+ },
+ "diferencas_easyeda_x_fabricante": {
+  "volume_mm3": [
+   976.4,
+   975.8
+  ]
+ },
+ "alturas_no_instrumento": {
+  "face_da_placa_z": 8.0,
+  "bucha_topo_z": 21.8,
+  "ponta_z": 29.8,
+  "chato_comeca_z": 24.8
+ },
+ "azimutes_vistos_de_cima": {
+  "chato_no_fim_anti_horario": 120.0,
+  "chato_em_meio_curso": 270.0,
+  "chato_no_STEP": 270.0,
+  "traco_no_fim_anti_horario": 210.0,
+  "traco_no_fim_horario": 150.0,
+  "riscos_da_escala": [
+   210.0,
+   240.0,
+   270.0,
+   300.0,
+   330.0,
+   0.0,
+   30.0,
+   60.0,
+   90.0,
+   120.0,
+   150.0
+  ],
+  "faixa_do_traco_no_fim_anti_horario_pela_tolerancia": [
+   200.0,
+   215.0
+  ]
+ },
+ "erros": []
+}

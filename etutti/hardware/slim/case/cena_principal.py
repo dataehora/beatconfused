@@ -217,16 +217,16 @@ def wires(plug_lift=0.0):
     return out
 
 
-POT_STEP = os.path.join(HW, "modelos", "baixados", "prs11r_C17371045.step")
+POT_STEP = os.path.join(HW, "modelos", "bourns_PRS11R", "PRS11R-415F-Sxxxx.stp")      # C7: the maker's STEP (same geometry as EasyEDA C17371045)
 
 
 def pot_mesh(x, y):
-    """C3: Bourns PRS11R-4xxF-S (EasyEDA STEP C17371045). Its frame: z 0 = top of the body (board face at z -6.8, shaft tip +15), terminals 1-2-3 on -y; the footprint sits turned
+    """C3/C7: Bourns PRS11R-415F-S (the maker's STEP). Its frame: z 0 = top of the body (board face at z -6.8, shaft tip +15), terminals 1-2-3 on -y; the footprint sits turned
     -90 deg, so (X, Y) -> (Y, -X). The STEP's flat then faces -x: the shaft at mid travel."""
     q = POS["pecas"]["RV401"]
     if abs(q["rot"] + 90.0) > 0.1:
         V.falha("RV401 is not at -90 deg: the pot mapping must be redone")
-    m = step_mesh(POT_STEP, "prs11r").copy()
+    m = step_mesh(POT_STEP, "prs11r_bourns").copy()
     p = np.array(m.points)
     m.points = np.column_stack([x + p[:, 1], y - p[:, 0], C.BOARD_BOT + C.BOARD_T + 6.8 + p[:, 2]])
     pads = {r["n"]: (r["x"], r["y"]) for r in POS["pads"] if r["ref"] == "RV401"}
