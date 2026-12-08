@@ -1,4 +1,4 @@
-# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R48SL §8.36)
+# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R49SL §8.37)
 
 Para o J seguir sozinho. **Nada foi cotado em portal, nada encomendado, nenhum fornecedor contatado.**
 Caminhos a partir de `etutti/hardware/slim/`. Preços, links e notas: `COMPRAS.md` (o número `n` é o da vista explodida).
@@ -16,7 +16,14 @@ Quantidades para **1 instrumento**, com reserva.
 ## 1. JLCPCB: três pedidos (placa principal, régua, grade)
 
 No formulário, conferir sempre: **PCB Thickness = 1,2 mm** (o padrão do site é 1,6) e, na prévia dos Gerbers, as medidas.
-Acabamento: **ENIG** na principal e na régua (encapsulamentos pequenos e passo 0,5 mm); na grade tanto faz (HASL sem chumbo). Os preços de `COMPRAS.md` são estimativas e não incluem a diferença do ENIG.
+**Acabamento por placa (decisão R49SL):** campo "Surface Finish": **ENIG** na principal e na régua (peças de passo 0,5 mm e com pad exposto); **HASL sem chumbo** (LeadFree HASL) na grade. Atenção: o acabamento grátis hoje é o OSP; **não deixar OSP marcado**. Espessura do ouro: 1U" (a menor).
+
+**Quanto custa o ENIG** (lido em 8 dez 2026, sem cotação em portal):
+- a JLCPCB não publica o valor por pedido. A nota oficial de 30 jul 2026 (jlcpcb.com/news/jlcpcb-pcb-osp-finish) diz que o ENIG deixou de ser grátis e custa à fábrica "cerca de US$ 20 por m²" (nas nossas 5 + 5 placas, 0,041 m², seriam menos de US$ 1);
+- um registro de terceiro, feito no motor de cotação deles em 1 out 2026 (github.com/fabPlane/gb-devcart, docs/jlcpcb-pricing.md; placa de 2 camadas 56 × 49,5 mm), mostra **US$ 15,50 a mais por pedido** que o HASL sem chumbo. A lista usa este, por ser o mais caro: **US$ 31 para os dois pedidos**;
+- não há sobretaxa por área de ouro (só acima de 30 % somando as duas faces; principal 9 %, régua 23 %).
+
+Se o site mostrar o ENIG muito acima disso (por exemplo, mais de US$ 25 por pedido), **pare** e traga o número: o J decide de novo.
 Cor da máscara: verde (não aparece). Vias: **tented**.
 Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamento, ou cobrar Standard: **pare** e traga a tela.
 
@@ -30,6 +37,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Camadas / tamanho | 4 / 74,15 × 77,35 mm |
 | Espessura | **1,2 mm** |
 | Empilhamento | **JLC04121H-7628** (escolher à mão: "Specify stackup") |
+| Acabamento | **ENIG** 1U" |
 | Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
 | Quantidade | 5 placas, **2 montadas** |
 | Montagem | Economic, **só a face de baixo (Bottom)** |
@@ -55,6 +63,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | BOM / CPL | `fab/regua/slim_regua_bom.csv` / `slim_regua_cpl.csv` |
 | Camadas / tamanho | 2 / 165 × 15,1 mm |
 | Espessura | **1,2 mm** |
+| Acabamento | **ENIG** 1U" |
 | Quantidade | 5 placas, **5 montadas** (4 usadas) |
 | Montagem | Economic, só a face de baixo |
 | Conteúdo | 20 peças (C1525, C15850, C3250113, C22401868 × 8, C730243) |
@@ -68,6 +77,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Gerbers | `fab/grade/slim_grade_gerbers.zip` |
 | Camadas / tamanho | 2 / 154,9 × 16,1 mm |
 | Espessura | **1,2 mm** (é ela que segura o clipe do switch) |
+| Acabamento | **HASL sem chumbo** (sem componentes) |
 | Quantidade | 5 (4 usadas) |
 
 ## 2. LCSC (peças soldadas em casa; pode ir no mesmo envio da JLCPCB)

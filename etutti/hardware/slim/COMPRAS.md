@@ -12,10 +12,12 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | 2 | Régua R8, 2 camadas, 1,2 mm (placas) | [fab/regua/slim_regua_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
 | 2 | Montagem das 5 réguas (setup + estêncil + 3 tipos Extended) | [BOM + CPL da régua](https://jlcpcb.com) | 4 | 1 | 22,06 | USD 22,06 | estimado |  |
 | 2 | Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores) | [slim_regua_bom.csv](https://jlcpcb.com) | 4 | 5 | 5,56 | USD 27,80 | catálogo |  |
-| 3 | Grade FR-4 1,2 mm (sem montagem) | [fab/grade/slim_grade_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
+| 3 | Grade FR-4 1,2 mm, HASL sem chumbo (sem montagem) | [fab/grade/slim_grade_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
+| 1 | Acabamento ENIG da placa principal (acréscimo sobre o preço da placa) | [Surface Finish = ENIG 1U"](https://jlcpcb.com/news/jlcpcb-pcb-osp-finish) | 1 | 1 | 15,50 | USD 15,50 | estimado | R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido |
+| 2 | Acabamento ENIG das réguas (acréscimo sobre o preço da placa) | [Surface Finish = ENIG 1U"](https://jlcpcb.com/news/jlcpcb-pcb-osp-finish) | 4 | 1 | 15,50 | USD 15,50 | estimado | R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido |
 |  | Frete das placas | [-](https://jlcpcb.com) |  | 1 | 30,00 | USD 30,00 | estimado | sem impostos |
 
-**Total JLCPCB:** USD 207,22
+**Total JLCPCB:** USD 238,22
 
 ## LCSC
 
@@ -132,15 +134,15 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 
 ## Total geral
 
-**US$ 511,13 (≈ £ 393,17)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 134,93; estimado US$ 376,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 542,13 (≈ £ 417,02)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 407,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 
 1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).
 2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.
 3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.
-4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.
+4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade; ENIG na principal e na régua, HASL sem chumbo na grade.
 Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.
 
