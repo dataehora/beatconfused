@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R49SL
+# eTutti Slim — SPEC R50SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,15 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R49SL (8 dez 2026) — portão de fabricação do protótipo atingido
+
+Resposta à C7 (PR #326, mesclado). O J confirmou tudo como recomendado:
+
+1. **P1 ENIG:** mantido na placa principal e na régua; no pedido, **parar se a taxa passar de US$ 25 por pedido**.
+2. **P2 pé do volume:** aceito em (−87,5; 48,5), parede 1,26 mm; na mesa a 8,8 N, placa 0,042 e bandeja 0,068 mm (cada uma ≤ 0,1).
+3. **P3 arquivos da Bourns no Git:** ficam (regra do protótipo; rever se o eTutti virar produto).
+4. **Portão de fabricação do protótipo atingido.** O pacote está completo (`fornecimento/PORTAO_FABRICACAO.md`, `COMPRAS.md`: US$ 567,13 ≈ £436, sem FFC, guia de luz e impostos). A fase de compras começa com a aprovação do orçamento pelos investidores, pelo relatório "eTutti Slim — Relatório do protótipo para aprovação do orçamento" (https://claude.ai/artifact/AsaxjytBXLkoLT3hWnCKxE). Os pedidos seguem a ordem do roteiro; o case pela JLC3DP só depois de receber placas e switches.
 
 ## Mudanças desde a R48SL (8 dez 2026)
 
