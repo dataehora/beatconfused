@@ -1,17 +1,17 @@
 {
- "data": "8 dez 2026",
- "linhas": 48,
+ "data": "8 dez 2026 (R51SL)",
+ "linhas": 46,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 567.13,
- "total_gbp": 436.25,
+ "total_usd": 536.13,
+ "total_gbp": 412.4,
  "usd_por_status": {
   "catálogo": 134.93,
-  "estimado": 432.19,
+  "estimado": 401.19,
   "cotação pendente": 0
  },
  "por_fornecedor": {
   "JLCPCB": {
-   "USD": 238.22
+   "USD": 207.22
   },
   "LCSC": {
    "USD": 19.89
@@ -53,7 +53,7 @@
   {
    "n": 1,
    "fornecedor": "JLCPCB",
-   "peca": "Placa principal, 4 camadas 1,2 mm, JLC04121H-7628 (placas)",
+   "peca": "Placa principal, 4 camadas 1,2 mm, empilhamento padrão (JLC04121H-7628), HASL sem chumbo (placas)",
    "pn": "fab/principal_micromod/*gerbers.zip",
    "usa": 1,
    "compra": 1,
@@ -95,7 +95,7 @@
   {
    "n": 2,
    "fornecedor": "JLCPCB",
-   "peca": "Régua R8, 2 camadas, 1,2 mm (placas)",
+   "peca": "Régua R8, 2 camadas, 1,2 mm, HASL sem chumbo (placas)",
    "pn": "fab/regua/slim_regua_gerbers.zip",
    "usa": 4,
    "compra": 1,
@@ -147,34 +147,6 @@
    "status": "estimado",
    "link": "https://jlcpcb.com",
    "nota": "lote de 5; 4 usadas; escolher 1,2 mm"
-  },
-  {
-   "n": 1,
-   "fornecedor": "JLCPCB",
-   "peca": "Acabamento ENIG da placa principal (acréscimo sobre o preço da placa)",
-   "pn": "Surface Finish = ENIG 1U\"",
-   "usa": 1,
-   "compra": 1,
-   "preco_un": 15.5,
-   "moeda": "USD",
-   "total": 15.5,
-   "status": "estimado",
-   "link": "https://jlcpcb.com/news/jlcpcb-pcb-osp-finish",
-   "nota": "R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido"
-  },
-  {
-   "n": 2,
-   "fornecedor": "JLCPCB",
-   "peca": "Acabamento ENIG das réguas (acréscimo sobre o preço da placa)",
-   "pn": "Surface Finish = ENIG 1U\"",
-   "usa": 4,
-   "compra": 1,
-   "preco_un": 15.5,
-   "moeda": "USD",
-   "total": 15.5,
-   "status": "estimado",
-   "link": "https://jlcpcb.com/news/jlcpcb-pcb-osp-finish",
-   "nota": "R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido"
   },
   {
    "n": null,
