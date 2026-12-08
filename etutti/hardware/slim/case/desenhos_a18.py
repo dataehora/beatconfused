@@ -122,7 +122,7 @@ def plan(bottom):
         for (sx, sy) in C.FEET:
             ax.add_patch(Circle((sx, sy), C.TUNE_FOOT_D / 2, fc="#37474f55", ec="#37474f", lw=1.0))
             ax.add_patch(Circle((sx, sy), C.FOOT_RECESS[0] / 2, fc="none", ec="#37474f", lw=0.5, ls=":"))
-        ax.text((C.LEFT + C.RIGHT) / 2, C.FRONT - 5, "17 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d8%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0);\n28 travessas (vermelho tracejado, por dentro); furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone; parede m\u00ednima entre rebaixos %.2f mm" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D, C.FOOT_WALL), ha="center", fontsize=8)
+        ax.text((C.LEFT + C.RIGHT) / 2, C.FRONT - 5, "17 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d8%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0);\n28 travessas (vermelho tracejado, por dentro); furo \u00d8%.1f com escareado \u00d84,2 sob cada T; parede m\u00ednima entre rebaixos %.2f mm" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D, C.FOOT_WALL), ha="center", fontsize=8)
         ax.invert_xaxis()
     ax.set_xlim((C.RIGHT + 8, C.LEFT - 4) if bottom else (C.LEFT - 4, C.RIGHT + 8))
     ax.set_ylim(C.FRONT - 7, C.BACK + 5)

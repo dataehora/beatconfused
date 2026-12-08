@@ -1,12 +1,12 @@
 {
  "data": "8 dez 2026",
- "linhas": 46,
+ "linhas": 48,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 542.13,
- "total_gbp": 417.02,
+ "total_usd": 547.13,
+ "total_gbp": 420.87,
  "usd_por_status": {
   "catálogo": 134.93,
-  "estimado": 407.19,
+  "estimado": 412.19,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -32,7 +32,7 @@
    "USD": 59.5
   },
   "JLC3DP": {
-   "USD": 90.6
+   "USD": 93.0
   },
   "Accu": {
    "GBP": 10.66,
@@ -42,7 +42,7 @@
    "USD": 20.53
   },
   "Ferragista / Amazon UK": {
-   "GBP": 38.0
+   "GBP": 40.0
   }
  },
  "sem_preco": [
@@ -361,7 +361,7 @@
   {
    "n": 13,
    "fornecedor": "JLC3DP",
-   "peca": "Bandeja (MJF PA12, 53,6 cm3)",
+   "peca": "Bandeja (MJF PA12, 53,5 cm3)",
    "pn": "case/out/base.step",
    "usa": 1,
    "compra": 1,
@@ -399,6 +399,20 @@
    "status": "estimado",
    "link": "https://jlc3dp.com",
    "nota": "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva"
+  },
+  {
+   "n": 15,
+   "fornecedor": "JLC3DP",
+   "peca": "Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36",
+   "pn": "estudos/botao/botao_ensaio_{100,104,108,112}.step",
+   "usa": 4,
+   "compra": 4,
+   "preco_un": 0.6,
+   "moeda": "USD",
+   "total": 2.4,
+   "status": "estimado",
+   "link": "https://jlc3dp.com",
+   "nota": "1 a 4 covinhas no topo identificam a largura"
   },
   {
    "n": 16,
@@ -656,6 +670,20 @@
    "n": null,
    "fornecedor": "Ferragista / Amazon UK",
    "peca": "Broca 3,0 mm (repassar o furo do guia de luz)",
+   "pn": "-",
+   "usa": 1,
+   "compra": 1,
+   "preco_un": 2.0,
+   "moeda": "GBP",
+   "total": 2.0,
+   "status": "estimado",
+   "link": "",
+   "nota": ""
+  },
+  {
+   "n": null,
+   "fornecedor": "Ferragista / Amazon UK",
+   "peca": "Broca 2,4 mm (repassar os furos da bandeja)",
    "pn": "-",
    "usa": 1,
    "compra": 1,

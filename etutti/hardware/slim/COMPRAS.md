@@ -77,13 +77,14 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 12 | Casca (MJF PA12 preto, 75,9 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 22,00 | USD 22,00 | estimado |  |
-| 13 | Bandeja (MJF PA12, 53,6 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
+| 13 | Bandeja (MJF PA12, 53,5 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
 | 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
+| 15 | Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36 | [estudos/botao/botao_ensaio_{100,104,108,112}.step](https://jlc3dp.com) | 4 | 4 | 0,60 | USD 2,40 | estimado | 1 a 4 covinhas no topo identificam a largura |
 | 16 | Knobs de volume e registros (SLA), 3 apertos de cada | [case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step](https://jlc3dp.com) | 2 | 6 | 1,50 | USD 9,00 | estimado |  |
 |  | Frete | [-](https://jlc3dp.com) |  | 1 | 20,00 | USD 20,00 | estimado |  |
 
-**Total JLC3DP:** USD 90,60
+**Total JLC3DP:** USD 93,00
 
 ## Accu
 
@@ -127,15 +128,16 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Pozi PZ1 (autoatarraxante do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Broca 3,0 mm (repassar o furo do guia de luz) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
+|  | Broca 2,4 mm (repassar os furos da bandeja) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 38,00
+**Total Ferragista / Amazon UK:** GBP 40,00
 
 ## Total geral
 
-**US$ 542,13 (≈ £ 417,02)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 134,93; estimado US$ 407,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 547,13 (≈ £ 420,87)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 412,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 

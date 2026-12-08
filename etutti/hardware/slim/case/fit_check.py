@@ -119,7 +119,7 @@ def main():
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R48SL/C6", "rosca_no_piloto_aceita": "parafuso_placa na base e parafuso_T no tampo ate 0,15 mm (M2 em piloto 1,75)", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % (VAR + ("_pt" if PT else ""))), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump({"revisao": "R49SL/C7", "rosca_no_piloto_aceita": "parafuso_placa na base e parafuso_T no tampo ate 0,15 mm (M2 em piloto 1,75)", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % (VAR + ("_pt" if PT else ""))), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     V.exige([os.path.join(M.OUT, "fit_check%s.json" % (VAR + ("_pt" if PT else "")))], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:

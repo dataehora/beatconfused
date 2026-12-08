@@ -123,7 +123,7 @@ Como soldar: `fab/principal_micromod/em_casa.csv`.
 | 21 | SPP-M2-6-A2 | 12 (8) | réguas |
 | 22 | HPN-M2-A2 | 12 (8) | porcas das réguas |
 
-Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhível D2 e D3.
+Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, brocas 2,4 e 3,0 mm, termoencolhível D2 e D3.
 
 ## 4. JLC3DP (impressões)
 
@@ -132,11 +132,14 @@ Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhíve
 | 12 | `case/out/tampo.step` (casca) | 1 | MJF PA12, preto |
 | 13 | `case/out/base.step` (bandeja) | 1 | MJF PA12, preto |
 | 14 | `case/out/espacador_regua.step` | 10 (usa 8) | MJF PA12 |
+| 15 | **primeiro:** `estudos/botao/botao_ensaio_100.step`, `_104`, `_108`, `_112` | 1 de cada | SLA, a mesma resina das cabeças |
 | 15 | `estudos/botao/botao.step` | 16 | SLA resina resistente, **preta** (usa 14) |
 | 15 | `estudos/botao/botao.step` | 13 | SLA resina resistente, **branca** (usa 12) |
 | 15 | `estudos/botao/botao_textura.step` (C e F) | 7 | SLA resina resistente, **branca** (usa 6) |
 | 16 | `case/out/knob_a9_volume_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
 | 16 | `case/out/knob_a9_registros_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+
+**Cabeças de botão: não pedir as 36 antes do ensaio.** A fenda em cruz entra na haste do switch com 0,06 mm de aperto nominal, menos que a tolerância da resina. Peça as 4 de ensaio (1 a 4 covinhas no topo = fenda 1,00 / 1,04 / 1,08 / 1,12), prove nos switches e escolha a que entra firme e não sai ao puxar de leve. O arquivo `botao.step` usa 1,04 (2 covinhas): se a escolhida for outra, pare e peça os arquivos regenerados.
 
 Knobs: três apertos (nervuras de 0, 0,08 e 0,15 mm), porque a tolerância da resina é maior que o aperto. Use o que entrar firme; não force o do volume (é o botão de ligar). Os furos de 2,4 da bandeja podem sair menores: repassar com broca 2,4.
 
@@ -152,6 +155,7 @@ Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar
 
 ## 6. Ao receber, antes de energizar
 
+- Montagem: seguir a folha `case/renders/c7_montagem_folha.png`. Os traços dos knobs e a escala do tampo são pintados à mão (caneta de tinta branca).
 - Entalhe E do J101; espessura de 1,2 mm na régua e na grade (paquímetro).
 - FFC: os contatos do cabo do lado da mola do conector.
 - Bateria: medir a polaridade no plugue emendado **antes** de ligar no J202 (+ no pino esquerdo, visto de cima, com o USB para trás). Não confiar na cor do fio.

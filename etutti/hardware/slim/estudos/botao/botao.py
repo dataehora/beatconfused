@@ -86,7 +86,10 @@ def dots():
     return cut
 
 
-def cap(texture=False):
+ENSAIO = (1.00, 1.04, 1.08, 1.12)                      # slot widths of the 4 test heads
+
+
+def cap(texture=False, sock_w=SOCK_W, marks=0):
     """Revolved profile: pin tip -> pin -> shank -> head, then the dome (arc), the R1 edge as a fillet, the female cross."""
     hr = HEAD_D / 2
     z_pin = -SHANK_L - PIN_L
@@ -94,11 +97,14 @@ def cap(texture=False):
           .lineTo(hr, WALL_H).spline(ELL[1:], includeCurrent=True).threePointArc(DOME_MID, (0, HEAD_H)).close().revolve(360, (0, 0, 0), (0, 1, 0)))
     z0 = -SHANK_L - PIN_L
     for ang in (0, 90):
-        slot = cq.Workplane("XY").workplane(offset=z0 - 0.01).rect(SOCK_L, SOCK_W).extrude(SOCK_DEPTH + 0.01)
-        lead = (cq.Workplane("XY").workplane(offset=z0 - 0.01).rect(SOCK_L, SOCK_W + 2 * LEAD).workplane(offset=LEAD + 0.01).rect(SOCK_L, SOCK_W).loft())
+        slot = cq.Workplane("XY").workplane(offset=z0 - 0.01).rect(SOCK_L, sock_w).extrude(SOCK_DEPTH + 0.01)
+        lead = (cq.Workplane("XY").workplane(offset=z0 - 0.01).rect(SOCK_L, sock_w + 2 * LEAD).workplane(offset=LEAD + 0.01).rect(SOCK_L, sock_w).loft())
         wp = wp.cut(slot.rotate((0, 0, 0), (0, 0, 1), ang)).cut(lead.rotate((0, 0, 0), (0, 0, 1), ang))
     if texture:
         wp = wp.cut(dots())
+    for k in range(marks):      # test heads: 1..4 dimples on top tell the slot width apart
+        x = (k - (marks - 1) / 2) * 2.0
+        wp = wp.cut(cq.Workplane("XY").workplane(offset=dome_z(abs(x)) - 0.4).center(x, 0).circle(0.6).extrude(1.5))
     return wp
 
 
@@ -107,6 +113,8 @@ def main():
     for name, w in (("botao", plain), ("botao_textura", tex)):
         cq.exporters.export(w, os.path.join(HERE, name + ".step"))
         cq.exporters.export(w, os.path.join(HERE, name + ".stl"), tolerance=0.03, angularTolerance=0.1)
+    for n, w in enumerate(ENSAIO, 1):
+        cq.exporters.export(cap(False, w, n), os.path.join(HERE, "botao_ensaio_%d.step" % round(w * 100)))
     vol = plain.val().Volume()
     out = {"revisao": "R23SL",
            "cabeca": {"d": HEAD_D, "altura": HEAD_H, "lateral_reta": WALL_H, "borda_elipse_radial": EDGE_RX, "borda_elipse_vertical": EDGE_RZ, "raio_da_esfera_do_domo": round(DRS, 2)}, "pescoco_d": SHANK_D, "pescoco_comprimento": SHANK_L, "haste_d": SHANK_D, "haste_comprimento": SHANK_L,
@@ -134,7 +142,7 @@ def main():
     out["por_fileira"] = per
     out["altura_total_botoes_z"] = max(p["topo_repouso_z"] for p in per)
     out["processo"] = {"material": "resina SLA tough (peca unica)", "cores": "naturais brancas, sustenidos pretos, C e F brancos com a covinha (botao_textura)",
-                       "acabamento": "so na fase de cotacao (lixa, verniz, brilho)", "ensaio": "4 botoes (1 por fileira) com fendas 1,00 / 1,04 / 1,08 / 1,12 antes de imprimir os 32"}
+                       "acabamento": "so na fase de cotacao (lixa, verniz, brilho)", "ensaio": "4 botoes (1 por fileira) com fendas 1,00 / 1,04 / 1,08 / 1,12 antes de imprimir os 32: botao_ensaio_{100,104,108,112}.step, com 1 a 4 covinhas no topo"}
     json.dump(out, open(os.path.join(HERE, "botao.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     cortes(per)
     print(json.dumps({"haste": SHANK_L, "linhas": per, "vol": out["volume_cm3"]}, indent=1))

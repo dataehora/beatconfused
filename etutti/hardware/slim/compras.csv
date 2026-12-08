@@ -21,9 +21,10 @@ n,fornecedor,peca,PN,usa,compra,preco_un,moeda,total,status,preco_visto_em,link,
 10,Ormix,Bateria LiPo 1S 1000 mAh com PCM e fios,Cellevia LP803040,1,1,9.0,EUR,9.0,catálogo,8 dez 2026,https://ormix.lv/en/product/35361,estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído
 11,UKeebs,"Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro",Gateron KS-33D (KS-33DD10B060NW-D276),32,70,0.85,USD,59.5,estimado,,https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set,"pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): O J CONFERE antes de pedir: que é o KS-33D, o estoque e o frete (decisão 8.3 = a)"
 12,JLC3DP,"Casca (MJF PA12 preto, 75,9 cm3)",case/out/tampo.step,1,1,22.0,USD,22.0,estimado,,https://jlc3dp.com,
-13,JLC3DP,"Bandeja (MJF PA12, 53,6 cm3)",case/out/base.step,1,1,16.0,USD,16.0,estimado,,https://jlc3dp.com,
+13,JLC3DP,"Bandeja (MJF PA12, 53,5 cm3)",case/out/base.step,1,1,16.0,USD,16.0,estimado,,https://jlc3dp.com,
 14,JLC3DP,"Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)",case/out/espacador_regua.step (case/espacador.py),8,10,0.2,USD,2.0,estimado,,https://jlc3dp.com,2 de reserva
 15,JLC3DP,Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F),"estudos/botao/botao{,_textura}.step",32,36,0.6,USD,21.6,estimado,,https://jlc3dp.com,"usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva"
+15,JLC3DP,"Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36","estudos/botao/botao_ensaio_{100,104,108,112}.step",4,4,0.6,USD,2.4,estimado,,https://jlc3dp.com,1 a 4 covinhas no topo identificam a largura
 16,JLC3DP,"Knobs de volume e registros (SLA), 3 apertos de cada","case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step",2,6,1.5,USD,9.0,estimado,,https://jlc3dp.com,
 ,JLC3DP,Frete,-,0,1,20.0,USD,20.0,estimado,,https://jlc3dp.com,
 17,Accu,"M2,5 x 3 Torx T8 cabeça baixa (módulo)",SHCL-M2.5-3-A2,1,2,0.44,GBP,0.88,catálogo,8 dez 2026,https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2,
@@ -43,5 +44,6 @@ n,fornecedor,peca,PN,usa,compra,preco_un,moeda,total,status,preco_visto_em,link,
 ,Ferragista / Amazon UK,Chave Phillips PH0 (parafusos escareados do case),-,1,1,4.0,GBP,4.0,estimado,,,
 ,Ferragista / Amazon UK,Chave Pozi PZ1 (autoatarraxante do case),-,1,1,4.0,GBP,4.0,estimado,,,
 ,Ferragista / Amazon UK,"Broca 3,0 mm (repassar o furo do guia de luz)",-,1,1,2.0,GBP,2.0,estimado,,,
+,Ferragista / Amazon UK,"Broca 2,4 mm (repassar os furos da bandeja)",-,1,1,2.0,GBP,2.0,estimado,,,
 ,Ferragista / Amazon UK,Termoencolhível D2 e D3 (emendas do rabicho),-,1,1,3.0,GBP,3.0,estimado,,,
 ,Ferragista / Amazon UK,"Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)",-,1,1,18.0,GBP,18.0,estimado,,,
