@@ -106,7 +106,11 @@ FOOT_C, FOOT_DOME_D = 1.0, 7.5                               # disc height C; do
 SEAT_Z = 0.5 + (4.2 - 3.8) / 2                              # head face of the case screws (z)
 SEAT_MOUTH_D = 4.2                                           # R46SL: 90 deg seat of the DIN 965 M2 (head D3.8) in the tray, starting at the FOOT RECESS floor: the head ends 0.2 under it
 FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
-FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)] + [(-88.9, 49.06), (-62.7, 46.06)]   # R46SL: 5 T, T+P, 9 under the keyboard; R48SL: +2 under the pillars that carry the volume push = 17 feet
+FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)] + [(-87.5, 48.5), (-62.7, 46.06)]   # R46SL: 5 T, T+P, 9 under the keyboard; R48SL: +2 under the pillars that carry the volume push = 17 feet R49SL/C7: the volume foot moved 1.5 mm off its pillar (-88.9, 49.06): its recess overlapped the one at (-96.5, 52)
+FOOT_WALL_MIN = 1.0                                           # R49SL: smallest wall between two foot recesses (what MJF prints)
+FOOT_WALL = min(math.dist(a, b) for i, a in enumerate(FEET) for b in FEET[i + 1:]) - FOOT_RECESS[0]
+if FOOT_WALL < FOOT_WALL_MIN:
+    raise SystemExit("pes: parede entre rebaixos %.2f mm < %.1f" % (FOOT_WALL, FOOT_WALL_MIN))
 CB_W, CB_GAP, CB_V = 4.0, 0.1, 6.0                           # A16 crossbeams: width along x, clearance to the ruler's bottom face, half-length across (up to the rails' inner faces)
 
 
@@ -417,7 +421,7 @@ def main():
             "recesso_piso": list(RECESS), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
             "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
-            "tampo_solidos": n_lid, "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
+            "tampo_solidos": n_lid, "pes": [list(p) for p in FEET], "parede_min_entre_rebaixos_dos_pes_mm": round(FOOT_WALL, 2), "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
     json.dump(nums, open(os.path.join(OUT, "numeros.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(nums, indent=1))
     V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "luz_led.step", "numeros.json")], T0, "case")
