@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R51SL
+# eTutti Slim — SPEC R52SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R51SL (8 dez 2026)
+
+Decisão do J, com cotações reais feitas por ele no portal da JLCPCB em 8 dez 2026: a placa principal sai por **US$ 84 com HASL sem chumbo e US$ 96 com ENIG, a 1,6 mm** (a montagem Economic aceita ENIG a 1,6 mm). O ENIG é mais plano e dura mais; a diferença é pequena.
+
+1. **Placa principal: 1,6 mm, ENIG, 4 camadas, empilhamento padrão da JLCPCB para 1,6 mm (JLC04161H-7628), montagem Economic só da face de baixo.** Substitui a R51SL para a placa principal. Réguas e grades continuam **1,2 mm e HASL sem chumbo** (a régua de 2 camadas a 1,2 mm não aceita ENIG na Economic; o sensor e a trava do switch pedem 1,2 mm).
+2. **O case cresce para baixo para acomodar os 0,4 mm.** Princípio: **tudo o que está em cima da placa fica onde está em relação ao tampo** (face de cima da placa em z 8,0 em relação ao tampo; knobs, LED, guia de luz, J202, J301 e as folgas ao tampo sem mudança), e a face de baixo da placa desce 0,4 mm. O piso e o que está abaixo da placa descem o necessário para **nenhuma folga de baixo diminuir** (parafuso do módulo ao piso ≥ 0,55 nominal, bateria, peças da face de baixo, pés); onde der, aproveitar para ganhar folga no módulo e na bateria. A altura total pode crescer ~0,4 mm (o J aceita). O que muda e os números ficam no relatório da sessão.
+3. **Conferências que a espessura mexe:** par USB recalculado no JLC04161H-7628 (larguras e afastamentos; refazer a trilha só se o cálculo pedir, com DRC/paridade 0); comprimento dos pinos das peças de furo passante soldadas em casa (RV401, SW401, J301, J202) através de 1,6 mm; USB-C (J201, face de baixo) contra a abertura da casca; **os 4 cabos FFC de 20 mm**: com os conectores J601–J604 descendo junto com a face de baixo, conferir o S entre placa e réguas; se 20 mm deixar de servir, propor o novo comprimento antes de o J pedir os cabos; rigidez (a placa fica ~2,37× mais rígida) e rebaixos/pilares da bandeja.
+4. **Pacote e lista:** Gerbers/BOM/CPL da principal refeitos para 1,6 mm (só espessura e empilhamento no job, cobre igual, se o USB não mudar); roteiro do portão e LEIA-ME com 1,6 mm, JLC04161H-7628 e ENIG na principal; lista de compras com a cotação real do J (US$ 96 a placa principal; o Code registra como "cotado pelo J" e diz o que o valor inclui, se o J informar).
+5. **Cabos FFC:** o J **segura o pedido dos cabos** até a sessão C8 confirmar o comprimento.
 
 ## Mudanças desde a R50SL (8 dez 2026)
 
@@ -1610,4 +1620,17 @@ Branch `slim-c7` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 5. **Registro das decisões** da R49SL (espessura 1,2, colo aceito, JLC3DP depois, knobs presos pela solda) nos relatórios e no roteiro do portão.
 6. **Revisão independente** do pacote inteiro do portão (com segunda passada do revisor depois das correções) e **imagens** (todas, listadas no bloco, inclusive o corte pelos dois knobs com o STEP da Bourns, a planta de baixo, o montado com botões, a vista explodida e os desenhos esquemáticos).
 7. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado, nenhum fornecedor contatado. Se tudo fechar: commit → PR → merge. Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.38 Sessão C8 — placa principal de 1,6 mm com ENIG e case mais baixo [Eletrônica + Design + revisão independente]
+
+Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit por etapa. Itens 1 a 5 das "Mudanças desde a R51SL".
+
+1. **Geometria:** espessura da placa principal 1,6 mm em todos os scripts (KiCad, envelope, case, cena, montagem, desenhos); face de cima fixa em relação ao tampo, face de baixo 0,4 mm mais baixa; piso, trilhos/apoios das réguas, pilares, rebaixos e pés ajustados; altura total nova; folgas antes/depois (módulo, bateria, peças de baixo, knobs, guia de luz, LED, USB-C, fone).
+2. **Placa:** empilhamento JLC04161H-7628 no KiCad; par USB recalculado (impedância, largura, afastamento; refeito só se preciso); DRC 0/0, ERC 0/0, paridade 0, aceite; pinos de furo passante × 1,6 mm (folhas dos fabricantes).
+3. **FFC:** S dos 4 cabos com a nova distância vertical, para cada fileira; 20 mm serve? Se não, o comprimento novo e a especificação atualizada em `fornecimento/PEDIDO_FFC.md`.
+4. **Rigidez** (teclas, aperto do volume 5,9 e 8,8 N; mesa, pés moles, colo) e **fit check**.
+5. **Pacote da principal** refeito (1,6 mm, ENIG, JLC04161H-7628), roteiro do portão, LEIA-ME e lista de compras (US$ 96, cotado pelo J). Réguas e grades sem mudança.
+6. **Revisão independente** (com segunda passada) e **imagens**: corte pelo módulo, pela bateria, pelos dois knobs, pela USB-C e por um cabo FFC, planta, vista frontal, montado com botões, vista explodida.
+7. **Para no portão de fabricação do protótipo:** nada cotado em portal pelo Code, nada encomendado. Se tudo fechar: commit → PR → merge. Pare. Se algo exigir mover peça na placa, mudar o tampo ou um cabo FFC com outro comprimento: parar e trazer números e opções.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
