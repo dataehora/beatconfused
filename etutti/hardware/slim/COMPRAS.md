@@ -1,6 +1,6 @@
 # eTutti Slim · Lista de compras do protótipo (1 instrumento)
 
-Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cotado em portal.** `n` = número na vista explodida. `catálogo` = preço visto na página (ou na API de catálogo LCSC); `estimado` = não publicado ou não cotado; `cotação pendente` = só com pedido.
+Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cotado em portal.** `n` = número na vista explodida. `catálogo` = preço visto na página (ou na API de catálogo LCSC); `estimado` = não publicado ou não cotado; `cotação pendente` = só com pedido.
 
 ## JLCPCB
 
@@ -43,9 +43,8 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Potenciômetro de volume com chave (RV401) | [Bourns PRS11R-415F-S103B1 (Farnell 5002672)](https://www.digikey.co.uk/en/products/detail/bourns-inc/PRS11R-415F-S103B1/13981053) | 1 | 2 | 2,83 | GBP 5,66 | catálogo | sem IVA; estoque 1653; a Farnell recusou a consulta (403); 2º = 2º jogo; frete não incluído |
-| 25 | Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar) | [VCC LFB050CTP](https://www.digikey.co.uk) | 1 | 2 | 0,70 | GBP 1,40 | estimado | preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa |
 
-**Total DigiKey UK:** GBP 7,06
+**Total DigiKey UK:** GBP 5,66
 
 ## SparkFun (ou revendedor no Reino Unido)
 
@@ -67,7 +66,7 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 11 | Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro | [Gateron KS-33D (KS-33DD10B060NW-D276)](https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set) | 32 | 70 | 0,85 | USD 59,50 | estimado | pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): conferir que é KS-33D, o estoque e o frete |
+| 11 | Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro | [Gateron KS-33D (KS-33DD10B060NW-D276)](https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set) | 32 | 70 | 0,85 | USD 59,50 | estimado | pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): O J CONFERE antes de pedir: que é o KS-33D, o estoque e o frete (decisão 8.3 = a) |
 
 **Total UKeebs:** USD 59,50
 
@@ -89,20 +88,21 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 17 | M2,5 x 3 Torx T8 cabeça baixa (módulo) | [SHCL-M2.5-3-A2](https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2) | 1 | 2 | 0,44 | GBP 0,88 | catálogo |  |
-| 18 | M2 x 8 escareado (case) | [SIK-M2-8-A2](https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2) | 5 | 6 | 0,19 | GBP 1,14 | catálogo |  |
+| 18 | M2 x 8 escareado de máquina (case): usar PRIMEIRO | [SIK-M2-8-A2](https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2) | 5 | 6 | 0,19 | GBP 1,14 | catálogo |  |
 | 19 | M2 x 14 escareado (case + placa) | [SIK-M2-14-A2](https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2) | 1 | 2 | 0,44 | GBP 0,88 | catálogo |  |
+| 28 | Autoatarraxante 2,2 x 8 escareado 90 graus para plástico (Plas-Tech 30, PZ1): reserva para as 5 torres do case | [SPK30-2.2-8-CS-BZP](https://accu-components.com/us/30-degree-pozi-countersunk-self-tapping-screws/987988-SPK30-2-2-8-CS-BZP) | 5 | 12 | 0,48 | USD 5,76 | catálogo | preço de 12 un. no site dos EUA; mesmo furo do M2 de máquina; não existe em 14 mm (o T+P fica com o SIK) |
 | 20 | M2 x 5 pan (placa principal) | [SPP-M2-5-A2](https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2) | 4 | 6 | 0,19 | GBP 1,14 | estimado | o link é o do M2 x 6: escolher 5 mm no seletor de comprimento; preço suposto igual |
 | 21 | M2 x 6 pan (réguas) | [SPP-M2-6-A2](https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2) | 8 | 12 | 0,13 | GBP 1,56 | catálogo |  |
 | 22 | Porca M2 (réguas) | [HPN-M2-A2](https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2) | 8 | 12 | 0,13 | GBP 1,56 | catálogo |  |
 |  | Frete | [-](https://www.accu.co.uk/) |  | 1 | 3,50 | GBP 3,50 | estimado |  |
 
-**Total Accu:** GBP 10,66
+**Total Accu:** GBP 10,66 + USD 5,76
 
 ## TME
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 23 | Pé autocolante de silicone D8 x 2,0 | [FIX&FASTEN FIX-RF8-2A](https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/) | 15 | 100 | 0,0853 | USD 8,53 | catálogo | mínimo 100; estoque 13 100 |
+| 23 | Pé autocolante de silicone D8 x 2,0 | [FIX&FASTEN FIX-RF8-2A](https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/) | 17 | 100 | 0,0853 | USD 8,53 | catálogo | mínimo 100; estoque 13 100 |
 |  | Frete | [-](https://www.tme.eu) |  | 1 | 12,00 | USD 12,00 | estimado |  |
 
 **Total TME:** USD 20,53
@@ -112,6 +112,7 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 24 | Cabo FFC 8 vias 0,5 mm x 20 mm sob medida | texto em fornecimento/PEDIDO_FFC.md | 4 | 6 | - | USD - | fornecimento do J, sem preço | especificação em PEDIDO_FFC.md; fora dos totais |
+| 25 | Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar) | VCC LFB050CTP | 1 | 2 | - | USD - | fornecimento do J, sem preço | o fabricante diz mínimo de 1000; o J consegue a peça; fora dos totais |
 
 **Total Fornecimento do J:** sem preço
 
@@ -122,16 +123,17 @@ Gerado por `fornecimento/compras.py` (7 dez 2026). **Nada encomendado, nada cota
 |  | Chave Torx T8 | [-](https://www.accu.co.uk) | 1 | 1 | 3,00 | GBP 3,00 | estimado | necessária para o parafuso do módulo |
 |  | Chave Pozi PZ0 (se não tiver) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
+|  | Chave Pozi PZ1 (autoatarraxante do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Broca 3,0 mm (repassar o furo do guia de luz) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 34,00
+**Total Ferragista / Amazon UK:** GBP 38,00
 
 ## Total geral
 
-**US$ 495,99 (≈ £ 381,53)**, sem os cabos FFC e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 129,17; estimado US$ 366,81; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
+**US$ 505,13 (≈ £ 388,56)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 370,19; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
 
 ## O que falta para fechar o protótipo
 
