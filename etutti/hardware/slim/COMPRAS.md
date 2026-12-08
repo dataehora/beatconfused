@@ -12,10 +12,12 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | 2 | Régua R8, 2 camadas, 1,2 mm (placas) | [fab/regua/slim_regua_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
 | 2 | Montagem das 5 réguas (setup + estêncil + 3 tipos Extended) | [BOM + CPL da régua](https://jlcpcb.com) | 4 | 1 | 22,06 | USD 22,06 | estimado |  |
 | 2 | Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores) | [slim_regua_bom.csv](https://jlcpcb.com) | 4 | 5 | 5,56 | USD 27,80 | catálogo |  |
-| 3 | Grade FR-4 1,2 mm (sem montagem) | [fab/grade/slim_grade_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
+| 3 | Grade FR-4 1,2 mm, HASL sem chumbo (sem montagem) | [fab/grade/slim_grade_gerbers.zip](https://jlcpcb.com) | 4 | 1 | 8,00 | USD 8,00 | estimado | lote de 5; 4 usadas; escolher 1,2 mm |
+| 1 | Acabamento ENIG da placa principal (acréscimo sobre o preço da placa) | [Surface Finish = ENIG 1U"](https://jlcpcb.com/news/jlcpcb-pcb-osp-finish) | 1 | 1 | 15,50 | USD 15,50 | estimado | R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido |
+| 2 | Acabamento ENIG das réguas (acréscimo sobre o preço da placa) | [Surface Finish = ENIG 1U"](https://jlcpcb.com/news/jlcpcb-pcb-osp-finish) | 4 | 1 | 15,50 | USD 15,50 | estimado | R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido |
 |  | Frete das placas | [-](https://jlcpcb.com) |  | 1 | 30,00 | USD 30,00 | estimado | sem impostos |
 
-**Total JLCPCB:** USD 207,22
+**Total JLCPCB:** USD 238,22
 
 ## LCSC
 
@@ -75,13 +77,14 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 12 | Casca (MJF PA12 preto, 75,9 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 22,00 | USD 22,00 | estimado |  |
-| 13 | Bandeja (MJF PA12, 53,6 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
+| 13 | Bandeja (MJF PA12, 53,5 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
 | 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
+| 15 | Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36 | [estudos/botao/botao_ensaio_{100,104,108,112}.step](https://jlc3dp.com) | 4 | 4 | 0,60 | USD 2,40 | estimado | 1 a 4 covinhas no topo identificam a largura |
 | 16 | Knobs de volume e registros (SLA), 3 apertos de cada | [case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step](https://jlc3dp.com) | 2 | 6 | 1,50 | USD 9,00 | estimado |  |
-|  | Frete | [-](https://jlc3dp.com) |  | 1 | 20,00 | USD 20,00 | estimado |  |
+|  | Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36) | [-](https://jlc3dp.com) |  | 2 | 20,00 | USD 40,00 | estimado |  |
 
-**Total JLC3DP:** USD 90,60
+**Total JLC3DP:** USD 113,00
 
 ## Accu
 
@@ -125,22 +128,23 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Pozi PZ1 (autoatarraxante do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Broca 3,0 mm (repassar o furo do guia de luz) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
+|  | Broca 2,4 mm (repassar os furos da bandeja) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 38,00
+**Total Ferragista / Amazon UK:** GBP 40,00
 
 ## Total geral
 
-**US$ 511,13 (≈ £ 393,17)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 134,93; estimado US$ 376,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 567,13 (≈ £ 436,25)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 432,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 
 1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).
 2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.
 3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.
-4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.
+4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade; ENIG na principal e na régua, HASL sem chumbo na grade.
 Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.
 

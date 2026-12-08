@@ -1,9 +1,9 @@
-"""eTutti Slim (SPEC R48SL §8.36 item 1, session C6): ONE section through BOTH knobs (their axes are on the same line y), drawing and 3D, read from the model.
+"""eTutti Slim (SPEC R48SL §8.36 item 1, session C6; R49SL §8.37 item 2: RV401 = the maker's STEP): ONE section through BOTH knobs (their axes are on the same line y), drawing and 3D, read from the model.
 
-    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/corte_knobs_c6.py
-    -> case/renders/c6_corte_knobs_{desenho,3d}.png, case/out/knobs_c6.json
+    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/corte_knobs_c7.py
+    -> case/renders/c7_corte_knobs_{desenho,3d}.png, case/out/knobs_c7.json
 
-Run first: case.py, knob_a9.py.  Left = VOLUME (Bourns PRS11R-415F), right = REGISTERS (Alps SRBV170501, STEP seated on its feet).
+Run first: case.py, knob_a9.py.  Left = VOLUME (Bourns PRS11R-415F, the maker's STEP), right = REGISTERS (Alps SRBV170501, STEP seated on its feet).
 """
 import json
 import os
@@ -47,7 +47,7 @@ def main():
     if nums["SRBV"]["folga_knob_tampo"] < 0.499 or nums["PRS11R"]["folga_knob_apertado"] < 0.499:
         V.falha("folga do knob ao tampo < 0,5: %s" % nums)
     # ------------------------------------------------------------------ drawing
-    kind = {"tampo": ("casca", "#1f3b73", 1.8), "placa": ("placa", "#2e7d32", 1.0), "SW401": ("SW401 (SRBV170501)", "#c62800", 1.1), "RV401": ("RV401 (PRS11R)", "#6a1b9a", 1.1),
+    kind = {"tampo": ("casca", "#1f3b73", 1.8), "placa": ("placa", "#2e7d32", 1.0), "SW401": ("SW401 (SRBV170501)", "#c62800", 1.1), "RV401": ("RV401 (PRS11R, STEP da Bourns)", "#6a1b9a", 1.1),
             "eixo": ("eixo cortado", "#ef6c00", 1.4), "knob_registros": ("knobs", "#000000", 1.7), "knob_volume": (None, "#000000", 1.7), "base": ("bandeja", "#777777", 0.8)}
     x0, x1 = C.VOL[0] - 13.0, C.REG[0] + 24.0
     fig, ax = plt.subplots(figsize=(18, 10.5))
@@ -75,6 +75,7 @@ def main():
     cota(C.REG[0] + 9.2, top, s["knob_base_z"], "%.2f knob ao tampo" % s["folga_knob_tampo"])
     cota(C.REG[0] + 9.2, 28.0, C.SHAFT_TIP_Z, "chato encaixado %.2f\neixo cortado em z %.2f (-%.2f mm)" % (s["chato_dentro_do_knob_mm"], C.SHAFT_TIP_Z, s["cortar_mm"]))
     cota(C.VOL[0] + 9.2, top - C.VOL_RECESS[1], C.KNOB_Z, "%.2f (%.2f apertado)" % (nums["PRS11R"]["folga_knob_repouso"], nums["PRS11R"]["folga_knob_apertado"]))
+    ax.texts[-1].set_position((C.VOL[0] + 9.5, 25.2))      # C7: clear of the shell's lines
     ax.annotate("furo \u00d8%.1f na casca: a bucha entra %.2f mm\ne acaba %.2f abaixo do topo (nada aparece)" % (C.REG_HOLE_D, C.BUSH_TOP - under, top - C.BUSH_TOP), (C.REG[0] + 4.5, C.BUSH_TOP), (C.REG[0] + 11, 17.5),
                 fontsize=8.5, arrowprops=dict(arrowstyle="->", lw=0.6))
     ax.set_xlim(x0, x1)
@@ -82,20 +83,20 @@ def main():
     ax.set_aspect("equal")
     ax.grid(alpha=0.15)
     ax.legend(loc="upper left", fontsize=8, ncol=4)
-    ax.set_title("C6 \u2014 corte pelos dois knobs (plano y = %.2f): VOLUME \u00e0 esquerda, REGISTROS \u00e0 direita (mm, lido do modelo)" % y, fontsize=11)
-    f1 = os.path.join(REN, "c6_corte_knobs_desenho.png")
+    ax.set_title("C7 \u2014 corte pelos dois knobs (plano y = %.2f): VOLUME \u00e0 esquerda, REGISTROS \u00e0 direita (mm, lido do modelo)" % y, fontsize=11)
+    f1 = os.path.join(REN, "c7_corte_knobs_desenho.png")
     fig.tight_layout()
     fig.savefig(f1, dpi=110)
     plt.close(fig)
     # ------------------------------------------------------------------ 3D section
     xm = (C.VOL[0] + C.REG[0]) / 2
-    CR.shot(meshes, "c6_corte_knobs_3d", normal=(0, 1, 0), origin=(0, y, 0), cam=[(xm, -150, 20), (xm, y, 20), (0, 0, 1)], size=(2000, 950), scale=18)
-    f2 = os.path.join(REN, "c6_corte_knobs_3d.png")
-    V.forcar("corte_knobs_c6")
-    f3 = os.path.join(OUT, "knobs_c6.json")
+    CR.shot(meshes, "c7_corte_knobs_3d", normal=(0, 1, 0), origin=(0, y, 0), cam=[(xm, -150, 20), (xm, y, 20), (0, 0, 1)], size=(2000, 950), scale=18)
+    f2 = os.path.join(REN, "c7_corte_knobs_3d.png")
+    V.forcar("corte_knobs_c7")
+    f3 = os.path.join(OUT, "knobs_c7.json")
     json.dump(nums, open(f3, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(nums, indent=1, ensure_ascii=False))
-    V.exige([f1, f2, f3], T0, "corte_knobs_c6")
+    V.exige([f1, f2, f3], T0, "corte_knobs_c7")
 
 
 if __name__ == "__main__":

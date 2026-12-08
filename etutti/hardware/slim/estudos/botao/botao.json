@@ -126,6 +126,6 @@
   "material": "resina SLA tough (peca unica)",
   "cores": "naturais brancas, sustenidos pretos, C e F brancos com a covinha (botao_textura)",
   "acabamento": "so na fase de cotacao (lixa, verniz, brilho)",
-  "ensaio": "4 botoes (1 por fileira) com fendas 1,00 / 1,04 / 1,08 / 1,12 antes de imprimir os 32"
+  "ensaio": "4 botoes (1 por fileira) com fendas 1,00 / 1,04 / 1,08 / 1,12 antes de imprimir os 32: botao_ensaio_{100,104,108,112}.step, com 1 a 4 covinhas no topo"
  }
 }

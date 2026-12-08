@@ -26,4 +26,4 @@ for k,t in enumerate(["Parafusos do case (passo p8), o mesmo furo serve para os 
     "acima da placa (cerca de 4,25 mm; medir com paquímetro).",
     "A porca e a arruela da Alps NÃO são usadas."]):
     d.text((30,H*6+40+k*52),t,fill="black",font=g)
-o.save(os.path.join(R,"c6_montagem_folha.png"))
+o.save(os.path.join(R,"c7_montagem_folha.png"))

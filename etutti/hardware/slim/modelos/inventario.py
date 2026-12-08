@@ -29,8 +29,8 @@ PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")
 MEC = [
     ("principal", "J101 (módulo)", 1, "MicroMod Teensy Processor", "SparkFun DEV-16402", "fornecido pelo J", "student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step (cartão com as peças)",
      "https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor", ""),
-    ("principal", "RV401", 1, "Potenciômetro de volume com clique", "Bourns PRS11R-415F-S103B1", "baixado", "modelos/baixados/prs11r_C17371045.step (EasyEDA)",
-     "https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672", ""),
+    ("principal", "RV401", 1, "Potenciômetro de volume com clique", "Bourns PRS11R-415F-S103B1", "fornecido pelo J", "bourns_PRS11R/PRS11R-415F-Sxxxx.stp (STEP do fabricante, 8 dez 2026)",
+     "fornecimento/datasheets/prs11r_bourns.pdf (REV 08/25) ; https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672", ""),
     ("principal", "bateria", 1, "Bateria LiPo 1S 1000 mAh com PCM", "Cellevia LP803040 (= Akyga AKY0571)", "construído (exceção aprovada R42SL)", "construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5)",
      "https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf)", ""),
     ("régua", "SW1-SW8 (x4)", 32, "Switch magnético baixo (com o ímã)", "Gateron KS-33D", "baixado", "fornecimento/gateron/KS-33D_FB_POM_Mini.stp", "fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf", ""),
@@ -41,7 +41,7 @@ MEC = [
     ("montagem", "M2 do case", 6, "M2 de máquina escareado DIN 965 (5 x 8 mm, 1 x 14 mm), em piloto 1,75", "Accu SIK-M2-8-A2 + SIK-M2-14-A2", "fornecido pelo J", "accu/SIK-M2-8-A2.stp + accu/SIK-M2-14-A2.stp", "https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2", ""),
     ("montagem", "M2 da placa", 4, "Parafuso M2 x 5 pan (por cima, no pilar)", "Accu SPP-M2-5-A2", "fornecido pelo J", "accu/SPP-M2-5-A2.stp", "SPEC R44SL P3", ""),
     ("montagem", "M2,5 do módulo", 1, "Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580)", "Accu SHCL-M2.5-3-A2", "fornecido pelo J", "accu/SHCL-M2.5-3-A2.stp", "https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85)", ""),
-    ("montagem", "pés", 15, "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", "construído (exceção aprovada R46SL)", "construidos/pe_FIX-RF8-2A.step", "https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", ""),
+    ("montagem", "pés", 17, "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", "construído (exceção aprovada R46SL)", "construidos/pe_FIX-RF8-2A.step", "https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", ""),
     ("montagem", "plugue + rabicho da bateria", 1, "Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm)", "JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)", "fornecido pelo J", "jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py",
      "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261", ""),
     ("montagem", "luz do LED", 1, "Guia de luz 3 mm de pressão, 12,7 mm", "VCC LFB050CTP", "baixado", "modelos/vcc/LFB050CTP.step (fabricante, vcc.co; local)", "https://vcc.co/wp-content/uploads/products/LFB063CTP/datasheet/LFB-Datasheet.pdf", ""),
@@ -123,7 +123,7 @@ def main():
     if bad:
         print("FALHA: peças sem modelo/folha e sem justificativa:", bad)
         return 1
-    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)", "",
+    head = ["# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R49SL, sessão C7)", "",
             "Gerado por `modelos/inventario.py` em %s. Não editar à mão." % t, "",
             "**%d itens** (tipos de peça). Modelo 3D: %s. Com especificação: %d." % (total, ", ".join("%s %d" % (k, v) for k, v in sorted(count.items())), nspec), "",
             "Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.",

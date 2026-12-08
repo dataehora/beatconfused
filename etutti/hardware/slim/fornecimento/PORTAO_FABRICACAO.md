@@ -1,10 +1,18 @@
-# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R48SL §8.36)
+# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R49SL §8.37)
 
 Para o J seguir sozinho. **Nada foi cotado em portal, nada encomendado, nenhum fornecedor contatado.**
 Caminhos a partir de `etutti/hardware/slim/`. Preços, links e notas: `COMPRAS.md` (o número `n` é o da vista explodida).
 Quantidades para **1 instrumento**, com reserva.
 
 `case/out/` não vai para o Git: os arquivos de impressão existem só no PC onde os scripts rodaram.
+
+## Decisões já tomadas pelo J (R49SL)
+
+- **Espessura 1,2 mm** nas três placas (a principal de 1,6 foi avaliada e não adotada: 2,37× mais rígida, mas só tiraria ~0,024 mm no aperto do volume e quebraria folgas; ideia para a versão seguinte).
+- **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
+- **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
+- **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
+- **Acabamento:** ENIG na principal e na régua, HASL sem chumbo na grade.
 
 ## 0. Antes de pagar qualquer pedido
 
@@ -16,7 +24,14 @@ Quantidades para **1 instrumento**, com reserva.
 ## 1. JLCPCB: três pedidos (placa principal, régua, grade)
 
 No formulário, conferir sempre: **PCB Thickness = 1,2 mm** (o padrão do site é 1,6) e, na prévia dos Gerbers, as medidas.
-Acabamento: **ENIG** na principal e na régua (encapsulamentos pequenos e passo 0,5 mm); na grade tanto faz (HASL sem chumbo). Os preços de `COMPRAS.md` são estimativas e não incluem a diferença do ENIG.
+**Acabamento por placa (decisão R49SL):** campo "Surface Finish": **ENIG** na principal e na régua (peças de passo 0,5 mm e com pad exposto); **HASL sem chumbo** (LeadFree HASL) na grade. Atenção: o acabamento grátis hoje é o OSP; **não deixar OSP marcado**. Espessura do ouro: 1U" (a menor).
+
+**Quanto custa o ENIG** (lido em 8 dez 2026, sem cotação em portal):
+- a JLCPCB não publica o valor por pedido. A nota oficial de 30 jul 2026 (jlcpcb.com/news/jlcpcb-pcb-osp-finish) diz que o ENIG deixou de ser grátis e custa à fábrica "cerca de US$ 20 por m²" (nas nossas 5 + 5 placas, 0,041 m², seriam menos de US$ 1);
+- um registro de terceiro, feito no motor de cotação deles em 1 out 2026 (github.com/fabPlane/gb-devcart, docs/jlcpcb-pricing.md; placa de 2 camadas 56 × 49,5 mm), mostra **US$ 15,50 a mais por pedido** que o HASL sem chumbo. A lista usa este, por ser o mais caro: **US$ 31 para os dois pedidos**;
+- não há sobretaxa por área de ouro (só acima de 30 % somando as duas faces; principal 9 %, régua 23 %).
+
+Se o site mostrar o ENIG muito acima disso (por exemplo, mais de US$ 25 por pedido), **pare** e traga o número: o J decide de novo.
 Cor da máscara: verde (não aparece). Vias: **tented**.
 Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamento, ou cobrar Standard: **pare** e traga a tela.
 
@@ -30,6 +45,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Camadas / tamanho | 4 / 74,15 × 77,35 mm |
 | Espessura | **1,2 mm** |
 | Empilhamento | **JLC04121H-7628** (escolher à mão: "Specify stackup") |
+| Acabamento | **ENIG** 1U" |
 | Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
 | Quantidade | 5 placas, **2 montadas** |
 | Montagem | Economic, **só a face de baixo (Bottom)** |
@@ -55,6 +71,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | BOM / CPL | `fab/regua/slim_regua_bom.csv` / `slim_regua_cpl.csv` |
 | Camadas / tamanho | 2 / 165 × 15,1 mm |
 | Espessura | **1,2 mm** |
+| Acabamento | **ENIG** 1U" |
 | Quantidade | 5 placas, **5 montadas** (4 usadas) |
 | Montagem | Economic, só a face de baixo |
 | Conteúdo | 20 peças (C1525, C15850, C3250113, C22401868 × 8, C730243) |
@@ -68,6 +85,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Gerbers | `fab/grade/slim_grade_gerbers.zip` |
 | Camadas / tamanho | 2 / 154,9 × 16,1 mm |
 | Espessura | **1,2 mm** (é ela que segura o clipe do switch) |
+| Acabamento | **HASL sem chumbo** (sem componentes) |
 | Quantidade | 5 (4 usadas) |
 
 ## 2. LCSC (peças soldadas em casa; pode ir no mesmo envio da JLCPCB)
@@ -105,7 +123,7 @@ Como soldar: `fab/principal_micromod/em_casa.csv`.
 | 21 | SPP-M2-6-A2 | 12 (8) | réguas |
 | 22 | HPN-M2-A2 | 12 (8) | porcas das réguas |
 
-Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhível D2 e D3.
+Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, brocas 2,4 e 3,0 mm, termoencolhível D2 e D3.
 
 ## 4. JLC3DP (impressões)
 
@@ -114,11 +132,14 @@ Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhíve
 | 12 | `case/out/tampo.step` (casca) | 1 | MJF PA12, preto |
 | 13 | `case/out/base.step` (bandeja) | 1 | MJF PA12, preto |
 | 14 | `case/out/espacador_regua.step` | 10 (usa 8) | MJF PA12 |
+| 15 | **primeiro:** `estudos/botao/botao_ensaio_100.step`, `_104`, `_108`, `_112` | 1 de cada | SLA, a mesma resina das cabeças |
 | 15 | `estudos/botao/botao.step` | 16 | SLA resina resistente, **preta** (usa 14) |
 | 15 | `estudos/botao/botao.step` | 13 | SLA resina resistente, **branca** (usa 12) |
 | 15 | `estudos/botao/botao_textura.step` (C e F) | 7 | SLA resina resistente, **branca** (usa 6) |
 | 16 | `case/out/knob_a9_volume_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
 | 16 | `case/out/knob_a9_registros_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+
+**Cabeças de botão: não pedir as 36 antes do ensaio.** A fenda em cruz entra na haste do switch com 0,06 mm de aperto nominal, menos que a tolerância da resina. Peça as 4 de ensaio (1 a 4 covinhas no topo = fenda 1,00 / 1,04 / 1,08 / 1,12), prove nos switches e escolha a que entra firme e não sai ao puxar de leve. O arquivo `botao.step` usa 1,04 (2 covinhas): se a escolhida for outra, pare e peça os arquivos regenerados.
 
 Knobs: três apertos (nervuras de 0, 0,08 e 0,15 mm), porque a tolerância da resina é maior que o aperto. Use o que entrar firme; não force o do volume (é o botão de ligar). Os furos de 2,4 da bandeja podem sair menores: repassar com broca 2,4.
 
@@ -132,8 +153,11 @@ Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar
 4. SparkFun, DigiKey, The Pi Hut, TME, Accu.
 5. **JLC3DP por último**, depois que placas e switches chegarem e você conferir: o switch encaixa na grade e a placa tem as medidas esperadas. Isso custa cerca de duas semanas e evita reimprimir o case. Para ganhar tempo, pode pedir junto, aceitando esse risco.
 
+A JLC3DP vem em **dois envios**: primeiro o case, os espaçadores, os knobs e as 4 cabeças de ensaio; depois do ensaio, as 36 cabeças (a lista já conta os dois fretes).
+
 ## 6. Ao receber, antes de energizar
 
+- Montagem: seguir a folha `case/renders/c7_montagem_folha.png`. Os traços dos knobs e a escala do tampo são pintados à mão (caneta de tinta branca).
 - Entalhe E do J101; espessura de 1,2 mm na régua e na grade (paquímetro).
 - FFC: os contatos do cabo do lado da mola do conector.
 - Bateria: medir a polaridade no plugue emendado **antes** de ligar no J202 (+ no pino esquerdo, visto de cima, com o USB para trás). Não confiar na cor do fio.

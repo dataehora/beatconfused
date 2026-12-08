@@ -122,12 +122,12 @@ def plan(bottom):
         for (sx, sy) in C.FEET:
             ax.add_patch(Circle((sx, sy), C.TUNE_FOOT_D / 2, fc="#37474f55", ec="#37474f", lw=1.0))
             ax.add_patch(Circle((sx, sy), C.FOOT_RECESS[0] / 2, fc="none", ec="#37474f", lw=0.5, ls=":"))
-        ax.text(0, C.FRONT + 9, "17 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d7%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0); 28 travessas (vermelho tracejado, por dentro) ; furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D), ha="center", fontsize=8)
+        ax.text((C.LEFT + C.RIGHT) / 2, C.FRONT - 5, "17 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d8%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0);\n28 travessas (vermelho tracejado, por dentro); furo \u00d8%.1f com escareado \u00d84,2 sob cada T; parede m\u00ednima entre rebaixos %.2f mm" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D, C.FOOT_WALL), ha="center", fontsize=8)
         ax.invert_xaxis()
     ax.set_xlim((C.RIGHT + 8, C.LEFT - 4) if bottom else (C.LEFT - 4, C.RIGHT + 8))
     ax.set_ylim(C.FRONT - 7, C.BACK + 5)
     ax.set_aspect("equal")
-    ax.set_title("modelo C6 / R48SL \u2014 planta vista %s (esquem\u00e1tica, mm, lida do modelo)%s" % ("de BAIXO (espelhada em x)" if bottom else "de CIMA", "" if bottom else ": casca, bandeja, placa, travessas, torres T"), fontsize=11)
+    ax.set_title("modelo C7 / R49SL \u2014 planta vista %s (esquem\u00e1tica, mm, lida do modelo)%s" % ("de BAIXO (espelhada em x)" if bottom else "de CIMA", "" if bottom else ": casca, bandeja, placa, travessas, torres T"), fontsize=11)
     ax.grid(alpha=0.15)
     f = os.path.join(REN, "a18_desenho_planta_%s.png" % ("baixo" if bottom else "cima"))
     fig.tight_layout()
@@ -156,7 +156,7 @@ def rear(meshes):
     ax.set_ylim(lims[2], lims[3])
     ax.invert_xaxis()
     ax.set_aspect("equal")
-    ax.set_title("modelo C6 / R48SL \u2014 vista de TR\u00c1S (esquem\u00e1tica): casca, p\u00e9s e a abertura da USB-C (x %.1f)" % C.USB[0], fontsize=10)
+    ax.set_title("modelo C7 / R49SL \u2014 vista de TR\u00c1S (esquem\u00e1tica): casca, p\u00e9s e a abertura da USB-C (x %.1f)" % C.USB[0], fontsize=10)
     ax = axs[1]
     _round_patch(ax, C.USB[0], C.USB[1], C.USB[2], C.USB[3], C.USB_R, fc="#fff3e0", ec="#c62800", lw=1.6)
     for (w, h, r, col, nm) in ((10.0, 5.0, 1.0, "#1b5e20", "capa 10 \u00d7 5 R1,0 (m\u00e1ximo do J)"),):
@@ -233,7 +233,7 @@ def bandeja_figs(meshes):
     ax.set_ylim(-3, 26)
     ax.set_aspect("equal")
     ax.grid(alpha=0.15)
-    ax.set_title("C6 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
+    ax.set_title("C7 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
     f1 = os.path.join(REN, "a18_desenho_corte_bandeja.png")
     fig.tight_layout()
     fig.savefig(f1, dpi=105)
@@ -275,7 +275,7 @@ def left_view(meshes):
     ax.set_xlim(lims[0], lims[1])
     ax.set_ylim(lims[2], lims[3])
     ax.set_aspect("equal")
-    ax.set_title("modelo C6 / R48SL \u2014 vista da ESQUERDA (esquem\u00e1tica): casca, p\u00e9s e o furo do fone \u00d8%.1f em y %.1f, z %.1f" % (C.P2[2], C.P2[0], C.P2[1]), fontsize=10)
+    ax.set_title("modelo C7 / R49SL \u2014 vista da ESQUERDA (esquem\u00e1tica): casca, p\u00e9s e o furo do fone \u00d8%.1f em y %.1f, z %.1f" % (C.P2[2], C.P2[0], C.P2[1]), fontsize=10)
     ax = axs[1]
     ax.add_patch(Circle((C.P2[0], C.P2[1]), C.P2[2] / 2, fc="#fff3e0", ec="#c62800", lw=1.6))
     ax.add_patch(Circle((C.P2[0], C.P2[1]), 4.0, fc="none", ec="#1b5e20", lw=1.2, ls="--", label="colar \u00d88,0"))
@@ -313,7 +313,7 @@ def main():
     ax.set_xlim(lims[0], lims[1] + 46)
     ax.set_ylim(lims[2], lims[3])
     ax.set_aspect("equal")
-    ax.set_title("modelo C6 / R48SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 17 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
+    ax.set_title("modelo C7 / R49SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 17 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
     f = os.path.join(REN, "a18_desenho_frontal.png")
     fig.tight_layout()
     fig.savefig(f, dpi=105)
@@ -325,10 +325,10 @@ def main():
     files.append(section(meshes, "a18_desenho_corte_T.png", (1, 0, 0), (t1[0], 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
                          "Corte por um T: x = %.1f (o T da frente e o de tr\u00e1s est\u00e3o neste plano)" % t1[0]))
     jq = POS["pecas"]["J202"]
-    files.append(section(meshes, "c6_desenho_corte_bateria_x.png", (1, 0, 0), (jq["x"] - 1.0, 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
-                         "C6 \u2014 corte pelo conector J202: x = %.1f, ao longo de y (fio da bateria, emendas, plugue PHR-2 e J202)" % (jq["x"] - 1.0)))
-    files.append(section(meshes, "c6_desenho_corte_bateria_y.png", (0, 1, 0), (0, jq["y"], 0), 0, 2, (C.LEFT - 4, -35), (-3, 34),
-                         "C6 \u2014 corte pelo conector J202: y = %.1f, ao longo de x (volume, J202 com o plugue e os fios, registros)" % jq["y"], size=(15, 8)))
+    files.append(section(meshes, "c7_desenho_corte_bateria_x.png", (1, 0, 0), (jq["x"] - 1.0, 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
+                         "C7 \u2014 corte pelo conector J202: x = %.1f, ao longo de y (fio da bateria, emendas, plugue PHR-2 e J202)" % (jq["x"] - 1.0)))
+    files.append(section(meshes, "c7_desenho_corte_bateria_y.png", (0, 1, 0), (0, jq["y"], 0), 0, 2, (C.LEFT - 4, -35), (-3, 34),
+                         "C7 \u2014 corte pelo conector J202: y = %.1f, ao longo de x (volume, J202 com o plugue e os fios, registros)" % jq["y"], size=(15, 8)))
     files.append(rear(meshes))
     files.append(left_view(meshes))
     files.append(corte_usb(meshes))

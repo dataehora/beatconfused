@@ -40,7 +40,11 @@ add(1, "JLCPCB", "Peças SMD da placa principal (%d por placa)" % custo["pecas"]
 add(2, "JLCPCB", "Régua R8, 2 camadas, 1,2 mm (placas)", "fab/regua/slim_regua_gerbers.zip", 4, 1, 8.0, "USD", est, JLC, "lote de 5; 4 usadas; escolher 1,2 mm")
 add(2, "JLCPCB", "Montagem das 5 réguas (setup + estêncil + %d tipos Extended)" % regua_ext, "BOM + CPL da régua", 4, 1, round(8.24 + 1.55 + 3.09 * regua_ext + 3.0, 2), "USD", est, JLC)
 add(2, "JLCPCB", "Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores)", "slim_regua_bom.csv", 4, 5, round(regua_pecas, 2), "USD", cat, JLC)
-add(3, "JLCPCB", "Grade FR-4 1,2 mm (sem montagem)", "fab/grade/slim_grade_gerbers.zip", 4, 1, 8.0, "USD", est, JLC, "lote de 5; 4 usadas; escolher 1,2 mm")
+add(3, "JLCPCB", "Grade FR-4 1,2 mm, HASL sem chumbo (sem montagem)", "fab/grade/slim_grade_gerbers.zip", 4, 1, 8.0, "USD", est, JLC, "lote de 5; 4 usadas; escolher 1,2 mm")
+ENIG_NOTA = ("R49SL. Estimativa: US$ 15,50 a mais que o HASL por pedido, visto por terceiro no motor de cotação da JLCPCB em 1 out 2026 (github.com/fabPlane/gb-devcart, 2 camadas); "
+             "a JLCPCB só publica 'cerca de US$ 20/m2' (nota de 30 jul 2026), o que daria menos de US$ 1. Conferir na tela do pedido")
+add(1, "JLCPCB", "Acabamento ENIG da placa principal (acréscimo sobre o preço da placa)", "Surface Finish = ENIG 1U\"", 1, 1, 15.50, "USD", est, JLC + "/news/jlcpcb-pcb-osp-finish", ENIG_NOTA)
+add(2, "JLCPCB", "Acabamento ENIG das réguas (acréscimo sobre o preço da placa)", "Surface Finish = ENIG 1U\"", 4, 1, 15.50, "USD", est, JLC + "/news/jlcpcb-pcb-osp-finish", ENIG_NOTA)
 add(None, "JLCPCB", "Frete das placas", "-", 0, 1, 30.0, "USD", est, JLC, "sem impostos")
 # home-soldered parts
 add(4, "LCSC", "Espaçador SMD M2,5 do módulo (H101)", "Würth 9774025151R (C7496631)", 1, 2, 0.63, "USD", cat, LC % "C7496631", "preço visto na biblioteca JLCPCB; 2º = 2º jogo")
@@ -57,11 +61,12 @@ add(10, "Ormix", "Bateria LiPo 1S 1000 mAh com PCM e fios", "Cellevia LP803040",
 add(11, "UKeebs", "Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro", "Gateron KS-33D (KS-33DD10B060NW-D276)", 32, 70, 0.85, "USD", est, "https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set", "pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): O J CONFERE antes de pedir: que é o KS-33D, o estoque e o frete (decisão 8.3 = a)")
 # printed parts
 add(12, "JLC3DP", "Casca (MJF PA12 preto, 75,9 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
-add(13, "JLC3DP", "Bandeja (MJF PA12, 53,6 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
+add(13, "JLC3DP", "Bandeja (MJF PA12, 53,5 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
 add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espacador_regua.step (case/espacador.py)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
 add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
+add(15, "JLC3DP", "Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36", "estudos/botao/botao_ensaio_{100,104,108,112}.step", 4, 4, 0.60, "USD", est, "https://jlc3dp.com", "1 a 4 covinhas no topo identificam a largura")
 add(16, "JLC3DP", "Knobs de volume e registros (SLA), 3 apertos de cada", "case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step", 2, 6, 1.50, "USD", est, "https://jlc3dp.com")
-add(None, "JLC3DP", "Frete", "-", 0, 1, 20.0, "USD", est, "https://jlc3dp.com")
+add(None, "JLC3DP", "Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36)", "-", 0, 2, 20.0, "USD", est, "https://jlc3dp.com")
 # fasteners and feet
 add(17, "Accu", "M2,5 x 3 Torx T8 cabeça baixa (módulo)", "SHCL-M2.5-3-A2", 1, 2, 0.44, "GBP", cat, ACCU + "torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2")
 add(18, "Accu", "M2 x 8 escareado de máquina (case): usar PRIMEIRO", "SIK-M2-8-A2", 5, 6, 0.19, "GBP", cat, ACCU + "phillips-countersunk-screws/65899-SIK-M2-8-A2")
@@ -81,6 +86,7 @@ add(None, "Ferragista / Amazon UK", "Chave Pozi PZ0 (se não tiver)", "-", 1, 1,
 add(None, "Ferragista / Amazon UK", "Chave Phillips PH0 (parafusos escareados do case)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ1 (autoatarraxante do case)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Broca 3,0 mm (repassar o furo do guia de luz)", "-", 1, 1, 2.00, "GBP", est, "")
+add(None, "Ferragista / Amazon UK", "Broca 2,4 mm (repassar os furos da bandeja)", "-", 1, 1, 2.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Termoencolhível D2 e D3 (emendas do rabicho)", "-", 1, 1, 3.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)", "-", 1, 1, 18.00, "GBP", est, "")
 
@@ -120,7 +126,7 @@ md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC, sem o gu
        "Por status: catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (os cabos FFC e o guia de luz não têm valor)." % (br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
        "## O que falta para fechar o protótipo", "",
        "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
-       "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
+       "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade; ENIG na principal e na régua, HASL sem chumbo na grade.",
        "Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
        "**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) "
        "ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.", ""]

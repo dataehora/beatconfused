@@ -1,4 +1,4 @@
-# Pacotes de fabricação (SPEC R48SL; placas geradas na sessão C5, sem mudança na C6)
+# Pacotes de fabricação (SPEC R49SL; placas geradas na sessão C5, sem mudança desde então)
 
 **Parado no portão de fabricação do protótipo: nada cotado em portal, nada encomendado.** Passo a passo dos pedidos: `../fornecimento/PORTAO_FABRICACAO.md`.
 
@@ -10,12 +10,13 @@
 ## No pedido da placa principal (JLCPCB)
 
 - **4 camadas, 1,2 mm, empilhamento JLC04121H-7628** (não é o padrão da JLCPCB: escolher à mão). L1 sinal, L2 +3V3, L3 GND, L4 sinal/montagem.
+- **Acabamento: ENIG** (1U"). Não deixar o OSP grátis marcado.
 - Montagem só na face de baixo.
 - **J101 (C48985906):** o desenho da biblioteca JLC/EasyEDA é o da chave **M**; a peça pedida é **RCE (chave E)**. Confirmar na prévia do pedido; ao receber, conferir o entalhe E.
 - Na prévia, conferir as rotações de J101, J201, CIs, transistores e SW403.
 
 ## Régua e grade
 
-- Régua: 2 camadas, montagem na face de baixo (`regua/slim_regua_bom.csv` e `_cpl.csv`). Precisa de 4; a JLCPCB faz no mínimo 5.
-- Grade: só a placa FR-4 (sem montagem). Precisa de 4; mínimo 5.
+- Régua: **acabamento ENIG**; 2 camadas, montagem na face de baixo (`regua/slim_regua_bom.csv` e `_cpl.csv`). Precisa de 4; a JLCPCB faz no mínimo 5.
+- Grade: **acabamento HASL sem chumbo**; só a placa FR-4 (sem montagem). Precisa de 4; mínimo 5.
 - **Espessura: 1,2 mm** (já nos arquivos KiCad e no .gbrjob; os Gerbers em si não definem a espessura: conferir no portal que ficou 1,2 mm).

@@ -5,6 +5,77 @@
   48.06
  ],
  "n_pes": 17,
+ "pes": [
+  [
+   -60.0,
+   -13.0
+  ],
+  [
+   60.0,
+   -13.0
+  ],
+  [
+   143.0,
+   -13.0
+  ],
+  [
+   143.0,
+   65.0
+  ],
+  [
+   60.0,
+   64.0
+  ],
+  [
+   -96.5,
+   52.0
+  ],
+  [
+   0.0,
+   -13.0
+  ],
+  [
+   100.0,
+   -13.0
+  ],
+  [
+   0.0,
+   24.0
+  ],
+  [
+   60.0,
+   24.0
+  ],
+  [
+   100.0,
+   24.0
+  ],
+  [
+   143.0,
+   24.0
+  ],
+  [
+   0.0,
+   64.0
+  ],
+  [
+   100.0,
+   64.0
+  ],
+  [
+   -60.0,
+   64.0
+  ],
+  [
+   -87.5,
+   48.5
+  ],
+  [
+   -62.7,
+   46.06
+  ]
+ ],
+ "parede_min_entre_rebaixos_mm": 1.26,
  "nota": "limite superior: bandeja sozinha, sem a casca presa pelos parafusos",
  "limites_mm": {
   "placa": 0.1,
@@ -15,24 +86,24 @@
    "forca_N": 5.88,
    "placa_no_eixo_mm": 0.0279,
    "bandeja_nos_pilares_mm": {
-    "mesa_17_pes": 0.0327,
-    "mesa_17_pes_macios_75": 0.0419,
+    "mesa_17_pes": 0.045,
+    "mesa_17_pes_macios_75": 0.0475,
     "colo_perimetro": 0.3733
    },
    "total_pior_mm": 0.4012,
-   "total_mesa_mm": 0.0606,
+   "total_mesa_mm": 0.0729,
    "passa": false
   },
   "maxima_900gf": {
    "forca_N": 8.83,
    "placa_no_eixo_mm": 0.0419,
    "bandeja_nos_pilares_mm": {
-    "mesa_17_pes": 0.0491,
-    "mesa_17_pes_macios_75": 0.0629,
+    "mesa_17_pes": 0.0675,
+    "mesa_17_pes_macios_75": 0.0712,
     "colo_perimetro": 0.56
    },
    "total_pior_mm": 0.6019,
-   "total_mesa_mm": 0.091,
+   "total_mesa_mm": 0.1094,
    "passa": false
   }
  },
@@ -103,8 +174,8 @@
      64.0
     ],
     [
-     -88.9,
-     49.06
+     -87.5,
+     48.5
     ],
     [
      -62.7,
@@ -238,7 +309,7 @@
     ],
     "forca_max_contato_do_teto_N": 0.0
    },
-   "_s": 355
+   "_s": 363
   },
   "P3m": {
    "nome": "P3m: P3 com pes mais macios (75 N/mm, sensibilidade da cupula)",
@@ -306,8 +377,8 @@
      64.0
     ],
     [
-     -88.9,
-     49.06
+     -87.5,
+     48.5
     ],
     [
      -62.7,
@@ -441,7 +512,7 @@
     ],
     "forca_max_contato_do_teto_N": 0.0
    },
-   "_s": 359
+   "_s": 351
   }
  }
 }

@@ -1,5 +1,5 @@
 """C4 step 7: exploded view with every part as it arrives home (the boards with the SMD parts JLC fits are ONE piece each), numbered as in COMPRAS.md / compras.csv.
-    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c6_explodida.png, case/out/explodida.json"""
+    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c7_explodida.png, case/out/explodida.json"""
 import json
 import os
 import sys
@@ -141,14 +141,14 @@ def main():
             d.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=(200, 60, 0))
             d.ellipse([bx - 28, by - 28, bx + 28, by + 28], fill="white", outline=(0, 0, 0), width=3)
             d.text((bx, by), str(n), fill="black", font=fb, anchor="mm")
-    d.text((W + 20, 40), "eTutti Slim · vista explodida (C6)", fill="black", font=ft)
+    d.text((W + 20, 40), "eTutti Slim · vista explodida (C7)", fill="black", font=ft)
     d.text((W + 20, 100), "número = linha de COMPRAS.md", fill=(80, 80, 80), font=f)
     for i, n in enumerate(sorted(ITEMS)):
         d.text((W + 20, 170 + i * 66), "%2d  %s  (×%d)" % (n, ITEMS[n][0], ITEMS[n][1]), fill="black", font=f)
     d.text((W + 20, 170 + 28 * 66), "Fora do desenho: chaves, termoencolhível, solda,", fill=(80, 80, 80), font=f)
     d.text((W + 20, 250 + 28 * 66), "28 = autoatarraxante de reserva (no lugar do 18).", fill=(80, 80, 80), font=f)
     d.text((W + 20, 210 + 28 * 66), "fluxo, adesivo, tinta.", fill=(80, 80, 80), font=f)
-    png = os.path.join(M.REN, "c6_explodida.png")
+    png = os.path.join(M.REN, "c7_explodida.png")
     V.forcar("explodida")
     out.save(png)
     js = os.path.join(M.OUT, "explodida.json")
