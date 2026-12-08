@@ -1,8 +1,8 @@
-# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
+# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R49SL, sessão C7)
 
-Gerado por `modelos/inventario.py` em 2026-12-08 01:32. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-08 10:38. Não editar à mão.
 
-**54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 9, próprio 5. Com especificação: 54.
+**54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 36, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 10, próprio 5. Com especificação: 54.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
 Furos, e pontos de teste não são peças.
@@ -55,7 +55,7 @@ Furos, e pontos de teste não são peças.
 | régua | régua:U1..U8 | 32 | Texas Instruments TMAG5253BA3IQDMRR (C22401868) | baixado | modelos/baixados/tmag5253_C22401868.step (EasyEDA (pelo código LCSC)) | https://www.ti.com/lit/ds/symlink/tmag5253.pdf ; cópia local C22401868.pdf |
 | régua | régua:U9 | 4 | Nexperia 74HC595BQ,115 (C730243) | baixado | modelos/baixados/hc595_dhvqfn_C730243.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/Nexperia-74HC595BQ115/C730243 ; cópia local C730243.pdf |
 | principal | J101 (módulo) | 1 | MicroMod Teensy Processor (SparkFun DEV-16402) | fornecido pelo J | student/eTutti_3D.3dshapes/SparkFun MicroMod Teensy Processor.step (cartão com as peças) | https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html ; https://learn.sparkfun.com/tutorials/micromod-teensy-processor-hookup-guide/all ; https://github.com/sparkfun/MicroMod_Teensy_Processor |
-| principal | RV401 | 1 | Potenciômetro de volume com clique (Bourns PRS11R-415F-S103B1) | baixado | modelos/baixados/prs11r_C17371045.step (EasyEDA) | https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672 |
+| principal | RV401 | 1 | Potenciômetro de volume com clique (Bourns PRS11R-415F-S103B1) | fornecido pelo J | bourns_PRS11R/PRS11R-415F-Sxxxx.stp (STEP do fabricante, 8 dez 2026) | fornecimento/datasheets/prs11r_bourns.pdf (REV 08/25) ; https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672 |
 | principal | bateria | 1 | Bateria LiPo 1S 1000 mAh com PCM (Cellevia LP803040 (= Akyga AKY0571)) | construído (exceção aprovada R42SL) | construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5) | https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf) |
 | régua | SW1-SW8 (x4) | 32 | Switch magnético baixo (com o ímã) (Gateron KS-33D) | baixado | fornecimento/gateron/KS-33D_FB_POM_Mini.stp | fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf |
 | montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
