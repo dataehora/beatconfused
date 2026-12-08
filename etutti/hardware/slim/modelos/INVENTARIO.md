@@ -1,8 +1,8 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-08 00:06. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-08 01:07. Não editar à mão.
 
-**53 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 8, próprio 5. Com especificação: 53.
+**54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 9, próprio 5. Com especificação: 54.
 
 Os STEP do EasyEDA e as folhas dos fabricantes ficam locais (`modelos/baixados/`, `fornecimento/datasheets/baixados/`, fora do Git: o repositório é público); o link exato está na tabela e em `fornecimento/specs_b4.json`.
 Furos, e pontos de teste não são peças.
@@ -61,6 +61,7 @@ Furos, e pontos de teste não são peças.
 | montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
 | montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
 | montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (desenho nosso) | próprio | impresso com o case (anel em case/cena_regua.py) | SPEC R44SL P4 |
+| montagem | autoatarraxante do case (reserva) | 5 | 2,2 x 8 escareado para plástico, Plas-Tech 30, PZ1, mesmo piloto 1,75 (Accu SPK30-2.2-8-CS-BZP) | fornecido pelo J | accu/987988-SPK30-2-2-8-CS-BZP.step | https://accu-components.com/us/30-degree-pozi-countersunk-self-tapping-screws/987988-SPK30-2-2-8-CS-BZP |
 | montagem | M2 do case | 6 | M2 de máquina escareado DIN 965 (5 x 8 mm, 1 x 14 mm), em piloto 1,75 (Accu SIK-M2-8-A2 + SIK-M2-14-A2) | fornecido pelo J | accu/SIK-M2-8-A2.stp + accu/SIK-M2-14-A2.stp | https://www.accu.co.uk/phillips-countersunk-screws/65899-SIK-M2-8-A2 ; https://www.accu.co.uk/phillips-countersunk-screws/65891-SIK-M2-14-A2 |
 | montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |

@@ -1,5 +1,5 @@
 """C4 step 7: exploded view with every part as it arrives home (the boards with the SMD parts JLC fits are ONE piece each), numbered as in COMPRAS.md / compras.csv.
-    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c5_explodida.png, case/out/explodida.json"""
+    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c6_explodida.png, case/out/explodida.json"""
 import json
 import os
 import sys
@@ -22,7 +22,7 @@ ITEMS = {1: ("Placa principal com os SMD (JLC)", 1, 0), 2: ("Régua R8 com os SM
          9: ("Módulo MicroMod Teensy", 1, -28), 10: ("Bateria", 1, -22), 11: ("Switch KS-33D", 32, 96), 12: ("Casca", 1, 132), 13: ("Bandeja", 1, -62),
          14: ("Espaçador impresso da régua", 8, 56), 15: ("Cabeça de botão", 32, 178), 16: ("Knob", 2, 182), 17: ("Parafuso M2,5 Torx T8 (módulo)", 1, -44),
          18: ("Parafuso M2 x 8 escareado", 5, -84), 19: ("Parafuso M2 x 14 escareado", 1, -84), 20: ("Parafuso M2 x 5 (placa)", 4, 36), 21: ("Parafuso M2 x 6 (réguas)", 8, 82),
-         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 15, -104), 24: ("Cabo FFC 8 vias x 20 mm", 4, 28), 25: ("Guia de luz VCC LFB050CTP", 1, 96),
+         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 17, -104), 24: ("Cabo FFC 8 vias x 20 mm", 4, 28), 25: ("Guia de luz VCC LFB050CTP", 1, 96),
          26: ("Conector da bateria J202 (JST PH)", 1, 30), 27: ("Rabicho com plugue PHR-2 e emendas", 1, 52)}
 HOME = {"J301": 6, "SW401": 5, "eixo": 5, "RV401": 8, "D401": 7, "J202": 26}
 XY = {9: (45, -45), 17: (45, -45), 4: (45, -45), 10: (-45, 0), 27: (-62, 0), 26: (-10, 20)}          # sideways offsets so that the module is not hidden behind the battery
@@ -141,13 +141,14 @@ def main():
             d.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=(200, 60, 0))
             d.ellipse([bx - 28, by - 28, bx + 28, by + 28], fill="white", outline=(0, 0, 0), width=3)
             d.text((bx, by), str(n), fill="black", font=fb, anchor="mm")
-    d.text((W + 20, 40), "eTutti Slim · vista explodida (C5)", fill="black", font=ft)
+    d.text((W + 20, 40), "eTutti Slim · vista explodida (C6)", fill="black", font=ft)
     d.text((W + 20, 100), "número = linha de COMPRAS.md", fill=(80, 80, 80), font=f)
     for i, n in enumerate(sorted(ITEMS)):
         d.text((W + 20, 170 + i * 66), "%2d  %s  (×%d)" % (n, ITEMS[n][0], ITEMS[n][1]), fill="black", font=f)
     d.text((W + 20, 170 + 28 * 66), "Fora do desenho: chaves, termoencolhível, solda,", fill=(80, 80, 80), font=f)
+    d.text((W + 20, 250 + 28 * 66), "28 = autoatarraxante de reserva (no lugar do 18).", fill=(80, 80, 80), font=f)
     d.text((W + 20, 210 + 28 * 66), "fluxo, adesivo, tinta.", fill=(80, 80, 80), font=f)
-    png = os.path.join(M.REN, "c5_explodida.png")
+    png = os.path.join(M.REN, "c6_explodida.png")
     V.forcar("explodida")
     out.save(png)
     js = os.path.join(M.OUT, "explodida.json")

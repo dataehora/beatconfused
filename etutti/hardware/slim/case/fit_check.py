@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
 import verificacao as V  # noqa: E402
 
 DEPTH = 0.08
+PT = os.environ.get("SLIM_PARAFUSO") == "pt"          # C6: thread-forming 2.2 screws in the same D1.75 pilot (0.22 mm of thread)
 
 
 def dens(m, n=40000):
@@ -113,13 +114,13 @@ def main():
                 continue
             n_tests += 1
             c, dmin = inside_count(pts, sol)
-            if c and ((nm == "parafuso_placa" and sn == "base") or (nm == "parafuso_T" and sn == "tampo")) and -dmin <= 0.15:      # C3/C4: M2 thread (D2) in the D1.75 pilot, by design
+            if c and ((nm == "parafuso_placa" and sn == "base") or (nm == "parafuso_T" and sn == "tampo")) and -dmin <= (0.25 if PT and nm == "parafuso_T" else 0.15):      # C3/C4: M2 thread (D2) in the D1.75 pilot, by design
                 continue
             if c:
                 bad.append({"peca": nm, "dentro_de": sn, "pontos": c, "penetracao_max_mm": round(-dmin, 3)})
     V.forcar("fit_check")
-    json.dump({"revisao": "R46SL/C4", "rosca_no_piloto_aceita": "parafuso_placa na base e parafuso_T no tampo ate 0,15 mm (M2 em piloto 1,75)", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % VAR), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    V.exige([os.path.join(M.OUT, "fit_check%s.json" % VAR)], T0, "fit_check")
+    json.dump({"revisao": "R48SL/C6", "rosca_no_piloto_aceita": "parafuso_placa na base e parafuso_T no tampo ate 0,15 mm (M2 em piloto 1,75)", "tampo": "tampo%s" % VAR, "pares_testados": n_tests, "profundidade_limite_mm": DEPTH, "interferencias": bad}, open(os.path.join(M.OUT, "fit_check%s.json" % (VAR + ("_pt" if PT else ""))), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    V.exige([os.path.join(M.OUT, "fit_check%s.json" % (VAR + ("_pt" if PT else "")))], T0, "fit_check")
     print("pares testados:", n_tests, "interferencias:", len(bad))
     for b in bad[:40]:
         print(b)

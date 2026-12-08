@@ -71,4 +71,14 @@ def glb_meshes():
 
 
 M.glb_meshes = glb_meshes
+_show = pv.Plotter.show
+
+
+def show_whole(self, *a, **k):          # C6: same camera, pulled back so no corner of the instrument is cut
+    self.camera.zoom(0.86)
+    self.camera.SetWindowCenter(-0.12, -0.14)
+    return _show(self, *a, **k)
+
+
+pv.Plotter.show = show_whole
 sys.exit(M.main())

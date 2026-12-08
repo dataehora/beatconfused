@@ -26,7 +26,8 @@ REN = D.REN
 OUT = os.path.join(HERE, "out")
 POS = D.POS
 ES = json.load(open(os.path.join(OUT, "estudo_conectores_a16.json"), encoding="utf-8"))   # numbers of the A16 connector study (USB / jack)
-COLK = dict(D.COLK, parafuso="#8e24aa", pe="#37474f")
+COLK = dict(D.COLK, parafuso="#8e24aa", pe="#37474f", j202="#00838f", plugue="#6d4c41", fio_p="#d50000", fio_n="#111111")
+BATT_KINDS = ("j202", "plugue", "fio_p", "fio_n")                      # C6: the battery link drawn on top, in its own colours
 
 
 def scene():
@@ -36,12 +37,15 @@ def scene():
         head = pv.Cone(center=(sx, sy, C.SEAT_Z + 0.47), direction=(0, 0, 1), height=0.93, radius=1.9, resolution=24, capping=True)
         meshes += [(shank, "parafuso"), (head, "parafuso")]
     meshes.append((pv.read(os.path.join(OUT, "pes.stl")), "pe"))
+    meshes.append((D.CP.ph_mesh(D.CP.PH_HEADER, "ph_b2b", 0.0), "j202"))
+    for m, col, op, nm in D.CP.wires():
+        meshes.append((m, "plugue" if nm == "plugue_bateria" or nm.startswith("termo") else ("fio_p" if col == "#c0392b" else "fio_n")))
     return meshes
 
 
 def draw_section(ax, meshes, normal, origin, ix, iy):
     from matplotlib.collections import LineCollection
-    for kind in ("base", "placa", "peca", "tampo", "led", "knob", "botao", "parafuso", "pe"):
+    for kind in ("base", "placa", "peca", "tampo", "led", "knob", "botao", "parafuso", "pe") + BATT_KINDS:
         segs = []
         for m, k in meshes:
             if k == kind:
@@ -49,7 +53,7 @@ def draw_section(ax, meshes, normal, origin, ix, iy):
         if segs:
             ax.add_collection(LineCollection(segs, colors=COLK[kind], linewidths=1.7 if kind in ("tampo", "knob", "botao", "parafuso") else 0.9,
                                              label={"base": "bandeja", "tampo": "casca", "placa": "placa e pe\u00e7as", "peca": "r\u00e9guas, grades, switches", "botao": "bot\u00f5es", "knob": "knobs",
-                                                    "led": "luz do LED", "parafuso": "parafusos M2", "pe": "p\u00e9s"}[kind]))
+                                                    "led": "luz do LED", "parafuso": "parafusos M2", "pe": "p\u00e9s", "j202": "conector J202", "plugue": "plugue PHR-2 e emendas", "fio_p": "fio + da bateria", "fio_n": "fio \u2212 da bateria"}[kind]))
 
 
 def section(meshes, fname, normal, origin, ix, iy, xlim, ylim, title, notes=(), size=(19, 6.2), extra=None):
@@ -97,6 +101,14 @@ def plan(bottom):
         for c, hd in ((C.VOL, C.VOL_HOLE_D), (C.REG, C.REG_HOLE_D)):
             ax.add_patch(Circle(c, C.KNOB_D / 2, fc="none", ec="k", lw=1.0))
         ax.add_patch(Circle(C.LED_RING, C.LED_HOLE_D / 2, fc="#f4c20d", ec="k"))
+        q = POS["pecas"]["J202"]["patio"]
+        ax.add_patch(Rectangle((q[0], q[1]), q[2] - q[0], q[3] - q[1], fc="#00838f55", ec="#00838f", lw=1.2, zorder=6))
+        ax.annotate("J202 (conector da bateria) e plugue PHR-2", (q[0], q[3]), xytext=(q[0] - 22, C.BACK + 2.0), fontsize=7.5, color="#00838f", arrowprops=dict(arrowstyle="->", lw=0.6))
+        import fios_a12 as F
+        for name, net, path in F.PATHS:
+            ax.plot([p[0] for p in path], [p[1] for p in path], color="#d50000" if net == "VBAT" else "#111111", lw=1.8, zorder=7)
+        for name, path in F.SPLICES:
+            ax.plot([p[0] for p in path], [p[1] for p in path], color="#6d4c41", lw=4.5, alpha=0.6, zorder=6)
     for c in C.crossbeams():
         ax.add_patch(Rectangle((c["x"] - c["largura_x"] / 2, c["y0"]), c["largura_x"], c["y1"] - c["y0"], fc="#c6282855", ec="#c62828", lw=0.5, ls="--" if bottom else "-", zorder=4))
     for (sx, sy) in C.T_SCREWS:
@@ -110,7 +122,7 @@ def plan(bottom):
         for (sx, sy) in C.FEET:
             ax.add_patch(Circle((sx, sy), C.TUNE_FOOT_D / 2, fc="#37474f55", ec="#37474f", lw=1.0))
             ax.add_patch(Circle((sx, sy), C.FOOT_RECESS[0] / 2, fc="none", ec="#37474f", lw=0.5, ls=":"))
-        ax.text(0, C.FRONT + 9, "15 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d7%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0); 28 travessas (vermelho tracejado, por dentro) ; furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D), ha="center", fontsize=8)
+        ax.text(0, C.FRONT + 9, "17 p\u00e9s \u00d8%.0f \u00d7 %.1f (cada um num rebaixo \u00d7%.1f \u00d7 %.1f: sai 1,5 mm abaixo de z 0); 28 travessas (vermelho tracejado, por dentro) ; furo \u00d8%.1f com escareado \u00d84,2 sob cada T; recorte de 9 mm do piso diante do fone" % (C.TUNE_FOOT_D, C.TUNE_FOOT_H, C.FOOT_RECESS[0], C.FOOT_RECESS[1], C.SCREW_D), ha="center", fontsize=8)
         ax.invert_xaxis()
     ax.set_xlim((C.RIGHT + 8, C.LEFT - 4) if bottom else (C.LEFT - 4, C.RIGHT + 8))
     ax.set_ylim(C.FRONT - 7, C.BACK + 5)
@@ -221,7 +233,7 @@ def bandeja_figs(meshes):
     ax.set_ylim(-3, 26)
     ax.set_aspect("equal")
     ax.grid(alpha=0.15)
-    ax.set_title("C4 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
+    ax.set_title("C6 \u2014 corte transversal da bandeja por uma r\u00e9gua e uma travessa (x = %.1f, fileira 2, entre as teclas 4 e 5): piso 1,6, trilhos, travessa (vermelho), r\u00e9gua (laranja)" % xs_, fontsize=10)
     f1 = os.path.join(REN, "a18_desenho_corte_bandeja.png")
     fig.tight_layout()
     fig.savefig(f1, dpi=105)
@@ -230,7 +242,7 @@ def bandeja_figs(meshes):
     M = B.build(cfg)
     keys = [(x, y, r) for r, k, x, y in C.key_xy()]
     fig, axs = plt.subplots(2, 1, figsize=(19, 7.6))
-    for ax, (modo, sup) in zip(axs, (("MESA: 15 p\u00e9s (150 N/mm)", [(B.node(M, p), B.K_FOOT) for p in C.FEET]), ("COLO: apoio no per\u00edmetro (s\u00f3 registro)", [(s_, B.K_EDGE) for s_ in B.perimeter_nodes(M)]))):
+    for ax, (modo, sup) in zip(axs, (("MESA: 17 p\u00e9s (150 N/mm)", [(B.node(M, p), B.K_FOOT) for p in C.FEET]), ("COLO: apoio no per\u00edmetro (s\u00f3 registro)", [(s_, B.K_EDGE) for s_ in B.perimeter_nodes(M)]))):
         sol = B.solver(M, sup)
         f, nodes = B.key_loads(M, keys)
         w, *_r = sol(f)
@@ -294,10 +306,14 @@ def main():
     for m, k in meshes:
         if k in ("tampo", "base", "knob", "botao", "pe"):
             D.silhouette(ax, m, 0, 2, COLK[k], 1.0 if k in ("botao", "pe") else 1.4, lims)
+        elif k in BATT_KINDS:
+            D.silhouette(ax, m, 0, 2, COLK[k], 0.9, lims)
+    jq = POS["pecas"]["J202"]["patio"]
+    ax.annotate("J202, plugue e fios da bateria (por dentro)", ((jq[0] + jq[2]) / 2, 15.0), xytext=(-60, 33.5), fontsize=8, color="#00838f", arrowprops=dict(arrowstyle="->", lw=0.6))
     ax.set_xlim(lims[0], lims[1] + 46)
     ax.set_ylim(lims[2], lims[3])
     ax.set_aspect("equal")
-    ax.set_title("modelo C6 / R48SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 15 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
+    ax.set_title("modelo C6 / R48SL \u2014 vista frontal (contornos lidos do modelo): casca at\u00e9 z 0 com aresta R1,5, 17 p\u00e9s abaixo, 32 cabe\u00e7as de bot\u00e3o e os knobs", fontsize=11)
     f = os.path.join(REN, "a18_desenho_frontal.png")
     fig.tight_layout()
     fig.savefig(f, dpi=105)
@@ -308,6 +324,11 @@ def main():
                          "Corte pelo T+P: x = %.1f, ao longo de y. M2\u00d714 de baixo (p\u00e9 \u00d88\u00d72,0), pelo piso, pelo pilar H5 e pela placa, na torre da casca" % tp[0]))
     files.append(section(meshes, "a18_desenho_corte_T.png", (1, 0, 0), (t1[0], 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
                          "Corte por um T: x = %.1f (o T da frente e o de tr\u00e1s est\u00e3o neste plano)" % t1[0]))
+    jq = POS["pecas"]["J202"]
+    files.append(section(meshes, "c6_desenho_corte_bateria_x.png", (1, 0, 0), (jq["x"] - 1.0, 0, 0), 1, 2, (C.FRONT - 3, C.BACK + 3), (-3, 30),
+                         "C6 \u2014 corte pelo conector J202: x = %.1f, ao longo de y (fio da bateria, emendas, plugue PHR-2 e J202)" % (jq["x"] - 1.0)))
+    files.append(section(meshes, "c6_desenho_corte_bateria_y.png", (0, 1, 0), (0, jq["y"], 0), 0, 2, (C.LEFT - 4, -35), (-3, 34),
+                         "C6 \u2014 corte pelo conector J202: y = %.1f, ao longo de x (volume, J202 com o plugue e os fios, registros)" % jq["y"], size=(15, 8)))
     files.append(rear(meshes))
     files.append(left_view(meshes))
     files.append(corte_usb(meshes))
