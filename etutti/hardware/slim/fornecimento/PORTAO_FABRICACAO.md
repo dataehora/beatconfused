@@ -41,7 +41,8 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 - **SW403** (botão Program, rotação 0): pads sobre os pads.
 - **Pino 1** de U201, U202 (270), U204 (180), U301 (90), U302 (270): ponto do componente no ponto da serigrafia.
 - Transistores Q201, Q203 a Q208, Q212: três pernas nos três pads.
-- J601 a J604 (FFC): boca/trava para o mesmo lado do desenho, os quatro coerentes.
+- J601 a J604 (FFC): boca para a borda direita da placa, voltada para as réguas, os quatro iguais.
+- Marcar **Confirm Parts Placement** (a JLC manda a prévia para aprovar) e ver onde ela põe os furos de ferramental, sobretudo na régua, que é estreita.
 - Nenhuma peça listada como sem estoque ou com quantidade 0. Não trocar peça por sugestão do site sem conferir comigo.
 
 **Ao receber:** conferir o entalhe **E** do J101 antes de encaixar o módulo.
@@ -116,8 +117,10 @@ Ferramentas (se faltarem): Torx T8, PH0, PZ0, PZ1, broca 3,0 mm, termoencolhíve
 | 15 | `estudos/botao/botao.step` | 16 | SLA resina resistente, **preta** (usa 14) |
 | 15 | `estudos/botao/botao.step` | 13 | SLA resina resistente, **branca** (usa 12) |
 | 15 | `estudos/botao/botao_textura.step` (C e F) | 7 | SLA resina resistente, **branca** (usa 6) |
-| 16 | `case/out/knob_a9_volume.step` | 1 | SLA, preto |
-| 16 | `case/out/knob_a9_registros.step` | 1 | SLA, preto |
+| 16 | `case/out/knob_a9_volume_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+| 16 | `case/out/knob_a9_registros_m00.step`, `_m08.step`, `_m15.step` | 1 de cada | SLA, preto |
+
+Knobs: três apertos (nervuras de 0, 0,08 e 0,15 mm), porque a tolerância da resina é maior que o aperto. Use o que entrar firme; não force o do volume (é o botão de ligar). Os furos de 2,4 da bandeja podem sair menores: repassar com broca 2,4.
 
 Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar a JLC3DP "reparar" ou escalar o modelo.
 
@@ -134,4 +137,4 @@ Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar
 - Entalhe E do J101; espessura de 1,2 mm na régua e na grade (paquímetro).
 - FFC: os contatos do cabo do lado da mola do conector.
 - Bateria: medir a polaridade no plugue emendado **antes** de ligar no J202 (+ no pino esquerdo, visto de cima, com o USB para trás). Não confiar na cor do fio.
-- Eixo da chave de registros: cortar 4,25 mm (ponta a 23,25 mm acima da placa). O eixo do volume não se corta. A porca e a arruela da Alps não são usadas.
+- Eixo da chave de registros: cortar **pela altura**: a ponta fica a **23,25 mm acima da face de cima da placa** (paquímetro). São cerca de 4,25 mm, mas o eixo varia ±0,5: não cortar só pelo comprimento. O eixo do volume não se corta. A porca e a arruela da Alps não são usadas.

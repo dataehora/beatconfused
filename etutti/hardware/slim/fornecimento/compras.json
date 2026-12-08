@@ -2,11 +2,11 @@
  "data": "8 dez 2026",
  "linhas": 44,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 505.13,
- "total_gbp": 388.56,
+ "total_usd": 511.13,
+ "total_gbp": 393.17,
  "usd_por_status": {
   "catálogo": 134.93,
-  "estimado": 370.19,
+  "estimado": 376.19,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -32,7 +32,7 @@
    "USD": 59.5
   },
   "JLC3DP": {
-   "USD": 84.6
+   "USD": 90.6
   },
   "Accu": {
    "GBP": 10.66,
@@ -375,13 +375,13 @@
   {
    "n": 16,
    "fornecedor": "JLC3DP",
-   "peca": "Knobs de volume e registros (SLA)",
-   "pn": "case/out/knob_a9_{volume,registros}.step",
+   "peca": "Knobs de volume e registros (SLA), 3 apertos de cada",
+   "pn": "case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step",
    "usa": 2,
-   "compra": 2,
+   "compra": 6,
    "preco_un": 1.5,
    "moeda": "USD",
-   "total": 3.0,
+   "total": 9.0,
    "status": "estimado",
    "link": "https://jlc3dp.com",
    "nota": ""

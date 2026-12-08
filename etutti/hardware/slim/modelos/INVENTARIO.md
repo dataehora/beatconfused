@@ -1,6 +1,6 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R44SL, sessão C3)
 
-Gerado por `modelos/inventario.py` em 2026-12-08 01:07. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-08 01:32. Não editar à mão.
 
 **54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 37, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 9, próprio 5. Com especificação: 54.
 
@@ -45,7 +45,7 @@ Furos, e pontos de teste não são peças.
 | principal | R275 R277 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF4701TCE (C25900) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26643-0402WGF4701TCE/C25900 ; cópia local C25900.pdf |
 | principal | R286 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF4700TCE (C25117) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25117 ; cópia local C25117.pdf |
 | principal | R410 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF330JTCE (C25105) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25848-0402WGF330JTCE/C25105 ; cópia local C25105.pdf |
-| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
+| principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba do lado do eixo fica solta (não chega ao tampo). Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
 | principal | SW403 | 1 | XKB Connection TS-1187A-B-A-B (C318884) | baixado | modelos/baixados/botao_TS-1187A_C318884.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XKBConnection-TS_1187A_B_AB/C318884 ; cópia local C318884.pdf |
 | principal | U201 | 1 | STMicroelectronics USBLC6-2SC6 (C7519) | baixado | modelos/baixados/usblc6_U201_C7519.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519 ; cópia local C7519.pdf |
 | principal | U202 | 1 | Texas Instruments BQ24075RGTR (C15464) | baixado | modelos/baixados/bq24075_C15464.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/TexasInstruments-BQ24075RGTR/C15464 ; cópia local C15464.pdf |

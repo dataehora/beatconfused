@@ -6,6 +6,7 @@ Local frame: axis on z, z = 0 at the knob's bottom face; the D-hole's flat is on
 counterbore under the D-hole (the round part of the shaft below its flat) and in the roof: VOLUME (C3: Bourns PRS11R-415F: flat 5.0 from z 24.8 to the tip z 29.8) 0.65 mm, REGISTERS (SRBV170501) none.
 Printed like the buttons (PA12, MJF).  Convex only: top edge R0.8, bottom edge 0.4 chamfer; 36 knurl flutes (D0.9 grooves at 10 deg), 0.3 mm deep.
 Heights (instrument frame, board top z 8.0): PRS11R bushing top 21.8, shaft tip 29.8, flat 5 mm down from the tip;
+The registers' line is at local 180 deg too: the Alps drawing (p.141) shows position 1 (terminal 2 = L) with the flat towards terminals 1-5 (-y on the board), turning clockwise.
 The volume's indicator line is turned (local 180 deg): the PRS11R's flat at full CCW (datasheet, 30 deg off the terminal axis) puts it at 7 o'clock, 300 deg of travel to 5 o'clock.
  SRBV bushing top 22.5, tip 35.5 uncut, flat from 23.5.
 """
@@ -31,16 +32,18 @@ SHAFT_D, FLAT_ACROSS = 6.0, 4.5
 HOLE_D = 6.1
 HOLE_FLAT = FLAT_ACROSS - SHAFT_D / 2 + 0.05   # 1.55 from the axis
 CB_D = 6.3                                     # round counterbore
-RIB_D, RIB_BITE, RIB_LEAD = 0.8, 0.05, 1.0       # C6: three crush ribs (two on the round, one on the flat) bite 0.05 into the D6 shaft: they hold and centre the knob; they start 1.0 above the bore's mouth
+RIB_D, RIB_BITE, RIB_LEAD = 0.8, 0.05, 1.0
+BITES = {"m00": 0.0, "m08": 0.08, "m15": 0.15}   # C6 review: SLA tolerance is larger than the bite: print three fits of each knob and keep the best
+#      # C6: three crush ribs (two on the round, one on the flat) bite 0.05 into the D6 shaft: they hold and centre the knob; they start 1.0 above the bore's mouth
 FLUTES, FLUTE_D, FLUTE_DEEP = 36, 0.9, 0.3
 LINE_W, LINE_R0, LINE_R1, LINE_DEEP = 0.9, 2.8, 7.0, 0.4
 PUSH_TRAVEL = 0.5                              # PRS11R switch travel (0.5 +0.4/-0.3; 0.9 worst case)
 LID_TOP_MAX = 23.65                           # highest point of the lid's top surface (case.S, y = 62)
 PARTS = {"volume": {"cb": 0.65, "flat_from_z": 24.8, "tip_stock": 29.8, "tip_L15": None, "tip_cut": 29.8, "line_deg": 180.0, "roof": ROOF},   # C3: PRS11R-415F: not cut; line at 7 o'clock at full CCW
-         "registros": {"cb": 0.0, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 31.25, "line_deg": 90.0, "roof": round(Z_TOP - 31.25, 3)}}      # C6: the roof is at the cut tip: pushed home, the knob stops 0.50 above the lid (it was 0.40)
+         "registros": {"cb": 0.0, "flat_from_z": 23.5, "tip_stock": 35.5, "tip_L15": None, "tip_cut": 31.25, "line_deg": 180.0, "roof": round(Z_TOP - 31.25, 3)}}      # C6: the roof is at the cut tip: pushed home, the knob stops 0.50 above the lid (it was 0.40)
 
 
-def build(cb, line_deg=90.0, roof=ROOF):
+def build(cb, line_deg=90.0, roof=ROOF, bite=RIB_BITE):
     body = cq.Workplane("XY").circle(D / 2).extrude(H)
     body = body.faces(">Z").edges().fillet(0.8)
     body = body.faces("<Z").edges().chamfer(0.4)
@@ -55,7 +58,7 @@ def build(cb, line_deg=90.0, roof=ROOF):
     body = body.cut(dh)
     z0, z1 = cb + RIB_LEAD, H - roof
     for ang, r in ((30.0, SHAFT_D / 2), (150.0, SHAFT_D / 2), (270.0, FLAT_ACROSS - SHAFT_D / 2)):
-        c = r - RIB_BITE + RIB_D / 2
+        c = r - bite + RIB_D / 2
         a = math.radians(ang)
         body = body.union(cq.Workplane("XY").workplane(offset=z0).center(c * math.cos(a), c * math.sin(a)).circle(RIB_D / 2).extrude(z1 - z0))
     ln = cq.Workplane("XY").workplane(offset=H - LINE_DEEP).rect(LINE_R1 - LINE_R0, LINE_W, centered=(False, True)).extrude(LINE_DEEP + 0.5)
@@ -93,6 +96,12 @@ def main():
             d["variante_L1_15_encomenda_especial"] = {"ponta_z": pr["tip_L15"], "chato_comeca_z": pr["tip_L15"] - 10.0, "corte_mm": 0,
                                                       "encaixe_do_chato_mm": round(pr["tip_L15"] - (Z_BOT + 0.5), 2), "contrabore_mm": 0.5}
         nums["pecas"][nm] = d
+    for nm, pr in PARTS.items():
+        for tag, bite in BITES.items():
+            body = build(pr["cb"], pr["line_deg"], pr["roof"], bite)[0]
+            if not body.val().isValid():
+                V.falha("knob %s %s invalido" % (nm, tag))
+            export("knob_a9_%s_%s" % (nm, tag), body)
     export("knob_a9_linha", out_ok[1][2])
     export("knob_a9_linha_volume", out_ok[0][2])
     json.dump(nums, open(os.path.join(OUT, "knob_a9.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)

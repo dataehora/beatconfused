@@ -20,7 +20,7 @@ EASY = "EasyEDA (pelo código LCSC)"
 KICAD = "biblioteca 3D do KiCad 10"
 # LCSC parts whose model is not the maker's/EasyEDA's exact one
 NOTA = {
-    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba é a trava anti-giro do desenho da Alps. Footprint corrigido na C3 (terminais 6..10)"),
+    "C470375": ("fornecido pelo J", "alps_SRBV170501/3D/SRBV170501.stp (biblioteca SamacSys, 7 dez 2026); a aba do lado do eixo fica solta (não chega ao tampo). Footprint corrigido na C3 (terminais 6..10)"),
     "C7496631": ("fornecido pelo J", "wurth_9774025151R/3D/9774025151R.stp (biblioteca SamacSys, 7 dez 2026)"),
 }
 PASSIVE_KICAD = ("C_0402", "C_0603", "C_0805", "R_0402")

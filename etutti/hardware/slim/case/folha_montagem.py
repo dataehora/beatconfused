@@ -22,7 +22,8 @@ for k,t in enumerate(["Parafusos do case (passo p8), o mesmo furo serve para os 
     "     Accu SPK30-2.2-8-CS-BZP (PZ1) nas 5 torres T.",
     "Nunca o contrário: a rosca do autoatarraxante é maior e o M2 fica solto.",
     "O T+P usa sempre o M2 x 14. Apertar só até a cabeça assentar.",
-    "Knob dos registros: cortar o eixo 4,25 mm (sobram 8,75 mm acima",
-    "da rosca); a porca e a arruela da Alps NÃO são usadas."]):
+    "Knob dos registros: cortar o eixo PELA ALTURA: ponta a 23,25 mm",
+    "acima da placa (cerca de 4,25 mm; medir com paquímetro).",
+    "A porca e a arruela da Alps NÃO são usadas."]):
     d.text((30,H*6+40+k*52),t,fill="black",font=g)
 o.save(os.path.join(R,"c6_montagem_folha.png"))

@@ -60,7 +60,7 @@ add(12, "JLC3DP", "Casca (MJF PA12 preto, 75,9 cm3)", "case/out/tampo.step", 1, 
 add(13, "JLC3DP", "Bandeja (MJF PA12, 53,6 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
 add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espacador_regua.step (case/espacador.py)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
 add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
-add(16, "JLC3DP", "Knobs de volume e registros (SLA)", "case/out/knob_a9_{volume,registros}.step", 2, 2, 1.50, "USD", est, "https://jlc3dp.com")
+add(16, "JLC3DP", "Knobs de volume e registros (SLA), 3 apertos de cada", "case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step", 2, 6, 1.50, "USD", est, "https://jlc3dp.com")
 add(None, "JLC3DP", "Frete", "-", 0, 1, 20.0, "USD", est, "https://jlc3dp.com")
 # fasteners and feet
 add(17, "Accu", "M2,5 x 3 Torx T8 cabeça baixa (módulo)", "SHCL-M2.5-3-A2", 1, 2, 0.44, "GBP", cat, ACCU + "torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2")
@@ -117,7 +117,7 @@ for forn in dict.fromkeys(x["fornecedor"] for x in L):
                                                                       x["moeda"], br(x["total"]), x["status"], x["nota"]))
     md += ["", "**Total %s:** %s" % (forn, " + ".join("%s %s" % (m, br(v)) for m, v in tot.get(forn, {}).items()) or "sem preço"), ""]
 md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: %s." % (br(res["total_usd"]), br(res["total_gbp"]), res["cambio_assumido"]),
-       "Por status: catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (switches; os cabos FFC não têm valor)." % (br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
+       "Por status: catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (os cabos FFC e o guia de luz não têm valor)." % (br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
        "## O que falta para fechar o protótipo", "",
        "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
        "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",

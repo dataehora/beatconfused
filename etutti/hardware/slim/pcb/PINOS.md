@@ -19,7 +19,7 @@ Contrato entre a eletronica e a programacao. O processador e o modulo **SparkFun
 | 14 | OUT_R1 | 34 | A0 | ADC | saida analogica da fileira 1 (a mais baixa) |
 | 15 | OUT_R2 | 38 | A1 | ADC | fileira 2 |
 | 16 | VBAT_S | 20 | RX2 | ADC | VBAT/2 (1M/1M) |
-| 17 | VOL_ADC | 22 | TX2 | ADC | cursor do potenciometro de volume Alps RK117 (10 k linear, com chave de empurrar; topo no +3V3; 10 k + 100 nF); so volume, batente a batente |
+| 17 | VOL_ADC | 22 | TX2 | ADC | cursor do potenciometro de volume Bourns PRS11R-415F (10 k linear, com chave de empurrar; topo no +3V3; 10 k + 100 nF); so volume, batente a batente |
 | 18 | I2C_SDA | 12 | I2C_SDA | I2C | Wire SDA (SGTL5000 0x0A) |
 | 19 | I2C_SCL | 14 | I2C_SCL | I2C | Wire SCL |
 | 20 | I2S_LRCLK | 52 | AUD_LRCLK | I2S | LRCLK |
@@ -60,11 +60,11 @@ Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170501 (R17SL; a 170701 tem a m
 | 6 | 7 | 10730 | 2.295 V | 2.07 - 2.49 V | 0.20 V |
 | 7 | 8 | 20730 | 2.690 V | 2.49 - 3.00 V | 0.20 V |
 
-Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.
+Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. Pelo desenho da Alps (p.141, visto pelo eixo) a posicao 1 (terminal 2 = L) esta no batente anti-horario e o giro ate H e horario: a tabela esta nessa ordem; conferir na peca real.
 
 ## Liga/desliga pelo clique do knob de volume (R18SL / A9)
 
-O volume e um Alps RK117 com chave de empurrar momentanea (0,5 mm). **Um clique liga** (hardware: a borda da chave arma o latch pelo Q205; o firmware nao participa) e **segurar 3 s desliga** (firmware). O potenciometro e so volume, de batente a batente (300 graus): nao ha mais zona de OFF, amostrador, TPL5111, MCP6542 nem memoria MEM.
+O volume e um Bourns PRS11R-415F com chave de empurrar momentanea (0,5 mm). **Um clique liga** (hardware: a borda da chave arma o latch pelo Q205; o firmware nao participa) e **segurar 3 s desliga** (firmware). O potenciometro e so volume, de batente a batente (300 graus): nao ha mais zona de OFF, amostrador, TPL5111, MCP6542 nem memoria MEM.
 
 **O que a programacao faz (pino 25 = PUSH_N):**
 

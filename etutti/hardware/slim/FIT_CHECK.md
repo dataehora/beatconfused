@@ -1,3 +1,11 @@
+## C6 (SPEC R48SL §8.36, 8 dez 2026): knobs, 17 pés, parafusos, portão de fabricação
+
+- **Knob dos registros:** SW401 desenhada 0,5 mm baixa (corrigida); a bucha M9 acaba em z 22,5, 1,15 abaixo do topo do tampo. Eixo cortado pela altura (ponta 23,25 mm acima da placa); knob a 0,50 do tampo; chato encaixado 7,1 (`case/out/knobs_c6.json`).
+- **Revisão independente:** o traço do knob dos registros estava 90 graus fora da escala (corrigido, conferido no desenho da Alps p.141); três apertos de cada knob para imprimir; cone dos parafusos de volta a 90 graus; instrução da aba da SW401 retirada.
+- **17 pés:** rigidez em `case/out/rigidez_c6.json` (na mesa dentro de 0,1 mm; no colo não: 0,40 / 0,60 mm no aperto do volume).
+- **Fit check:** `case/out/fit_check.json` e `fit_check_pt.json`: 548 pares, 0 interferências.
+- **Riscos que só a peça real responde:** aperto dos knobs; torre com o autoatarraxante; SW401 sem porca; folga do switch na grade; chave E do J101; FFC de 20 mm; chato do Bourns (desenho não está no repositório); pés (-88,9; 49,06) e (-96,5; 52) a 8,15 mm entre centros (0,15 mm entre eles).
+
 ## C5 (SPEC R47SL, 7 dez 2026): ligação da bateria
 
 - Header J202 até o pátio do RV401 0,14 mm, ao D401 1,11 mm; plugue até z 16,0, fio mais alto 18,65, casca por baixo 22,15; pontas dos pinos 2,9 mm acima do piso (`case/out/fios_a12.json`).

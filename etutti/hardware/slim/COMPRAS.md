@@ -78,10 +78,10 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | 13 | Bandeja (MJF PA12, 53,6 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
 | 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
-| 16 | Knobs de volume e registros (SLA) | [case/out/knob_a9_{volume,registros}.step](https://jlc3dp.com) | 2 | 2 | 1,50 | USD 3,00 | estimado |  |
+| 16 | Knobs de volume e registros (SLA), 3 apertos de cada | [case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step](https://jlc3dp.com) | 2 | 6 | 1,50 | USD 9,00 | estimado |  |
 |  | Frete | [-](https://jlc3dp.com) |  | 1 | 20,00 | USD 20,00 | estimado |  |
 
-**Total JLC3DP:** USD 84,60
+**Total JLC3DP:** USD 90,60
 
 ## Accu
 
@@ -132,8 +132,8 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 
 ## Total geral
 
-**US$ 505,13 (≈ £ 388,56)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 134,93; estimado US$ 370,19; cotação pendente US$ 0,00 (switches; os cabos FFC não têm valor).
+**US$ 511,13 (≈ £ 393,17)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 376,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 

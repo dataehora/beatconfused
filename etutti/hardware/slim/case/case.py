@@ -331,9 +331,9 @@ def build_tray(screws=True, rim_on=True):
 
 
 def seat(x, y):
-    """conical seat of a DIN 965 M2 under a foot: D4.2 -> D2.2 over 1.0, mouth on the foot recess floor"""
+    """conical seat (90 deg) of the countersunk screws under a foot: D4.2 -> D2.4 over 0.9, mouth on the foot recess floor"""
     z = FOOT_RECESS[1] - 0.01
-    return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=1.0).circle(SCREW_D / 2).loft()
+    return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=(SEAT_MOUTH_D - SCREW_D) / 2).circle(SCREW_D / 2).loft()
 
 
 def foot_solid():
