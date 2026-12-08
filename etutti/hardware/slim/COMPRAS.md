@@ -82,9 +82,9 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
 | 15 | Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36 | [estudos/botao/botao_ensaio_{100,104,108,112}.step](https://jlc3dp.com) | 4 | 4 | 0,60 | USD 2,40 | estimado | 1 a 4 covinhas no topo identificam a largura |
 | 16 | Knobs de volume e registros (SLA), 3 apertos de cada | [case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step](https://jlc3dp.com) | 2 | 6 | 1,50 | USD 9,00 | estimado |  |
-|  | Frete | [-](https://jlc3dp.com) |  | 1 | 20,00 | USD 20,00 | estimado |  |
+|  | Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36) | [-](https://jlc3dp.com) |  | 2 | 20,00 | USD 40,00 | estimado |  |
 
-**Total JLC3DP:** USD 93,00
+**Total JLC3DP:** USD 113,00
 
 ## Accu
 
@@ -136,8 +136,8 @@ Gerado por `fornecimento/compras.py` (8 dez 2026). **Nada encomendado, nada cota
 
 ## Total geral
 
-**US$ 547,13 (≈ £ 420,87)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: catálogo US$ 134,93; estimado US$ 412,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 567,13 (≈ £ 436,25)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: catálogo US$ 134,93; estimado US$ 432,19; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 

@@ -5,6 +5,10 @@
 - **Rigidez no aperto do volume** (`case/out/rigidez_c7.json`, 5,9 / 8,8 N): placa 0,028 / 0,042; bandeja na mesa 0,045 / 0,068 (pés moles 0,048 / 0,071), dentro de 0,1 mm cada; soma no knob na mesa 0,073 / 0,109 (C6: 0,061 / 0,091); no colo 0,40 / 0,60, como antes (aceito, R49SL). Teclas a 3 N na mesa: 0,062 (1 tecla), 0,210 (acorde de 5), iguais à C6.
 - **Fit check:** 548 pares, 0 interferências, com os parafusos de máquina e com os autoatarraxantes (`case/out/fit_check.json`, `fit_check_pt.json`).
 
+## C7: revisão independente do pacote do portão (8 dez 2026)
+
+Duas passadas por um revisor separado (só leitura). Nada grave. 1 médio: as cabeças de botão eram pedidas de uma vez só, sem o ensaio de fendas que `botao.py` já previa; corrigido com `estudos/botao/botao_ensaio_{100,104,108,112}.step` (1 a 4 covinhas). 7 leves (broca 2,4; 17 pés no inventário; legenda da planta de baixo; nota da pasta obsoleta; texto do H101; folha de montagem no roteiro; textos velhos) corrigidos. Segunda passada: todos fechados, **pacote do portão completo**. Fit check refeito: 548 pares, 0 interferências (com M2 de máquina e com autoatarraxante). Riscos que só a peça real responde: clipe do switch na grade; cabeças e knobs de resina; furos no PA12; chave E do J101 e rotações na prévia; montagem Economic da régua estreita e taxa real do ENIG; FFC; estoque e polaridade da bateria; KS-33D na UKeebs e curso do sensor; guia de luz; rigidez no colo; knobs presos só pela solda; nada rodou neste hardware.
+
 ## C6 (SPEC R48SL §8.36, 8 dez 2026): knobs, 17 pés, parafusos, portão de fabricação
 
 - **Knob dos registros:** SW401 desenhada 0,5 mm baixa (corrigida); a bucha M9 acaba em z 22,5, 1,15 abaixo do topo do tampo. Eixo cortado pela altura (ponta 23,25 mm acima da placa); knob a 0,50 do tampo; chato encaixado 7,1 (`case/out/knobs_c6.json`).

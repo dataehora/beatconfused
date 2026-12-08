@@ -2,11 +2,11 @@
  "data": "8 dez 2026",
  "linhas": 48,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 547.13,
- "total_gbp": 420.87,
+ "total_usd": 567.13,
+ "total_gbp": 436.25,
  "usd_por_status": {
   "catálogo": 134.93,
-  "estimado": 412.19,
+  "estimado": 432.19,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -32,7 +32,7 @@
    "USD": 59.5
   },
   "JLC3DP": {
-   "USD": 93.0
+   "USD": 113.0
   },
   "Accu": {
    "GBP": 10.66,
@@ -431,13 +431,13 @@
   {
    "n": null,
    "fornecedor": "JLC3DP",
-   "peca": "Frete",
+   "peca": "Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36)",
    "pn": "-",
    "usa": 0,
-   "compra": 1,
+   "compra": 2,
    "preco_un": 20.0,
    "moeda": "USD",
-   "total": 20.0,
+   "total": 40.0,
    "status": "estimado",
    "link": "https://jlc3dp.com",
    "nota": ""

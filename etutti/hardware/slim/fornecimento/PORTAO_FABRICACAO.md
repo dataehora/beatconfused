@@ -153,6 +153,8 @@ Na prévia: unidade em mm; casca por volta de 252 mm de comprimento. Não deixar
 4. SparkFun, DigiKey, The Pi Hut, TME, Accu.
 5. **JLC3DP por último**, depois que placas e switches chegarem e você conferir: o switch encaixa na grade e a placa tem as medidas esperadas. Isso custa cerca de duas semanas e evita reimprimir o case. Para ganhar tempo, pode pedir junto, aceitando esse risco.
 
+A JLC3DP vem em **dois envios**: primeiro o case, os espaçadores, os knobs e as 4 cabeças de ensaio; depois do ensaio, as 36 cabeças (a lista já conta os dois fretes).
+
 ## 6. Ao receber, antes de energizar
 
 - Montagem: seguir a folha `case/renders/c7_montagem_folha.png`. Os traços dos knobs e a escala do tampo são pintados à mão (caneta de tinta branca).

@@ -66,7 +66,7 @@ add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espa
 add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
 add(15, "JLC3DP", "Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36", "estudos/botao/botao_ensaio_{100,104,108,112}.step", 4, 4, 0.60, "USD", est, "https://jlc3dp.com", "1 a 4 covinhas no topo identificam a largura")
 add(16, "JLC3DP", "Knobs de volume e registros (SLA), 3 apertos de cada", "case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step", 2, 6, 1.50, "USD", est, "https://jlc3dp.com")
-add(None, "JLC3DP", "Frete", "-", 0, 1, 20.0, "USD", est, "https://jlc3dp.com")
+add(None, "JLC3DP", "Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36)", "-", 0, 2, 20.0, "USD", est, "https://jlc3dp.com")
 # fasteners and feet
 add(17, "Accu", "M2,5 x 3 Torx T8 cabeça baixa (módulo)", "SHCL-M2.5-3-A2", 1, 2, 0.44, "GBP", cat, ACCU + "torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2")
 add(18, "Accu", "M2 x 8 escareado de máquina (case): usar PRIMEIRO", "SIK-M2-8-A2", 5, 6, 0.19, "GBP", cat, ACCU + "phillips-countersunk-screws/65899-SIK-M2-8-A2")
