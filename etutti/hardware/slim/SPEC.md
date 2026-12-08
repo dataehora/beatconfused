@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R47SL
+# eTutti Slim — SPEC R48SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,18 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R47SL (8 dez 2026)
+
+Resposta à C5 (PR #322, mesclado). O J aprovou tudo como recomendado:
+
+1. **J202 na face de cima** (JST PH B2B-PH-K-S, furo passante, soldado em casa; plugue com rabicho Adafruit 261 emendado na bateria): confirmado. Os pads de baixo da versão antiga saíram.
+2. **8.1 = (a):** **+2 pés** sob os pilares (−88,9; 49,06) e (−62,7; 46,06): a bandeja passa de 0,41 para 0,049 mm a 8,8 N no aperto do volume. Ficam **17 pés** (o pacote de 100 cobre).
+3. **8.2 = (a):** guia VCC LFB050CTP como está, cabeça 1,0 mm abaixo do topo, sem cortar; a profundidade do rebaixo se ajusta depois da primeira impressão.
+4. **8.3 = (a):** o J confere a UKeebs (KS-33D).
+5. **8.4: comprar os dois tipos** de parafuso do case: os SIK de máquina e um **autoatarraxante escareado M2 para plástico**, de catálogo, com STEP; o mesmo furo tem de servir para os dois (ou dizer o que muda). Testa-se na primeira impressão.
+6. **Fornecimento por conta do J:** cabos FFC de 20 mm sob medida (especificação em `fornecimento/PEDIDO_FFC.md`) e guia de luz LFB050CTP (o fabricante diz mínimo de 1000). Na lista de compras as duas linhas ficam "fornecimento do J"; o Code não contata fornecedor.
+7. **Knob dos registros (observação do J):** no 3D, o pescoço do volume (bucha M7 roscada) atravessa o tampo, como esperado, mas no SW401 nada sobe pelo tampo: só o eixo entra no knob e o knob parece parar ao encostar. O tampo tem furo D10,4 "para bucha M9" no eixo dos registros (`case.py`, `REG_HOLE_D`), mas no corte a parte larga da SRBV170501 termina abaixo do tampo. Conferir com o desenho da Alps se a peça tem bucha roscada e de que altura, se o modelo e o corte do eixo estão certos, e o que segura e centra o knob; propor a correção (bucha passando com porca, colar/ressalto no tampo, furo menor), com folgas do knob girando ao tampo.
 
 ## Mudanças desde a R46SL (7 dez 2026)
 
@@ -1541,4 +1553,18 @@ Branch `slim-c5` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 6a. **Guia de luz do D401 (pergunta do J, R47SL):** hoje é um cilindro D2,9 solto num furo D3,0 do tampo (0,05 mm de folga por lado, menos que a tolerância de ±0,3 do MJF), de 0,3 mm acima do LED até a face de cima, sem fixação definida e sem passo na folha de montagem. Escolher um **guia de luz de catálogo com fixação própria** (aba/flange, trava de pressão ou encaixe no painel; Bivar, Dialight, VCC, Mentor etc.), com STEP; desenhar o furo/assento do tampo para ele com a tolerância do MJF; dizer como fica retido, a distância ao LED e se a luz chega bem (ângulo do 0805 × diâmetro do guia). Pôr na cena 3D, no fit check, na lista de compras e um passo na folha de montagem. Dizer também se o D401 pode ser montado pela JLCPCB (só se não exigir montagem da face de cima) ou se continua soldado em casa, com o que isso pede (ferro de ponta fina, fluxo, pinça).
 7. **Revisão independente** e **imagens** (todas, listadas no bloco, inclusive o guia de luz em corte sobre o LED, o montado com botões, a vista explodida atualizada e os desenhos esquemáticos: planta, vista frontal, cortes, com a ligação da bateria).
 8. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado. Se tudo fechar: commit → PR → merge. Pare.
+9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.36 Sessão C6 — últimos ajustes e roteiro do portão de fabricação [Design + Eletrônica + revisão independente]
+
+Branch `slim-c6` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit por etapa. A placa principal não muda nesta sessão (se algo exigir mexer nela: parar e trazer números e opções).
+
+1. **Knob dos registros (item 7 das Mudanças desde a R47SL):** desenho da Alps SRBV170501 (bucha, altura, rosca, porca, eixo, achatado), comparar com o STEP em `modelos/alps_SRBV170501/` e com a cena; explicar por que hoje nada sobe pelo tampo; corrigir modelo/tampo/corte do eixo; folgas do knob girando ao tampo (≥ 0,5 mm), achatado dentro do knob, retenção e centragem; corte pelos dois knobs lado a lado.
+2. **+2 pés (8.1 a):** rebaixos na bandeja, rigidez refeita (teclas e aperto do volume, 5,9 e 8,8 N), desenho da planta de baixo com 17 pés, lista de compras.
+3. **Parafusos do case (8.4):** achar o autoatarraxante escareado M2 para plástico com STEP (Accu, Würth, Bossard, EJOT etc.); o furo do case para os dois tipos; os dois na lista de compras; nota na folha de montagem sobre qual usar primeiro.
+4. **Lista de compras:** FFC e guia de luz como "fornecimento do J"; KS-33D com a nota de conferência do J; novo total.
+5. **Pendências de imagem da C5:** título "C4" no corte da bandeja; desenhos esquemáticos (planta, vista frontal, cortes) com o conector J202, o plugue e os fios da bateria; vistas de montagem sem cortar a ponta do instrumento.
+6. **Roteiro do portão de fabricação** (`fornecimento/PORTAO_FABRICACAO.md`, em português, para o J seguir sozinho): para cada pedido (JLCPCB placa principal com montagem, réguas com montagem, grade; JLC3DP; Accu; LCSC; TME; DigiKey; SparkFun; Ormix; UKeebs; FFC e guia por conta do J): arquivos a enviar (caminho exato), escolhas do formulário (camadas, **espessura 1,2 mm**, acabamento, cor, montagem Economic só face de baixo, quantidade, material e cor da impressão), o que conferir na prévia (J101 chave E, J201, SW403, pino 1, rotações), quantidades com reserva e a ordem sugerida de pedido. Nada é cotado nem pedido pelo Code.
+7. **Revisão independente** e **imagens** (todas, listadas no bloco, inclusive o corte pelos dois knobs, o montado com botões, a vista explodida e os desenhos esquemáticos: planta, vista frontal, cortes).
+8. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado, nenhum fornecedor contatado. Se tudo fechar: commit → PR → merge. Pare.
 9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
