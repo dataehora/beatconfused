@@ -1,5 +1,10 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## C7 (SPEC R49SL §8.37, 8 dez 2026): arquivos da Bourns, RV401, acabamento
+
+- **RV401:** folha REV 08/25 e STEP do fabricante no repositório (`modelos/bourns_PRS11R/`). Pegada igual ao desenho (5 furos D1,0; rasgos 1,8 × 2,6 com 11,1 de fora a fora); terminal 1 = fim anti-horário = GND no esquema (volume 0), sem inversão no firmware (`estudos/rv401/conferencia_c7.json`).
+- **Acabamento:** ENIG (principal e régua), HASL sem chumbo (grade). Acréscimo estimado US$ 15,50 por pedido (`fornecimento/PORTAO_FABRICACAO.md` §1). Cobre e posições das três placas não mudaram.
+
 ## C5 (SPEC R47SL §8.35, 7 dez 2026): bateria com conector, 1,2 mm, 2º jogo, rigidez, fornecimento, revisão
 
 - **J202** = JST B2B-PH-K-S (C131337), furo passante, **face de cima**, soldado em casa; rabicho Adafruit 261 emendado nos fios da LP803040 (cortar o SYR-02T um fio de cada vez; ~18 mm de fio na bateria, ~48 mm (+) / ~45 mm (−) no rabicho). Polaridade só pelo multímetro. Só VBAT/GND mudaram (`pcb/principal/aplica_c5.py`). ERC 0/0, DRC 0/0/0, paridade 0.

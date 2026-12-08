@@ -1,3 +1,10 @@
+## C7 (SPEC R49SL §8.37, 8 dez 2026): RV401 pelo fabricante, pé afastado
+
+- **RV401 (STEP e desenho da Bourns):** bucha M7 até z 21,8; eixo D6, ponta z 29,8; chato 4,5 entre faces, 5,0 de comprimento (z 24,8 a 29,8); curso 300° ± 10°. No fim anti-horário o chato aponta a 120° (visto de cima, 0° = fundo) e o traço do knob a 210° (7 h), sobre o primeiro risco da escala: **certo**. Tolerância da folha no ângulo do chato (+10°/−5°): o traço pode ficar entre 200° e 215°. Pegada igual ao desenho. O STEP da EasyEDA era o mesmo modelo (`estudos/rv401/conferencia_c7.json`, `c7_achatado.png`).
+- **Pé do volume:** de (−88,9; 49,06) para (−87,5; 48,5). Antes os rebaixos Ø8,4 se **sobrepunham 0,25 mm** (os 0,15 mm da C6 eram entre os pés Ø8); agora a parede mínima é **1,26 mm** (`case/out/numeros.json`).
+- **Rigidez no aperto do volume** (`case/out/rigidez_c7.json`, 5,9 / 8,8 N): placa 0,028 / 0,042; bandeja na mesa 0,045 / 0,068 (pés moles 0,048 / 0,071), dentro de 0,1 mm cada; soma no knob na mesa 0,073 / 0,109 (C6: 0,061 / 0,091); no colo 0,40 / 0,60, como antes (aceito, R49SL). Teclas a 3 N na mesa: 0,062 (1 tecla), 0,210 (acorde de 5), iguais à C6.
+- **Fit check:** 548 pares, 0 interferências, com os parafusos de máquina e com os autoatarraxantes (`case/out/fit_check.json`, `fit_check_pt.json`).
+
 ## C6 (SPEC R48SL §8.36, 8 dez 2026): knobs, 17 pés, parafusos, portão de fabricação
 
 - **Knob dos registros:** SW401 desenhada 0,5 mm baixa (corrigida); a bucha M9 acaba em z 22,5, 1,15 abaixo do topo do tampo. Eixo cortado pela altura (ponta 23,25 mm acima da placa); knob a 0,50 do tampo; chato encaixado 7,1 (`case/out/knobs_c6.json`).

@@ -6,6 +6,14 @@ Quantidades para **1 instrumento**, com reserva.
 
 `case/out/` não vai para o Git: os arquivos de impressão existem só no PC onde os scripts rodaram.
 
+## Decisões já tomadas pelo J (R49SL)
+
+- **Espessura 1,2 mm** nas três placas (a principal de 1,6 foi avaliada e não adotada: 2,37× mais rígida, mas só tiraria ~0,024 mm no aperto do volume e quebraria folgas; ideia para a versão seguinte).
+- **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
+- **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
+- **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
+- **Acabamento:** ENIG na principal e na régua, HASL sem chumbo na grade.
+
 ## 0. Antes de pagar qualquer pedido
 
 1. **UKeebs (n 11):** abrir a página e confirmar que é o **Gateron KS-33D** (KS-33DD10B060NW-D276), preço, estoque e frete para Londres. Sem esse switch, a grade, a régua e o case não servem.

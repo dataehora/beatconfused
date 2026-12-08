@@ -1,5 +1,14 @@
 # eTutti Slim · Registro de restrições do case (SPEC R12SL §3.1; **A8 / R17SL: R75–R80 novos, R66–R74 superados no que diz respeito à posição e ao platô: o par fica no pé da placa com tampo plano**; **sessão A6 / R15SL: knobs comerciais, itens R09–R16, R39, R40 superados, R66–R74 novos no fim da tabela**)
 
+## Decisões da R49SL (8 dez 2026, sessão C7)
+
+- **Espessura 1,2 mm** nas três placas (a principal de 1,6 foi avaliada e não adotada: 2,37× mais rígida, mas só tiraria ~0,024 mm no aperto do volume e quebraria folgas; ideia para a versão seguinte).
+- **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
+- **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
+- **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
+- **Acabamento:** ENIG na principal e na régua, HASL sem chumbo na grade.
+- **Pés:** o do volume passou de (−88,9; 49,06) para (−87,5; 48,5): parede mínima entre rebaixos 1,26 mm (o `case.py` falha abaixo de 1,0).
+
 ## C4 (R46SL, 7 dez 2026): R112–R113 atualizados
 
 | ID | Fator | Medida | Estado |
