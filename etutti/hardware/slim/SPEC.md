@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R48SL
+# eTutti Slim — SPEC R49SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,19 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R48SL (8 dez 2026)
+
+Resposta à C6 (PR #324, mesclado). O J decidiu:
+
+1. **Acabamento por placa (8.1):** **ENIG** na placa principal e na régua (peças de passo 0,5 mm e com pad exposto: M.2, USB-C, FFC, BQ24075, TPS63001, SGTL5000, TMAG5253, 74HC595 DHVQFN); **HASL sem chumbo** na grade (sem componentes). A JLCPCB deixou de dar ENIG de graça (jul 2026): o Code lê a taxa publicada (página de preços ou de ajuda, sem cotação em portal) e põe o valor real na lista; se a diferença for grande, o J decide de novo com o número. Um "projeto para HASL" foi avaliado e não adotado: a irregularidade é no próprio pad e o passo vem das peças, sem alternativa de passo maior.
+2. **Espessura:** fica **1,2 mm** nas três placas. A placa principal de 1,6 mm foi avaliada (Chat, 8 dez): 2,37× mais rígida, mas só tira ~0,024 mm no aperto do volume; não muda as teclas (não passam por ela) nem a bandeja (que limita, inclusive no colo); os pés seguram a bandeja, não a placa; +0,4 mm de altura quebraria folgas (knob dos registros 0,50→0,10, volume apertado 0,60→0,20, guia–LED 0,43→0,03, ou parafuso do módulo ao piso 0,55→0,15) e pediria outro empilhamento para o par USB. Fica como ideia para uma versão seguinte, se o protótipo apontar a placa.
+3. **Rigidez no colo (8.2 = a):** aceita no protótipo; sentir na peça.
+4. **Case pela JLC3DP (8.3 = a):** pedido **depois** de receber placas e switches e conferir o encaixe.
+5. **Bourns PRS11R-415F-S103B1 (8.4 = a):** o J baixou a folha de dados (PDF) e o STEP do fabricante e os pôs nas pastas do repositório no computador dele (`fornecimento/datasheets/` e `modelos/bourns_PRS11R/`); ainda não estão no GitHub.
+6. **STEP do autoatarraxante Accu (8.5):** foi o J que pôs. Registro confirmado.
+7. **Pés próximos (Chat):** o pé novo em (−88,9; 49,06) fica a 0,15 mm do pé em (−96,5; 52): parede entre rebaixos fina demais para imprimir. Afastar para deixar **≥ 1,0 mm** de parede, refazer a rigidez (critério de antes) e as plantas.
+8. **Knobs presos só pela solda (Chat, risco registrado):** as buchas do RV401 e da SW401 terminam abaixo do tampo; a porca e a arruela que vêm com as peças não são usadas. Aceito no protótipo; ideia para a versão seguinte: bucha atravessando o tampo, com porca.
 
 ## Mudanças desde a R47SL (8 dez 2026)
 
@@ -1568,3 +1581,16 @@ Branch `slim-c6` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 7. **Revisão independente** e **imagens** (todas, listadas no bloco, inclusive o corte pelos dois knobs, o montado com botões, a vista explodida e os desenhos esquemáticos: planta, vista frontal, cortes).
 8. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado, nenhum fornecedor contatado. Se tudo fechar: commit → PR → merge. Pare.
 9. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.37 Sessão C7 — fechamento do pacote para o portão [Design + Eletrônica + revisão independente]
+
+Branch `slim-c7` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit por etapa. A placa principal, a régua e a grade não mudam de cobre nem de posição nesta sessão.
+
+1. **Arquivos da Bourns:** achar no computador do J a folha de dados e o STEP do PRS11R-415F-S103B1 (`fornecimento/datasheets/`, `modelos/bourns_PRS11R/` ou onde estiverem), confirmar que são do PN certo, pôr nas pastas do padrão (com licença, se houver), registrar no `modelos/INVENTARIO.md` e no `LEIA-ME`; fazer commit.
+2. **Conferência do RV401 pelo fabricante:** usar o STEP da Bourns no lugar do da EasyEDA; conferir com o desenho bucha, eixo, achatado (de que lado fica em relação aos terminais, no fim do curso anti-horário), curso de 300° e a posição do traço do knob de volume na escala; refazer o corte pelos dois knobs e o fit check. Se algo divergir do que está na placa (pegada) ou no case, parar e trazer.
+3. **Pés:** afastar o pé novo (≥ 1,0 mm de parede entre rebaixos), refazer a rigidez (aperto do volume 5,9 e 8,8 N; teclas) e a planta de baixo.
+4. **Acabamento:** ENIG na placa principal e na régua, HASL sem chumbo na grade, no `PORTAO_FABRICACAO.md`, nos `LEIA-ME` dos pacotes e na lista de compras, com a taxa publicada do ENIG (fonte e data; sem cotação em portal).
+5. **Registro das decisões** da R49SL (espessura 1,2, colo aceito, JLC3DP depois, knobs presos pela solda) nos relatórios e no roteiro do portão.
+6. **Revisão independente** do pacote inteiro do portão (com segunda passada do revisor depois das correções) e **imagens** (todas, listadas no bloco, inclusive o corte pelos dois knobs com o STEP da Bourns, a planta de baixo, o montado com botões, a vista explodida e os desenhos esquemáticos).
+7. **Para no portão de fabricação do protótipo:** nada cotado em portal, nada encomendado, nenhum fornecedor contatado. Se tudo fechar: commit → PR → merge. Pare.
+8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
