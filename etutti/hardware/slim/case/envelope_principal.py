@@ -47,7 +47,7 @@ def main():
                        "novos": {"H6": list(C.NEW_POSTS[0]), "H7": list(C.NEW_POSTS[1]), "H8": list(C.NEW_POSTS[2]), "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)", "furo_placa_d": 2.2, "cabeca_m2_d": 3.8, "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"}},
            "bateria": {"x": [round(C.BATT_X0, 3), round(C.BATT_X0 + C.BATT[0], 3)], "y": [round(C.BATT_Y0, 3), round(C.BATT_Y0 + C.BATT[1], 3)], "nome": "Cellevia LP803040", "dim": "%.1f x %.1f x %.1f" % tuple(C.BATT)},
            "baia_bateria": {"x": [C.BAY[0], C.BAY[2]], "y": [C.BAY[1], C.BAY[3]], "parede_direita_x": [C.BAY[2], C.BAY[2] + 1.2], "altura_parede_z": 7.0, "bateria": "VARTA 56457 201 016: 34,5 x 52,0 x 5,35 (STEP 5,36)",
-                          "saida_dos_fios": {"x": [C.WIRE_SLOT[0], C.WIRE_SLOT[1]], "y": C.BAY[3], "z_de": C.WIRE_SLOT[2], "destino": "J202 (JST SH 3 vias, boca para -y), entre x -80 e -66, y 49-52"}},
+                          "saida_dos_fios": {"x": [C.WIRE_SLOT[0], C.WIRE_SLOT[1]], "y": C.BAY[3], "z_de": C.WIRE_SLOT[2], "destino": "C5: os fios saem por CIMA da parede da baia e da placa ate J202 (JST PH vertical na face de cima, (-71; 57,7))"}},
            "knobs": {"revisao": "R17SL/A8: par no pe da placa, tampo PLANO; o sensor Hall e o ima sairam (R15SL)",
                      "led": {"eixo": list(C.LED_RING), "furo_d": C.LED_HOLE_D},
                      "registros": {"peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima", "eixo": list(C.REG), "corpo_z_topo": 15.5, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP},

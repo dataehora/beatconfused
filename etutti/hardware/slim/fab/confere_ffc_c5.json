@@ -1,0 +1,43 @@
+{
+ "easyeda": {
+  "titulo": "KH-FPC0.5-H1.0SMT-8P-QCHF",
+  "pads": 10
+ },
+ "placas": {
+  "regua J1": {
+   "footprint": "FFC_8P_0.5_KH-H1.0",
+   "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+   "pads": 10,
+   "pior_diferenca_de_distancia_mm": 0.0,
+   "pior_diferenca_de_tamanho_mm": 0.0
+  },
+  "principal J601": {
+   "footprint": "FFC_8P_0.5_KH-H1.0",
+   "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+   "pads": 10,
+   "pior_diferenca_de_distancia_mm": 0.0,
+   "pior_diferenca_de_tamanho_mm": 0.0
+  },
+  "principal J602": {
+   "footprint": "FFC_8P_0.5_KH-H1.0",
+   "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+   "pads": 10,
+   "pior_diferenca_de_distancia_mm": 0.0,
+   "pior_diferenca_de_tamanho_mm": 0.0
+  },
+  "principal J603": {
+   "footprint": "FFC_8P_0.5_KH-H1.0",
+   "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+   "pads": 10,
+   "pior_diferenca_de_distancia_mm": 0.0,
+   "pior_diferenca_de_tamanho_mm": 0.0
+  },
+  "principal J604": {
+   "footprint": "FFC_8P_0.5_KH-H1.0",
+   "valor": "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
+   "pads": 10,
+   "pior_diferenca_de_distancia_mm": 0.0,
+   "pior_diferenca_de_tamanho_mm": 0.0
+  }
+ }
+}

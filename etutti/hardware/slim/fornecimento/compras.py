@@ -43,16 +43,18 @@ add(2, "JLCPCB", "Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores)", "
 add(3, "JLCPCB", "Grade FR-4 1,2 mm (sem montagem)", "fab/grade/slim_grade_gerbers.zip", 4, 1, 8.0, "USD", est, JLC, "lote de 5; 4 usadas; escolher 1,2 mm")
 add(None, "JLCPCB", "Frete das placas", "-", 0, 1, 30.0, "USD", est, JLC, "sem impostos")
 # home-soldered parts
-add(4, "LCSC", "Espaçador SMD M2,5 do módulo (H101)", "Würth 9774025151R (C7496631)", 1, 2, 0.63, "USD", cat, LC % "C7496631", "preço visto na biblioteca JLCPCB")
-add(5, "LCSC", "Chave de registros, 7 posições (SW401)", "Alps SRBV170501 (C470375)", 1, 1, lib["C470375"]["preco_usd"], "USD", cat, LC % "C470375", "estoque 310")
-add(6, "LCSC", "Conector de fone 3,5 mm (J301)", "XKB PJ-320A (C2884926)", 1, 5, lib["C2884926"]["preco_usd"], "USD", cat, LC % "C2884926", "mínimo 5")
-add(7, "LCSC", "LED bicolor 0805 (D401)", "XINGLIGHT XL-2012SURUGC (C965845)", 1, 20, lib["C965845"]["preco_usd"], "USD", cat, LC % "C965845", "mínimo estimado 20")
+add(4, "LCSC", "Espaçador SMD M2,5 do módulo (H101)", "Würth 9774025151R (C7496631)", 1, 2, 0.63, "USD", cat, LC % "C7496631", "preço visto na biblioteca JLCPCB; 2º = 2º jogo")
+add(5, "LCSC", "Chave de registros, 7 posições (SW401)", "Alps SRBV170501 (C470375)", 1, 2, lib["C470375"]["preco_usd"], "USD", cat, LC % "C470375", "estoque 310; 2º jogo para a 2ª placa")
+add(6, "LCSC", "Conector de fone 3,5 mm (J301)", "XKB PJ-320A (C2884926)", 1, 5, lib["C2884926"]["preco_usd"], "USD", cat, LC % "C2884926", "mínimo 5 (cobre o 2º jogo)")
+add(7, "LCSC", "LED bicolor 0805 (D401)", "XINGLIGHT XL-2012SURUGC (C965845)", 1, 20, lib["C965845"]["preco_usd"], "USD", cat, LC % "C965845", "mínimo estimado 20 (cobre o 2º jogo)")
+add(26, "LCSC", "Conector da bateria na placa (J202), furo passante, face de cima", "JST B2B-PH-K-S (C131337)", 1, 5, 0.032, "USD", cat, LC % "C131337", "mínimo estimado 5; cobre o 2º jogo")
+add(27, "The Pi Hut (ou DigiKey)", "Rabicho de bateria com plugue PH 2 vias, 100 mm, AWG26", "Adafruit 261", 1, 2, 0.90, "GBP", cat, "https://thepihut.com/collections/adafruit-cables/products/jst-ph-2-pin-jumper-cable-100mm-long", "conector compatível (não é JST original); conferir a polaridade com multímetro; 2º = 2º jogo; frete não incluído")
 add(None, "LCSC", "Frete", "-", 0, 1, 10.0, "USD", est, "https://www.lcsc.com", "pode ir no mesmo envio da JLCPCB")
-add(8, "Farnell", "Potenciômetro de volume com chave (RV401)", "Bourns PRS11R-415F-S103B1 (Farnell 5002672)", 1, 1, 2.70, "GBP", est, "https://uk.farnell.com/5002672", "a página recusou a consulta (403): preço estimado")
+add(8, "DigiKey UK", "Potenciômetro de volume com chave (RV401)", "Bourns PRS11R-415F-S103B1 (Farnell 5002672)", 1, 2, 2.83, "GBP", cat, "https://www.digikey.co.uk/en/products/detail/bourns-inc/PRS11R-415F-S103B1/13981053", "sem IVA; estoque 1653; a Farnell recusou a consulta (403); 2º = 2º jogo; frete não incluído")
 # module, battery, switches
 add(9, "SparkFun (ou revendedor no Reino Unido)", "Módulo MicroMod Teensy", "DEV-16402", 1, 1, 24.95, "USD", cat, "https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html", "em estoque; frete não incluído")
-add(10, "Ormix", "Bateria LiPo 1S 1000 mAh com PCM e fios", "Cellevia LP803040", 1, 1, 9.00, "EUR", cat, "https://ormix.lv/en/product/35361", "estoque 4; vem com plugue SYR-02T: cortar e soldar os fios; frete não incluído")
-add(11, "Gateron (revendedor a definir)", "Switch magnético baixo (com ímã)", "KS-33D (KS-33DD10B060NW-D276)", 32, 35, 0.50, "USD", pend, "https://www.gateron.com", "não está na loja oficial: pedir preço/mínimo a revendedor; 3 de reserva")
+add(10, "Ormix", "Bateria LiPo 1S 1000 mAh com PCM e fios", "Cellevia LP803040", 1, 1, 9.00, "EUR", cat, "https://ormix.lv/en/product/35361", "estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído")
+add(11, "UKeebs", "Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro", "Gateron KS-33D (KS-33DD10B060NW-D276)", 32, 70, 0.85, "USD", est, "https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set", "pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): conferir que é KS-33D, o estoque e o frete")
 # printed parts
 add(12, "JLC3DP", "Casca (MJF PA12 preto, 75,9 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
 add(13, "JLC3DP", "Bandeja (MJF PA12, 53,6 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
@@ -71,12 +73,13 @@ add(None, "Accu", "Frete", "-", 0, 1, 3.50, "GBP", est, ACCU)
 add(23, "TME", "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", 15, 100, 0.0853, "USD", cat, "https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", "mínimo 100; estoque 13 100")
 add(None, "TME", "Frete", "-", 0, 1, 12.0, "USD", est, "https://www.tme.eu")
 # FFC, light pipe, tools and consumables
-add(24, "Nicomatic ou PCBInsider", "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida", "texto em fornecimento/PEDIDO_FFC.md", 4, 6, None, "USD", pend, "https://pcbinsider.com/services/ffc-cable-assembly", "preço e mínimo não publicados; fora dos totais")
-add(25, "Farnell / DigiKey", "Guia de luz D2,9 (cortar em ~14,6)", "Bivar PLP2 ou Dialight 515 (PN e comprimento a confirmar)", 1, 2, 0.80, "GBP", est, "https://uk.farnell.com")
+add(24, "Fornecimento do J", "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida", "texto em fornecimento/PEDIDO_FFC.md", 4, 6, None, "USD", "fornecimento do J, sem preço", "", "especificação em PEDIDO_FFC.md; fora dos totais")
+add(25, "DigiKey UK", "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)", "VCC LFB050CTP", 1, 2, 0.70, "GBP", est, "https://www.digikey.co.uk", "preço estimado pelo do LFB063CTP (£ 0,69 sem IVA na DigiKey UK): abrir a página do LFB050CTP; o site do fabricante diz mínimo 1000, conferir a venda avulsa")
 add(None, "Ferragista / Amazon UK", "Chave Torx T8", "-", 1, 1, 3.00, "GBP", est, "https://www.accu.co.uk", "necessária para o parafuso do módulo")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ0 (se não tiver)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Chave Phillips PH0 (parafusos escareados do case)", "-", 1, 1, 4.00, "GBP", est, "")
-add(None, "Ferragista / Amazon UK", "Abraçadeira de nylon 2,5 x 1,2 mm (fios da bateria)", "-", 1, 100, 0.02, "GBP", est, "", "pacote de 100")
+add(None, "Ferragista / Amazon UK", "Broca 3,0 mm (repassar o furo do guia de luz)", "-", 1, 1, 2.00, "GBP", est, "")
+add(None, "Ferragista / Amazon UK", "Termoencolhível D2 e D3 (emendas do rabicho)", "-", 1, 1, 3.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)", "-", 1, 1, 18.00, "GBP", est, "")
 
 tot = {}
@@ -114,9 +117,11 @@ for forn in dict.fromkeys(x["fornecedor"] for x in L):
 md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC e sem impostos. Câmbio assumido: %s." % (br(res["total_usd"]), br(res["total_gbp"]), res["cambio_assumido"]),
        "Por status: catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (switches; os cabos FFC não têm valor)." % (br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
        "## O que falta para fechar o protótipo", "",
-       "1. Enviar o pedido de cotação das FFC (`fornecimento/PEDIDO_FFC.md`).", "2. Escolher o revendedor do KS-33D e confirmar o preço e o mínimo.",
-       "3. Confirmar o PN e o comprimento do guia de luz.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
-       "Compra-se 1 de cada peça de casa e 1 módulo: a 2ª placa montada pela JLC fica sem peças (reserva só da placa).", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", ""]
+       "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
+       "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações, 1,2 mm na régua e na grade.",
+       "Compram-se 2 jogos das peças de casa (a JLC monta 2 placas) e 1 só módulo.", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
+       "**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) "
+       "ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.", ""]
 open(os.path.join(SL, "COMPRAS.md"), "w", encoding="utf-8").write("\n".join(md))
 json.dump(dict(res, itens=L), open(os.path.join(HERE, "compras.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(json.dumps(res, indent=1, ensure_ascii=False))

@@ -1,5 +1,5 @@
 {
- "vias": 255,
+ "vias": 253,
  "vias_com_abertura_F_Mask": 0,
  "camadas_gerber": [
   "slim_principal-B_Cu.gbl",

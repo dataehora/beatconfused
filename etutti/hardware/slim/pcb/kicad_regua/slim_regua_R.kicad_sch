@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "43f3e6bf-683b-567a-a921-d4ed2152b370")
 	(paper "A4")
-	(title_block (title "eTutti Slim · R · Regua") (date "2026-11-24") (rev "Slim R1SL regua R8") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
+	(title_block (title "eTutti Slim · R · Regua") (date "2026-12-07") (rev "Slim R1SL regua R8") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
 	(lib_symbols
 		(symbol "slim:74HC595BQ"
 		(pin_names
@@ -1336,7 +1336,7 @@
 		(property "Value" "FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)" (at 172.72 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "slim:FFC_8P_0.5_KH-H1.0" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = placeholder Amphenol" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "na cauda, face de baixo, fora da area das teclas; cabo FFC reto ate a principal (mesmo conector, 1,0 mm de altura, contatos dos dois lados); footprint = Kinghelm (pads do EasyEDA C3250113, conferidos na C5)" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "S10" (at 177.8 64.77 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "LCSC" "C3250113" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Montagem" "JLC" (at 177.8 76.2 0) (hide yes) (effects (font (size 1.27 1.27))))

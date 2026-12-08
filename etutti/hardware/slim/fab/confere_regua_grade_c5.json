@@ -1,0 +1,32 @@
+{
+ "regua": {
+  "arquivos": 13,
+  "gerbers_e_furacao_diferentes": [],
+  "job_antes_depois": {
+   "/GeneralSpecs/BoardThickness": [
+    1.6,
+    1.2
+   ],
+   "/MaterialStackup/4/Thickness": [
+    1.51,
+    1.11
+   ]
+  },
+  "espessura_mm": 1.2
+ },
+ "grade": {
+  "arquivos": 12,
+  "gerbers_e_furacao_diferentes": [],
+  "job_antes_depois": {
+   "/GeneralSpecs/BoardThickness": [
+    1.6,
+    1.2
+   ],
+   "/MaterialStackup/4/Thickness": [
+    1.51,
+    1.11
+   ]
+  },
+  "espessura_mm": 1.2
+ }
+}

@@ -6,10 +6,10 @@
  "taxa_extended_usd_por_pedido": 27.81,
  "sem_estoque_para_2": [],
  "pecas_jlc_usd_por_placa": 15.38,
- "pecas_em_casa_usd_por_placa": 9.01,
+ "pecas_em_casa_usd_por_placa": 9.04,
  "em_casa": {
   "H101": 0.6,
-  "J202": 0.0,
+  "J202": 0.032,
   "J301": 0.15,
   "SW401": 4.71,
   "RV401": 3.5,

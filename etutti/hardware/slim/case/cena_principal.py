@@ -172,7 +172,7 @@ def knobs():
 
 
 def led_ring():
-    """A11: the simple LED's light pipe D2.9 (case/out/luz_led.stl)"""
+    """C5: the light pipe, the maker's model VCC LFB050CTP (case/out/luz_led.stl)"""
     return [(pv.read(os.path.join(OUT, "luz_led.stl")), "#f2f2ee", 0.85, "luz_led")]
 
 
@@ -184,13 +184,34 @@ def battery():
     return m
 
 
-def wires():
-    """A12: the battery's two wires (case/fios_a12.py paths; tubes of radius 0.65): red = VBAT, black = GND; both end on the pads J202."""
+PH_HEADER = os.path.join(BX, "jst_B2B-PH-K_J202_C131337.step")
+PH_PLUG = os.path.join(HW, "modelos", "jst", "PHR-2--3DModel-STEP-56544.STEP")
+PH_PLUG_DZ = 8.0 - 6.25                              # the plug's top (STEP z 6.25) at the mated height, 8.0 over the board
+
+
+def ph_mesh(path, key, dz):
+    """C5: both JST STEPs use the same frame (pins at x -2 and 0, y 0; z 0 = the board's face for the header): pin 1 = STEP x -2."""
+    if not os.path.exists(path):
+        V.falha("modelo JST ausente: " + path)
+    q = POS["pecas"]["J202"]
+    m = step_mesh(path, key).copy()
+    m.translate((q["x"] + 2.0, q["y"], BOARD_BOT + BOARD_T + dz), inplace=True)
+    return m
+
+
+def wires(plug_lift=0.0):
+    """C5: the pigtail's plug (PHR-2), the two wires (case/fios_a12.py; red = VBAT, black = GND) and the two heat-shrink sleeves over the splices.  plug_lift pulls the
+    plug out (picture): the wires' ends follow it."""
     import fios_a12 as F
-    out = []
+    out = [(ph_mesh(PH_PLUG, "ph_phr2", PH_PLUG_DZ + plug_lift), "#f4f2ea", 1.0, "plugue_bateria")]
     for name, net, path in F.PATHS:
-        pl = pv.lines_from_points(np.array(path, float)).tube(radius=F.R_WIRE, n_sides=12)
+        pts = np.array(path, float)
+        pts[-3:, 2] += np.array([0.3, 1.0, 1.0]) * plug_lift
+        pl = pv.lines_from_points(pts).tube(radius=F.R_WIRE, n_sides=12)
         out.append((pl, "#c0392b" if net == "VBAT" else "#222222", 1.0, name))
+    for name, path in F.SPLICES:
+        pl = pv.lines_from_points(np.array(path, float)).tube(radius=F.R_SPLICE, n_sides=14)
+        out.append((pl, "#4a4f57", 1.0, name))
     return out
 
 
@@ -330,6 +351,10 @@ def build():
             shafts.append(shaft_mesh(q["x"], q["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
             col = "#8d8d8d"
             report["modelos_reais"].append(ref)
+        elif ref == "J202":
+            mesh = ph_mesh(PH_HEADER, "ph_b2b", 0.0)
+            col = "#d9d2b8"
+            report["modelos_reais"].append(ref + " (STEP C131337) + plugue PHR-2 (STEP baixado pelo J)")
         elif lc in STEP_BY_LCSC and A is not None:
             if lc not in cache:
                 cache[lc] = step_mesh(STEP_BY_LCSC[lc], "m_" + lc)

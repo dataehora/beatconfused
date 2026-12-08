@@ -1,0 +1,65 @@
+{
+ "forca_fonte": "Bourns PRS11R: Switch Actuation Force 600 +/- 300 gf, travel 0.5 +/- 0.4 mm",
+ "eixo_do_volume": [
+  -76.9,
+  48.06
+ ],
+ "n_pes": 15,
+ "nota": "limite superior: bandeja sozinha, sem a casca presa pelos parafusos",
+ "limites_mm": {
+  "placa": 0.1,
+  "bandeja": 0.1
+ },
+ "casos": {
+  "tipica_600gf": {
+   "forca_N": 5.88,
+   "placa_no_eixo_mm": 0.0279,
+   "bandeja_nos_pilares_mm": {
+    "mesa_15_pes": 0.2755,
+    "mesa_15_pes_macios_75": 0.2897,
+    "colo_perimetro": 0.3733
+   },
+   "total_pior_mm": 0.4012,
+   "total_mesa_mm": 0.3034,
+   "passa": false
+  },
+  "maxima_900gf": {
+   "forca_N": 8.83,
+   "placa_no_eixo_mm": 0.0419,
+   "bandeja_nos_pilares_mm": {
+    "mesa_15_pes": 0.4133,
+    "mesa_15_pes_macios_75": 0.4345,
+    "colo_perimetro": 0.56
+   },
+   "total_pior_mm": 0.6019,
+   "total_mesa_mm": 0.4552,
+   "passa": false
+  }
+ },
+ "opcoes_NAO_aplicadas_900gf": {
+  "1_pe_no_eixo_do_volume": {
+   "mesa_mm": 0.1175,
+   "mesa_pes_75_mm": 0.1473,
+   "pontos": [
+    [
+     -76.9,
+     48.06
+    ]
+   ]
+  },
+  "2_pes_sob_os_2_pilares_mais_carregados": {
+   "mesa_mm": 0.0491,
+   "mesa_pes_75_mm": 0.0629,
+   "pontos": [
+    [
+     -88.9,
+     49.06
+    ],
+    [
+     -62.7,
+     46.06
+    ]
+   ]
+  }
+ }
+}

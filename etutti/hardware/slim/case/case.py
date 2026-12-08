@@ -40,6 +40,9 @@ KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 24.15                       # R17SL item 4: 
 SHAFT_TIP_Z = 31.25                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
 RING_R = 11.0                                                # LED ring: centre radius (D401 sits on it)
 SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
+# C5 item 6a: light pipe VCC LFB050CTP (press fit from the front, crush ribs), shaft 12.7 + head D3.3 x 0.762; the head is sunk LP_SINK below the lid's top so that it ends 0.43 above D401 (0.76 tall)
+LP_SINK, LP_HEAD_H, LP_SHAFT, LP_CB_D, LP_BOSS_D, LP_PANEL = 1.0, 0.762, 12.7, 3.7, 6.0, 1.5
+LP_STEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos", "vcc", "LFB050CTP.step")   # maker's file, kept local (not in the public repo)
 VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11 / C3: the pot's M7 bushing + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
 REG_HOLE_D = 10.4                                            # M9 bushing + MJF +-0.3 + board-to-lid alignment (see FIT_CHECK A8)
 PLAT_TOP, PLAT_SKIN, POCKET_M = 16.8, 1.0, 0.8               # A6 proposal (exterior): flat top z 16.8, skin 1.0, 0.8 mm plan margin round the block
@@ -215,12 +218,9 @@ def build_base():
             base = base.cut(cyl(px, py, -1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
         elif (px, py) not in SUPPORT_ONLY:
             base = base.cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))     # the other screwed pillars: pilot for the board's M2 from above (thread-forming)
-    # A12: recess under the battery (floor 1.0 there) and the tie boss for its wires
+    # A12: recess under the battery (floor 1.0 there) (C5: the wires now run over the board, the A12 tie boss is gone)
     x0r, y0r, x1r, y1r, dr = RECESS
     base = base.cut(box(x0r, y0r, L.FLOOR_T - dr, x1r, y1r, L.FLOOR_T + 0.1))
-    tx, ty, td, tz = TIE
-    boss = cyl(tx, ty, L.FLOOR_T - 0.05, tz, td).cut(box(tx - 1.35, ty - td, 2.4, tx + 1.35, ty + td, 3.8))
-    base = base.union(boss)
     # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
     # A18: no pocket under the jack (it is soldered on the board's top face, mouth at z 10.5, wall closed below)
     # wall holes: USB-C (back wall) and P2 (left wall)
@@ -262,7 +262,10 @@ def build_lid():
     lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
     lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, S(VOL[1]) + 5, VOL_HOLE_D))
     lid = lid.cut(cyl(VOL[0], VOL[1], S(VOL[1]) - VOL_RECESS[1], S(VOL[1]) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (PRS11R's push, 0.5 +0.4/-0.3 mm)
-    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # one simple LED: a D3.0 window with a light pipe
+    zf = S(LED_RING[1]) - LP_SINK - LP_HEAD_H                                                     # C5: seat of the light pipe's head; a boss under the skin gives the 1.5 mm panel (maker: 1.02..2.36)
+    lid = lid.union(cyl(LED_RING[0], LED_RING[1], zf - LP_PANEL, S(LED_RING[1]) - SKIN + 0.05, LP_BOSS_D))
+    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], zf, S(LED_RING[1]) + 5, LP_CB_D))
+    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # D3.0 hole for the pipe's crush ribs (run a 3.0 drill through it after printing)
     for (tx0, ty0, tx1, ty1, tw, ang) in marks():
         zt = S((ty0 + ty1) / 2)
         tk = box(-(((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, -tw / 2, zt - MARK_DEPTH, (((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, tw / 2, zt + 1.0)
@@ -375,9 +378,13 @@ def _tick(c, a, r0, r1):
 
 
 def build_ring():
-    """A11: the light pipe of the simple LED: a D2.9 clear cylinder in the D3.0 window, from 0.3 above D401 (0805, 0.7 tall on the board's top face) up to the lid's top surface"""
-    z_led = BOARD_BOT + BOARD_T + 0.7 + 0.3
-    return cyl(LED_RING[0], LED_RING[1], z_led, S(LED_RING[1]) - 0.05, 2.9)
+    """C5: the maker's model of the light pipe (VCC LFB050CTP: axis along x, head 0..0.762, shaft -12.7..0), stood up in the lid's seat over D401"""
+    sh = cq.importers.importStep(LP_STEP).val()
+    sh = sh.rotate((0, 0, 0), (0, 1, 0), -90).translate((LED_RING[0], LED_RING[1], S(LED_RING[1]) - LP_SINK - LP_HEAD_H))
+    bb = sh.BoundingBox()
+    if abs(bb.zmax - (S(LED_RING[1]) - LP_SINK)) > 0.02 or abs(bb.zlen - (LP_SHAFT + LP_HEAD_H)) > 0.02:
+        raise SystemExit("guia de luz mal posicionado: z %.3f..%.3f" % (bb.zmin, bb.zmax))
+    return cq.Workplane("XY").add(sh)
 
 
 def export(name, wp):
@@ -407,7 +414,7 @@ def main():
             "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
-            "recesso_piso": list(RECESS), "grampo_fios": list(TIE), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
+            "recesso_piso": list(RECESS), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
             "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
             "tampo_solidos": n_lid, "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}

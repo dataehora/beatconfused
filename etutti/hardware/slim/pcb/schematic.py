@@ -535,10 +535,10 @@ R("R217", "100", "VSYS", "BB_VINA", "E5")
 C("C210", "100nF", "BB_VINA", "GND", "E5")
 C("C211", "100nF", "+3V3", "GND", "E5")
 sym("Conn_01x02", "Connector_Generic")
-part("J202", sym("Conn_01x02", "Connector_Generic"), "BAT_PADS",
-     {"1": "VBAT", "2": "GND"}, "E6", fp="slim:Bat_Solder_Pads_2", lcsc="", cls="sem peca", price=0.0, status="conferir", mount="casa (fios da bateria soldados nos pads)",
-     note="A11/S6: a bateria (2 fios, PCM, sem NTC) e SOLDADA direto em 2 pads na placa: sai o conector J202 (SM03B-SRSS-TB, C160403, Extended) e o crimpar; "
-          "pads de 3 x 4 mm a 4 mm de passo na face de baixo (sem furo: os fios ficam presos com uma gota de adesivo); trocar a bateria pede solda (fio AWG26, 350 C, 3 s, folha da bateria)")
+part("J202", sym("Conn_01x02", "Connector_Generic"), "B2B-PH-K-S",
+     {"1": "VBAT", "2": "GND"}, "E6", fp="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", lcsc="C131337", cls="fora da JLCPCB", price=0.032, status="conferir", mount="casa (face de cima, furo passante)",
+     note="R47SL/C5: conector da bateria. JST PH 2 vias vertical (2 A, retencao por atrito) na face de CIMA, soldado em casa: o plugue entra por cima com a placa parafusada e a casca fora. "
+          "No cabo: rabicho pronto PHR-2 AWG26 (Adafruit 261) emendado aos fios da bateria (corta-se o plugue SYR-02T), nada de crimpar em casa. Pino 1 = + : CONFERIR a polaridade do rabicho com multimetro antes de encaixar")
 
 # ---------------------------------------------------------------- F: headphone codec
 CUR[0] = "F"
@@ -629,7 +629,7 @@ for k in range(1, 5):
          fp="slim:FFC_8P_0.5_KH-H1.0", lcsc="C3250113", cls="estendida",
          price=0.10, status="conferir",
          note="fileira %d: cabo FFC reto de 8 vias ate a regua R8 (SPEC 5.1: GND 3V3 OUT DADO CLOCK LATCH GND GND na regua). R4SL: PINAGEM INVERTIDA (pino n daqui = pino 9-n da regua) porque as bocas dos dois conectores se olham (a placa gira 180 graus em relacao a regua) e o cabo reto mantem a posicao de cada condutor; LCSC C3250113, 1,0 mm de altura, contatos dos dois lados (entrada por cima ou por baixo), 2370 em estoque; "
-              "footprint do esquema = Amphenol (so placeholder; pads reais no passo 2)" % k)
+              "footprint = Kinghelm KH-FPC0.5-H1.0 (pads do EasyEDA C3250113, conferidos na C5)" % k)
     R("R60%d" % k, "100k", "OUT_R%d" % k, "GND", "R%d" % k, note="pull-down da linha OUT da fileira (saidas dos TMAG5253 ficam em alta impedancia sem EN)")
 R("R605", "100", "SCAN_DATA_P", "SCAN_DATA", "R5", note="serie junto do processador (as 4 fileiras em paralelo)")
 R("R606", "100", "SCAN_CLK_P", "SCAN_CLK", "R5", note="serie junto do processador")

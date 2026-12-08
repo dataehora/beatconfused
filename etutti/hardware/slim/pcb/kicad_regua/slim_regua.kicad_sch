@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "bdf15e72-6526-539e-b474-f8d4054b25ba")
 	(paper "A4")
-	(title_block (title "eTutti Slim · esquema") (date "2026-11-24") (rev "Slim R1SL regua R8") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
+	(title_block (title "eTutti Slim · esquema") (date "2026-12-07") (rev "Slim R1SL regua R8") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
 	(lib_symbols
 		(symbol "slim:PWR_FLAG"
 		(power global)
@@ -127,9 +127,9 @@
 		(embedded_fonts no)
 	)
 	)
-	(text "eTutti Slim · esquema eletrico (SPEC R1SL, etapa 1)." (exclude_from_sim no) (at 25 15 0) (effects (font (size 2 2)) (justify left)) (uuid "3e77de03-5035-5f9d-a5f6-35107204aaf3"))
+	(text "eTutti Slim · esquema eletrico (SPEC R40SL, sessao A19: MicroMod)." (exclude_from_sim no) (at 25 15 0) (effects (font (size 2 2)) (justify left)) (uuid "3e77de03-5035-5f9d-a5f6-35107204aaf3"))
 	(text "Campo 'Codigo' = grupo da peca (P1... R5) para o posicionamento da etapa 2." (exclude_from_sim no) (at 25 21 0) (effects (font (size 2 2)) (justify left)) (uuid "a3b7487b-9867-5ccb-8d35-056c27687c79"))
-	(text "Etapa 1 (portao A): so esquema. Ligacoes entre folhas por rotulos globais." (exclude_from_sim no) (at 25 27 0) (effects (font (size 2 2)) (justify left)) (uuid "44198c6a-b5a4-53e3-a945-3524b3b407b9"))
+	(text "Ligacoes entre folhas por rotulos globais." (exclude_from_sim no) (at 25 27 0) (effects (font (size 2 2)) (justify left)) (uuid "44198c6a-b5a4-53e3-a945-3524b3b407b9"))
 	(text "PWR_FLAG abaixo: redes alimentadas por conector, ferrite, indutor ou diodo (o ERC nao ve a fonte)." (exclude_from_sim no) (at 25 33 0) (effects (font (size 2 2)) (justify left)) (uuid "760e7d8c-0676-5aee-a1ae-cd3afe92f8f8"))
 	(sheet (at 25 45) (size 70 25) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "43f3e6bf-683b-567a-a921-d4ed2152b370")
 		(property "Sheetname" "R · Regua" (at 25 44.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))

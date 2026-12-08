@@ -1,3 +1,10 @@
+## C5 (SPEC R47SL, 7 dez 2026): ligação da bateria
+
+- Header J202 até o pátio do RV401 0,14 mm, ao D401 1,11 mm; plugue até z 16,0, fio mais alto 18,65, casca por baixo 22,15; pontas dos pinos 2,9 mm acima do piso (`case/out/fios_a12.json`).
+- O ressalto da abraçadeira saiu; `case/out/fit_check.json`: 548 pares, 0 interferências.
+- Ordem: soldar J202, emendar o rabicho, bateria no vão, placa (4 M2×5), plugue por cima, casca por último.
+- Rigidez no aperto do volume: ver `ELETRONICA.md` (C5).
+
 ## C4 retomada (SPEC R46SL, 7 dez 2026): fixações, pés, 3D
 
 - **Módulo:** Accu SHCL-M2.5-3-A2 (STEP da Accu). Folga ao piso do rebaixo **0,65 mm** nominal, **0,55 mm** com cartão de 0,8 e cabeça no máximo; assento 0,5 mm de cada lado do meio-furo D3,5 (`case/out/folga_modulo_c4.json`, 21:27).
