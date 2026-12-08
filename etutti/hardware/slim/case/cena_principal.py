@@ -345,9 +345,10 @@ def build():
             m0 = step_mesh(SW401_STEP, "sw401_alps").copy()
             p_ = np.array(m0.points)
             m0.points = np.column_stack([-p_[:, 0], p_[:, 2], p_[:, 1]])     # (x, up in the footprint, height)
-            mesh = place(m0, A, (0, 0), yflip=True, top=True)
+            mesh = place(m0, A, (0, 0), yflip=True, top=True, zoff=Z_OFF["C470375"])      # C6: the STEP seats on its four feet at y -0.5 (it was drawn 0.5 mm low)
             mesh.flip_faces(inplace=True)
             mesh = mesh.clip_box(bounds=(-200, 200, -200, 200, C.BUSH_TOP - 0.02, 100), invert=True)     # the stock shaft (L 20) is cut at home
+            print("SW401 STEP seated: bushing/shaft clip at z %.2f; body+feet z from %.2f" % (mesh.bounds[5], mesh.bounds[4]))
             shafts.append(shaft_mesh(q["x"], q["y"], C.BUSH_TOP - 0.1, C.SHAFT_TIP_Z, "eixo_" + ref))
             col = "#8d8d8d"
             report["modelos_reais"].append(ref)
