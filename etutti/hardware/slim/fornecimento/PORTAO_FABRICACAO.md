@@ -12,7 +12,7 @@ Quantidades para **1 instrumento**, com reserva.
 - **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
 - **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
 - **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
-- **Acabamento:** ENIG na principal e na régua, HASL sem chumbo na grade.
+- **Acabamento (R51SL):** **HASL sem chumbo nas três placas.** O ENIG em placa de 1,2 mm não é aceito pela montagem Economic da JLCPCB (só a 1,6 mm) e jogaria o pedido para a montagem Standard, bem mais cara.
 
 ## 0. Antes de pagar qualquer pedido
 
@@ -24,14 +24,12 @@ Quantidades para **1 instrumento**, com reserva.
 ## 1. JLCPCB: três pedidos (placa principal, régua, grade)
 
 No formulário, conferir sempre: **PCB Thickness = 1,2 mm** (o padrão do site é 1,6) e, na prévia dos Gerbers, as medidas.
-**Acabamento por placa (decisão R49SL):** campo "Surface Finish": **ENIG** na principal e na régua (peças de passo 0,5 mm e com pad exposto); **HASL sem chumbo** (LeadFree HASL) na grade. Atenção: o acabamento grátis hoje é o OSP; **não deixar OSP marcado**. Espessura do ouro: 1U" (a menor).
+**Acabamento (decisão R51SL):** campo "Surface Finish" = **LeadFree HASL** nas três placas. Atenção: o acabamento grátis hoje é o OSP; **não deixar OSP marcado**.
 
-**Quanto custa o ENIG** (lido em 8 dez 2026, sem cotação em portal):
-- a JLCPCB não publica o valor por pedido. A nota oficial de 30 jul 2026 (jlcpcb.com/news/jlcpcb-pcb-osp-finish) diz que o ENIG deixou de ser grátis e custa à fábrica "cerca de US$ 20 por m²" (nas nossas 5 + 5 placas, 0,041 m², seriam menos de US$ 1);
-- um registro de terceiro, feito no motor de cotação deles em 1 out 2026 (github.com/fabPlane/gb-devcart, docs/jlcpcb-pricing.md; placa de 2 camadas 56 × 49,5 mm), mostra **US$ 15,50 a mais por pedido** que o HASL sem chumbo. A lista usa este, por ser o mais caro: **US$ 31 para os dois pedidos**;
-- não há sobretaxa por área de ouro (só acima de 30 % somando as duas faces; principal 9 %, régua 23 %).
+Por quê: a tabela da montagem Economic da JLCPCB (jlcpcb.com/capabilities/pcb-assembly-capabilities, lida em 8 dez 2026) só aceita **HASL com ou sem chumbo em placas de 1,2 mm**; o ENIG só entra a 1,6 mm. Com ENIG o pedido passa para a montagem Standard (setup US$ 25,56 por face em vez de US$ 8,18, bordas de ferramental obrigatórias). A mesma tabela aceita peças de até 0,4 mm de passo na Economic; as nossas mais finas têm 0,5 mm (M.2, USB-C, FFC, QFNs).
+Risco aceito: o HASL é menos plano; pode haver ponte de solda num pino de 0,5 mm ou um sensor assentado torto. A JLCPCB faz inspeção óptica (AOI); conferir as duas placas montadas com lupa antes de ligar.
 
-Se o site mostrar o ENIG muito acima disso (por exemplo, mais de US$ 25 por pedido), **pare** e traga o número: o J decide de novo.
+**Empilhamento (placa principal):** a montagem Economic aceita **só o empilhamento padrão** ("Standard stack-up only, special stack-up is not supported"). O padrão de 4 camadas e 1,2 mm da JLCPCB é o da família 7628 (**JLC04121H-7628**), o mesmo para o qual o par USB foi calculado. No formulário, deixar o empilhamento padrão e conferir que o nome mostrado é JLC04121H-7628. Se o site mostrar outro (por exemplo 3313 ou 2116), ou exigir montagem Standard para escolher o 7628: **pare** e traga a tela.
 Cor da máscara: verde (não aparece). Vias: **tented**.
 Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamento, ou cobrar Standard: **pare** e traga a tela.
 
@@ -44,8 +42,8 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | CPL | `fab/principal_micromod/slim_principal_micromod_cpl.csv` |
 | Camadas / tamanho | 4 / 74,15 × 77,35 mm |
 | Espessura | **1,2 mm** |
-| Empilhamento | **JLC04121H-7628** (escolher à mão: "Specify stackup") |
-| Acabamento | **ENIG** 1U" |
+| Empilhamento | padrão da JLCPCB, que deve aparecer como **JLC04121H-7628** (a Economic não aceita empilhamento especial) |
+| Acabamento | **LeadFree HASL** |
 | Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
 | Quantidade | 5 placas, **2 montadas** |
 | Montagem | Economic, **só a face de baixo (Bottom)** |
@@ -71,7 +69,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | BOM / CPL | `fab/regua/slim_regua_bom.csv` / `slim_regua_cpl.csv` |
 | Camadas / tamanho | 2 / 165 × 15,1 mm |
 | Espessura | **1,2 mm** |
-| Acabamento | **ENIG** 1U" |
+| Acabamento | **LeadFree HASL** |
 | Quantidade | 5 placas, **5 montadas** (4 usadas) |
 | Montagem | Economic, só a face de baixo |
 | Conteúdo | 20 peças (C1525, C15850, C3250113, C22401868 × 8, C730243) |
@@ -85,8 +83,12 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Gerbers | `fab/grade/slim_grade_gerbers.zip` |
 | Camadas / tamanho | 2 / 154,9 × 16,1 mm |
 | Espessura | **1,2 mm** (é ela que segura o clipe do switch) |
-| Acabamento | **HASL sem chumbo** (sem componentes) |
+| Acabamento | **LeadFree HASL** (a grade não tem cobre: o campo é obrigatório no formulário, mas não muda a peça) |
 | Quantidade | 5 (4 usadas) |
+
+O que é a grade: uma **chapa de FR-4 (fibra de vidro com epóxi, o material das placas de circuito) de 1,2 mm, sem cobre e sem componentes**, com máscara verde nas duas faces. Medidas 154,9 × 16,1 mm; **8 janelas quadradas de 14,00 mm** fresadas, com cantos em "dog-bone" (alívio de R0,6, porque a fresa é redonda), onde o switch encaixa pela trava; **2 furos de Ø2,2 mm** para os parafusos M2 (o da direita oblongo, 3,2 × 2,2). Uma por régua: 4 por instrumento.
+Por que na JLCPCB: o switch KS-33D é feito para travar numa chapa de **1,2 mm**, uma das espessuras de placa que a fábrica oferece; ela de placas corta FR-4 com fresa CNC de ±0,1 mm a cerca de US$ 8 o lote de 5, plana e rígida. Chapa de aço ou alumínio cortada a laser custaria mais e demoraria mais em 5 peças; impressa em 3D não garante a espessura nem as bordas para a trava. É assim que muitos teclados fazem a "plate" dos switches.
+Risco aceito (R41): a janela de 14,00 mm pode sair com 13,9 mm pela tolerância da fresa; nesse caso, passar uma lima fina.
 
 ## 2. LCSC (peças soldadas em casa; pode ir no mesmo envio da JLCPCB)
 

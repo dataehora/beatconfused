@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R50SL
+# eTutti Slim — SPEC R51SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,14 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R50SL (8 dez 2026)
+
+1. **Acabamento: HASL sem chumbo nas três placas** (substitui o ENIG da R49SL/R50SL). O J viu no portal que o ENIG leva o pedido para a montagem Standard; a tabela da montagem Economic da JLCPCB (jlcpcb.com/capabilities/pcb-assembly-capabilities, lida em 8 dez 2026) só aceita HASL com ou sem chumbo em placas de 1,2 mm (ENIG só a 1,6 mm). A Economic aceita peças de até 0,4 mm de passo; as nossas mais finas têm 0,5 mm. Risco aceito: HASL menos plano (pontes em 0,5 mm, sensor torto); a JLCPCB faz AOI e as placas montadas são conferidas com lupa antes de ligar.
+2. **Empilhamento:** a Economic aceita só o empilhamento padrão; o padrão de 4 camadas 1,2 mm da JLCPCB é o da família 7628 (JLC04121H-7628), o do cálculo do par USB. No pedido, deixar o padrão e conferir o nome; se aparecer outro ou o site exigir Standard, parar.
+3. **Lista de compras:** sai o ENIG estimado (US$ 31). Total **US$ 536,13 (≈ £412,40)**, sem FFC, guia de luz e impostos (`COMPRAS.md`, 8 dez 2026 17:15).
+4. **Grade descrita no roteiro do portão:** FR-4 1,2 mm sem cobre, 154,9 × 16,1 mm, 8 janelas de 14,00 mm com dog-bone, 2 furos Ø2,2 (direito oblongo); pedida na JLCPCB pela espessura exata e pela fresa CNC barata e precisa.
+5. Atualizados: `fornecimento/PORTAO_FABRICACAO.md`, `fab/LEIA-ME.md`, `fornecimento/compras.py` (+ `COMPRAS.md`, `compras.csv`, `compras.json`) e o relatório para os investidores.
 
 ## Mudanças desde a R49SL (8 dez 2026) — portão de fabricação do protótipo atingido
 
