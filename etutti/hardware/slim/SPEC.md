@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R53SL
+# eTutti Slim — SPEC R54SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,12 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R53SL (12 dez 2026)
+
+1. **Casca com falhas nos cantos (J, na prévia 3D da JLC3DP):** nos dois cantos de cima da frente, onde o chanfro da borda comprida encontra o arredondamento do canto e o fim do deck em degraus, as faces não fecham. Conferido pelo Chat na malha da casca em `case/montagem/conjunto.glb` (C7): **19 arestas abertas, 11,7 mm no total, a maior com 1,5 mm**, concentradas em (x ≈ −16, z ≈ 15) nas duas pontas, mais 4 pares pequenos nas quinas dos degraus. A bandeja está fechada. **Tem de ser corrigido antes de pedir o case** (a JLC3DP pode recusar ou "consertar" o arquivo à sua maneira).
+2. **Regra nova para toda peça impressa (casca, bandeja, cabeças, knobs, peças de ensaio):** antes de entregar, o arquivo de impressão (STL e STEP) tem de ser **um sólido fechado e válido**: 0 arestas abertas, 0 arestas não-manifold, volume positivo, um só corpo; o script de exportação **para** se não for. O resultado entra no fit check e no bloco de resposta.
+3. Entra na sessão C8 (que já refaz o case para a placa de 1,6 mm), §8.38 item 1.
 
 ## Mudanças desde a R52SL (12 dez 2026)
 
@@ -1633,7 +1639,7 @@ Branch `slim-c7` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 
 Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit por etapa. Itens 1 a 5 das "Mudanças desde a R51SL".
 
-1. **Geometria:** espessura da placa principal 1,6 mm em todos os scripts (KiCad, envelope, case, cena, montagem, desenhos); face de cima fixa em relação ao tampo, face de baixo 0,4 mm mais baixa; piso, trilhos/apoios das réguas, pilares, rebaixos e pés ajustados; altura total nova; folgas antes/depois (módulo, bateria, peças de baixo, knobs, guia de luz, LED, USB-C, fone).
+1. **Geometria (e a correção da casca, R54SL):** corrigir os cantos de cima da frente da casca (faces que não fecham) e aplicar a regra de sólido fechado a todas as peças impressas (0 arestas abertas e não-manifold, um corpo, volume positivo; o export para se falhar). Espessura da placa principal 1,6 mm em todos os scripts (KiCad, envelope, case, cena, montagem, desenhos); face de cima fixa em relação ao tampo, face de baixo 0,4 mm mais baixa; piso, trilhos/apoios das réguas, pilares, rebaixos e pés ajustados; altura total nova; folgas antes/depois (módulo, bateria, peças de baixo, knobs, guia de luz, LED, USB-C, fone).
 2. **Placa:** empilhamento JLC04161H-7628 no KiCad; par USB recalculado (impedância, largura, afastamento; refeito só se preciso); DRC 0/0, ERC 0/0, paridade 0, aceite; pinos de furo passante × 1,6 mm (folhas dos fabricantes).
 3. **FFC:** S dos 4 cabos com a nova distância vertical, para cada fileira; 20 mm serve? Se não, o comprimento novo e a especificação atualizada em `fornecimento/PEDIDO_FFC.md`.
 4. **Rigidez** (teclas, aperto do volume 5,9 e 8,8 N; mesa, pés moles, colo) e **fit check**.
