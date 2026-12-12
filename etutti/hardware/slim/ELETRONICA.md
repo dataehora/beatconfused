@@ -1,3 +1,91 @@
+# Sessão C9 (R58SL) — etapa 1: bateria e J202
+
+Atende a SPEC R58SL, "Mudanças desde a R55SL" item 3 e §8.39 etapa 1. Nada comprado, cotado ou contatado; nenhuma peça movida, nenhuma trilha tocada. Consultas de loja em 12 dez 2026.
+
+## 1. Polaridade do J202: **está certa** (nada a corrigir)
+
+**Fonte (Adafruit, arquivos Eagle, lidos do GitHub da própria Adafruit):** pacote `JSTPH2` (PH de ângulo reto SMD), pad 1 = GND e **pad 2 = bateria (+)**, em:
+- [Feather 32u4 Basic rev B.brd](https://github.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/blob/master/Adafruit%20Feather%2032u4%20Basic%20rev%20B.brd) (X1: pad 2 = VBAT);
+- [Feather M0 Basic rev C.brd](https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/master/Adafruit%20Feather%20M0%20Basic%20rev%20C.brd) (X1: pad 2 = VBAT);
+- [PowerBoost 500C.brd](https://github.com/adafruit/Adafruit-PowerBoost-500-Charger-PCB/blob/master/Adafruit%20PowerBoost%20500C.brd) (B1: pad 2 = VBAT);
+- [USB LiIon-LiPoly Charger.brd](https://github.com/adafruit/Adafruit-USB-LiIon-LiPoly-Charger-PCB/blob/master/Adafruit%20USB%20LiIon-LiPoly%20Charger.brd) (CN2: pad 2 = BATT, com o "+" na serigrafia ao lado dele).
+
+**A numeração da Adafruit não é a da JST.** Comparando a geometria (mesma orientação, boca para o mesmo lado) com o desenho SMD "side entry" do [catálogo JST PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) e com o footprint `JST_PH_S2B-PH-SM4-TB` do KiCad, o **pad 2 da Adafruit é o circuito nº 1 da JST**. A carcaça PHR-2 encaixa em qualquer base PH pelo número do circuito, então no B2B-PH-K-S vertical o **(+) tem de ser o pino 1**. O catálogo JST confirma que o pino 1 do footprint vertical do KiCad é o circuito nº 1.
+
+| No Slim | Pino 1 | Pino 2 |
+|---|---|---|
+| Esquema / netlist (`schematic.py`) | VBAT (+) | GND (−) |
+| Placa (`slim_principal.kicad_pcb`, face de cima, giro 0°) | VBAT, KiCad (129,0; 42,3) = case (−71; 57,7) | GND, KiCad (131,0; 42,3) = case (−69; 57,7) |
+| Serigrafia F | "+" ao lado do pino 1 | "−" ao lado do pino 2 |
+
+Conferência repetível: `pcb/confere_j202.py` → `pcb/principal/confere_j202.json` (0 erros).
+
+**Para a etapa 3 (reposicionamento):**
+- A serigrafia +/− de cima foi desenhada pelo `aplica_c5.py`; o `posiciona_principal.py` cria a placa do zero e **não a desenha**. Precisa passar a desenhar, e o `confere_j202.py` reprova a placa sem ela.
+- Há um "+"/"−" velho no B.SilkS (dos pads antigos da A19); some na placa nova.
+
+O multímetro continua obrigatório no rabicho e na bateria antes do primeiro encaixe: há fornecedor que troca os fios. A folha da PKCell chama o plugue dela de "Reverse Plug".
+
+## 2. Baterias LiPo 1S com PCM e plugue JST PH
+
+**Espaço de hoje.** Envelope da bateria: 31 × 42,5 × 8,5 mm. A baia modelada tem 33,0 × 50,7 (x −101…−68; y −14,5…36,2). Os limites sem mover peça são: face de dentro da parede esquerda (x −101; a borda da bandeja está em −99,65), borda da faixa da placa (x −66,3), parede da frente (y −16,5) e pé da placa (y 37,5).
+
+Medidas em mm (largura × comprimento × espessura); corrente em mA.
+
+| Bateria | Medidas | mAh | Descarga contínua | Carga (recom. / máx.) | Polaridade | Onde (UK), estoque, preço visto | Folha / STEP | Cabe? |
+|---|---|---|---|---|---|---|---|---|
+| [Pimoroni BAT0003](https://shop.pimoroni.com/products/lipo-battery-pack) (PKCell LP503035) | 30,5 × 37,5 × 5,3 máx. | 500 (mín. 450) | 500 ([folha 2019](https://cdn.shopify.com/s/files/1/0176/3274/files/LP503035_500mAh_3.7V_20190510.pdf)); 750 (folha 2016) | 0,5 C = 250 / 500 | PH; folha diz "Reverse Plug" (convenção Adafruit) | Pimoroni, em estoque, £5,75 | [folha](https://cdn.shopify.com/s/files/1/0174/1800/files/PKcell_LP503035_500mAh_Final.pdf) / sem STEP | **sim, sem mudar nada** |
+| [The Pi Hut 500 mAh](https://thepihut.com/products/500mah-3-7v-lipo-battery) (mesma LP503035) | idem | 500 | 500 | idem | PH, 100 mm; a loja a indica para o Adafruit Feather | The Pi Hut, em estoque, £6,30 | folha / sem STEP | **sim** |
+| [SparkFun PRT-13813](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2152/PRT-13813_Web.pdf) (também [Proto-PIC](https://proto-pic.co.uk/product/lipo-battery-3-7v-1000mah-1ah)) | 33,5 × 50,8 × 5,9 (sem tolerância) | 1000 | ≤ 1000 (conselho da Proto-PIC, visto só no resumo da busca) | 1C / não informado (fórum, resumo da busca) | PH; ordem **não conferida** | Proto-PIC: o domínio não resolveu hoje; DigiKey UK: barrada por verificação de robô. **Estoque e preço não confirmados** (Arrow: US$ 10,95, resumo da busca) | folha só mecânica / sem STEP | **não** (abaixo) |
+| [Kitronik 4652](https://kitronik.co.uk/products/4652-polymer-lithium-ion-battery-1ah) (603450) | 34,5 × 52,0 × 6,2 máx. | 1050 | 2100 | 0,5 C = 525 / 1050 | PH; fios vermelho/preto; ordem no plugue **não conferida** | Kitronik, £4,30 + IVA, "em estoque" na leitura de 1 dez (hoje barrada por verificação de robô) | `fornecimento/datasheets/Kitronik_4652_folha.pdf` / sem STEP | **não** |
+| [Pimoroni BAT0004](https://shop.pimoroni.com/products/lipo-battery-pack) / [Pi Hut 1200](https://thepihut.com/products/1200mah-3-7v-lipo-battery) (LP503562) | 35,5 × 64 × 5,3 | 1200 | não lida | não lida | PH | Pimoroni £8,25 em estoque; Pi Hut £8,20 esgotada | folha no link / sem STEP | **não** |
+| Pimoroni BAT0005 / [Pi Hut 2000](https://thepihut.com/products/2000mah-3-7v-lipo-battery) | 42,5 × 60 × 8,3 | 2000 | não lida | não lida | PH | £11,25 / £11,10, em estoque | folha no link / sem STEP | **não** |
+| **Reserva: [Cellevia LP803040](https://ormix.lv/en/product/35361)** + rabicho [Adafruit 261](https://thepihut.com/collections/adafruit-cables/products/jst-ph-2-pin-jumper-cable-100mm-long) | 31,0 × 42,5 × 8,5 máx. | 1000 | 1C = 1000 | 0,2 C = 200; rápida 0,5 C = 500 (10 a 45 °C) / 1C | vem com SYR-02T; a polaridade é a da emenda (vermelho no pino 1, medir) | Ormix (Letônia, **não é UK**), 4 em estoque, €9,00 (leitura de 1 dez) | `fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf` / STEP construído (exceção R42SL) | **sim** (é o envelope) |
+
+Descartadas: 803040 com PH de marketplace (Amazon e afins, sem folha); SparkFun 850 mAh (PRT-13854: a página diz que não envia para fora dos EUA e está em backorder); Cool Components 1000 mAh (35 × 53 × 7, só no resumo de busca; a busca da própria loja não a lista mais).
+
+**Por que a de 1000 mAh padrão (33,5 × 50,8) não entra:**
+- **Largura:** precisa de 33,8 (folga de 0,15 por lado). Com a parede da baia há 31,65 (−99,65…−68). Só entra tirando a borda da bandeja nesse trecho **e** a parede direita da baia (34,65 até a borda da placa).
+- **Comprimento:** de y −13,75 (limite do canto) ao pé da placa (37,5) há 51,25; sobram 0,45. Os fios saem por uma ponta e pedem cerca de 2 mm para dobrar: **faltam cerca de 1,5 a 2 mm**. Ou o case cresce para a frente (89,1 → ~91), ou o pé da placa recua (move peças).
+- A Kitronik 4652 é maior: faltam cerca de 3 mm de comprimento e 0,4 mm de largura além do case.
+
+## 3. Base do posicionamento
+
+**Segue o envelope de hoje: 31 × 42,5 × 8,5 (Cellevia LP803040)**, com o rabicho PH curto emendado (método da C5). Critério do item 3: nenhuma padrão de ~1000 mAh entra sem aumentar o case ou mover peças. A de 500 mAh entra, mas não é "~1000 mAh". **A etapa 2 não precisa mudar a baia por causa da bateria.** Uma 503035 também caberia nesse envelope, se o J trocar depois.
+
+## 4. Carga e descarga
+
+**R203 = 2,2 kΩ** (conferido no `schematic.py`, na netlist e no campo Value da placa). ICHG = K/R203, com K do BQ24075 = 797 / 890 / 975 AΩ e R de 1 %: **0,405 A típico (0,36 a 0,45 A)**. A entrada em USB500 limita a soma de carga e consumo; tocando ligado no USB, a carga cai.
+
+**Pico de descarga:** ~325 mA na bateria (3,3 V a 250 mA, TPS63001 a 85 %, 3,0 V). É a estimativa da R6SL, **nunca medida** e anterior ao módulo MicroMod. A média é ~105 mA.
+
+| Bateria | Carga com R203 = 2,2 k | Pico / máximo | Autonomia (85 %) |
+|---|---|---|---|
+| Cellevia 1000 | 0,41 C (máx. 0,45 C): dentro do 0,5 C | 33 % de 1 C | ~8,1 h |
+| PKCell 500 | **0,81 C**: abaixo do máximo de 500 mA, acima do 0,5 C. Trocar R203 por **3,9 kΩ** (0,23 A; máx. 0,25) | 65 % de 500 mA | ~4,0 h |
+| SparkFun / Kitronik 1000 | 0,41 C | ≤ 33 % / 15 % | ~8,1 h |
+
+Risco já registrado, com um número novo: o TS tem 10 k fixo (sem NTC), e a carga a 0,4 C está na faixa "rápida" da folha da Cellevia, que só vale de **10 a 45 °C**. A carga padrão (0,2 C) vale de 0 a 45 °C. Não carregar abaixo de 10 °C.
+
+## 5. Arquivos conferidos
+
+- `pcb/principal/confere_j202.json`: gravado 12 dez 22:41:48, 0 erros.
+- `pcb/build/slim_erc.json` e `slim_netlist.net`: regerados 12 dez 22:42:13 / 22:42:14, **ERC 0 / 0, netlist = declarado**. Só a data mudou; restaurados à versão do Git.
+- Nenhuma peça mudou: `bom_esquema.csv` e `modelos/INVENTARIO.md` ficam iguais. DRC não rodado (placa não tocada).
+
+## Perguntas ao J
+
+1. **Bateria base.** A padrão de ~1000 mAh com PH não cabe (faltam ~1,5 a 2 mm no comprimento). Opções: (a) **manter a LP803040 com o rabicho emendado** (8,1 h, case 252 × 89,1, uma emenda); (b) padrão de 500 mAh, plugar e usar (4,0 h; R203 → 3,9 k); (c) crescer o case para ~91 mm de fundo, tirar a borda e a parede da baia e usar a SparkFun de 1000 (sem estoque no Reino Unido confirmado). **Recomendação: (a).**
+2. **Se a escolha for (b) ou (c):** nenhuma das baterias PH tem STEP. O J fornece o modelo ou aprova um construído pela folha.
+3. **Só se (c):** abrir no seu navegador as páginas da Proto-PIC, DigiKey UK e Kitronik para confirmar estoque e preço. Não contornei a verificação de robô.
+
+## Perguntas para o design
+
+1. Na etapa 2, com a base (a), a baia pode continuar como está? O J202 do estudo K2 (x −66…−59,6; y 23…30) fica fora dela.
+2. Rotear os fios da emenda da saída da baia ao J202 na face de cima, com o ponto de amarração, no modelo K2.
+
+---
+
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
 ## C8 (SPEC R55SL §8.38, 12 dez 2026): placa principal de 1,6 mm

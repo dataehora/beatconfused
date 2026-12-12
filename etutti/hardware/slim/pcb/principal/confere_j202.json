@@ -1,0 +1,37 @@
+{
+ "placa": "kicad_principal/slim_principal.kicad_pcb",
+ "netlist": {
+  "2": "GND",
+  "1": "VBAT"
+ },
+ "footprint": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+ "face": "cima",
+ "giro": 0.0,
+ "pads": {
+  "1": {
+   "rede": "VBAT",
+   "xy_kicad": [
+    129.0,
+    42.3
+   ]
+  },
+  "2": {
+   "rede": "GND",
+   "xy_kicad": [
+    131.0,
+    42.3
+   ]
+  }
+ },
+ "serigrafia_F": {
+  "+": [
+   126.1,
+   42.3
+  ],
+  "-": [
+   133.9,
+   42.3
+  ]
+ },
+ "erros": []
+}
