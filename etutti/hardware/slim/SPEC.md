@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R56SL
+# eTutti Slim — SPEC R57SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,23 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R56SL (12 dez 2026) — cabo FFC padrão de 30 mm
+
+1. **Decisão do J:** trocar o FFC de 20 mm sob medida por um **FFC padrão de catálogo de 30 mm**. Placas, posição dos conectores e distância entre a placa principal e as réguas mudam no que for preciso para o cabo de 30 mm ficar bem assentado.
+   - **Problemas do 20 mm que isto resolve:** fornecimento sob medida (cotação, mínimo de compra, prazo) e um laço apertado no vão de 5,5 / 5,8 mm. O raio estimado era ~1,6 a 1,9 mm, abaixo da regra de 6 a 10 vezes a espessura.
+   - **Situação anterior:** o 30 mm já tinha sido descartado na R6SL (R47 do `RESTRICOES_CASE.md`), porque não cabia no vão de 5,5 mm. Agora a geometria muda para recebê-lo.
+2. **Cabo:** FFC de 0,50 mm de passo, 8 vias, 30 mm, contatos do mesmo lado (Tipo A), compatível com o conector atual Kinghelm KH-FPC0.5-H1.0SMT-8P-QCHF (LCSC C3250113). Ponto de partida: **Molex Premo-Flex 15266-0073** (RS UK 144-8168: Tipo A, 0,27 mm de espessura, estanhado). Alternativas da mesma família: Molex 15166-0073 (Tipo A) e 15266-0074 (Tipo D, contatos em lados opostos), se a geometria pedir.
+   - **Atenção:** o link que o J mandou (DigiKey, Molex 0151670237) é de outro cabo: **1,00 mm de passo e 203,2 mm de comprimento**. Não serve no conector de 0,5 mm.
+   - O Code confere no desenho da Molex: espessura, comprimento dos contatos e do reforço, tolerância do comprimento e raio mínimo de dobra. Pega o modelo 3D da Molex e registra no inventário.
+3. **Geometria (o Code escolhe e justifica com números, nesta ordem de preferência):**
+   - **(a)** Sem mudar as réguas nem o comprimento do case: mudar a posição e a orientação dos conectores J601 a J604 na placa principal (por exemplo, mais para dentro da faixa ou com a boca virada para o outro lado) e o contorno da faixa e das abas, para o cabo fazer um S ou um U com folga. O posicionamento K2 já reposiciona a placa principal, então isto entra na C9.
+   - **(b)** Aumentar o vão entre a placa principal e as réguas, com o crescimento correspondente do case. Dizer quantos mm.
+   - **(c)** Mudar a posição do J1 na régua. Reabre o roteamento da régua: **é parada obrigatória**, só com aprovação do J.
+   - **Critérios:** raio de dobra ≥ o mínimo do desenho da Molex, ou ≥ 10 × a espessura se o desenho não der; nenhum laço tocando peças, pilares, parafusos ou o piso; o cabo entrando reto em cada conector no comprimento de contato do desenho; o mesmo cabo nas 4 fileiras (desníveis de −2,6 a +4,4 mm); pinagem conferida para o tipo escolhido (A ou D) com a inversão que a placa já faz (R54), mudando o esquema se for preciso; e a rigidez dos conectores a 5 N no lugar novo.
+   - Corte de cada fileira com o cabo desenhado: um script que estenda o `case/ffc_s.py` ou um novo.
+4. **Lista de compras:** o cabo de 30 mm vira item de catálogo (quantidade para 2 instrumentos + reserva, preço visto, link e data). Sai a linha "fornecimento do J". O `fornecimento/PEDIDO_FFC.md` do 20 mm fica marcado como **suspenso** (substituído pelo 30 mm).
+5. **Revoga:** a frase "cabos FFC de 20 mm sem mudança" do item 1 da R56SL e a R47 do `RESTRICOES_CASE.md` (o Design atualiza o registro).
 
 ## Mudanças desde a R55SL (12 dez 2026) — novo layout K2; portão de fabricação reaberto
 
@@ -1695,13 +1712,18 @@ Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 
 ### 8.39 Sessão C9 — layout K2: posicionamento até o portão P [Design + Eletrônica + revisão independente]
 
-Branch `slim-c9` a partir do `main`, com a SPEC R56SL. Tudo passa pelo `rodar_verificado.py`, com um commit por etapa e uma etapa de cada vez. Vale o item "Mudanças desde a R55SL". **Nada é roteado nesta sessão**: pode apagar as trilhas da placa atual (o posicionamento K2 vai invalidá-las), mas não pode rotear nada novo.
+Branch `slim-c9` a partir do `main`, com a SPEC R57SL. Tudo passa pelo `rodar_verificado.py`, com um commit por etapa e uma etapa de cada vez. Valem os itens "Mudanças desde a R56SL" (FFC de 30 mm) e "Mudanças desde a R55SL". **Nada é roteado nesta sessão**: pode apagar as trilhas da placa atual (o posicionamento K2 vai invalidá-las), mas não pode rotear nada novo.
 
 1. **Bateria e J202 (item 3):** confere a polaridade do J202 contra a convenção Adafruit/PKCell, com fonte citada, e corrige se for preciso. Monta a tabela das baterias padrão com plugue PH (medidas, capacidade, descarga, carga, polaridade, distribuidor no Reino Unido, estoque, preço visto, link, data, folha, STEP). Decide a base do posicionamento pelo critério do item 3.
 2. **Envelope K2 (Design):**
    - `layout_slim.py`, `envelope_principal.py` e `case.py` com os knobs em coluna e os conectores na parede esquerda, rentes à face de fora, com molduras abertas para baixo e linguetas da bandeja. O tampo da interface fica plano em 23,65, com a transição proposta.
    - Baia da bateria, pilares, parafuso T+P, pés e torres refeitos para a placa nova.
    - Atualizar o `RESTRICOES_CASE.md` e o "Resumo dos limitantes".
+2b. **Cabo FFC de 30 mm (R57SL), antes do posicionamento:**
+   - Desenho e modelo 3D da Molex.
+   - Estudo das opções (a), (b) e (c), com um corte por fileira e o raio, as folgas e a pinagem.
+   - A opção escolhida (a ou b) entra no envelope e no posicionamento.
+   - Atualizar o `RESTRICOES_CASE.md` (R47, R06, R29, R46) e marcar o `PEDIDO_FFC.md` como suspenso.
 3. **Posicionamento K2 (Eletrônica):**
    - `posiciona_principal.py` com o novo envelope: módulo atrás, entre o fone e os knobs; J202 ao lado da bateria; USB-C e fone na borda esquerda, com a placa avançando sob eles.
    - **Ler a saída inteira** (regra R13SL: "no free spot" não grava nada).
@@ -1716,7 +1738,7 @@ Branch `slim-c9` a partir do `main`, com a SPEC R56SL. Tudo passa pelo `rodar_ve
    - Casca e bandeja refeitas. Sólido fechado (0 arestas abertas e 0 não-manifold, um corpo, volume positivo; o export para se falhar).
    - Fit check de todos os pares, com a casca descendo na vertical sobre a bandeja já com as linguetas.
    - Rigidez pelo critério de sempre: tecla a 3 N ≤ 0,1 mm; acorde de 5 ≤ 0,3 mm na mesa; aperto do volume a 5,9 e 8,8 N; tomadas puxadas a 20 N ≤ 0,5 mm; conectores das FFC a 5 N. Cada conta conferida com um caso de fórmula.
-   - Os 4 cabos FFC de 20 mm conferidos (o S não deve mudar).
+   - Os 4 cabos FFC de 30 mm conferidos no modelo final (raio, folgas, entrada reta nos conectores).
    - Peso e volume do case e custo de impressão.
 6. **3D e imagens (itens 5 e 6):**
    - Placa principal exportada do KiCad (GLB) com pads ENIG, máscara e serigrafia, sem trilhas nem zonas por cima da máscara (aparecem como cobre nu). Modelos reais em todas as peças, com o `modelos/INVENTARIO.md` atualizado.
@@ -1725,5 +1747,5 @@ Branch `slim-c9` a partir do `main`, com a SPEC R56SL. Tudo passa pelo `rodar_ve
 7. **Revisão independente** do portão P, por um agente que não fez o trabalho, com segunda passada depois das correções.
 8. **Relatório para os investidores** (item 7), no fim.
 9. **Para no portão de posicionamento P: nada é roteado, cotado em portal ou encomendado.** Se tudo fechar: commit → PR → merge. Pare.
-   - **Paradas obrigatórias**, com números e opções: algo não cabe; seria preciso mudar o tampo além do item 2, o comprimento de um cabo FFC ou o tamanho do case além de 252 × 89,1; a bateria padrão pede uma decisão do J.
+   - **Paradas obrigatórias**, com números e opções: algo não cabe; seria preciso mudar o tampo além do item 2 da R55SL, mexer no J1 da régua (opção (c) da R57SL) ou crescer o case além de 252 × 89,1 (dizer quantos mm, inclusive pela opção (b) do FFC); a bateria padrão pede uma decisão do J.
 10. **Resposta ao Chat pela regra permanente do topo desta SPEC** (um único bloco, `PARA COLAR NO CHAT`, campos na ordem do modelo do prompt).
