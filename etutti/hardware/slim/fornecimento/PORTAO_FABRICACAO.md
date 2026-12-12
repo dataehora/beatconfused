@@ -70,9 +70,13 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Camadas / tamanho | 2 / 165 × 15,1 mm |
 | Espessura | **1,2 mm** |
 | Acabamento | **LeadFree HASL** |
-| Quantidade | 5 placas, **5 montadas** (4 usadas) |
+| Quantidade | **8 réguas montadas** (R53SL): painel de 2 réguas, **5 painéis** fabricados (10 réguas), **4 painéis montados** (8 réguas) |
 | Montagem | Economic, só a face de baixo |
+| Painel (R53SL) | "Panel by JLCPCB", **1 coluna × 2 linhas**, separação por **mouse bites** (a Economic não aceita V-cut), **trilhos (edge rails) de 5 mm nos dois lados compridos**; painel ≈ 165 × 42 mm |
 | Conteúdo | 20 peças (C1525, C15850, C3250113, C22401868 × 8, C730243) |
+
+**Por que em painel:** na montagem Economic de placa avulsa, a JLCPCB fura na própria placa os furos de ferramental e as marcas de que precisa; a régua tem só 15,1 mm de largura e pouco lugar livre. No painel com trilhos, esses furos e marcas vão para os trilhos, que depois se descartam. O painel de 2 também dá exatamente 10 réguas fabricadas e 8 montadas. As pontes (mouse bites) ficam nos lados compridos: depois de destacar, lixar os restos rente à borda, porque a régua encaixa nos trilhos da bandeja; **nenhuma ponte nas pontas** (a da esquerda tem a boca do conector do cabo plano; a da direita, o furo oblongo). Escrever isso no campo de observações do pedido.
+**Alternativa:** placas avulsas, 10 fabricadas e 8 montadas. Só se a cotação do painel sair bem mais cara; nesse caso, na prévia, conferir onde a JLCPCB põe os furos dela e parar se algum cair sobre trilha ou peça.
 
 **Na prévia:** pino 1 dos oito TMAG5253 (U1 a U8, todos iguais, rotação 0) e do 74HC595 (U9, rotação 0); J1 (FFC, rotação 90) com a boca para fora da ponta da régua.
 
@@ -84,7 +88,7 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | Camadas / tamanho | 2 / 154,9 × 16,1 mm |
 | Espessura | **1,2 mm** (é ela que segura o clipe do switch) |
 | Acabamento | **LeadFree HASL** (a grade não tem cobre: o campo é obrigatório no formulário, mas não muda a peça) |
-| Quantidade | 5 (4 usadas) |
+| Quantidade | **10 avulsas** (R53SL; 8 usadas com as 8 réguas). Sem painel: a grade não tem montagem, e o painel só somaria área de trilhos ao preço |
 
 O que é a grade: uma **chapa de FR-4 (fibra de vidro com epóxi, o material das placas de circuito) de 1,2 mm, sem cobre e sem componentes**, com máscara verde nas duas faces. Medidas 154,9 × 16,1 mm; **8 janelas quadradas de 14,00 mm** fresadas, com cantos em "dog-bone" (alívio de R0,6, porque a fresa é redonda), onde o switch encaixa pela trava; **2 furos de Ø2,2 mm** para os parafusos M2 (o da direita oblongo, 3,2 × 2,2). Uma por régua: 4 por instrumento.
 Por que na JLCPCB: o switch KS-33D é feito para travar numa chapa de **1,2 mm**, uma das espessuras de placa que a fábrica oferece; ela de placas corta FR-4 com fresa CNC de ±0,1 mm a cerca de US$ 8 o lote de 5, plana e rígida. Chapa de aço ou alumínio cortada a laser custaria mais e demoraria mais em 5 peças; impressa em 3D não garante a espessura nem as bordas para a trava. É assim que muitos teclados fazem a "plate" dos switches.
