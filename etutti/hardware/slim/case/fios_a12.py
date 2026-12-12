@@ -69,7 +69,7 @@ def analyse():
     who = {}
     top = [(ref, q["patio"], float(q["altura_mm"] or 6.8)) for ref, q in POS["pecas"].items() if q["lado"] == "cima" and ref != "J202" and not ref.startswith("H")]
     bx0, by0 = C.BATT_X0, C.BATT_Y0
-    batt = (bx0, by0, C.L.FLOOR_T - C.RECESS[4], bx0 + C.BATT[0], by0 + C.BATT[1], C.L.FLOOR_T - C.RECESS[4] + C.BATT[2])
+    batt = (bx0, by0, C.FLOOR_TOP - C.RECESS[4], bx0 + C.BATT[0], by0 + C.BATT[1], C.FLOOR_TOP - C.RECESS[4] + C.BATT[2])
     led = POS["pecas"]["D401"]
     ends = {}
     for name, net, path in PATHS:
@@ -83,8 +83,8 @@ def analyse():
                 if d < worst["pecas_de_cima"]:
                     worst["pecas_de_cima"], who["pecas_de_cima"] = d, (name, ref)
             worst["casca"] = min(worst["casca"], C.S(p[1]) - C.SKIN - p[2] - R_WIRE)
-            worst["parede_da_baia"] = min(worst["parede_da_baia"], box_dist(p, C.BAY[0], C.BAY[3], 0.0, C.BAY[2], C.BAY[3] + 1.2, 7.0) - R_WIRE,
-                                          box_dist(p, C.BAY[2], C.BAY[1], 0.0, C.BAY[2] + 1.2, C.BAY[3] + 1.2, 7.0) - R_WIRE)
+            worst["parede_da_baia"] = min(worst["parede_da_baia"], box_dist(p, C.BAY[0], C.BAY[3], C.FLOOR_TOP, C.BAY[2], C.BAY[3] + 1.2, 7.0) - R_WIRE,
+                                          box_dist(p, C.BAY[2], C.BAY[1], C.FLOOR_TOP, C.BAY[2] + 1.2, C.BAY[3] + 1.2, 7.0) - R_WIRE)
             if p[1] >= 37.5 and p[0] >= -100.0:                 # over the board: it may rest on it, never enter it
                 worst["placa"] = min(worst["placa"], p[2] - R_WIRE - Z_BOARD)
             if math.dist(p, path[0]) > 4.0:                     # the lead starts at the battery's PCM end
@@ -100,8 +100,8 @@ def analyse():
                      "curso_para_tirar_mm": 6.0, "folga_para_puxar_sem_a_casca": "aberto por cima (nada acima)",
                      "folga_do_header_ao_patio_do_RV401_mm": round(j[1] - POS["pecas"]["RV401"]["patio"][3], 2),
                      "folga_do_header_ao_patio_do_D401_mm": round(POS["pecas"]["D401"]["patio"][0] - j[2], 2),
-                     "pinos_abaixo_da_placa_mm": 2.3, "ponta_dos_pinos_ao_piso_mm": round(C.BOARD_BOT - 2.3 - C.L.FLOOR_T, 2)}
-    out["bateria"] = {"topo_z": round(C.L.FLOOR_T - C.RECESS[4] + C.BATT[2], 2), "tampo_por_baixo_min_z": round(min(C.S(y) - C.SKIN for y in [C.BAY[1] + i * 0.25 for i in range(int((C.BAY[3] - C.BAY[1]) / 0.25) + 1)]), 2)}
+                     "pinos_abaixo_da_placa_mm": 2.3, "ponta_dos_pinos_ao_piso_mm": round(C.BOARD_BOT - 2.3 - C.FLOOR_TOP, 2)}
+    out["bateria"] = {"topo_z": round(C.FLOOR_TOP - C.RECESS[4] + C.BATT[2], 2), "tampo_por_baixo_min_z": round(min(C.S(y) - C.SKIN for y in [C.BAY[1] + i * 0.25 for i in range(int((C.BAY[3] - C.BAY[1]) / 0.25) + 1)]), 2)}
     out["bateria"]["folga_ao_tampo_mm"] = round(out["bateria"]["tampo_por_baixo_min_z"] - out["bateria"]["topo_z"], 2)
     out["bateria"]["piso_restante_mm"] = round(C.L.FLOOR_T - C.RECESS[4], 2)
     return out

@@ -1,5 +1,5 @@
 """eTutti Slim (SPEC R25SL item 5, session A15 (re-run with the two FFC support pillars) stage 4): the board on its eight pillars, five with a screw and three that only support it.  Grillage of beams (pilares_a8.Plate, 2 mm mesh over the REAL outline,
-now from x -101 so the left foot and H5 are inside the mesh; 1.2 mm FR-4, E 18 000 N/mm2, no torsion) with ONE-WAY pillars: a SUPPORT-ONLY pillar pushes up but cannot pull (active-set iteration), a SCREWED pillar holds both ways.
+now from x -101 so the left foot and H5 are inside the mesh; 1.6 mm FR-4 since C8, E 18 000 N/mm2, no torsion) with ONE-WAY pillars: a SUPPORT-ONLY pillar pushes up but cannot pull (active-set iteration), a SCREWED pillar holds both ways.
 
 Cases (SPEC R25SL item 5): 10 N DOWN at each knob axis; 20 N UP pulling each knob; 20 N at each plug (USB-C, jack) as a rocking force straight down and straight up at the connector (an insertion of 20 N is horizontal:
 the vertical case is the conservative stand-in for a sideways pull on the cable); the FFC connectors (10 N down at each of J601..J604).  Reports the deflection of the loaded point and the reaction of every pillar.
@@ -124,7 +124,7 @@ def main():
     for ref in ("J601", "J602", "J603", "J604"):
         cases.append(("FFC %s 5 N para baixo" % ref, pc(ref), -5.0, 2.0, 6.0, 0.5))
     out = {"limites": {"knobs_mm": 0.1, "plugues_e_FFC_mm": 0.5, "arrancamento_N_assumido": LIM_PULL},
-           "nota": "grelha de vigas 2 mm, 1.2 mm FR-4, sem torcao; knobs = forca no eixo; plugues e FFC = forca repartida pela area dos pads; pilares de so apoio empurram mas nao puxam", "configuracoes": []}
+           "nota": "grelha de vigas 2 mm, 1.6 mm FR-4, sem torcao; knobs = forca no eixo; plugues e FFC = forca repartida pela area dos pads; pilares de so apoio empurram mas nao puxam", "configuracoes": []}
     extra = []
     for rodada in range(4):
         cfg = {"parafusos_devolvidos": [list(p) for p in extra], "casos": []}

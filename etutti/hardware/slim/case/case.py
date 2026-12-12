@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import layout_slim as L  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
 import verificacao as V  # noqa: E402
+import solido  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
@@ -30,7 +31,8 @@ os.makedirs(OUT, exist_ok=True)
 LEFT, RIGHT, FRONT, BACK = -103.0, float(os.environ.get("SLIM_CASE_RIGHT", 149.0)), -18.5, 70.6       # R4SL: +8.0 mm to the left (battery 523450); R12SL: right wall at 149.0: plan 247.0 x 89.1; the keyboard moved 1.5 mm right (layout_slim.KEY_DX), so the longest rulers (rows 1 and 3) end at x 143.65: 3.35 mm to the wall's inner face (147.0)
 CORNER_R, WALL, SKIN = 6.0, 2.0, 1.5
 SPLIT = L.SPLIT_Z
-BOARD_BOT, BOARD_T = 6.8, 1.2
+BOARD_BOT, BOARD_T = 6.4, 1.6                                # R52SL/C8: main board 1.6 mm; its TOP face stays at z 8.0 (= SPLIT), so nothing above it moved
+Z_BOT, FLOOR_TOP = L.Z_BOT, L.FLOOR_TOP                      # R52SL/C8: the tray's bottom went down 0.4 mm (z -0.4), its floor top to z 1.2; the floor is still 1.6 thick
 REG = (float(os.environ.get("SLIM_REG_X", -50.7)), 48.06)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
 VOL = (float(os.environ.get("SLIM_VOL_X", -76.9)), 48.06)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
 LED_RING = (float(os.environ.get("SLIM_LED_X", -63.8)), float(os.environ.get("SLIM_LED_Y", 56.06)))                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
@@ -57,7 +59,7 @@ RING_OD, RING_ID, RING_H = 23.2, 20.8, 1.5
 BRIDGE_DEG = 60.0                                            # R17SL: the lid bridge in the LED ring's slot (on the side away from the LED)
 S2_RISE_VOL = 1.0                                            # R4SL item 3: S2 = lid + 1.0 on both knobs
 MAG_UNDER = 12.31                                            # underside of the lid under a knob: magnet top 11.0 + 0.5 skin + 0.8 axial play
-USB = (-66.0, 5.6, 10.6, 5.6)                                # x, z, width, height (back wall): R27SL item 3 / A16: 10.6 x 5.6 R1.0 centred on the connector (z 3.55..7.65), for a cover of at most 10 x 5 mm
+USB = (-66.0, 5.2, 10.6, 5.6)                                # x, z, width, height (back wall): R27SL item 3 / A16: 10.6 x 5.6 R1.0 centred on the connector, which went down 0.4 with the board (C8; z 2.4..8.0), for a cover of at most 10 x 5 mm
 USB_R = 1.0                                                  # corner radius of the opening (3.6 = full stadium; see case/estudo_conectores_a15.py for what each radius admits)
 USB_MOUTH_BEHIND = 0.3                                       # R26SL/A15: the USB-C's mouth sits this far behind the wall's INNER face (the shell still comes down vertically)
 USB_MOUTH_Y = BACK - WALL - USB_MOUTH_BEHIND                 # 68.3
@@ -89,6 +91,9 @@ BEAD = 0.6                                                   # wall height at th
 PLANE_Z0, PLANE_Z1 = TREAD[0] + BEAD, TREAD[3] + BEAD        # 16.65 at y -11 ... 23.65 from the row-4 riser to the back
 PLANE_Y0, PLANE_Y1 = AREA[1], RISER_Y[2]
 EDGE_R = 0.5                                                 # fillet between the wall and the plane
+FRONT_ARC, BACK_ARC = (4.0, 1.2), (6.0, 2.0)                  # the rounding of S(y) at the front and back edges: (length along y, drop)
+RISER_INTO_WALL = 0.6
+ARC_K, ARC_G = 0.5523, 0.95                                   # quarter-ellipse Bezier constant; ARC_G < 1 keeps the end tangent off the vertical (see top_profile)
 
 # ---- R25SL / A14: the upper case is a SHELL whose walls go down to z 0; the lower case is a TRAY inside it (SPEC R25SL items 1-4)
 R_TOP, R_BOT = 1.5, 1.5                                      # outer edges: top edges at the two ends, bottom edge all round (vertical corners stay R6)
@@ -103,7 +108,7 @@ POSTS = POSTS + FFC_SUPPORTS + JACK_SUPPORT
 SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)] + FFC_SUPPORTS + JACK_SUPPORT   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6, the two under the FFC tabs
 TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 2.0                          # R45SL: FIX&FASTEN FIX-RF8-2A (A 8, B 2.0, C 1.0; drawing FIX-RF-002.pdf): stick-on silicone dome
 FOOT_C, FOOT_DOME_D = 1.0, 7.5                               # disc height C; dome base diameter read off the drawing (about 0.94 A)
-SEAT_Z = 0.5 + (4.2 - 3.8) / 2                              # head face of the case screws (z)
+SEAT_Z = L.Z_BOT + 0.5 + (4.2 - 3.8) / 2                   # head face of the case screws (z)
 SEAT_MOUTH_D = 4.2                                           # R46SL: 90 deg seat of the DIN 965 M2 (head D3.8) in the tray, starting at the FOOT RECESS floor: the head ends 0.2 under it
 FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
 FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)] + [(-87.5, 48.5), (-62.7, 46.06)]   # R46SL: 5 T, T+P, 9 under the keyboard; R48SL: +2 under the pillars that carry the volume push = 17 feet R49SL/C7: the volume foot moved 1.5 mm off its pillar (-88.9, 49.06): its recess overlapped the one at (-96.5, 52)
@@ -119,7 +124,7 @@ def crossbeams():
     out = []
     for r in range(4):
         x0r = L.ROW_X0[r] - L.U_KEY1
-        h = L.RULER_BOT[r] - CB_GAP - L.FLOOR_T
+        h = L.RULER_BOT[r] - CB_GAP - FLOOR_TOP
         for k in range(L.NKEYS - 1):
             u = L.U_KEY1 + L.P * k + L.P / 2
             out.append({"fileira": r + 1, "entre_teclas": [k + 1, k + 2], "x": round(x0r + u, 3), "y0": round(L.ROW_Y[r] - CB_V, 3), "y1": round(L.ROW_Y[r] + CB_V, 3), "largura_x": CB_W, "altura": round(h, 2)})
@@ -184,8 +189,8 @@ def key_xy():
 
 # ====================================================================== base
 def build_base():
-    outer = plan(0, 0, SPLIT)
-    inner = plan(WALL, L.FLOOR_T, SPLIT)                       # the cavity: floor 1.6, walls 2.0
+    outer = plan(0, Z_BOT, SPLIT - Z_BOT)
+    inner = plan(WALL, FLOOR_TOP, SPLIT)                       # the cavity: floor 1.6, walls 2.0
     base = outer.cut(inner)
     # R11SL: the rails (|v| = 6.0 .. 7.5) run exactly from one M2 axis to the other; at each M2 a centred GUIDE (pedestal D6.0 up to the ruler's bottom face) holds the nut in
     # a hex pocket (4.6 across corners, 1.6 deep) and a relief D2.6 for the screw's tip. Nothing of the ruler outside the two screws touches the base (the ends hang free).
@@ -196,35 +201,35 @@ def build_base():
         for sgn in (-1, 1):
             va, vb = 6.0, 6.0 + L.RAIL_W
             ya, yb = (L.ROW_Y[r] + sgn * va, L.ROW_Y[r] + sgn * vb)
-            base = base.union(box(xa, min(ya, yb), L.FLOOR_T - 0.05, xb, max(ya, yb), zb))
+            base = base.union(box(xa, min(ya, yb), FLOOR_TOP - 0.05, xb, max(ya, yb), zb))
         for xg in (xa, xb):
-            base = base.union(cyl(xg, L.ROW_Y[r], L.FLOOR_T - 0.05, zb, L.GUIDE_D))
+            base = base.union(cyl(xg, L.ROW_Y[r], FLOOR_TOP - 0.05, zb, L.GUIDE_D))
             hexp = cq.Workplane("XY").workplane(offset=zb - 1.6).center(xg, L.ROW_Y[r]).polygon(6, 4.7).extrude(1.7).rotate((xg, L.ROW_Y[r], 0), (xg, L.ROW_Y[r], 1), 30)   # flats face +-x
-            base = base.cut(hexp).cut(cyl(xg, L.ROW_Y[r], L.FLOOR_T - 0.6, zb - 1.5, 2.6))
+            base = base.cut(hexp).cut(cyl(xg, L.ROW_Y[r], 1.0, zb - 1.5, 2.6))              # the screw tip's relief keeps its z (1.0)
         # R12SL: relief on the face of the LEFT guide that looks at U9: a flat at 2.65 from the axis (the guide's radius is 3.0), so the guide stays >= 0.5 mm from U9's courtyard
         # (U9 ends at u 9.95, the flat is at u 10.45); the wall to the nut's pocket flat (2.035 from the axis) is then 0.615 mm
-        base = base.cut(box(xa - 3.2, L.ROW_Y[r] - 3.2, L.FLOOR_T - 0.05, xa - L.GUIDE_FLAT, L.ROW_Y[r] + 3.2, zb + 0.01))
+        base = base.cut(box(xa - 3.2, L.ROW_Y[r] - 3.2, FLOOR_TOP - 0.05, xa - L.GUIDE_FLAT, L.ROW_Y[r] + 3.2, zb + 0.01))
     for c in crossbeams():                                       # A16: crossbeams between the keys (the ruler's underside is bare there: pegs at +-5.08, TMAG/caps near the keys)
-        base = base.union(box(c["x"] - c["largura_x"] / 2, c["y0"], L.FLOOR_T - 0.05, c["x"] + c["largura_x"] / 2, c["y1"], L.FLOOR_T + c["altura"]))
+        base = base.union(box(c["x"] - c["largura_x"] / 2, c["y0"], FLOOR_TOP - 0.05, c["x"] + c["largura_x"] / 2, c["y1"], FLOOR_TOP + c["altura"]))
     # pockets under the posts of row 1 (the post reaches z 1.3; floor under the pocket >= 1.0)
     for r, k, x, y in key_xy():
         if r == 0:
-            base = base.cut(cyl(x, y, L.POST_BOTTOM, L.FLOOR_T + 0.1, L.POST_POCKET_D))
+            base = base.cut(cyl(x, y, L.POST_BOTTOM, FLOOR_TOP + 0.1, L.POST_POCKET_D))
     # battery bay (R4SL, 36.0 x 60.0): low walls on its right and back sides, a notch for the wires in the back wall
-    base = base.union(box(BAY[2], BAY[1], L.FLOOR_T - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0))
-    back = box(BAY[0], BAY[3], L.FLOOR_T - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0)
+    base = base.union(box(BAY[2], BAY[1], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0))
+    back = box(BAY[0], BAY[3], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0)
     back = back.cut(box(WIRE_SLOT[0], BAY[3] - 1, WIRE_SLOT[2], WIRE_SLOT[1], BAY[3] + 2.5, 8.0))
     base = base.union(back)
     # main-board supports: D6 posts from the floor to the board's bottom face (z 6.8), pilot D1.75 for a thread-forming M2
     for px, py in POSTS + NEW_POSTS:
-        base = base.union(cyl(px, py, L.FLOOR_T - 0.05, BOARD_BOT, 6.0))
+        base = base.union(cyl(px, py, FLOOR_TOP - 0.05, BOARD_BOT, 6.0))
         if (px, py) == TP:
-            base = base.cut(cyl(px, py, -1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
+            base = base.cut(cyl(px, py, Z_BOT - 1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
         elif (px, py) not in SUPPORT_ONLY:
-            base = base.cut(cyl(px, py, L.FLOOR_T + 1.0, BOARD_BOT + 0.1, 1.75))     # the other screwed pillars: pilot for the board's M2 from above (thread-forming)
+            base = base.cut(cyl(px, py, FLOOR_TOP + 1.0, BOARD_BOT + 0.1, 1.75))     # the other screwed pillars: pilot for the board's M2 from above (thread-forming)
     # A12: recess under the battery (floor 1.0 there) (C5: the wires now run over the board, the A12 tie boss is gone)
     x0r, y0r, x1r, y1r, dr = RECESS
-    base = base.cut(box(x0r, y0r, L.FLOOR_T - dr, x1r, y1r, L.FLOOR_T + 0.1))
+    base = base.cut(box(x0r, y0r, FLOOR_TOP - dr, x1r, y1r, FLOOR_TOP + 0.1))
     # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
     # A18: no pocket under the jack (it is soldered on the board's top face, mouth at z 10.5, wall closed below)
     # wall holes: USB-C (back wall) and P2 (left wall)
@@ -248,14 +253,14 @@ def build_lid():
     rim = full.cut(area_rect(0, -1, 80))
     rim_edges = [e for e in rim.edges().vals() if e.BoundingBox().zmin > 15.0 and AREA[0] - 0.2 < e.Center().x < AREA[2] + 0.2 and AREA[1] - 0.2 < e.Center().y < AREA[3] + 0.2]
     outer = rim.newObject(rim_edges).fillet(EDGE_R)
-    skin = profile_solid(lambda y: S(y) - SKIN, 0.0, inset=WALL)
-    lid = outer.cut(skin).cut(plan(0, -1, 1.0))                            # R25SL: the walls go down to z 0 (nothing below it)
+    skin = profile_solid(lambda y: S(y) - SKIN, Z_BOT, inset=WALL)
+    lid = outer.cut(skin).cut(plan(0, Z_BOT - 1, 1.0))                     # R25SL: the walls go down to the tray's bottom (C8: z -0.4)
     for r in range(4):                                                       # floor slab (1.5 under the floor) and the wall ring of this band
         lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r]).intersect(band_box(r)))
         ring = area_rect(SKIN, TREAD[r] - SKIN, 60).cut(area_rect(0, TREAD[r] - SKIN - 1, 61))
         lid = lid.union(ring.intersect(band_box(r)).intersect(outer))
     for r in range(3):                                                       # riser: face at the midline between the rows, backed by 1.5 mm of the upper band
-        lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r + 1]).intersect(box(-300, RISER_Y[r], -10, 400, RISER_Y[r] + SKIN, 100)))
+        lid = lid.union(area_rect(RISER_INTO_WALL, TREAD[r] - SKIN, TREAD[r + 1]).intersect(box(-300, RISER_Y[r], -10, 400, RISER_Y[r] + SKIN, 100)))   # R54SL: the riser goes INTO the side walls (it only touched them along a line at the step corners: 6 non-manifold edges)
     # per-key ceiling: down to the housing top + 0.3 (SPEC 3), disc D20 under every key, clipped to its own band
     for r, k, x, y in key_xy():
         lid = lid.union(cyl(x, y, L.HOUSING_TOP[r] + 0.3, TREAD[r] - SKIN + 0.05, 20.0).intersect(band_box(r)))
@@ -279,22 +284,56 @@ def build_lid():
     lid = lid.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
     lid = lid.cut(usb_cutter())
     for x, y in FEET:                                                        # A16: the recess D8.4 x 0.5 also cuts the shell's bottom edge where a foot at a corner (T 143;-13, 143;65) overhangs the tray
-        lid = lid.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
+        lid = lid.cut(cyl(x, y, Z_BOT - 1.0, Z_BOT + FOOT_RECESS[1], FOOT_RECESS[0]))
     for x, y in T_SCREWS:
-        lid = lid.union(cyl(x, y, L.FLOOR_T + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, L.FLOOR_T + BOSS_H - 0.1, L.FLOOR_T + BOSS_H + 8.0, PILOT))
+        lid = lid.union(cyl(x, y, FLOOR_TOP + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, FLOOR_TOP + BOSS_H - 0.1, FLOOR_TOP + BOSS_H + 8.0, PILOT))
     x, y = TP
     lid = lid.union(cyl(x, y, BOARD_BOT + BOARD_T, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, BOARD_BOT + BOARD_T - 0.1, BOARD_BOT + BOARD_T + 8.0, PILOT))
     return lid, None
 
 
+def top_profile(z_min):
+    """The shell's top surface as EXACT curves (R54SL/C8): the old profile was a polyline of 60 facets and OCC filleted across the facet joints, which left faces that did not close at the two
+    front corners (19 open edges in the mesh the J saw at JLC3DP). Now: a sheared quarter ellipse (the S(y) front bead, y -18.5..-14.5), the two planes of S(y) and the back arc, as Bezier
+    curves; each arc stops just short of the vertical end tangent (ARC_G), which is what OCC fillets cleanly (tolerance 0.0001 mm)."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge
+    from OCP.Geom import Geom_BezierCurve
+    from OCP.TColgp import TColgp_Array1OfPnt
+    from OCP.gp import gp_Pnt
+    X = LEFT - 1
+    m = (PLANE_Z1 - PLANE_Z0) / (PLANE_Y1 - PLANE_Y0)
+
+    def plane(y):
+        return PLANE_Z0 + m * (min(y, PLANE_Y1) - PLANE_Y0)
+
+    def bezier(pts):
+        a = TColgp_Array1OfPnt(1, len(pts))
+        for i, (y, z) in enumerate(pts):
+            a.SetValue(i + 1, gp_Pnt(X, y, z))
+        return cq.Edge(BRepBuilderAPI_MakeEdge(Geom_BezierCurve(a)).Edge())
+
+    def line(p, q):
+        return cq.Edge.makeLine(cq.Vector(X, *p), cq.Vector(X, *q))
+
+    ya, yb = FRONT + FRONT_ARC[0], BACK - BACK_ARC[0]
+    w, h = FRONT_ARC
+    front = [(ya - u, plane(ya - u) + v) for u, v in ((0, 0), (ARC_K * w, 0), (ARC_G * w, -h * (1 - ARC_K)), (w, -h))]
+    w, h = BACK_ARC
+    back = [(yb + u, PLANE_Z1 + v) for u, v in ((0, 0), (ARC_K * w, 0), (ARC_G * w, -h * (1 - ARC_K)), (w, -h))]
+    fe, be = front[-1], back[-1]
+    edges = [bezier(front[::-1]), line(front[0], (PLANE_Y1, PLANE_Z1)), line((PLANE_Y1, PLANE_Z1), back[0]), bezier(back),
+             line(be, (be[0], z_min)), line((be[0], z_min), (fe[0], z_min)), line((fe[0], z_min), fe)]
+    face = cq.Face.makeFromWires(cq.Wire.assembleEdges(edges))
+    return cq.Workplane("XY").add(cq.Solid.extrudeLinear(face, cq.Vector(RIGHT - LEFT + 2, 0, 0))).intersect(plan(0, z_min - 1, 60))
+
+
 def envelope():
-    """the shell's outer solid: the lid profile down to z 0, top edges at the two ends R1.5 and the bottom edge all round R1.5 (n = 60: OCC only fillets the end edges of a coarse profile; the chords
-    of the front/back arcs are within 0.03 mm of them)"""
-    env = profile_solid(S, 0.0, n=60)
+    """the shell's outer solid: the top profile down to the tray's bottom, top edges at the two ends R1.5 and the bottom edge all round R1.5"""
+    env = top_profile(Z_BOT)
     bb = env.val().BoundingBox()
-    for xs in (bb.xmin, bb.xmax):
-        env = env.edges(cq.selectors.BoxSelector((xs - 0.6, bb.ymin + 3, 10.0), (xs + 0.6, bb.ymax - 3, 40.0))).fillet(R_TOP)
-    env = env.edges(cq.selectors.BoxSelector((bb.xmin - 1, bb.ymin - 1, -0.1), (bb.xmax + 1, bb.ymax + 1, 0.1))).fillet(R_BOT)
+    for xs in (LEFT, RIGHT):
+        env = env.edges(cq.selectors.BoxSelector((xs - 0.6, FRONT + 3, 10.0), (xs + 0.6, BACK - 3, 40.0))).fillet(R_TOP)
+    env = env.edges(cq.selectors.BoxSelector((LEFT - 1, FRONT - 1, Z_BOT - 0.1), (RIGHT + 1, BACK + 1, Z_BOT + 0.1))).fillet(R_BOT)
     return env
 
 
@@ -303,31 +342,31 @@ def build_tray(screws=True, rim_on=True):
     """R25SL items 2, 4: the old base without its outer walls, inside the shell (plan inset WALL + 0.15, bottom flush at z 0), a 1.2 x 4.0 rim against the shell's wall (notched where the jack and the USB-C
     are), 0.4 chamfer on the bottom edge, a D6 x 1.0 boss and a countersunk D2.2 hole under every T, the T+P hole through H5."""
     base = build_base()
-    inner = plan(WALL + GAP, -1, 40)
+    inner = plan(WALL + GAP, Z_BOT - 1, 40)
     tray = base.intersect(inner)
-    rim = plan(WALL + GAP, 0.0, RIM_H).cut(plan(WALL + GAP + RIM_T, -1, RIM_H + 2))
+    rim = plan(WALL + GAP, Z_BOT, RIM_H).cut(plan(WALL + GAP + RIM_T, Z_BOT - 1, RIM_H + 2))
     for (a, b) in NOTCHES:
-        rim = rim.cut(box(a[0], a[1], -1.0, b[0], b[1], RIM_H + 1.0))
+        rim = rim.cut(box(a[0], a[1], Z_BOT - 1.0, b[0], b[1], Z_BOT + RIM_H + 1.0))
     if screws:
         for x, y in T_SCREWS:                                                # the towers stand over the rim: its top is cut down to the boss (z 2.6) in a D5.6 disc round every T
-            rim = rim.cut(cyl(x, y, L.FLOOR_T + BOSS_H, RIM_H + 1.0, TOWER_D + 0.6))
+            rim = rim.cut(cyl(x, y, FLOOR_TOP + BOSS_H, Z_BOT + RIM_H + 1.0, TOWER_D + 0.6))
     if rim_on:
         tray = tray.union(rim)
     try:
         bb = tray.val().BoundingBox()
-        tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, -0.1), (bb.xmax + 0.5, bb.ymax + 0.5, 0.1))).chamfer(TRAY_CHAMFER)
+        tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, Z_BOT - 0.1), (bb.xmax + 0.5, bb.ymax + 0.5, Z_BOT + 0.1))).chamfer(TRAY_CHAMFER)
     except Exception as e:  # noqa: BLE001
         print("chanfro da bandeja falhou:", e)
     # A18: no cut in the tray in front of the jack (the jack hole is closed below, z 6.2..14.8)
     x0m, y0m, x1m, y1m, dm, rm_ = MOD_RECESS                 # B4: recess in the floor under the module card
-    tray = tray.cut(box(x0m, y0m, L.FLOOR_T - dm, x1m, y1m, L.FLOOR_T + 0.2).edges("|Z").fillet(rm_))
+    tray = tray.cut(box(x0m, y0m, FLOOR_TOP - dm, x1m, y1m, FLOOR_TOP + 0.2).edges("|Z").fillet(rm_))
     for x, y in FEET:
         if (x, y) not in FEET_FLAT:
-            tray = tray.cut(cyl(x, y, -1.0, FOOT_RECESS[1], FOOT_RECESS[0]))
+            tray = tray.cut(cyl(x, y, Z_BOT - 1.0, Z_BOT + FOOT_RECESS[1], FOOT_RECESS[0]))
     if screws:
         for x, y in T_SCREWS:
-            tray = tray.union(cyl(x, y, L.FLOOR_T - 0.05, L.FLOOR_T + BOSS_H, BOSS_D))
-            tray = tray.cut(cyl(x, y, -1.0, L.FLOOR_T + BOSS_H + 0.1, SCREW_D))
+            tray = tray.union(cyl(x, y, FLOOR_TOP - 0.05, FLOOR_TOP + BOSS_H, BOSS_D))
+            tray = tray.cut(cyl(x, y, Z_BOT - 1.0, FLOOR_TOP + BOSS_H + 0.1, SCREW_D))
             tray = tray.cut(seat(x, y))
         x, y = TP
         tray = tray.cut(seat(x, y))
@@ -336,7 +375,7 @@ def build_tray(screws=True, rim_on=True):
 
 def seat(x, y):
     """conical seat (90 deg) of the countersunk screws under a foot: D4.2 -> D2.4 over 0.9, mouth on the foot recess floor"""
-    z = FOOT_RECESS[1] - 0.01
+    z = Z_BOT + FOOT_RECESS[1] - 0.01
     return cq.Workplane("XY").workplane(offset=z).center(x, y).circle(SEAT_MOUTH_D / 2).workplane(offset=(SEAT_MOUTH_D - SCREW_D) / 2).circle(SCREW_D / 2).loft()
 
 
@@ -351,11 +390,11 @@ def foot_solid():
 
 
 def feet():
-    """seventeen FIX-RF8-2A stuck on the floor of their recesses: they stand 1.5 mm below z 0"""
+    """seventeen FIX-RF8-2A stuck on the floor of their recesses: they stand 1.5 mm below the tray's bottom (z -0.4)"""
     out = None
     one = foot_solid()
     for x, y in FEET:
-        f = one.translate((x, y, 0.0 if (x, y) in FEET_FLAT else FOOT_RECESS[1]))
+        f = one.translate((x, y, Z_BOT + (0.0 if (x, y) in FEET_FLAT else FOOT_RECESS[1])))
         out = f if out is None else out.union(f)
     return out
 
@@ -391,9 +430,12 @@ def build_ring():
     return cq.Workplane("XY").add(sh)
 
 
-def export(name, wp):
+def export(name, wp, printed=True):
+    if printed:                                              # R54SL: a printed file is ONE closed, valid solid, or the export stops
+        return solido.exporta(wp, os.path.join(OUT, name), name)
     cq.exporters.export(wp, os.path.join(OUT, name + ".step"))
     cq.exporters.export(wp, os.path.join(OUT, name + ".stl"), tolerance=0.05, angularTolerance=0.1)
+    return None
 
 
 def main():
@@ -410,11 +452,10 @@ def main():
     if n_lid != 1:
         V.falha("o tampo tem %d sólidos (esperado 1)" % n_lid)
     V.forcar("case")
-    export("base", base)
-    export("tampo", lid)
-    export("luz_led", ring)
-    export("pes", pes)
-    nums = {"planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
+    solidos = {"base": export("base", base), "tampo": export("tampo", lid)}
+    export("luz_led", ring, printed=False)                  # bought part (light pipe)
+    export("pes", pes, printed=False)                       # bought part (stick-on feet)
+    nums = {"z_fundo_bandeja": Z_BOT, "piso_topo_z": FLOOR_TOP, "placa_z": [BOARD_BOT, BOARD_BOT + BOARD_T], "solidos_impressos": solidos, "planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
             "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
             "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
             "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),

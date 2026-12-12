@@ -146,7 +146,7 @@ def build_groups():
                 cache[key] = CR.step_mesh(CR.STEPS.get(key) or CR.KICAD3D[key], key)
             grp.append((CR.place(cache[key], A, bottom, ri, cen), col, 1.0, "%s_r%d" % (ref, r)))
         f = [q for q in ENV_P["ffc"] if q["fileira"] == r + 1][0]
-        zb = 6.8 - 0.5
+        zb = _C.BOARD_BOT - 0.5                     # the FFC leaves the connector on the board's BOTTOM face
         zr = ri["z_bottom"] - 0.5
         cm, bulge, total = cable_mesh(f["x_borda_placa"], zb, ri["x_left"], zr, ri["y"])
         grp.append((cm, COL["cabo"], 1.0, "cabo%d" % r))
@@ -247,7 +247,7 @@ def details(n):
 def export_glb(meshes, path):
     pl = pv.Plotter(off_screen=True)
     for m, col, op, nm in meshes:
-        if m.n_cells > 6000:                    # the glb is for turning the model: decimate the heavy parts (the 32 switches, the battery's text)
+        if m.n_cells > 6000 and nm not in ("base", "tampo"):      # decimate the heavy parts (the 32 switches, the battery's text); R54SL: never the two PRINTED case parts, so that the GLB shows them as they are
             m = m.triangulate().decimate(0.75)
         pl.add_mesh(m, color=col, opacity=op)
     try:

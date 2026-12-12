@@ -1,11 +1,11 @@
-"""eTutti Slim (SPEC R48SL §8.36 item 2, session C6; R49SL §8.37 item 3, session C7: the volume foot moved 1.5 mm off its pillar): displacement when the volume knob is PRESSED (on/off = held for 3 s), with the tray on its 17 feet.
+"""eTutti Slim (SPEC R48SL §8.36 item 2, session C6; R49SL §8.37 item 3, session C7: the volume foot moved; SPEC §8.38 session C8: main board 1.6 mm): displacement when the volume knob is PRESSED (on/off = held for 3 s), with the tray on its 17 feet.
 
 Force: Bourns PRS11R datasheet (https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf), "Switch Actuation Force 600 +/- 300 gf", travel 0.5 +/- 0.4 mm: 5.9 N typical, 8.8 N worst.
 Two parts in series: (1) the main board bending between its pillars (pcb/rigidez_a15.py's grillage and one-way pillars); (2) the tray on the feet, loaded at the pillar positions with the
 reactions of (1) (case/bandeja_a16.py's grillage, configuration P3 = the applied model; also with 75 N/mm feet and resting on the lap).  Total at the knob = (1) + the largest tray
 displacement under a loaded pillar (upper bound).  The tray is modelled ALONE: the shell, tied to it by the T / T+P screws, is not counted, so the real figure is smaller.  Criterion proposed: the keys' one (tray <= 0.1 mm with one key) and the knobs' board limit already used (<= 0.1 mm).
 
-    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/rodar_verificado.py --arquivos etutti/hardware/slim/case/out/rigidez_c7.json -- "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/rigidez_c7.py
+    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/rodar_verificado.py --arquivos etutti/hardware/slim/case/out/rigidez_c8.json -- "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/rigidez_c8.py
 """
 import json
 import os
@@ -70,10 +70,10 @@ def main():
     for k in ("P3", "P3m"):
         out["teclas_3N"][k] = B.run_config(k, B.configs()[k])
         print(k, json.dumps(out["teclas_3N"][k], ensure_ascii=False), flush=True)
-    V.forcar("rigidez_c7")
-    p = os.path.join(HERE, "out", "rigidez_c7.json")
+    V.forcar("rigidez_c8")
+    p = os.path.join(HERE, "out", "rigidez_c8.json")
     json.dump(out, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    V.exige([p], T0, "rigidez_c7")
+    V.exige([p], T0, "rigidez_c8")
 
 
 if __name__ == "__main__":

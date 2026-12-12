@@ -182,7 +182,7 @@ def battery():
     """A11: Cellevia / Akyga LP803040 (datasheet drawing: 42.5 x 31.0 x 8.5 max, PCM at the +y end, 2 wires): C2: the model BUILT from the data sheet (modelos/construidos/), bottom on the RECESSED floor (z 1.0, case.RECESS), 0.75 mm from the bay's front wall."""
     bx = C.BATT_X0 + C.BATT[0] / 2                  # R34SL: leaning on the left wall
     m = step_mesh(BATT_STEP, "bateria_construida").copy()
-    m.translate((bx - C.BATT[0] / 2, C.BATT_Y0, C.L.FLOOR_T - C.RECESS[4]), inplace=True)
+    m.translate((bx - C.BATT[0] / 2, C.BATT_Y0, C.FLOOR_TOP - C.RECESS[4]), inplace=True)
     return m
 
 
@@ -269,14 +269,14 @@ def module(drop=0.0):
     s_ = np.array(scr.points)
     scr.points = np.column_stack([h["x"] + s_[:, 0], h["y"] - s_[:, 1], card_low - s_[:, 2] - 2 * drop])
     if not drop:
-        floor = C.L.FLOOR_T - C.MOD_RECESS[4]
+        floor = C.FLOOR_TOP - C.MOD_RECESS[4]
         print("SHCL screw: head z %.2f (%.2f below the card), tip z %.2f, in the standoff %.2f mm; head to recess floor %.2f (%.2f with a 0.8 card)" % (
             scr.bounds[4], card_low - scr.bounds[4], scr.bounds[5], scr.bounds[5] - (BOARD_BOT - STANDOFF_H), scr.bounds[4] - floor, scr.bounds[4] - floor - 0.1))
         if scr.bounds[4] - floor - 0.1 < 0.3:
             V.falha("module screw closer than 0.3 mm to the recess floor")
     low = min(mod.bounds[4], scr.bounds[4])
     if not drop:
-        fl = C.L.FLOOR_T - C.MOD_RECESS[4]           # B4: floor inside the recess
+        fl = C.FLOOR_TOP - C.MOD_RECESS[4]           # B4: floor inside the recess
         x0m, y0m, x1m, y1m = C.MOD_RECESS[:4]
         if not (mod.bounds[0] >= x0m and mod.bounds[1] <= x1m and mod.bounds[2] >= y0m and mod.bounds[3] <= y1m and scr.bounds[2] >= y0m):
             V.falha("module or screw outside the floor recess")

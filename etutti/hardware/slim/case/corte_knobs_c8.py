@@ -1,7 +1,7 @@
 """eTutti Slim (SPEC R48SL §8.36 item 1, session C6; R49SL §8.37 item 2: RV401 = the maker's STEP): ONE section through BOTH knobs (their axes are on the same line y), drawing and 3D, read from the model.
 
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/corte_knobs_c7.py
-    -> case/renders/c7_corte_knobs_{desenho,3d}.png, case/out/knobs_c7.json
+    -> case/renders/c8_corte_knobs_{desenho,3d}.png, case/out/knobs_c8.json
 
 Run first: case.py, knob_a9.py.  Left = VOLUME (Bourns PRS11R-415F, the maker's STEP), right = REGISTERS (Alps SRBV170501, STEP seated on its feet).
 """
@@ -83,17 +83,17 @@ def main():
     ax.set_aspect("equal")
     ax.grid(alpha=0.15)
     ax.legend(loc="upper left", fontsize=8, ncol=4)
-    ax.set_title("C7 \u2014 corte pelos dois knobs (plano y = %.2f): VOLUME \u00e0 esquerda, REGISTROS \u00e0 direita (mm, lido do modelo)" % y, fontsize=11)
-    f1 = os.path.join(REN, "c7_corte_knobs_desenho.png")
+    ax.set_title("C8 \u2014 corte pelos dois knobs (plano y = %.2f): VOLUME \u00e0 esquerda, REGISTROS \u00e0 direita (mm, lido do modelo)" % y, fontsize=11)
+    f1 = os.path.join(REN, "c8_corte_knobs_desenho.png")
     fig.tight_layout()
     fig.savefig(f1, dpi=110)
     plt.close(fig)
     # ------------------------------------------------------------------ 3D section
     xm = (C.VOL[0] + C.REG[0]) / 2
-    CR.shot(meshes, "c7_corte_knobs_3d", normal=(0, 1, 0), origin=(0, y, 0), cam=[(xm, -150, 20), (xm, y, 20), (0, 0, 1)], size=(2000, 950), scale=18)
-    f2 = os.path.join(REN, "c7_corte_knobs_3d.png")
+    CR.shot(meshes, "c8_corte_knobs_3d", normal=(0, 1, 0), origin=(0, y, 0), cam=[(xm, -150, 20), (xm, y, 20), (0, 0, 1)], size=(2000, 950), scale=18)
+    f2 = os.path.join(REN, "c8_corte_knobs_3d.png")
     V.forcar("corte_knobs_c7")
-    f3 = os.path.join(OUT, "knobs_c7.json")
+    f3 = os.path.join(OUT, "knobs_c8.json")
     json.dump(nums, open(f3, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(nums, indent=1, ensure_ascii=False))
     V.exige([f1, f2, f3], T0, "corte_knobs_c7")

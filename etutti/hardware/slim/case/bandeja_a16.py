@@ -106,7 +106,7 @@ def build(cfg):
         for r in range(4):
             x0r = L.ROW_X0[r] - L.U_KEY1
             xa, xb = x0r + L.M2_ENDS[0], x0r + L.M2_ENDS[1]
-            h = L.RULER_BOT[r] - L.FLOOR_T
+            h = L.RULER_BOT[r] - C.FLOOR_TOP
             for sgn in (-1, 1):
                 yc = L.ROW_Y[r] + sgn * (6.0 + L.RAIL_W / 2)
                 xr.append((xa, xb, yc - L.RAIL_W / 2, yc + L.RAIL_W / 2, h, "trilho"))
