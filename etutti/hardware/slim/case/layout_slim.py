@@ -83,11 +83,11 @@ K2_X = -50.7                                        # the knob column
 K2_VOL = (K2_X, 48.06)                              # RV401 (Bourns PRS11R), level with row 4; footprint at rot -90 (pins towards -x)
 K2_REG = (K2_X, 16.02)                              # SW401 (Alps SRBV170501), level with row 2; footprint at rot 0 (lugs at y 17.12)
 K2_MOUTH_BEHIND = 0.1                               # connector mouths sit this far behind the OUTER face of the left wall
-K2_USB_Y, K2_JACK_Y = 59.5, 42.0                    # J201 HRO TYPE-C-31-M-12 (bottom face) and J301 XKB PJ-320A (top face), both mouths towards -x
+K2_USB_Y, K2_JACK_Y = 49.5, 40.5                    # J201 HRO TYPE-C-31-M-12 (bottom face) and J301 XKB PJ-320A (top face), both mouths towards -x
 FFC_MOUTH_X = (-43.65, -52.9, -43.65, -52.9)         # C9/2b: mouths of J601..J604 (towards +x), 22.7 from the ruler's J1 mouth on every row (30 mm Molex FFC)
 FFC_LANE_HALF = 3.0                                  # half width of a cable lane under the board (cable 4.5 wide)
 FFC_EDGE_ROW4 = -41.0                                # board edge in row 4's lane (a notch: the cable rises 4.4 to the ruler right after it)
-K2_LED_Y = 50.0                                     # reserve for step 2c (bicolor right-angle LED in the left wall, between the jack and the USB-C)
+K2_LED_Y = 59.5                                     # J, C9: back to front = LED, USB-C, headphone. Reserve for step 2c (bicolor right-angle THT LED in the left wall)
 K2_USB_W, K2_USB_H, K2_USB_R = 8.94, 3.2, 1.25      # the maker's STEP: shell width, height under the board, corner radius
 K2_USB_ORIGIN = 3.65                                # footprint origin -> mouth (KiCad F.Fab body end; = STEP y 2.6 + 1.05, the STEP's origin is at the front shield legs)
 K2_JACK_NOSE_D, K2_JACK_NOSE_L = 5.0, 2.0           # the maker's STEP: nose (bico) D5 standing 2.0 proud of the body face; axis 2.5 above the board

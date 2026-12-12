@@ -203,6 +203,14 @@ def main():
     res["colar_fone_d8_a_mesa_mm"] = round(C.JACK_AXIS_Z - 4.0 - feet_z, 2)
     res["plugues_y"] = {"usb_capa": [L.K2_USB_Y - 5, L.K2_USB_Y + 5], "fone_colar": [L.K2_JACK_Y - 4, L.K2_JACK_Y + 4], "parede_plana_ate_y": C.BACK - C.CORNER_R,
                         "led_reserva": [L.K2_LED_Y - 3.5, L.K2_LED_Y + 3.5]}
+    dz = (C.JACK_AXIS_Z - (C.USB_Z0 + C.USB_Z1) / 2) - 2.5
+    res["colar_fone_a_capa_usb_mm"] = round(math.hypot(max(abs(L.K2_USB_Y - L.K2_JACK_Y) - 5.0, 0), max(dz, 0)) - 4.0, 2)
+    res["parede_entre_molduras_mm"] = round(C.USB_FRAME["y0"] - (L.K2_JACK_Y + C.JACK_D / 2), 2)
+    res["parede_entre_alivio_usb_e_furo_fone_mm"] = round(L.K2_USB_Y - C.USB_POCKET_HALF - (L.K2_JACK_Y + C.JACK_D / 2), 2)
+    res["led_reserva_a_moldura_usb_mm"] = round(L.K2_LED_Y - 1.5 - C.USB_FRAME["y1"], 2)
+    res["fone_corpo_a_parede_da_baia_mm"] = round(L.K2_JACK_Y - L.K2_JACK_BODY[0] / 2 - (C.BAY[3] + 1.2), 2)
+    if res["colar_fone_a_capa_usb_mm"] < 0.5 or res["parede_entre_alivio_usb_e_furo_fone_mm"] < 0.7:
+        bad.append("plugues ou molduras apertados: %s / %s" % (res["colar_fone_a_capa_usb_mm"], res["parede_entre_alivio_usb_e_furo_fone_mm"]))
     worst = []
     D = {(p[0], p[1]): p[2] for p in ENV["pilares"]["d_por_ponto"]}
     for (px, py), d in D.items():
@@ -227,7 +235,7 @@ def main():
     out = os.path.join(C.OUT, "confere_k2.json")
     json.dump(res, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for k in ("casca_x_bandeja_mm3", "placa_entrando_na_bandeja_mm3", "mesa_z", "plugue_usb_capa_10x5_a_mesa_mm", "colar_fone_d8_a_mesa_mm", "pilar_a_pad_passante_mm_menores",
-              "pads_passantes_sob_modulo", "modulo_a_fone_corpo_mm", "modulo_a_usb_corpo_mm", "pilar_a_modulo_mm"):
+              "pads_passantes_sob_modulo", "colar_fone_a_capa_usb_mm", "parede_entre_molduras_mm", "parede_entre_alivio_usb_e_furo_fone_mm", "led_reserva_a_moldura_usb_mm", "fone_corpo_a_parede_da_baia_mm", "modulo_a_fone_corpo_mm", "modulo_a_usb_corpo_mm", "pilar_a_modulo_mm"):
         print(k, res[k])
     print("PROBLEMAS:", bad or "nenhum")
     V.exige([out], T0, "confere_k2")

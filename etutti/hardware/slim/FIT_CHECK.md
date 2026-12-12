@@ -1,3 +1,26 @@
+## Sessão C9: ordem nova na parede esquerda (decisão do J, depois da 2b)
+
+De trás para a frente: **LED, USB‑C, fone**. Muda o que a etapa 2 dizia sobre y da parede esquerda; o resto continua.
+
+| | antes | agora |
+|---|---|---|
+| LED (reserva da 2c) | y 50 | **y 59,5** |
+| USB‑C J201 | y 59,5 | **y 49,5** (10 mm mais perto da bateria e da energia) |
+| fone J301 | y 42,0 | **y 40,5** (1,5 mm para a frente) |
+| pilar parafusado | (−91,5; 50) | (−89; 50) |
+| apoio do fone | (−96; 36) | (−96; 34,6) |
+| orelha da placa | até y 33,8 | até y 32,5 |
+
+**Conta dos plugues.** Colar do fone Ø8 (eixo z 10,5) contra a capa USB 10 × 5 (eixo z 4,75): distância entre eixos em y 9,0, folga **1,14 mm**. Parede entre as duas molduras 1,63; entre o alívio interno da USB‑C e o furo do fone 0,80 (o menor). A USB‑C não vai mais para a frente sem afinar essa parede: cada 1 mm a mais teria de vir do fone.
+
+**Fone para a frente.** Mais 1,5 mm já leva o corpo do jack a 0,05 da parede da baia (onde ela termina, y 37,4). É o máximo sem passar dela.
+
+**LED.** Fica separado da USB‑C (3,83 de parede), então são duas aberturas e não uma moldura só. A peça é escolhida na 2c.
+
+**Conferência** (`confere_k2.json`): nenhum problema. Imagens: `k2e_planta.png`, `k2e_vistas.png`, `k2e_molduras.png`.
+
+**Perguntas para o design.** As três da seção 2b, logo abaixo, continuam abertas.
+
 ## Sessão C9 (R58SL) etapa 2b (§8.39 item 2b): cabo FFC de catálogo de 30 mm
 
 Só o estudo e o envelope. A placa não foi posicionada, nada foi roteado, cotado ou comprado.

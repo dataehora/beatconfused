@@ -75,10 +75,10 @@ MOD_RECESS = (L.K2_MOD[0] - 11.5, L.K2_MOD[1] - 22.7, L.K2_MOD[0] + 11.25, L.K2_
 FEET_FLAT = []                                               # R46SL: the flat foot under the module recess is GONE (a 2 mm foot there would stand 0.5 mm lower than the others)
 # C9 / K2: supports of the new board (D, screwed or only support). Screwed from above into the pillar (M2 thread-forming) = 4 (as before) + T+P through the board into a tower of the shell.
 # The volume's push goes into two support pillars 9 mm either side of RV401 (in front of and behind the pot's lugs), which leaves the whole row-4 band y 41.5..54.5 free for the FFC (step 2b).
-BOARD_SCREWS = [(-55.5, -7.0), (-55.0, 34.0), (-40.0, 62.5), (-91.5, 50.0)]
+BOARD_SCREWS = [(-55.5, -7.0), (-55.0, 34.0), (-40.0, 62.5), (-89.0, 50.0)]
 TP = (-90.5, 63.5)                                           # T+P: M2 from below through the pillar and the board into a tower of the shell
 VOL_SUPPORTS = [(-50.7, 39.0), (-50.7, 57.0)]                # D5.0, support only
-JACK_SUPPORT = [(-96.0, 36.0)]                               # D5.0, support only (in front of the jack's pins; it merges with the bay's back wall)
+JACK_SUPPORT = [(-96.0, 34.6)]                               # D5.0, support only (in front of the jack's pins)
 FFC_SUPPORTS = []                                            # C9/2b: the tabs of J601 / J603 are gone (the connectors moved 15.75 mm left for the 30 mm FFC), and so are their two supports
 SUPPORT_ONLY = [(-40.5, 8.5)] + VOL_SUPPORTS + FFC_SUPPORTS + JACK_SUPPORT
 POSTS = BOARD_SCREWS + [TP] + SUPPORT_ONLY
