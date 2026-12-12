@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R55SL
+# eTutti Slim — SPEC R56SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,40 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R55SL (12 dez 2026) — novo layout K2; portão de fabricação reaberto
+
+**Portão de fabricação REABERTO** para uma revisão de layout. Nenhuma peça da placa principal nem do case é pedida até o J aprovar o novo layout. O pacote R55SL / C8 (PRs #334, #335) fica como referência. O J decide caso a caso os pedidos que não dependem do layout: switches, réguas, grades, cabos FFC, guia de luz, parafusos e pés.
+
+1. **Conceito K2 aprovado pelo J** (registro: `conceito/k2/CONCEITO_K2.md`, `k2_conceito.png`, PR #336):
+   - A interface continua à **esquerda**.
+   - **Knobs em coluna** em x = −50,7: o **volume** (RV401) em y 48,06, alinhado com a fileira 4, e os **registros** (SW401) em y 16,02, alinhados com a fileira 2.
+   - **USB-C e fone saem pela lateral esquerda**: a USB-C atrás (y ≈ 60) e o fone mais perto do músico (y ≈ 42).
+   - **Conectores rentes à face de fora da parede esquerda.** Na casca, a abertura de cada um é só uma moldura do plugue (folga ≈ 0,2 mm), aberta para baixo e fechada por uma **lingueta da bandeja**, como no Student V2. Assim a casca desce na vertical sem bater nos conectores. A placa avança sob cada conector e termina antes da face.
+   - **Bateria** onde está hoje (frente-esquerda) e **J202 na faixa da placa, ao lado dela**, sem fio de extensão (item 3).
+   - **Módulo MicroMod** vai para trás, entre o fone e os knobs.
+   - **Muda:** o posicionamento da placa principal, o roteamento (feito todo pelo Code) e o par USB. O case fica com 252 × 89,1 no estudo; rigidez, pés e pilares são recalculados.
+   - **Não muda:** a BOM (salvo o item 3), as réguas, as grades, os cabos FFC de 20 mm e o teclado.
+2. **Tampo sob o knob dos registros: opção (a), tampo plano em z 23,65 em toda a interface** (decisão do J, recomendada pelo Code e pelo Chat; estudo em `conceito/k2/k2_pergunta1_tampo.png`, gerado por `conceito/k2/k2_perguntas.py`).
+   - O plano horizontal de 23,65, que hoje só existe atrás de y 40,05, passa a cobrir a área de interface inteira, da parede esquerda até o fim da faixa da placa (x ≈ −36,3). À direita disso o tampo continua como hoje: inclinado na frente, plano atrás.
+   - **Os dois knobs ficam iguais:** base 24,15 (0,5 sobre o tampo) e topo 32,15, a mesma peça e o mesmo corte de eixo. O SW401 não muda.
+   - A frente da casca à esquerda sobe de 16,65 para 23,65 (+7,0 mm). O Design propõe a **transição** entre o plano da interface e o tampo inclinado do lado do teclado (face, chanfro ou arredondamento), com planta, vista frontal e corte. Regra de sólido fechado (R54SL) em tudo.
+   - Com toda a interface plana, o **guia de luz vale com o LED em qualquer ponto da interface**. O Code confere o comprimento do guia e a folga guia–LED na posição nova.
+3. **Bateria: conector JST na placa para usar uma bateria padrão com plugue JST** (pedido do J). O J202 já é um **JST PH de 2 vias** (B2B-PH-K-S, furo passante, face de cima), o mesmo conector das baterias LiPo comuns (Adafruit, PKCell, Pimoroni, SparkFun). O Code confere:
+   - **Polaridade:** a ordem dos pinos do J202 tem de seguir a convenção **Adafruit/PKCell** (a mais comum), lida de um arquivo de placa ou esquema da Adafruit e citada. O próprio aviso dos fornecedores ("conferir a polaridade") mostra que há baterias com a ordem trocada. Se a ordem do J202 estiver trocada, corrige agora, já que a placa vai ser reposicionada, e corrige a serigrafia + / −.
+   - **Bateria padrão com plugue PH:** levantar as LiPo 1S com PCM e plugue JST PH à venda para Londres, em estoque, com folha de dados e, se possível, STEP. Para cada uma: medidas, capacidade, descarga contínua (≥ pico do instrumento, ~325 mA), corrente de carga (hoje 0,405 A, ≤ 0,5 C) e polaridade. Conferir se cabe na baia do K2.
+   - Achados do Chat como ponto de partida (não conferidos): a de **1000 mAh com PH** mais comum no Reino Unido tem cerca de **50,8 × 33,5 × 5,9 mm** (SparkFun / Proto-PIC): mais fina, porém mais comprida e mais larga que a baia de 31 × 42,5 × 8,5. A **Pimoroni 500 mAh** (37 × 30,5 × 5,3) cabe, mas tem metade da capacidade e pediria uma corrente de carga menor (R203). A 1200 mAh (64 × 35,5 × 5,3) e a 2000 mAh não cabem.
+   - **Critério:** se uma bateria padrão de ~1000 mAh com PH couber no K2 sem aumentar o case nem mover outras peças, ela passa a ser a base do posicionamento (o J confirma no portão P). Se exigir crescer o case ou mudar outras peças, o posicionamento segue com o envelope de hoje (31 × 42,5 × 8,5) e o Code traz as opções com números no portão P.
+   - **Reserva:** a Cellevia LP803040 com o rabicho PH pronto, cortado curto e emendado com solda e termorretrátil (método da C5), sem extensão de fio. **Crimpar em casa continua excluído** (R4SL, R25SL, C5).
+4. **Conferências antes do portão P:**
+   - O módulo, o J202, o LED, a USB-C e os pinos das peças de furo passante cabem. No estudo, o módulo ficou a menos de 1 mm da área do fone.
+   - O diâmetro e a saliência do bico do PJ-320A, lidos do STEP do fabricante, definem a moldura.
+   - Os plugues reais entram até a boca e não batem na mesa com os pés: capa da USB-C até 10 × 5 mm e colar do fone até Ø8 × 14 mm.
+   - O desacoplamento fica colado no pino (R40SL), medido e listado.
+5. **Placa principal no Blender e nos renders com pads ENIG, máscara e serigrafia reais**, exportados do KiCad. Hoje ela aparece como um contorno verde liso. Vale para o modelo montado (`case/blender/eTutti_Slim_montado.blend`) e para todas as imagens.
+6. **Vistas novas no layout K2:** **casca transparente** (vista de cima, mostrando placa, módulo, bateria, réguas e conectores por dentro) e **bandeja translúcida** (vista de baixo, mostrando a face de baixo da placa, o módulo, a bateria, os pés e os parafusos).
+7. **Relatório para os investidores** (https://claude.ai/artifact/AsaxjytBXLkoLT3hWnCKxE, ainda com os números da C7): é atualizado no fim da sessão C9, com o layout K2, as imagens novas, a nota "portão de fabricação reaberto para a revisão de layout" e os números da C8 (lista de compras US$ 534,59 ≈ £411), mais o que a C9 mudar.
+8. **Sequência:** sessão C9 (§8.39), **posicionamento até o portão P, sem rotear**. Depois da aprovação do J vêm o roteamento da placa principal, o case final, a rigidez, o pacote e o novo portão de fabricação.
 
 ## Mudanças desde a R54SL (12 dez 2026)
 
@@ -1658,3 +1692,38 @@ Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 6a. **Modelo montado no Blender** (R55SL, último entregável, depois de tudo acima): requisitos nas "Mudanças desde a R54SL".
 7. **Para no portão de fabricação do protótipo:** nada cotado em portal pelo Code, nada encomendado. Se tudo fechar: commit → PR → merge. Pare. Se algo exigir mover peça na placa, mudar o tampo ou um cabo FFC com outro comprimento: parar e trazer números e opções.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
+
+### 8.39 Sessão C9 — layout K2: posicionamento até o portão P [Design + Eletrônica + revisão independente]
+
+Branch `slim-c9` a partir do `main`, com a SPEC R56SL. Tudo passa pelo `rodar_verificado.py`, com um commit por etapa e uma etapa de cada vez. Vale o item "Mudanças desde a R55SL". **Nada é roteado nesta sessão**: pode apagar as trilhas da placa atual (o posicionamento K2 vai invalidá-las), mas não pode rotear nada novo.
+
+1. **Bateria e J202 (item 3):** confere a polaridade do J202 contra a convenção Adafruit/PKCell, com fonte citada, e corrige se for preciso. Monta a tabela das baterias padrão com plugue PH (medidas, capacidade, descarga, carga, polaridade, distribuidor no Reino Unido, estoque, preço visto, link, data, folha, STEP). Decide a base do posicionamento pelo critério do item 3.
+2. **Envelope K2 (Design):**
+   - `layout_slim.py`, `envelope_principal.py` e `case.py` com os knobs em coluna e os conectores na parede esquerda, rentes à face de fora, com molduras abertas para baixo e linguetas da bandeja. O tampo da interface fica plano em 23,65, com a transição proposta.
+   - Baia da bateria, pilares, parafuso T+P, pés e torres refeitos para a placa nova.
+   - Atualizar o `RESTRICOES_CASE.md` e o "Resumo dos limitantes".
+3. **Posicionamento K2 (Eletrônica):**
+   - `posiciona_principal.py` com o novo envelope: módulo atrás, entre o fone e os knobs; J202 ao lado da bateria; USB-C e fone na borda esquerda, com a placa avançando sob eles.
+   - **Ler a saída inteira** (regra R13SL: "no free spot" não grava nada).
+   - Desacoplamento medido e listado. DRC 0 erros / 0 avisos (sem trilhas), ERC 0/0, paridade 0. `check_placa.py` (pinos × firmware).
+   - Planta com regiões (`conceito/scripts/planta_regioes.py`) antes e depois.
+   - Estimativa, sem rotear, do comprimento do par USB e do corredor que ele terá.
+4. **Conferências (item 4):**
+   - Bico do PJ-320A no STEP (diâmetro e saliência) e as molduras com 0,2 mm de folga.
+   - Plugues de catálogo entrando até a boca e a folga deles à mesa com os pés.
+   - Módulo × área do fone, pinos das peças de furo passante, J202, LED e guia de luz (comprimento e folga guia–LED na posição nova). Alturas contra o tampo e o piso.
+5. **Case e rigidez:**
+   - Casca e bandeja refeitas. Sólido fechado (0 arestas abertas e 0 não-manifold, um corpo, volume positivo; o export para se falhar).
+   - Fit check de todos os pares, com a casca descendo na vertical sobre a bandeja já com as linguetas.
+   - Rigidez pelo critério de sempre: tecla a 3 N ≤ 0,1 mm; acorde de 5 ≤ 0,3 mm na mesa; aperto do volume a 5,9 e 8,8 N; tomadas puxadas a 20 N ≤ 0,5 mm; conectores das FFC a 5 N. Cada conta conferida com um caso de fórmula.
+   - Os 4 cabos FFC de 20 mm conferidos (o S não deve mudar).
+   - Peso e volume do case e custo de impressão.
+6. **3D e imagens (itens 5 e 6):**
+   - Placa principal exportada do KiCad (GLB) com pads ENIG, máscara e serigrafia, sem trilhas nem zonas por cima da máscara (aparecem como cobre nu). Modelos reais em todas as peças, com o `modelos/INVENTARIO.md` atualizado.
+   - Imagens: **casca transparente por cima**, **bandeja translúcida por baixo**, **montado com botões** (`conceito/scripts/montado_botoes.py`), vista explodida, desenhos esquemáticos com cotas (planta, vista frontal, **lateral esquerda com as duas molduras**, cortes pelos dois knobs, pelo módulo, pela bateria e J202, pela USB-C e pelo fone), planta com regiões antes/depois e o passo a passo da montagem atualizado.
+   - O modelo montado no Blender (`case/blender/eTutti_Slim_montado.blend` + `.glb`) refeito no layout K2, com as mesmas regras da R55SL (coleções, nomes, câmeras, cena "Explodida", conferência sem tela) e com a placa ENIG real.
+7. **Revisão independente** do portão P, por um agente que não fez o trabalho, com segunda passada depois das correções.
+8. **Relatório para os investidores** (item 7), no fim.
+9. **Para no portão de posicionamento P: nada é roteado, cotado em portal ou encomendado.** Se tudo fechar: commit → PR → merge. Pare.
+   - **Paradas obrigatórias**, com números e opções: algo não cabe; seria preciso mudar o tampo além do item 2, o comprimento de um cabo FFC ou o tamanho do case além de 252 × 89,1; a bateria padrão pede uma decisão do J.
+10. **Resposta ao Chat pela regra permanente do topo desta SPEC** (um único bloco, `PARA COLAR NO CHAT`, campos na ordem do modelo do prompt).

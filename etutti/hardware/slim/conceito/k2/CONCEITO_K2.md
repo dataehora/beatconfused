@@ -1,6 +1,6 @@
 # Slim: conceito K2 do novo layout (aprovado pelo J em 12 dez 2026)
 
-Portão de fabricação reaberto: nada da placa principal nem do case é pedido até o J aprovar o novo layout. O pacote R55SL / C8 fica como referência. A SPEC não foi alterada por este registro.
+Portão de fabricação reaberto: nada da placa principal nem do case é pedido até o J aprovar o novo layout. O pacote R55SL / C8 fica como referência. A SPEC R56SL incorpora este conceito.
 
 Desenho: `k2_conceito.png` (gerado por `k2_conceito.py`). Posições de estudo, ainda sem posicionamento nem fit check.
 
@@ -13,9 +13,9 @@ Desenho: `k2_conceito.png` (gerado por `k2_conceito.py`). Posições de estudo, 
 - Conectores rentes à face de fora, abertura só como moldura (folga ≈ 0,2 mm), aberta para baixo na casca e fechada por lingueta da bandeja (como no Student V2). A placa avança sob cada conector e para antes da face.
 - Bateria e J202 próximos, sem extensão de fio: fica a Cellevia LP803040 onde está; J202 vai para a faixa da placa, ao lado da bateria.
 
-## Proposto pelo Code, falta o J confirmar
-- Tampo **plano** sob o knob dos registros (o tampo inclinado de hoje fica em 20,35 ali: o knob ficaria 3,8 mm no ar).
-- Plugue da bateria: cortar o SYR-02T e crimpar um PH nos próprios fios.
+## Decidido pelo J depois (12 dez 2026, SPEC R56SL)
+- Tampo sob o knob dos registros: **opção (a)**, tampo plano em z 23,65 em toda a interface (knobs iguais, base 24,15). Estudo das opções: `k2_pergunta1_tampo.png` (gerado por `k2_perguntas.py`).
+- Plugue da bateria: o J202 já é JST PH de 2 vias. O J pediu para conferir se dá para usar **uma bateria padrão com plugue JST PH** (polaridade Adafruit/PKCell, tamanho na baia do K2): é tarefa da C9. A reserva é a Cellevia com o rabicho curto emendado (método da C5). Crimpar em casa continua excluído. Estudo: `k2_pergunta2_bateria.png`.
 
 ## A conferir no Code
 - O módulo MicroMod muda para trás, entre o jack e os knobs: no estudo, menos de 1 mm da área do jack. Conferir por posicionamento (módulo, J202, LED, USB, pinos das peças passantes) antes da aprovação.
