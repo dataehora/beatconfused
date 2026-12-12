@@ -1,4 +1,4 @@
-# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R49SL §8.37)
+# eTutti Slim · Roteiro do portão de fabricação do protótipo (SPEC R55SL §8.38, sessão C8)
 
 Para o J seguir sozinho. **Nada foi cotado em portal, nada encomendado, nenhum fornecedor contatado.**
 Caminhos a partir de `etutti/hardware/slim/`. Preços, links e notas: `COMPRAS.md` (o número `n` é o da vista explodida).
@@ -6,13 +6,13 @@ Quantidades para **1 instrumento**, com reserva.
 
 `case/out/` não vai para o Git: os arquivos de impressão existem só no PC onde os scripts rodaram.
 
-## Decisões já tomadas pelo J (R49SL)
+## Decisões já tomadas pelo J
 
-- **Espessura 1,2 mm** nas três placas (a principal de 1,6 foi avaliada e não adotada: 2,37× mais rígida, mas só tiraria ~0,024 mm no aperto do volume e quebraria folgas; ideia para a versão seguinte).
+- **Placa principal de 1,6 mm, ENIG, JLC04161H-7628** (R52SL). **Régua e grade continuam em 1,2 mm, HASL sem chumbo** (é a espessura que o clipe do switch pede; o ENIG a 1,2 mm não entra na montagem Economic).
+- **8 réguas montadas** (em painel) e **10 grades** (R53SL).
 - **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
 - **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
 - **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
-- **Acabamento (R51SL):** **HASL sem chumbo nas três placas.** O ENIG em placa de 1,2 mm não é aceito pela montagem Economic da JLCPCB (só a 1,6 mm) e jogaria o pedido para a montagem Standard, bem mais cara.
 
 ## 0. Antes de pagar qualquer pedido
 
@@ -23,15 +23,21 @@ Quantidades para **1 instrumento**, com reserva.
 
 ## 1. JLCPCB: três pedidos (placa principal, régua, grade)
 
-No formulário, conferir sempre: **PCB Thickness = 1,2 mm** (o padrão do site é 1,6) e, na prévia dos Gerbers, as medidas.
-**Acabamento (decisão R51SL):** campo "Surface Finish" = **LeadFree HASL** nas três placas. Atenção: o acabamento grátis hoje é o OSP; **não deixar OSP marcado**.
+**Atenção: espessura e acabamento são diferentes por placa.** Conferir campo a campo:
 
-Por quê: a tabela da montagem Economic da JLCPCB (jlcpcb.com/capabilities/pcb-assembly-capabilities, lida em 8 dez 2026) só aceita **HASL com ou sem chumbo em placas de 1,2 mm**; o ENIG só entra a 1,6 mm. Com ENIG o pedido passa para a montagem Standard (setup US$ 25,56 por face em vez de US$ 8,18, bordas de ferramental obrigatórias). A mesma tabela aceita peças de até 0,4 mm de passo na Economic; as nossas mais finas têm 0,5 mm (M.2, USB-C, FFC, QFNs).
-Risco aceito: o HASL é menos plano; pode haver ponte de solda num pino de 0,5 mm ou um sensor assentado torto. A JLCPCB faz inspeção óptica (AOI); conferir as duas placas montadas com lupa antes de ligar.
+| Pedido | PCB Thickness | Surface Finish |
+|---|---|---|
+| Placa principal | **1,6 mm** | **ENIG** |
+| Régua | **1,2 mm** | **LeadFree HASL** |
+| Grade | **1,2 mm** | **LeadFree HASL** |
 
-**Empilhamento (placa principal):** a montagem Economic aceita **só o empilhamento padrão** ("Standard stack-up only, special stack-up is not supported"). O padrão de 4 camadas e 1,2 mm da JLCPCB é o da família 7628 (**JLC04121H-7628**), o mesmo para o qual o par USB foi calculado. No formulário, deixar o empilhamento padrão e conferir que o nome mostrado é JLC04121H-7628. Se o site mostrar outro (por exemplo 3313 ou 2116), ou exigir montagem Standard para escolher o 7628: **pare** e traga a tela.
+O acabamento grátis do site hoje é o OSP: **não deixar OSP marcado** em nenhum dos três. Conferir as medidas na prévia dos Gerbers.
+
+**Empilhamento (placa principal):** a montagem Economic aceita **só o empilhamento padrão** ("Standard stack-up only, special stack-up is not supported"). Em 4 camadas e 1,6 mm ele é o **JLC04161H-7628** (prepreg 7628 de 0,2104 mm nas duas faces, núcleo de 1,065 mm; lido em jlcpcb.com/impedance em 12 dez 2026), o que o par USB supõe. Deixar o padrão e conferir o nome mostrado. Se o site mostrar outro (3313, 1080, 2116), ou exigir montagem Standard: **pare** e traga a tela.
 Cor da máscara: verde (não aparece). Vias: **tented**.
-Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamento, ou cobrar Standard: **pare** e traga a tela.
+Se o site não oferecer a montagem **Economic** com essas espessuras, ou cobrar Standard: **pare** e traga a tela.
+
+**Risco do HASL (só na régua):** é menos plano que o ENIG; pode haver ponte de solda num pino de 0,5 mm ou um sensor assentado torto. Conferir as réguas montadas com lupa antes de ligar.
 
 ### 1a. Placa principal, com montagem
 
@@ -41,11 +47,11 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 | BOM | `fab/principal_micromod/slim_principal_micromod_bom.csv` |
 | CPL | `fab/principal_micromod/slim_principal_micromod_cpl.csv` |
 | Camadas / tamanho | 4 / 74,15 × 77,35 mm |
-| Espessura | **1,2 mm** |
-| Empilhamento | padrão da JLCPCB, que deve aparecer como **JLC04121H-7628** (a Economic não aceita empilhamento especial) |
-| Acabamento | **LeadFree HASL** |
+| Espessura | **1,6 mm** |
+| Empilhamento | padrão da JLCPCB, que deve aparecer como **JLC04161H-7628** (a Economic não aceita empilhamento especial) |
+| Acabamento | **ENIG** |
 | Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
-| Quantidade | 5 placas, **2 montadas** |
+| Quantidade | 5 placas, **5 montadas** (é o que o J cotou em 8 dez: **US$ 96,68**, com peças, sem frete nem impostos) |
 | Montagem | Economic, **só a face de baixo (Bottom)** |
 | Conteúdo | 88 peças por placa, 9 tipos Extended |
 
@@ -59,7 +65,9 @@ Se o site não oferecer a montagem **Economic** com essa espessura ou empilhamen
 - Marcar **Confirm Parts Placement** (a JLC manda a prévia para aprovar) e ver onde ela põe os furos de ferramental, sobretudo na régua, que é estreita.
 - Nenhuma peça listada como sem estoque ou com quantidade 0. Não trocar peça por sugestão do site sem conferir comigo.
 
-**Ao receber:** conferir o entalhe **E** do J101 antes de encaixar o módulo.
+Se quiser montar só 2 das 5, é mudar a quantidade montada no portal (não cotado).
+
+**Ao receber:** conferir o entalhe **E** do J101 antes de encaixar o módulo e a espessura de **1,6 mm** (paquímetro).
 
 ### 1b. Régua R8, com montagem
 
@@ -163,8 +171,8 @@ A JLC3DP vem em **dois envios**: primeiro o case, os espaçadores, os knobs e as
 
 ## 6. Ao receber, antes de energizar
 
-- Montagem: seguir a folha `case/renders/c7_montagem_folha.png`. Os traços dos knobs e a escala do tampo são pintados à mão (caneta de tinta branca).
-- Entalhe E do J101; espessura de 1,2 mm na régua e na grade (paquímetro).
+- Montagem: seguir a folha `case/renders/c8_montagem_folha.png`. Os traços dos knobs e a escala do tampo são pintados à mão (caneta de tinta branca).
+- Entalhe E do J101; espessura de 1,6 mm na principal e 1,2 mm na régua e na grade (paquímetro).
 - FFC: os contatos do cabo do lado da mola do conector.
 - Bateria: medir a polaridade no plugue emendado **antes** de ligar no J202 (+ no pino esquerdo, visto de cima, com o USB para trás). Não confiar na cor do fio.
 - Eixo da chave de registros: cortar **pela altura**: a ponta fica a **23,25 mm acima da face de cima da placa** (paquímetro). São cerca de 4,25 mm, mas o eixo varia ±0,5: não cortar só pelo comprimento. O eixo do volume não se corta. A porca e a arruela da Alps não são usadas.

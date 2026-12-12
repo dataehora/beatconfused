@@ -58,8 +58,8 @@ def main():
          labels=[((-71.0, 57.7, 12.0), "pino 1 = +")])
     full = open_ + lid
     shot(full, NAMES[2], [(-70.0, -120.0, 13.0), (-70.0, 57.7, 13.0), (0, 0, 1)], clip=((0, -1, 0), (0, 57.7, 0)), scale=12,
-         title="Corte em y = 57,7 (pelo conector): placa z 6,8-8,0; header ate 14,0; plugue ate 16,0; fio ate 18,65; casca por baixo 22,15",
-         labels=[((-70.0, 57.7, 16.0), "plugue 16,0"), ((-70.0, 57.7, 22.4), "casca 22,15"), ((-71.0, 57.7, 4.6), "ponta do pino 4,5 (piso 1,6)")])
+         title="Corte em y = 57,7 (pelo conector): placa z 6,4-8,0; header ate 14,0; plugue ate 16,0; fio ate 18,65; casca por baixo 22,15",
+         labels=[((-70.0, 57.7, 16.0), "plugue 16,0"), ((-70.0, 57.7, 22.4), "casca 22,15"), ((-71.0, 57.7, 4.6), "ponta do pino 4,5 (piso 1,2)")])
     shot(full, NAMES[3], [(-200.0, 40.0, 13.0), (-67.5, 40.0, 13.0), (0, 0, 1)], clip=((-1, 0, 0), (-67.5, 0, 0)), scale=18,
          title="Corte em x = -67,5 (ao longo do fio +): bateria, parede da baia, borda da placa, subida ate o plugue")
     shot(open_, NAMES[4], [(-55.0, -45.0, 150.0), (-76.0, 34.0, 6.0), (0, 1, 0)], scale=33, title="Percurso: bateria -> emendas com termoencolhivel -> sobre a parede da baia -> sobre a placa -> J202",

@@ -72,7 +72,7 @@ for r, (H, dz) in enumerate(zip(GAPS, DZ), 1):
     R3 = tres(H, dz)
     bulge, Rm = montagem(H, dz)
     out["fileiras"].append({"fileira": r, "vao": H, "dz": dz, "S_curto_raio": round(R2, 2), "S_curto_comprimento": round(L2, 2), "sobra": round(FREE - L2, 2),
-                            "tres_arcos_raio": round(R3[0], 2) if R3 else None, "curva_do_modelo_raio_min": round(float(Rm), 2), "barriga_do_modelo": round(float(bulge), 2),
+                            "tres_arcos_raio": round(R3[0], 2) if R3 else None, "tres_arcos_a_c": [float(R3[1]), float(R3[2])] if R3 else None, "curva_do_modelo_raio_min": round(float(Rm), 2), "barriga_do_modelo": round(float(bulge), 2),
                             "S_curto_raio_vao_menos_0_2": round(duas(H - 0.2, dz)[0], 2)})
     print(out["fileiras"][-1])
 p = os.path.join(HERE, "out", "ffc_s.json")
