@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R52SL
+# eTutti Slim — SPEC R53SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,13 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R52SL (12 dez 2026)
+
+1. **Quantidades (J):** no mínimo **8 réguas montadas** e **10 grades**.
+2. **Régua em painel (Chat):** "Panel by JLCPCB" 1 × 2 (painel ≈ 165 × 42 mm), mouse bites (a Economic não aceita V-cut), trilhos de 5 mm nos lados compridos; **5 painéis fabricados (10 réguas), 4 montados (8 réguas)**. Motivo: na Economic avulsa a JLCPCB fura ferramental e marcas na própria placa, e a régua tem 15,1 mm de largura; no painel eles vão para os trilhos. Pontes só nos lados compridos, lixadas depois (a régua encaixa nos trilhos da bandeja); nenhuma nas pontas (boca do FFC à esquerda, furo oblongo à direita). Alternativa: 10 avulsas com 8 montadas, só se o painel sair bem mais caro, conferindo na prévia onde caem os furos da JLCPCB.
+3. **Grade:** 10 avulsas, sem painel (sem montagem; o painel só soma área).
+4. A lista de compras ainda está com 5 réguas e 5 grades: a sessão C8 atualiza para 8 réguas montadas (painel) e 10 grades, e o J confirma os preços na cotação dele. Ainda pendente: a cotação do J da régua 1,2 mm HASL (Economic) × ENIG (Standard).
 
 ## Mudanças desde a R51SL (8 dez 2026)
 
