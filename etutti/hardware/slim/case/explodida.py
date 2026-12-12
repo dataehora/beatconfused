@@ -30,12 +30,13 @@ XY = {9: (45, -45), 17: (45, -45), 4: (45, -45), 10: (-45, 0), 27: (-62, 0), 26:
 PICK_X = {2: 120, 3: 100, 11: 140, 14: 20, 15: 60, 20: -40, 21: 150, 22: 20, 23: 60, 24: -30, 18: 60}
 
 
-def parts():
+def parts(names=False):
+    """(item number, mesh, colour) of every mesh; names=True adds the mesh's name (used by the Blender model, C8)."""
     G, _ = M.build_groups()
     out = []
     wires = {p[0] for p in F.PATHS}
     for m, col, op, nm in G[1]:
-        out.append((13 if nm == "base" else 22, m, col))
+        out.append((13 if nm == "base" else 22, m, col, nm))
     for m, col, op, nm in G[2]:
         if nm in HOME:
             n = HOME[nm]
@@ -53,7 +54,7 @@ def parts():
             n = 20
         else:
             n = 1
-        out.append((n, m, col))
+        out.append((n, m, col, nm))
     for r in range(4):
         for m, col, op, nm in G[3 + r]:
             if nm.startswith("grade"):
@@ -64,15 +65,15 @@ def parts():
                 n = 14 if (m.bounds[5] - m.bounds[4]) < 2.0 else 21
             else:
                 n = 2
-            out.append((n, m, col))
-    out += [(11, m, col) for m, col, op, nm in G[7]]
+            out.append((n, m, col, nm))
+    out += [(11, m, col, nm) for m, col, op, nm in G[7]]
     screws = [t for t in G[8] if t[3] == "parafuso_T"]
-    out += [(18, m, col) for m, col, op, nm in screws[:-1]] + [(19, screws[-1][0], screws[-1][1])]
-    out += [(12, m, col) for m, col, op, nm in G[8] if nm == "tampo"]
-    out += [(23, m, col) for m, col, op, nm in G[8] if nm == "pes"]
+    out += [(18, m, col, nm) for m, col, op, nm in screws[:-1]] + [(19, screws[-1][0], screws[-1][1], screws[-1][3])]
+    out += [(12, m, col, nm) for m, col, op, nm in G[8] if nm == "tampo"]
+    out += [(23, m, col, nm) for m, col, op, nm in G[8] if nm == "pes"]
     for m, col, op, nm in G[9]:
-        out.append((15 if nm.startswith("botao") else (25 if nm == "luz_led" else 16), m, col))
-    return out
+        out.append((15 if nm.startswith("botao") else (25 if nm == "luz_led" else 16), m, col, nm))
+    return out if names else [t[:3] for t in out]
 
 
 def main():
