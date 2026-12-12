@@ -7,7 +7,7 @@
 | Folga | C7 | C8 |
 |---|---|---|
 | Parafuso do módulo ao piso do rebaixo (nominal / cartão 0,8) | 0,65 / 0,55 | 0,65 / 0,55 |
-| Teto do vão da bateria | 9,5 | 9,1 sob a placa (a bateria e o piso desceram juntos) |
+| Topo da bateria (z) | 9,5 | 9,1 (desce com o piso; a folga até a casca cresce 0,4) |
 | Ponta do pino do J202 ao piso | 2,9 | 2,8 |
 | Knob do volume ao tampo (solto / apertado) | 1,1 / 0,6 | 1,1 / 0,6 |
 | Knob dos registros ao tampo | 0,50 | 0,50 |
