@@ -1,5 +1,23 @@
 # Sessão A19 (R40SL §8.30): Slim com o módulo SparkFun MicroMod Teensy (7 dez 2026)
 
+## C8 (SPEC R55SL §8.38, 12 dez 2026): placa principal de 1,6 mm
+
+- **Empilhamento no KiCad:** JLC04161H-7628 (lido em jlcpcb.com/impedance em 12 dez 2026): 0,035 / prepreg 7628 0,2104 / 0,0152 / núcleo 1,065 / 0,0152 / 0,2104 / 0,035 = 1,586 mm + máscara; acabamento ENIG. Só o cabeçalho da placa mudou (`pcb/principal/espessura_c8.py`).
+- **Par USB:** o prepreg externo é o mesmo da placa de 1,2 mm, então **90,7 Ω** (B.Cu 0,22 / vão 0,13 sobre In2; alvo 90) e o par **não foi refeito**. `pcb/principal/rota_b4/build/impedancia.json`, 12 dez 16:18.
+- **Verificações:** DRC 0 erros / 0 avisos, 0 abertas, paridade 0 (16:18:23); aceite 0 pontas soltas, 0 ilhas, 0 vias em pad (16:18:24); ERC 0 (16:18:27).
+- **Pinos de furo passante × 1,6 mm** (medida abaixo da face de montagem, pelo desenho do fabricante):
+
+| Peça | Pino | Sobra além de 1,6 mm | Fonte |
+|---|---|---|---|
+| SW401 Alps SRBV170501 | terminais 4,0; travas 3,5 | 2,4 / 1,9 | folha Alps, p. 141 |
+| RV401 Bourns PRS11R-415F-S | 3,58 (STEP do fabricante) | 2,0 | `prs11r_bourns.pdf` REV 08/25 + STEP |
+| J202 JST B2B-PH-K-S | ~3,4 | ~1,8 a 1,9 | catálogo PH (placa de 0,8 a 1,6 mm) + STEP |
+| **J301 XKB PJ-320A** | **1,6 a 1,8 (±0,2)** | **0 a 0,2 (pior caso −0,2)** | desenho XKB PJ-320A |
+| J201 HRO TYPE-C-31-M-12 (JLC) | pernas da blindagem 1,01 | não atravessam (nem atravessavam 1,2 mm com folga: 0,2 aquém) | desenho HRO |
+| H101 Würth 9774025151R | ressalto-guia | termina 0,2 abaixo da face de cima; a solda pelo anel de cima continua | STEP |
+
+- **J301** (soldado em casa): o pino acaba rente à face de baixo. A solda enche o furo metalizado e a ponta fica visível no menisco, mas sem sobra para dobrar o pino. Segurar o fone apoiado enquanto solda.
+
 ## C7 (SPEC R49SL §8.37, 8 dez 2026): arquivos da Bourns, RV401, acabamento
 
 - **RV401:** folha REV 08/25 e STEP do fabricante no repositório (`modelos/bourns_PRS11R/`). Pegada igual ao desenho (5 furos D1,0; rasgos 1,8 × 2,6 com 11,1 de fora a fora); terminal 1 = fim anti-horário = GND no esquema (volume 0), sem inversão no firmware (`estudos/rv401/conferencia_c7.json`).

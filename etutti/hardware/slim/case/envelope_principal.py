@@ -52,7 +52,7 @@ def main():
                      "led": {"eixo": list(C.LED_RING), "furo_d": C.LED_HOLE_D},
                      "registros": {"peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima", "eixo": list(C.REG), "corpo_z_topo": 15.5, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP},
                                    "furo_no_tampo_d": C.REG_HOLE_D, "eixo_cortado_ponta_z": C.SHAFT_TIP_Z, "knob": {"d": C.KNOB_D, "z": [C.KNOB_Z, C.KNOB_Z + C.KNOB_H]}},
-                     "volume": {"peca": "RV401 Alps RK09L1140A2U (C470448), de furo passante, face de cima, pinos para +x", "eixo": list(C.VOL), "corpo_z_topo": 15.45, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP - 0.05},
+                     "volume": {"peca": "RV401 Bourns PRS11R-415F-S103B1, de furo passante, face de cima, pinos para +x", "eixo": list(C.VOL), "corpo_z_topo": 15.45, "bucha": {"d": C.BUSH_D, "topo_z": C.BUSH_TOP - 0.05},
                                 "furo_no_tampo_d": C.REG_HOLE_D, "eixo_cortado_ponta_z": C.SHAFT_TIP_Z, "knob": {"d": C.KNOB_D, "z": [C.KNOB_Z, C.KNOB_Z + C.KNOB_H]},
                                 "anel_led": {"raio_interno": C.RING_ID / 2, "raio_externo": C.RING_OD / 2, "raio_central": C.RING_R, "arco_graus": 360 - C.BRIDGE_DEG, "ponte_no_lado": "-x (180 graus)",
                                              "led": "D401 em (%.2f; %.2f), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo" % C.LED_RING}},

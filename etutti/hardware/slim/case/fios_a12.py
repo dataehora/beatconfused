@@ -100,7 +100,7 @@ def analyse():
                      "curso_para_tirar_mm": 6.0, "folga_para_puxar_sem_a_casca": "aberto por cima (nada acima)",
                      "folga_do_header_ao_patio_do_RV401_mm": round(j[1] - POS["pecas"]["RV401"]["patio"][3], 2),
                      "folga_do_header_ao_patio_do_D401_mm": round(POS["pecas"]["D401"]["patio"][0] - j[2], 2),
-                     "pinos_abaixo_da_placa_mm": 2.3, "ponta_dos_pinos_ao_piso_mm": round(C.BOARD_BOT - 2.3 - C.FLOOR_TOP, 2)}
+                     "pinos_abaixo_da_placa_mm": 2.4, "ponta_dos_pinos_ao_piso_mm": round(C.BOARD_BOT - 2.4 - C.FLOOR_TOP, 2)}
     out["bateria"] = {"topo_z": round(C.FLOOR_TOP - C.RECESS[4] + C.BATT[2], 2), "tampo_por_baixo_min_z": round(min(C.S(y) - C.SKIN for y in [C.BAY[1] + i * 0.25 for i in range(int((C.BAY[3] - C.BAY[1]) / 0.25) + 1)]), 2)}
     out["bateria"]["folga_ao_tampo_mm"] = round(out["bateria"]["tampo_por_baixo_min_z"] - out["bateria"]["topo_z"], 2)
     out["bateria"]["piso_restante_mm"] = round(C.L.FLOOR_T - C.RECESS[4], 2)

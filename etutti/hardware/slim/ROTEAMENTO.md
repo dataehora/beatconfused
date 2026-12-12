@@ -1,5 +1,9 @@
 # eTutti Slim · Roteamento
 
+## C8 (12 dez 2026): 1,6 mm
+
+Empilhamento JLC04161H-7628, ENIG; cobre igual ao da B4/C5. Par USB inalterado (90,7 Ω). DRC 0/0, paridade 0, ERC 0. Detalhes em `ELETRONICA.md`.
+
 ## Placa principal · sessão B4 (SPEC R41SL 8.31), 7 dez 2026 · portão C
 
 **Roteada e aceita.** `pcb/kicad_principal/slim_principal.kicad_pcb` (gravada 16:22:26): DRC 0 erros / 0 avisos, 0 ligações abertas, paridade 0, 0 pontas soltas, 0 ilhas; 99 peças iguais às do portão P (`confere_pecas_b4.py`); `check_placa.py` 0 erros. 4 camadas, 1,2 mm: F.Cu e B.Cu sinais + enchimento GND, In1 = +3V3, In2 = GND inteiro. 253 vias 0,5/0,3, 2131 mm de trilha. Nenhum pacote de fabricação.
