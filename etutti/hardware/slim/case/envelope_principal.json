@@ -460,18 +460,61 @@
    "plugue_topo_z": 16.0
   },
   "led_lateral": {
-   "estado": "RESERVA para a etapa 2c (R58SL): nada modelado, parede fechada",
-   "y_centro": 59.5,
-   "y": [
-    56.0,
-    63.0
-   ],
-   "x": [
-    -102.9,
-    -95.0
-   ],
-   "faces": "as duas livres: em cima (eixo z ~10,5, como o fone) ou embaixo (z ~4,8, como a USB-C, podendo ser uma moldura so)",
-   "placa_borda_x": -100.8
+   "ref": "D401",
+   "peca": "XINGLIGHT XL-B324SURSYGW (LCSC C2895561), 3 mm vermelho / verde-amarelado, ANODO COMUM, furo passante, face de CIMA, soldado em casa",
+   "parede": "esquerda",
+   "y": 59.5,
+   "z_eixo": 10.5,
+   "frente_x": -102.9,
+   "moldura": {
+    "d": 3.4
+   },
+   "corpo": {
+    "x": [
+     -102.9,
+     -97.7
+    ],
+    "d": 3.0,
+    "aba_d": 3.8
+   },
+   "dobra": "terminais dobrados 90 graus para baixo 2.0 atras da aba; eixo 2.5 acima da face de cima",
+   "footprint": {
+    "origem_pino3": [
+     -95.7,
+     59.5
+    ],
+    "furos_x": -95.7,
+    "broca_d": 0.9,
+    "pad": [
+     1.6,
+     1.8
+    ],
+    "rot": "tres furos em linha ao longo de y",
+    "pinos": [
+     {
+      "n": 1,
+      "funcao": "catodo VERDE",
+      "rede": "LED_G_K",
+      "y": 56.96
+     },
+     {
+      "n": 3,
+      "funcao": "ANODO comum",
+      "rede": "+3V3",
+      "y": 59.5
+     },
+     {
+      "n": 2,
+      "funcao": "catodo VERMELHO",
+      "rede": "LED_R_K",
+      "y": 62.04
+     }
+    ]
+   },
+   "resistores": {
+    "R409 (vermelho)": "820 ohm (era 330)",
+    "R410 (verde)": "270 ohm (era 33)"
+   }
   }
  },
  "ffc": [
@@ -497,15 +540,15 @@
    "fileira": 2,
    "ref": "J602",
    "origem_footprint": [
-    -54.8,
+    -54.9,
     16.021
    ],
    "rot": -90,
    "face": "baixo",
    "boca": "+x",
-   "boca_x": -52.9,
+   "boca_x": -53.0,
    "boca_j1_regua_x": -30.2,
-   "vao_boca_a_boca_mm": 22.7,
+   "vao_boca_a_boca_mm": 22.8,
    "x_borda_placa": -36.3,
    "x_regua_esquerda": -30.5,
    "z_regua_baixo": 5.8,
@@ -570,7 +613,7 @@
    {
     "fileira": 2,
     "x": [
-     -52.9,
+     -53.0,
      -36.3
     ],
     "y": [
@@ -607,13 +650,13 @@
     "regra": "nenhuma peca nem pad passante; o cabo passa aqui"
    }
   ],
-  "terminais_a_cortar": "RV401 e SW401: terminais sob a placa com no maximo 1,0 mm (fileira 4: o cabo passa sob os terminais do RV401)"
+  "terminais_a_cortar": "RV401 e SW401: terminais sob a placa com no maximo 1,0 mm (fileira 4: o cabo passa sob os terminais da chave do RV401; sem corte o cabo apoia neles; PRECISA DO OK DO J)"
  },
  "alturas": {
   "limite_peca_sob_a_placa_mm": 5.0
  },
  "avisos": [
   "a placa NAO pode passar de x -100.8 na parede esquerda fora da aba da USB-C: a casca desce na vertical",
-  "os pinos passantes de SW401 / RV401 / J301 / J202 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"
+  "os pinos passantes de SW401 / RV401 / J301 / J202 / D401 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"
  ]
 }

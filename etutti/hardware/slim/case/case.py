@@ -7,7 +7,7 @@ and case/out/numeros.json (volumes, heights). Decisions applied (SPEC R3SL):
   * R4SL: the battery is the VARTA 56457 201 016 (LPP 523450, 34.5 x 52 x 5.35): bay 36.0 x 60.0, case +8.0 mm to the LEFT (x -98.0 .. 149, plan 247.0 x 89.1);
   * R4SL: platforms follow the lid (S2): top = lid + 1.0 (registers) / + 0 (volume), HORIZONTAL well floor, vertical bore, flat horizontal knob top;
   * C9/K2 (SPEC R58SL): knobs in one column at x -50.7 on a FLAT interface top at z 23.65 (x <= -36.3, 45 deg face down to the keyboard side); USB-C and jack mouths flush in the LEFT
-    wall, each a 0.2 frame open downwards in the shell and closed by a tongue of the tray; no LED and no light pipe in the lid (step 2c puts the LED in the left wall);
+    wall, each a 0.2 frame open downwards in the shell and closed by a tongue of the tray; the side LED (3 mm, 2c) comes out of the same wall through a D3.4 hole open downwards; no LED and no light pipe in the lid;
   * ruler support: two continuous rails per row (1.5 mm wide at |v| = 6.0..7.5), same type on the four rows, no holes in the floor, a pocket under each post of row 1.
 Simplified on purpose: the walls are 2.0 mm, the lid skirt starts at the split z 8.0, the main board's own posts and the battery's pillars come with the main board (2b).
 """
@@ -65,6 +65,8 @@ USB_TAB_HALF = 5.3                                           # tab half width (s
 USB_LIP = 1.2                                                # shell wall left in front of the board tab
 USB_POCKET_HALF, USB_POCKET_Z1 = USB_TAB_HALF + 0.2, BOARD_BOT + BOARD_T + 0.2   # inner relief of the shell for the tab
 JACK_D = L.K2_JACK_NOSE_D + 2 * G                            # 5.4
+LED_AXIS_Z = BOARD_BOT + BOARD_T + L.K2_LED_H                 # 10.5, level with the headphone jack
+LED_HOLE_D = L.K2_LED_D + 2 * L.K2_LED_GAP                   # 3.4
 TONGUE_GAP = 0.15                                            # tongue to slot, each side
 BAY = (-101.0, -14.5, -68.0, 36.2)                           # R4SL bay x0, y0, x1, y1; R36SL/B3c (R34SL item 1): the battery (31.0 wide) leans on the LEFT and the right wall came 3.0 mm to the left: wall x -68.0..-66.8
 BATT_Y0 = -13.0                                              # battery's front edge: the tray rim's R2.65 inner corner (centre -97; -12.5) would cut a 0.15 mm corner of the battery at y -13.75
@@ -298,8 +300,15 @@ def jack_slot():
     return c.union(box(x0, L.K2_JACK_Y - JACK_D / 2, Z_BOT - 2.0, x1, L.K2_JACK_Y + JACK_D / 2, JACK_AXIS_Z))
 
 
+def led_slot():
+    """2c: the shell's opening for the side LED: D3.4 and straight down to the bottom (the LED is on the board, the shell comes down over it)"""
+    x0, x1 = LEFT - 2.0, LEFT + WALL + 0.6
+    c = cq.Workplane("YZ").workplane(offset=x0).center(L.K2_LED_Y, LED_AXIS_Z).circle(LED_HOLE_D / 2).extrude(x1 - x0)
+    return c.union(box(x0, L.K2_LED_Y - LED_HOLE_D / 2, Z_BOT - 2.0, x1, L.K2_LED_Y + LED_HOLE_D / 2, LED_AXIS_Z))
+
+
 def tongues():
-    """the tray's two tongues: they fill the shell's slots from below, flush with the outer face (they follow the shell's outer profile and its R1.5 bottom edge)"""
+    """the tray's three tongues: they fill the shell's slots from below, flush with the outer face (they follow the shell's outer profile and its R1.5 bottom edge)"""
     env = envelope()
     f = USB_FRAME
     g = TONGUE_GAP
@@ -311,7 +320,11 @@ def tongues():
     j = box(LEFT - 1, L.K2_JACK_Y - hw, Z_BOT, LEFT + WALL, L.K2_JACK_Y + hw, JACK_AXIS_Z)
     j = j.cut(cq.Workplane("YZ").workplane(offset=LEFT - 2).center(L.K2_JACK_Y, JACK_AXIS_Z).circle(JACK_D / 2).extrude(WALL + 8))
     j = j.union(box(LEFT + WALL - 0.05, L.K2_JACK_Y - hw, Z_BOT, inner, L.K2_JACK_Y + hw, FLOOR_TOP))
-    return [u.intersect(env), j.intersect(env)]
+    hl = LED_HOLE_D / 2 - g
+    d = box(LEFT - 1, L.K2_LED_Y - hl, Z_BOT, LEFT + WALL, L.K2_LED_Y + hl, LED_AXIS_Z)
+    d = d.cut(cq.Workplane("YZ").workplane(offset=LEFT - 2).center(L.K2_LED_Y, LED_AXIS_Z).circle(LED_HOLE_D / 2).extrude(WALL + 8))
+    d = d.union(box(LEFT + WALL - 0.05, L.K2_LED_Y - hl, Z_BOT, inner, L.K2_LED_Y + hl, FLOOR_TOP))
+    return [u.intersect(env), j.intersect(env), d.intersect(env)]
 
 
 # ====================================================================== lid
@@ -349,7 +362,7 @@ def build_lid():
         tk = tk.rotate((0, 0, 0), (0, 0, 1), ang).translate(((tx0 + tx1) / 2, (ty0 + ty1) / 2, 0))
         lid = lid.cut(tk)
     # C9/K2: jack and USB-C frames in the left wall, open downwards; towers of the 5 T and of the T+P
-    lid = lid.cut(jack_slot()).cut(usb_slot())
+    lid = lid.cut(jack_slot()).cut(usb_slot()).cut(led_slot())
     for x, y in FEET:                                                        # A16: the recess D8.4 x 0.5 also cuts the shell's bottom edge where a foot at a corner (T 143;-13, 143;65) overhangs the tray
         lid = lid.cut(cyl(x, y, Z_BOT - 1.0, Z_BOT + FOOT_RECESS[1], FOOT_RECESS[0]))
     for x, y in T_SCREWS:
@@ -435,6 +448,8 @@ def build_tray(screws=True, rim_on=True):
         print("chanfro da bandeja falhou:", e)
     x0m, y0m, x1m, y1m, dm, rm_ = MOD_RECESS                 # B4: recess in the floor under the module card
     tray = tray.cut(box(x0m, y0m, FLOOR_TOP - dm, x1m, y1m, FLOOR_TOP + 0.2).edges("|Z").fillet(rm_))
+    fx0, fx1, fh, fd = L.FFC_FLOOR_RECESS                    # C9: the belly of row 1's FFC
+    tray = tray.cut(box(fx0, L.ROW_Y[0] - fh, FLOOR_TOP - fd, fx1, L.ROW_Y[0] + fh, FLOOR_TOP + 0.2))
     for x, y in FEET:
         if (x, y) not in FEET_FLAT:
             tray = tray.cut(cyl(x, y, Z_BOT - 1.0, Z_BOT + FOOT_RECESS[1], FOOT_RECESS[0]))

@@ -1,7 +1,7 @@
 """eTutti Slim (C9 step 2 / K2): drawings of the envelope from the real solids (case/out/{tampo,base}.stl). Matplotlib + PyVista (slices).
 
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/desenhos_k2.py
--> case/renders/k2e_{planta,vistas,transicao,molduras}.png
+-> case/renders/k2e_{planta,vistas,transicao,molduras,led}.png
 """
 import json
 import math
@@ -89,7 +89,10 @@ def plan():
     u = ENV["conectores"]["usb_c"]["corpo"]
     rect(ax, u["x"][0], u["y"][0], u["x"][1], u["y"][1], "#b8b8b8", text="USB-C\nJ201", zorder=4)
     led = ENV["conectores"]["led_lateral"]
-    rect(ax, led["x"][0], led["y"][0], led["x"][1], led["y"][1], (1.0, 0.8, 0.0, 0.55), text="LED (2c)", zorder=4, ls="--")
+    lb, ly = led["corpo"], led["y"]
+    rect(ax, lb["x"][0], ly - lb["d"] / 2, lb["x"][1], ly + lb["d"] / 2, "#ffcc00", zorder=4)
+    rect(ax, lb["x"][1] - 1.0, ly - lb["aba_d"] / 2, lb["x"][1], ly + lb["aba_d"] / 2, "#ffcc00", zorder=4)
+    ax.text(lb["x"][1] + 4.0, ly, "LED D401", fontsize=6.5, va="center", zorder=9)
     jp = ENV["conectores"]["bateria_j202"]["patio"]
     rect(ax, jp[0], jp[1], jp[2], jp[3], "#e9dfc0", text="J202", zorder=4)
     for f in ENV["ffc"]:
@@ -156,8 +159,8 @@ def views():
     ax.add_patch(Circle((-L.K2_JACK_Y, C.JACK_AXIS_Z), 4.0, fc="none", ec="#1f77b4", lw=1.0, ls="--"))
     ax.add_patch(Rectangle((-(L.K2_USB_Y + 5), (C.USB_Z0 + C.USB_Z1) / 2 - 2.5), 10, 5, fc="none", ec="#1f77b4", lw=1.0, ls="--"))
     ly = L.K2_LED_Y
-    ax.add_patch(Rectangle((-(ly + 3.5), 6.0), 7.0, 6.0, fc="none", ec="#cc9900", lw=1.0, ls=":"))
-    ax.text(-ly, 12.6, "reserva do LED (2c)", fontsize=7, ha="center", color="#8a6a00")
+    ax.add_patch(Circle((-ly, C.LED_AXIS_Z), L.K2_LED_D / 2, fc="#e8c547", ec="#333333"))
+    ax.text(-ly, 13.4, "LED D401: furo D3,4\n(y %.1f; z 10,5)" % L.K2_LED_Y, fontsize=7, ha="center", color="#8a6a00")
     ax.text(-L.K2_JACK_Y + 3, 17.0, "fone: moldura D5,4 (y %.1f; z 10,5)\ncolar D8 tracejado" % L.K2_JACK_Y, fontsize=7, ha="left")
     ax.text(-L.K2_USB_Y - 1, 17.0, "USB-C: moldura 9,34 x 3,65 (y %.1f)\ncapa 10 x 5 tracejada" % L.K2_USB_Y, fontsize=7, ha="right")
     ax.axhline(-1.9, color="#555555", lw=1.0)
@@ -271,13 +274,57 @@ def frames():
     plt.close(fig)
 
 
+def side_led():
+    fig, axs = plt.subplots(1, 3, figsize=(17, 6), dpi=130)
+    y, z = L.K2_LED_Y, C.LED_AXIS_Z
+    fx = C.MOUTH_X + L.K2_LED_LEN
+    px = fx + L.K2_LED_BEND
+    zt = C.BOARD_BOT + C.BOARD_T
+    ax = axs[0]
+    cut(ax, SHELL, (0, 1, 0), (0, y, 0), 0, 2, "#222222")
+    cut(ax, TRAY, (0, 1, 0), (0, y, 0), 0, 2, "#9a7b3a")
+    rect(ax, -100.8, C.BOARD_BOT, -90, zt, "#2e7d4f", text="placa", fs=7)
+    yl = "#e8c547"
+    r = L.K2_LED_D / 2
+    ax.add_patch(Circle((C.MOUTH_X + r, z), r, fc=yl, ec="none"))
+    rect(ax, C.MOUTH_X + r, z - r, fx - L.K2_LED_FLANGE_T, z + r, yl, ec=yl)
+    rect(ax, fx - L.K2_LED_FLANGE_T, z - L.K2_LED_FLANGE_D / 2, fx, z + L.K2_LED_FLANGE_D / 2, yl)
+    ax.plot([fx, px, px], [z, z, C.BOARD_BOT - 1.0], color="#777777", lw=2)
+    ax.set_title("corte y %.1f (LED pelas cotas da folha, nao e modelo 3D)" % y, fontsize=9)
+    ax.set_xlim(-106, -90)
+    ax.set_ylim(-2.5, 20)
+    ax = axs[1]
+    cut(ax, SHELL, (1, 0, 0), (-102.0, 0, 0), 1, 2, "#222222")
+    cut(ax, TRAY, (1, 0, 0), (-102.0, 0, 0), 1, 2, "#9a7b3a")
+    ax.add_patch(Circle((y, z), r, fc=yl, ec="#333333"))
+    ax.set_title("corte x -102 (furo D3,4 aberto para baixo + lingueta)", fontsize=9)
+    ax.set_xlim(y + 10, y - 10)
+    ax.set_ylim(-2.5, 20)
+    ax = axs[2]
+    cut(ax, SHELL, (0, 0, 1), (0, 0, z), 0, 1, "#222222")
+    cut(ax, TRAY, (0, 0, 1), (0, 0, z), 0, 1, "#9a7b3a")
+    rect(ax, C.MOUTH_X, y - r, fx, y + r, yl)
+    for k, t in ((-1, "1 verde"), (0, "3 anodo +3V3"), (1, "2 vermelho")):
+        ax.add_patch(Circle((px, y + k * L.K2_LED_PITCH), 0.45, fc="#555555"))
+        ax.text(px + 1.0, y + k * L.K2_LED_PITCH, t, fontsize=7, va="center")
+    ax.set_title("planta em z %.1f (furos do footprint em x %.1f)" % (z, px), fontsize=9)
+    ax.set_xlim(-106, -88)
+    ax.set_ylim(50, 68)
+    for a in axs:
+        a.set_aspect("equal")
+    fig.tight_layout()
+    fig.savefig(os.path.join(REN, "k2e_led.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     T0 = V.inicio()
+    side_led()
     plan()
     views()
     transition()
     frames()
-    V.exige([os.path.join(REN, "k2e_%s.png" % n) for n in ("planta", "vistas", "transicao", "molduras")], T0, "desenhos_k2")
+    V.exige([os.path.join(REN, "k2e_%s.png" % n) for n in ("planta", "vistas", "transicao", "molduras", "led")], T0, "desenhos_k2")
 
 
 if __name__ == "__main__":

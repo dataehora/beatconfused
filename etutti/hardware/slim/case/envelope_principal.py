@@ -3,7 +3,7 @@
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/envelope_principal.py   -> case/envelope_principal.json
 
 Frame = the instrument's (x right, y BACK, z up).  Board z 6.4 (bottom face) .. 8.0 (top face).  SMD parts on the BOTTOM face (JLCPCB); soldered at home on the TOP face: J301,
-SW401, RV401, J202 (and the side LED of step 2c).
+SW401, RV401, J202 and D401 (the side LED).
 
 K2 keys that changed from the earlier envelopes (on purpose, so that an old script stops instead of placing things in the old spots): conectores.usb_c and conectores.p2 no longer
 have "x" / "boca_y" (both mouths are on the LEFT wall); knobs has no "led" / "anel_led"; "modulo" gives the fixed pose of J101; "pilares" lists every post ("novos" is empty).
@@ -39,6 +39,11 @@ def outline():
             (FOOT_X0, JACK_EAR[1]), (JACK_EAR[0], JACK_EAR[1]), (JACK_EAR[0], FOOT_Y0), (STRIP_X0, FOOT_Y0)]
 
 
+def led_pin_x():
+    """the LED's lead holes: flange back + the bend"""
+    return C.MOUTH_X + L.K2_LED_LEN + L.K2_LED_BEND
+
+
 def connectors():
     jx = C.MOUTH_X + L.K2_JACK_ORIGIN
     ux = C.MOUTH_X + L.K2_USB_ORIGIN
@@ -54,8 +59,15 @@ def connectors():
                "corpo": {"x": [round(jx, 3), round(jx + L.K2_JACK_BODY[1], 3)], "y": [L.K2_JACK_Y - L.K2_JACK_BODY[0] / 2, L.K2_JACK_Y + L.K2_JACK_BODY[0] / 2], "z": [C.BOARD_BOT + C.BOARD_T, C.BOARD_BOT + C.BOARD_T + L.K2_JACK_BODY[2]]},
                "moldura": {"d": C.JACK_D}},
         "bateria_j202": {"ref": "J202", "peca": "JST B2B-PH-K-S, face de CIMA, soldado em casa", "patio": list(L.K2_J202), "plugue_topo_z": C.BOARD_BOT + C.BOARD_T + 8.0},
-        "led_lateral": {"estado": "RESERVA para a etapa 2c (R58SL): nada modelado, parede fechada", "y_centro": L.K2_LED_Y, "y": [L.K2_LED_Y - 3.5, L.K2_LED_Y + 3.5], "x": [round(C.MOUTH_X, 2), -95.0],
-                        "faces": "as duas livres: em cima (eixo z ~10,5, como o fone) ou embaixo (z ~4,8, como a USB-C, podendo ser uma moldura so)", "placa_borda_x": FOOT_X0},
+        "led_lateral": {"ref": "D401", "peca": "XINGLIGHT XL-B324SURSYGW (LCSC C2895561), 3 mm vermelho / verde-amarelado, ANODO COMUM, furo passante, face de CIMA, soldado em casa", "parede": "esquerda", "y": L.K2_LED_Y,
+                        "z_eixo": C.LED_AXIS_Z, "frente_x": round(C.MOUTH_X, 3), "moldura": {"d": C.LED_HOLE_D},
+                        "corpo": {"x": [round(C.MOUTH_X, 3), round(C.MOUTH_X + L.K2_LED_LEN, 3)], "d": L.K2_LED_D, "aba_d": L.K2_LED_FLANGE_D},
+                        "dobra": "terminais dobrados 90 graus para baixo %.1f atras da aba; eixo %.1f acima da face de cima" % (L.K2_LED_BEND, L.K2_LED_H),
+                        "footprint": {"origem_pino3": [round(led_pin_x(), 3), L.K2_LED_Y], "furos_x": round(led_pin_x(), 3), "broca_d": 0.9, "pad": [1.6, 1.8], "rot": "tres furos em linha ao longo de y",
+                                      "pinos": [{"n": 1, "funcao": "catodo VERDE", "rede": "LED_G_K", "y": round(L.K2_LED_Y - L.K2_LED_PITCH, 3)},
+                                                {"n": 3, "funcao": "ANODO comum", "rede": "+3V3", "y": L.K2_LED_Y},
+                                                {"n": 2, "funcao": "catodo VERMELHO", "rede": "LED_R_K", "y": round(L.K2_LED_Y + L.K2_LED_PITCH, 3)}]},
+                        "resistores": {"R409 (vermelho)": "820 ohm (era 330)", "R410 (verde)": "270 ohm (era 33)"}},
     }
 
 
@@ -95,10 +107,10 @@ def main():
                             "saida_dos_fios": "da ponta +y da bateria (topo z 9,1) por cima da parede direita ate o plugue PHR-2 no J202 (sem rasgo)"},
            "conectores": connectors(),
            "ffc": ffc, "cabos_ffc": {"peca": "Molex Premo-Flex 15266-0073 (0,5 mm, 8 vias, 30 mm, Tipo A)", "comprimento_mm": 30, "reforco_por_ponta_mm": 8, "insercao_suposta_mm": 2.5, "corredores_sob_a_placa": lanes,
-                         "terminais_a_cortar": "RV401 e SW401: terminais sob a placa com no maximo 1,0 mm (fileira 4: o cabo passa sob os terminais do RV401)"},
+                         "terminais_a_cortar": "RV401 e SW401: terminais sob a placa com no maximo 1,0 mm (fileira 4: o cabo passa sob os terminais da chave do RV401; sem corte o cabo apoia neles; PRECISA DO OK DO J)"},
            "alturas": {"limite_peca_sob_a_placa_mm": round(C.BOARD_BOT - C.FLOOR_TOP - 0.2, 2)},
            "avisos": ["a placa NAO pode passar de x %.1f na parede esquerda fora da aba da USB-C: a casca desce na vertical" % FOOT_X0,
-                      "os pinos passantes de SW401 / RV401 / J301 / J202 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"]}
+                      "os pinos passantes de SW401 / RV401 / J301 / J202 / D401 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"]}
     saida = os.environ.get("SLIM_ENV_OUT") or os.path.join(HERE, "envelope_principal.json")   # SLIM_STRIP_X1 / SLIM_ENV_OUT: test hooks
     V.forcar("envelope_principal")
     json.dump(env, open(saida, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

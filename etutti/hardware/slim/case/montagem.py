@@ -14,7 +14,7 @@ Steps (the order is justified in FIT_CHECK.md):
         screwed (M2 x 6 through the grade, spacer, ruler into the nut), one row per step (row 1 first: the lowest)
   7  the 32 KS-33D switches, pressed into the grade and the ruler; note names on the keys
   8  (R25SL / A14) the SHELL comes down over everything (its walls reach z 0, the tray sits inside with a 0.15 mm gap) and the 6 M2 screws go in from below (5 T + the T+P through H5), then the 17 stick-on feet (R48SL)
-  9  the 32 button heads (through the lid's holes, onto the switch stems), the LED ring and, last, the 2 knobs
+  9  the 32 button heads (through the lid's holes, onto the switch stems) and, last, the 2 knobs
 Models: KS-33D (Gateron STEP), FFC connector C3250113 (EasyEDA STEP), TMAG5253, 74HC595, caps (EasyEDA / KiCad 3D), the main board and its 98 parts (KiCad GLB-free: the
 EasyEDA STEP by LCSC code fitted to the placed pads), Cellevia LP803040 (built from the datasheet drawing), the JST PH header and plug (STEP) and the wires, M2 screws / spacers / nuts (drawn from the standards' dimensions: M2 x 6 pan head
 D3.8 x 1.6, nut 4.0 AF x 1.6, spacer D3.8/D2.2 x 1.3).  The FFC CABLE has no maker's model (custom 20 mm): drawn as a 0.3 x 4.5 mm ribbon of the right length.
@@ -186,7 +186,7 @@ def build_groups():
         for k in ENV["fileiras"][r]["keys"]:
             sharp, cf = "#" in k["note"], k["note"][:-1] in ("C", "F")                     # 14 black, 12 plain white, 6 textured white (C and F)
             heads.append(((btnt if cf else btn).translate((k["x"], k["y"], L.BTN_BASE[r]), inplace=False), "#222222" if sharp else "#e4ddc8", 1.0, "botao%d" % r))
-    G[9] = heads + CP.led_ring() + CP.knobs()
+    G[9] = heads + CP.knobs()
     return G, cables
 
 

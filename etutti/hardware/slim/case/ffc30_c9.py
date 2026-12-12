@@ -29,6 +29,7 @@ RMIN = 10 * T_BODY                           # no static radius in the Molex dra
 FLOOR, BOT, TOP = 1.2, 6.4, 8.0
 MOUTH_DZ = 0.5                               # cable axis below the mounting face (connector 1.0 high)
 Z_MAIN = BOT - MOUTH_DZ
+USE_RECESS = True
 Z_R = [b - MOUTH_DZ for b in L.RULER_BOT]
 X_R = [x0 - L.U_KEY1 + 0.3 for x0 in L.ROW_X0]            # ruler J1 mouth (origin u 2.2, mouth 1.9 towards -x)
 EDGE_C8 = [-26.75, -36.3, -26.75, -36.3]
@@ -95,7 +96,12 @@ def roof_for(row, edge, pin_drop):
     return roof
 
 
+def floor_of(row):
+    return FLOOR - (L.FFC_FLOOR_RECESS[3] if row == 0 and USE_RECESS else 0.0)
+
+
 def case_row(row, mouth, edge, pin_drop, stiff=STIFF, length=LEN):
+    floor = floor_of(row)
     s = stiff - INS
     F = length - 2 * stiff
     a, b = mouth + s, X_R[row] - s
@@ -112,14 +118,14 @@ def case_row(row, mouth, edge, pin_drop, stiff=STIFF, length=LEN):
         res.update(fecha=False, motivo="cabo curto: faltam %.2f mm" % (chord - F))
         return res, None
     roof = roof_for(row, edge, pin_drop)
-    sol = solve(a, za, b, zb, F, roof=roof)
+    sol = solve(a, za, b, zb, F, floor=floor, roof=roof)
     if sol is None:
         res.update(fecha=False, motivo="sem forma que respeite piso, placa e pinos")
         return res, None
     x, z, rmin, _ = sol
     pin_gap = min([BOT - pin_drop - (np.interp(px, x, z) + T_BODY / 2) for x0, x1 in PINS.get(row, []) for px in np.linspace(x0, x1, 7) if a <= px <= b] or [9.9])
     res.update(fecha=True, raio_min=round(float(rmin), 2), z_min=round(float(z.min() - T_BODY / 2), 2), z_max=round(float(z.max() + T_BODY / 2), 2),
-               folga_piso=round(float(z.min() - T_BODY / 2 - FLOOR), 2), folga_pinos=None if pin_gap > 9 else round(float(pin_gap), 2))
+               folga_piso=round(float(z.min() - T_BODY / 2 - floor), 2), folga_pinos=None if pin_gap > 9 else round(float(pin_gap), 2))
     xs = np.concatenate([[mouth - INS], [mouth], x, [X_R[row]], [X_R[row] + INS]])
     zs = np.concatenate([[za], [za], z, [zb], [zb]])
     return res, (xs, zs)
@@ -127,7 +133,10 @@ def case_row(row, mouth, edge, pin_drop, stiff=STIFF, length=LEN):
 
 def draw(ax, row, mouth, edge, curve, res, title, pin_drop):
     ax.add_patch(Rectangle((-64, TOP - 1.6), edge + 64, 1.6, fc="#2e7d4f", alpha=0.55))                          # main board
-    ax.add_patch(Rectangle((-64, FLOOR - 1.6), 52, 1.6, fc="#c9b99a"))                                            # tray floor
+    ax.add_patch(Rectangle((-64, FLOOR - 1.6), 52, 1.6, fc="#c9b99a"))                                            # floor
+    if row == 0 and USE_RECESS:
+        rx0, rx1, _, rd = L.FFC_FLOOR_RECESS
+        ax.add_patch(Rectangle((rx0, FLOOR - rd), rx1 - rx0, rd, fc="white"))                                            # tray floor
     ax.add_patch(Rectangle((mouth - 2.9, BOT - 1.0), 2.9, 1.0, fc="#e8d9a8", ec="#555555"))                       # main connector
     xl = X_R[row] - 0.3
     ax.add_patch(Rectangle((xl, L.RULER_BOT[row]), 20, 1.2, fc="#2f6b3a", alpha=0.7))                             # ruler
@@ -158,24 +167,24 @@ def main():
         hoje, ch = case_row(row, MOUTH_C8[row], EDGE_C8[row], 2.0)
         rec["conectores_de_hoje"] = hoje
         curves = None
-        for pin in (2.0, 1.0):
+        for pin in (2.0, 1.0, 0.7):
             res, cur = case_row(row, MOUTH_NEW[row], EDGE_NEW[row], pin)
-            rec["opcao_a_pinos_%.0fmm" % pin] = res
-            if curves is None and res.get("fecha"):
+            rec["opcao_a_pinos_%.1fmm" % pin] = res
+            if res.get("fecha") and pin == (0.7 if row == 3 else 1.0):
                 curves = (res, cur, pin)
         tol = {}
         for length in (28.0, 30.0, 32.0):
             for stiff in (6.0, 8.0, 10.0):
-                r, _ = case_row(row, MOUTH_NEW[row], EDGE_NEW[row], 1.0, stiff, length)
+                r, _ = case_row(row, MOUTH_NEW[row], EDGE_NEW[row], 0.7, stiff, length)
                 tol["L%.0f_reforco%.0f" % (length, stiff)] = {k: r.get(k) for k in ("fecha", "motivo", "raio_min", "folga_piso", "folga_pinos", "ponta_rigida_sobre_pino_mm") if k in r}
-        rec["tolerancias_opcao_a_pinos_1mm"] = tol
+        rec["tolerancias_opcao_a_pinos_0.7mm"] = tol
         out["fileiras"].append(rec)
         print(json.dumps({k: v for k, v in rec.items() if not k.startswith("tol")}, ensure_ascii=False))
         print("  tolerancias:", {k: (v.get("raio_min") if v.get("fecha") else v.get("motivo")) for k, v in tol.items()}, flush=True)
         draw(axs[row][0], row, MOUTH_C8[row], EDGE_C8[row], None, hoje, "fileira %d, J60%d onde esta hoje: vao %.2f, pontas rigidas de %.1f se cruzam (nao fecha)" % (row + 1, row + 1, hoje["vao_boca_a_boca"], STIFF - INS), 2.0)
         if curves:
             res, cur, pin = curves
-            draw(axs[row][1], row, MOUTH_NEW[row], EDGE_NEW[row], cur, res, "fileira %d, opcao (a): vao %.2f, dz %+.1f, raio %.2f, folga ao piso %.2f, pinos a %.0f mm" % (row + 1, res["vao_boca_a_boca"], res["dz"], res["raio_min"], res["folga_piso"], pin), pin)
+            draw(axs[row][1], row, MOUTH_NEW[row], EDGE_NEW[row], cur, res, "fileira %d, opcao (a): vao %.2f, dz %+.1f, raio %.2f, folga ao piso %.2f, terminais a %.1f mm" % (row + 1, res["vao_boca_a_boca"], res["dz"], res["raio_min"], res["folga_piso"], pin), pin)
     fig.suptitle("Slim C9 2b: FFC Molex 30 mm (vista de lado, x-z, mm). Vermelho = cabo; azul = trecho reforcado fora do conector (reto); dourado = terminais das pecas dos knobs", fontsize=11)
     fig.tight_layout()
     png = os.path.join(HERE, "renders", "k2e_ffc30.png")
@@ -186,7 +195,7 @@ def main():
         rec = {"fileira": row + 1, "raio_min_10T": round(10 * T_BODY, 2)}
         for length in (28.0, 30.0, 32.0):
             for stiff in (6.0, 8.0, 10.0):
-                r, _ = case_row(row, MOUTH_NEW[row], EDGE_NEW[row], 1.0, stiff, length)
+                r, _ = case_row(row, MOUTH_NEW[row], EDGE_NEW[row], 0.7, stiff, length)
                 rec["L%.0f_reforco%.0f" % (length, stiff)] = {k: r.get(k) for k in ("fecha", "motivo", "raio_min", "folga_piso", "folga_pinos") if k in r}
         out["cabo_15166"].append(rec)
         print("15166 fileira", row + 1, {k: (v.get("raio_min") if v.get("fecha") else "nao") for k, v in rec.items() if k.startswith("L")}, flush=True)

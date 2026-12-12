@@ -1,3 +1,63 @@
+## Sessão C9 (R58SL) etapa 2c: três folgas do FFC e LED na lateral
+
+SPEC atendida: "Mudanças desde a R57SL" + §8.39 2c. Nada roteado, cotado, baixado ou comprado.
+
+### 1. As três folgas do FFC
+
+| Folga | antes | agora | como | situação |
+|---|---|---|---|---|
+| Fileira 2, raio de dobra (adotado ≥ 2,7) | 2,67 | **2,73** | J602 anda 0,1 (boca x −53,0; vão 22,8) | atendida (nominal) |
+| Fileira 1, folga ao piso | 0,01 | **0,48** | rebaixo no piso x −37,5…−26,5, y ±2,75, fundo 0,5 (sobra 1,1 de piso) | atendida (nominal) |
+| Fileira 4, folga aos terminais da chave do RV401 | 0,0 | **0,30** | só com os terminais cortados a ≤ 0,7 mm sob a placa | **depende do OK do J** |
+
+Sem cortar o RV401 (terminais ≈ 2 mm) **não há forma válida**: o cabo apoia nas pontas soldadas e dobra sobre elas. A 1,0 mm a folga é 0,0 (toca). Mover o J604 não muda isso. Opções sem corte: outra posição do potenciômetro ou outro cabo, as duas reabrem a K2 ou o FFC de catálogo. O SW401 não precisa de corte (folga 0,53 com 2 mm; 1,53 a 1,0).
+
+**Fora do nominal continua não atendido** (Molex: comprimento 30 ± 2, reforço 8 ± 2): com L = 28 a fileira 4 não fecha (faltam 0,3 a 0,9 mm); com reforço 10 a fileira 4 não tem forma válida e o raio das outras cai a 1,6–1,8; com L = 32 o raio cai até 1,50 e a folga ao piso a 0,01. Só a medida de um cabo real resolve (R134). O STEP da Molex não foi baixado (precisa do OK do J): o cabo do modelo é **calculado**.
+
+### 2. LED lateral
+
+**(a) USB‑C com LED integrado:** não encontrei nenhuma peça de catálogo (busca por palavra no LCSC/JLCPCB e na web). Não percorri os filtros paramétricos de DigiKey, Mouser e Farnell; não é prova de que não existe.
+
+**(b) LED de furo passante, ânodo comum.** Não encontrei um de ângulo reto com carcaça, ânodo comum e estoque; a solução é um 3 mm radial com os terminais dobrados 90°. Vistos em 12/12/2026:
+
+| PN | cores, Vf a 20 mA | mcd a 20 mA, ângulo | preço, estoque | resultado |
+|---|---|---|---|---|
+| **XINGLIGHT XL‑B324SURSYGW** (C2895561), [folha](https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561), [página](https://www.lcsc.com/product-detail/C2895561.html) | vermelho 1,8–2,4; verde‑amarelado 2,0–2,6 | 400–700 / 100–200; 30°; difuso | US$ 0,044 (mín. 10); LCSC 7850, JLC 7853 | **escolhido** |
+| XINGLIGHT XL‑B324SURUGW (C2895554) | vermelho 1,8–2,4; verde puro **2,8–3,4** | 400–700 / 2100–4000; 30° | US$ 0,047; 7010 | o verde não tem margem em 3V3 (−0,1 a 0,5 V) |
+| Kingbright L‑3VEGW‑CA, [folha](https://static.rapidonline.com/pdf/56-0663.pdf) | 2,0 / 2,2 (máx. 2,5) | 10 / 8 típico; 60° | sem estoque achado (folha preliminar de 2007) | fraco e sem fonte |
+| LEDtronics PCD130TWRG4B‑3A, [página](https://web.ledtronics.com/product_detail/PCD130TWRG4B-3A) | 2,0 / 2,2; ângulo reto | não mostrado | sem preço, estoque, folha ou 3D | não dá para especificar |
+| Dialight 551‑3007F; Kingbright L‑3WEGW, L‑93WEGW | | | | cátodo comum |
+
+Corrente máxima 20 mA por cor, 50 mW. **3D: nenhum baixado** (o STEP do EasyEDA pelo código precisa do OK do J). Na conferência o LED é um volume pelas cotas da folha (bulbo Ø3, aba Ø3,8 × 1,0, 5,2 de comprimento, ±0,5); no INVENTARIO está como "faltando".
+
+**Resistores** (ânodo em 3V3, aceso em BAIXO; saída do MCU ≈ 0,1 V; brilho por proporção linear, estimativa):
+- R409 (vermelho) **330 → 820 Ω**: 1,0 a 1,7 mA, ≈ 20–60 mcd.
+- R410 (verde) **33 → 270 Ω**: 2,2 a 4,4 mA, ≈ 11–44 mcd.
+
+Visível de lado com luz do dia interior sem ofuscar; o firmware só consegue baixar (PWM), confirmar no protótipo.
+
+**Contrato para a etapa 3 (eletrônica):** D401 passa a ser este LED, face de CIMA, soldado em casa. Três furos Ø0,9 (pad 1,6 × 1,8) em linha ao longo de y, em x **−95,7**: pino 1 (verde, LED_G_K) y 56,96; **pino 3 (ânodo, +3V3) y 59,5** (origem); pino 2 (vermelho, LED_R_K) y 62,04. Sai o `slim:LED_0805_RG_4pad`. Os pinos do MCU ficam como estão no esquema, **9 (vermelho) e 5 (verde)**; o texto da tarefa fala em 13/5, que é o mapa anterior ao MicroMod (o 13 é o LED do módulo). Terminais dobrados 2,0 atrás da aba (a folha pede solda a ≥ 2 mm do corpo: atendido), eixo 2,5 acima da placa.
+
+**Casca:** furo Ø3,4 (folga 0,2) aberto para baixo, fechado por lingueta da bandeja (folga 0,15); frente do LED 0,1 atrás da face. Molduras separadas: 3,63 até a moldura USB‑C, capa 10 × 5 a 3,30 do furo. Saem o LED de cima, o anel e o guia de luz (nada deles no tampo nem na montagem).
+
+### Conferência
+
+- `case/out/base.step` e `tampo.step` (12/12 23:49:34 e :35): um corpo fechado cada, 0 arestas abertas, 54,725 e 80,297 cm³.
+- `case/out/ffc30_c9.json` (12/12 23:51:43), `case/out/confere_k2.json` (23:57:52): **PROBLEMAS: nenhum**; interferências 0; LED 0,2 da casca e da bandeja; pilar ao pad passante mais próximo 0,39.
+- `case/envelope_principal.json` (23:58:22; depois da conferência mudaram só os textos do LED), `modelos/INVENTARIO.md` (23:58:31).
+- Imagens: `case/renders/k2e_led.png`, `k2e_ffc30.png`, `k2e_planta.png`, `k2e_vistas.png`, `k2e_transicao.png`, `k2e_molduras.png`.
+- Ainda desatualizados (cena C8): `case/montagem.py` (renders), `fit_check.py`, `cena_principal.py`, `explodida.py`, `corte_ffc_c8.py`.
+
+**Da eletrônica, a atualizar:** `pcb/schematic.py` (D401, R409, R410), BOM, `PINOS.md`, `ELETRONICA.md`, `posiciona_principal.py` (D401 fixo; J602 em boca −53,0), `fornecimento/compras.py` (item do D401 0805, o guia VCC LFB050CTP, a broca 3,0 e o total).
+
+### Perguntas para o design (e para o J)
+
+1. OK para cortar os terminais da chave do RV401 a ≤ 0,7 mm? Sem isso a fileira 4 fica não atendida.
+2. OK para baixar os STEP do EasyEDA do LED (C2895561) e o da Molex 15266‑0073, ou o J fornece?
+3. O verde‑amarelado (570 nm) serve como "verde"? Verde puro em 3V3 não tem margem.
+4. Confirmar pinos 9/5 no lugar de 13/5 na SPEC.
+5. Comprar um cabo real antes de fechar o posicionamento contraria a regra "nada comprado": o risco das tolerâncias (R134) é aceito até lá?
+
 ## Sessão C9: ordem nova na parede esquerda (decisão do J, depois da 2b)
 
 De trás para a frente: **LED, USB‑C, fone**. Muda o que a etapa 2 dizia sobre y da parede esquerda; o resto continua.

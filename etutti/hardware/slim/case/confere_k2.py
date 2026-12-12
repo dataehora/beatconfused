@@ -83,10 +83,20 @@ def parts():
         rul.append(bx(x0, L.ROW_Y[r] - L.RULER_W / 2, L.RULER_BOT[r], x0 + L.RULER_L, L.ROW_Y[r] + L.RULER_W / 2, L.PCB_TOP[r]))
         rul.append(bx(x0 + L.GRADE_U0, L.ROW_Y[r] - L.GRADE_W / 2, L.GRADE_BOT[r], x0 + L.GRADE_U1, L.ROW_Y[r] + L.GRADE_W / 2, L.GRADE_BOT[r] + L.GRADE_T))
     P["reguas e grades"] = rul
+    # D401: NOT a 3D model (none downloaded): a check volume from the datasheet's outline (dome, flange, formed leads)
+    lx, ly, lz = C.MOUTH_X, L.K2_LED_Y, C.LED_AXIS_Z
+    fx = lx + L.K2_LED_LEN
+    dx = cq.Vector(1, 0, 0)
+    led = [cq.Solid.makeCylinder(L.K2_LED_D / 2, L.K2_LED_LEN - L.K2_LED_FLANGE_T, cq.Vector(lx, ly, lz), dx),
+           cq.Solid.makeCylinder(L.K2_LED_FLANGE_D / 2, L.K2_LED_FLANGE_T, cq.Vector(fx - L.K2_LED_FLANGE_T, ly, lz), dx)]
+    for k in (-1, 0, 1):
+        yk = ly + k * L.K2_LED_PITCH
+        led += [bx(fx, yk - 0.25, lz - 0.25, fx + L.K2_LED_BEND + 0.25, yk + 0.25, lz + 0.25), bx(fx + L.K2_LED_BEND - 0.25, yk - 0.25, C.BOARD_BOT + C.BOARD_T, fx + L.K2_LED_BEND + 0.25, yk + 0.25, lz)]
+    P["D401 LED (cotas)"] = led
     P["J601-J604"] = [bx(m - 2.9, y - 3.0, C.BOARD_BOT - 1.0, m, y + 3.0, C.BOARD_BOT) for m, y in zip(L.FFC_MOUTH_X, L.ROW_Y)]
     cabos = []
     for r in range(4):
-        res, cur = F.case_row(r, L.FFC_MOUTH_X[r], F.EDGE_NEW[r], 1.0)
+        res, cur = F.case_row(r, L.FFC_MOUTH_X[r], F.EDGE_NEW[r], 0.7 if r == 3 else 1.0)
         if not res.get("fecha"):
             V.falha("cabo da fileira %d nao fecha: %s" % (r + 1, res.get("motivo")))
         pts = [(float(x), float(z)) for x, z in zip(*cur)]
@@ -161,6 +171,7 @@ def pads():
     out += [("RV401", vx, vy + d, 1.8, 1.4) for d in (-4.65, 4.65)]
     jx = C.MOUTH_X + L.K2_JACK_ORIGIN
     out += [("J301", jx + u, L.K2_JACK_Y + v, 1.1, 0.6) for u, v in ((3.2, 2.4), (3.2, -2.4), (6.2, 2.4), (6.2, -2.4), (10.2, 2.4), (10.2, -2.4), (11.2, 2.4), (11.2, -2.4))]
+    out += [("D401", C.MOUTH_X + L.K2_LED_LEN + L.K2_LED_BEND, L.K2_LED_Y + k * L.K2_LED_PITCH, 0.8, 0.9) for k in (-1, 0, 1)]
     jx0, jy0, jx1, jy1 = L.K2_J202
     out += [("J202", (jx0 + jx1) / 2, (jy0 + jy1) / 2 + d, 0.9, 0.9) for d in (-1.0, 1.0)]
     ux = C.MOUTH_X + L.K2_USB_ORIGIN
@@ -202,12 +213,14 @@ def main():
     res["plugue_usb_capa_10x5_a_mesa_mm"] = round((C.USB_Z0 + C.USB_Z1) / 2 - 2.5 - feet_z, 2)
     res["colar_fone_d8_a_mesa_mm"] = round(C.JACK_AXIS_Z - 4.0 - feet_z, 2)
     res["plugues_y"] = {"usb_capa": [L.K2_USB_Y - 5, L.K2_USB_Y + 5], "fone_colar": [L.K2_JACK_Y - 4, L.K2_JACK_Y + 4], "parede_plana_ate_y": C.BACK - C.CORNER_R,
-                        "led_reserva": [L.K2_LED_Y - 3.5, L.K2_LED_Y + 3.5]}
+                        "led_moldura": [L.K2_LED_Y - C.LED_HOLE_D / 2, L.K2_LED_Y + C.LED_HOLE_D / 2]}
     dz = (C.JACK_AXIS_Z - (C.USB_Z0 + C.USB_Z1) / 2) - 2.5
     res["colar_fone_a_capa_usb_mm"] = round(math.hypot(max(abs(L.K2_USB_Y - L.K2_JACK_Y) - 5.0, 0), max(dz, 0)) - 4.0, 2)
     res["parede_entre_molduras_mm"] = round(C.USB_FRAME["y0"] - (L.K2_JACK_Y + C.JACK_D / 2), 2)
     res["parede_entre_alivio_usb_e_furo_fone_mm"] = round(L.K2_USB_Y - C.USB_POCKET_HALF - (L.K2_JACK_Y + C.JACK_D / 2), 2)
-    res["led_reserva_a_moldura_usb_mm"] = round(L.K2_LED_Y - 1.5 - C.USB_FRAME["y1"], 2)
+    res["moldura_led_a_moldura_usb_mm"] = round(L.K2_LED_Y - C.LED_HOLE_D / 2 - C.USB_FRAME["y1"], 2)
+    res["capa_usb_a_moldura_led_mm"] = round(L.K2_LED_Y - C.LED_HOLE_D / 2 - (L.K2_USB_Y + 5.0), 2)
+    res["led_frente_atras_da_face_mm"] = round(C.MOUTH_X - C.LEFT, 2)
     res["fone_corpo_a_parede_da_baia_mm"] = round(L.K2_JACK_Y - L.K2_JACK_BODY[0] / 2 - (C.BAY[3] + 1.2), 2)
     if res["colar_fone_a_capa_usb_mm"] < 0.5 or res["parede_entre_alivio_usb_e_furo_fone_mm"] < 0.7:
         bad.append("plugues ou molduras apertados: %s / %s" % (res["colar_fone_a_capa_usb_mm"], res["parede_entre_alivio_usb_e_furo_fone_mm"]))
@@ -235,7 +248,7 @@ def main():
     out = os.path.join(C.OUT, "confere_k2.json")
     json.dump(res, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for k in ("casca_x_bandeja_mm3", "placa_entrando_na_bandeja_mm3", "mesa_z", "plugue_usb_capa_10x5_a_mesa_mm", "colar_fone_d8_a_mesa_mm", "pilar_a_pad_passante_mm_menores",
-              "pads_passantes_sob_modulo", "colar_fone_a_capa_usb_mm", "parede_entre_molduras_mm", "parede_entre_alivio_usb_e_furo_fone_mm", "led_reserva_a_moldura_usb_mm", "fone_corpo_a_parede_da_baia_mm", "modulo_a_fone_corpo_mm", "modulo_a_usb_corpo_mm", "pilar_a_modulo_mm"):
+              "pads_passantes_sob_modulo", "colar_fone_a_capa_usb_mm", "parede_entre_molduras_mm", "parede_entre_alivio_usb_e_furo_fone_mm", "moldura_led_a_moldura_usb_mm", "capa_usb_a_moldura_led_mm", "led_frente_atras_da_face_mm", "fone_corpo_a_parede_da_baia_mm", "modulo_a_fone_corpo_mm", "modulo_a_usb_corpo_mm", "pilar_a_modulo_mm"):
         print(k, res[k])
     print("PROBLEMAS:", bad or "nenhum")
     V.exige([out], T0, "confere_k2")
