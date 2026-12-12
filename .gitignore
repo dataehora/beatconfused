@@ -27,3 +27,6 @@ etutti/hardware/slim/modelos/vcc/
 etutti/hardware/slim/case/blender/build/
 etutti/hardware/slim/case/blender/*.glb
 etutti/hardware/slim/case/blender/*.blend1
+
+# J's own supplier quotes (not to be published)
+etutti/hardware/slim/fab/orçamentos J/
