@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R57SL
+# eTutti Slim — SPEC R58SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,22 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R57SL (12 dez 2026) — LED na lateral, ao lado da USB-C, sem guia de luz
+
+1. **Decisão do J:** o LED de estado **sai do tampo** e passa para a **parede esquerda, ao lado da USB-C**. Ele fica **soldado direto na placa principal**, é soldado em casa pelo J e se posiciona no próprio furo da casca.
+   - **Saem do projeto:** o guia de luz (VCC LFB050CTP), o anel ou furo do LED no tampo e o D401 de 0805 da face de cima. Saem também as linhas correspondentes da lista de compras, do inventário e da montagem.
+   - O tampo da interface fica só com os dois knobs.
+2. **Peça (o Code procura e escolhe, nesta ordem):**
+   - **(a) Conector USB-C com LED integrado** (uma peça de "I/O" com a USB-C e um LED bicolor ou dois LEDs na mesma frente), se existir de catálogo: LCSC/JLCPCB, Digi-Key, Mouser, Farnell. Precisa ter folha de dados, modelo 3D e estoque, e montar na placa como a USB-C de hoje. Ainda não confirmado: não achei uma peça de catálogo assim.
+   - **(b) LED de furo passante, bicolor, ânodo comum, de ângulo reto** (corpo de 3 mm, ou um "right-angle indicator" com carcaça própria), soldado em casa ao lado do J201, com a frente no furo da parede. Mantém a lógica de hoje: **pinos 13 / 5, aceso em nível BAIXO** (R8SL). Resistores recalculados para o brilho visto de lado, de dia, sem ofuscar.
+   - Para cada opção: PN, folha, modelo 3D, cores, corrente, ângulo de visão, preço visto, link e data. Escolhe e justifica.
+3. **Casca:**
+   - A abertura do LED usa a **mesma solução dos conectores do K2**: moldura rente à face de fora, aberta para baixo e fechada pela lingueta da bandeja, para a casca descer na vertical. Pode ser **uma só moldura para a USB-C e o LED**, se ficarem colados.
+   - Frente do LED rente à face de fora ou até 0,3 mm para dentro. Folga da moldura ≈ 0,2 mm.
+   - Conferir que o plugue USB-C de catálogo (capa até 10 × 5 mm) não tapa o LED nem bate nele.
+4. **Placa:** novo posicionamento do LED e dos resistores, ERC, paridade e `check_placa.py` (pinos 13 e 5).
+5. **Firmware:** os estados de cor não mudam; só muda o lugar. Se a peça (a) tiver outra pinagem ou polaridade, o Code registra a mudança no `PINOS.md`.
 
 ## Mudanças desde a R56SL (12 dez 2026) — cabo FFC padrão de 30 mm
 
@@ -1712,7 +1728,7 @@ Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 
 ### 8.39 Sessão C9 — layout K2: posicionamento até o portão P [Design + Eletrônica + revisão independente]
 
-Branch `slim-c9` a partir do `main`, com a SPEC R57SL. Tudo passa pelo `rodar_verificado.py`, com um commit por etapa e uma etapa de cada vez. Valem os itens "Mudanças desde a R56SL" (FFC de 30 mm) e "Mudanças desde a R55SL". **Nada é roteado nesta sessão**: pode apagar as trilhas da placa atual (o posicionamento K2 vai invalidá-las), mas não pode rotear nada novo.
+Branch `slim-c9` a partir do `main`, com a SPEC R58SL. Tudo passa pelo `rodar_verificado.py`, com um commit por etapa e uma etapa de cada vez. Valem os itens "Mudanças desde a R57SL" (LED na lateral), "Mudanças desde a R56SL" (FFC de 30 mm) e "Mudanças desde a R55SL". **Nada é roteado nesta sessão**: pode apagar as trilhas da placa atual (o posicionamento K2 vai invalidá-las), mas não pode rotear nada novo.
 
 1. **Bateria e J202 (item 3):** confere a polaridade do J202 contra a convenção Adafruit/PKCell, com fonte citada, e corrige se for preciso. Monta a tabela das baterias padrão com plugue PH (medidas, capacidade, descarga, carga, polaridade, distribuidor no Reino Unido, estoque, preço visto, link, data, folha, STEP). Decide a base do posicionamento pelo critério do item 3.
 2. **Envelope K2 (Design):**
@@ -1724,6 +1740,7 @@ Branch `slim-c9` a partir do `main`, com a SPEC R57SL. Tudo passa pelo `rodar_ve
    - Estudo das opções (a), (b) e (c), com um corte por fileira e o raio, as folgas e a pinagem.
    - A opção escolhida (a ou b) entra no envelope e no posicionamento.
    - Atualizar o `RESTRICOES_CASE.md` (R47, R06, R29, R46) e marcar o `PEDIDO_FFC.md` como suspenso.
+2c. **LED na lateral (R58SL), antes do posicionamento:** busca da USB-C com LED (opção a); se não houver, LED de ângulo reto de furo passante (opção b). Folhas, modelos 3D e escolha justificada. Saem o guia de luz e o D401 de cima.
 3. **Posicionamento K2 (Eletrônica):**
    - `posiciona_principal.py` com o novo envelope: módulo atrás, entre o fone e os knobs; J202 ao lado da bateria; USB-C e fone na borda esquerda, com a placa avançando sob eles.
    - **Ler a saída inteira** (regra R13SL: "no free spot" não grava nada).
@@ -1733,7 +1750,7 @@ Branch `slim-c9` a partir do `main`, com a SPEC R57SL. Tudo passa pelo `rodar_ve
 4. **Conferências (item 4):**
    - Bico do PJ-320A no STEP (diâmetro e saliência) e as molduras com 0,2 mm de folga.
    - Plugues de catálogo entrando até a boca e a folga deles à mesa com os pés.
-   - Módulo × área do fone, pinos das peças de furo passante, J202, LED e guia de luz (comprimento e folga guia–LED na posição nova). Alturas contra o tampo e o piso.
+   - Módulo × área do fone, pinos das peças de furo passante, J202 e o LED na parede (frente do LED × face de fora, moldura, plugue USB-C sem tapar o LED). Alturas contra o tampo e o piso.
 5. **Case e rigidez:**
    - Casca e bandeja refeitas. Sólido fechado (0 arestas abertas e 0 não-manifold, um corpo, volume positivo; o export para se falhar).
    - Fit check de todos os pares, com a casca descendo na vertical sobre a bandeja já com as linguetas.
