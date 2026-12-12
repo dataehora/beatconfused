@@ -2,11 +2,11 @@
 
 ## Decisões da R49SL (8 dez 2026, sessão C7)
 
-- **Espessura 1,2 mm** nas três placas (a principal de 1,6 foi avaliada e não adotada: 2,37× mais rígida, mas só tiraria ~0,024 mm no aperto do volume e quebraria folgas; ideia para a versão seguinte).
+- **Espessura:** principal **1,6 mm** desde a C8 (R52SL), com a face de cima fixa em z 8,0; régua e grade 1,2 mm.
 - **Rigidez no colo aceita** no protótipo: sentir na peça (PA12 1,6; correção anotada: piso de FR-4 1,6).
 - **Case pela JLC3DP depois**: pedir só depois de receber placas e switches e conferir o encaixe.
 - **Knobs presos só pela solda**: as buchas do RV401 e da SW401 acabam abaixo do tampo; porca e arruela das peças não são usadas. Risco aceito; versão seguinte: bucha atravessando o tampo, com porca.
-- **Acabamento:** ENIG na principal e na régua, HASL sem chumbo na grade.
+- **Acabamento:** ENIG na principal, HASL sem chumbo na régua e na grade.
 - **Pés:** o do volume passou de (−88,9; 49,06) para (−87,5; 48,5): parede mínima entre rebaixos 1,26 mm (o `case.py` falha abaixo de 1,0).
 
 ## C4 (R46SL, 7 dez 2026): R112–R113 atualizados
@@ -33,7 +33,7 @@ Módulo MicroMod sob a placa (x −65,8…−43,8, y 8…30): **0,52 mm** até o
 
 Dono: **Design**. Tudo o que limita ou empurra a forma do case, para ser gerenciado como risco. Cotas em mm do fundo da base (piso = z 1,6). Atualizado a cada etapa e a cada revisão da SPEC (esta é a **R12SL (sessão A4)**: 65 itens (R65 novo; R27, R29, R44, R45, R46, R63 reescritos: teclado 1,5 mm à direita, case 247,0, alívio na guia, fit check sem interferência); os `novo` da R3SL seguem). Os itens em **negrito** na coluna “Efeito” mudam o lado de fora do case. Fontes: `[S]` STEP (EasyEDA por código LCSC, KiCad 3D ou o da Gateron), `[D]` datasheet, `[L]` LCSC, `[V3]` geometria já validada na V3, `[E]` estimativa analítica a medir, `[M]` medido no modelo do case (`case/case.py`, `case/out/numeros.json`).
 
-Convenções: placa principal com a face de baixo em **z 6,8** (topo 8,0, 1,2 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
+Convenções: placa principal com a face de baixo em **z 6,4** (topo 8,0, 1,6 mm). Réguas: face de baixo em 3,8 / 5,8 / 7,8 / 10,8 (fileiras 1…4), topo +1,2; grade a +1,3 acima da régua, 1,2 mm; topo da carcaça KS‑33D em 10,85 / 12,85 / 14,85 / 17,85. Planta **247,0 × 89,1** (x −98,0…149,0, y −18,5…70,6; R12SL), divisão base/tampo em **z 8,0**.
 
 ## B3e (R38SL, 6 dez 2026)
 
@@ -47,7 +47,7 @@ R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (ant
 
 | ID | Fator | Medida | Efeito | Estado |
 |---|---|---|---|---|
-| R106 | Fone na face de CIMA | XKB PJ-320A (C2884926), THT, 6,1 × 14,2, eixo 2,5 acima do assento (STEP), boca em x −100,45; placa em z 6,8…8,0 → eixo z **10,5**, topo do corpo 13,0, pernas 0,6 mm abaixo da face de baixo | soldado **em casa**; a casca desce na vertical (corpo a 0,55 da parede interna) | fechado |
+| R106 | Fone na face de CIMA | XKB PJ-320A (C2884926), THT, 6,1 × 14,2, eixo 2,5 acima do assento (STEP), boca em x −100,45; placa em z 6,4…8,0 → eixo z **10,5**, topo do corpo 13,0, pinos 1,2 mm abaixo da face de baixo | soldado **em casa**; a casca desce na vertical (corpo a 0,55 da parede interna) | fechado |
 | R107 | Furo da parede esquerda | Ø8,6, centro y 42,0, **z 10,5** (6,2…14,8), **fechado por baixo** (parede de 6,2 mm sob o furo) | o "U" aberto (A16) acabou; sem recorte do piso e do aro, sem bolso de 0,6 sob o jack, sem entalhe do aro | fechado |
 | R108 | Altura da placa (z 6,8) | era ditada pelo P2 XUNPU embaixo; agora a peça de baixo mais alta é outra | **pergunta ao J**: descer a placa | aberto |
 | R109 | Pilar H9 (placa) | (−88,9; 51,06) → **(−88,9; 49,06)** (segue o novo posicionamento) | `case.NEW_POSTS`, `envelope_principal.json` | fechado |

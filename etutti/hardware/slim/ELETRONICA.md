@@ -12,11 +12,11 @@
 | SW401 Alps SRBV170501 | terminais 4,0; travas 3,5 | 2,4 / 1,9 | folha Alps, p. 141 |
 | RV401 Bourns PRS11R-415F-S | 3,58 (STEP do fabricante) | 2,0 | `prs11r_bourns.pdf` REV 08/25 + STEP |
 | J202 JST B2B-PH-K-S | ~3,4 | ~1,8 a 1,9 | catálogo PH (placa de 0,8 a 1,6 mm) + STEP |
-| **J301 XKB PJ-320A** | **1,6 a 1,8 (±0,2)** | **0 a 0,2 (pior caso −0,2)** | desenho XKB PJ-320A |
+| **J301 XKB PJ-320A** | **2,8 (±0,3)** | **1,2 (0,9 a 1,5)** | desenho XKB PJ-320A |
 | J201 HRO TYPE-C-31-M-12 (JLC) | pernas da blindagem 1,01 | não atravessam (nem atravessavam 1,2 mm com folga: 0,2 aquém) | desenho HRO |
 | H101 Würth 9774025151R | ressalto-guia | termina 0,2 abaixo da face de cima; a solda pelo anel de cima continua | STEP |
 
-- **J301** (soldado em casa): o pino acaba rente à face de baixo. A solda enche o furo metalizado e a ponta fica visível no menisco, mas sem sobra para dobrar o pino. Segurar o fone apoiado enquanto solda.
+- **J301** (soldado em casa): sobram cerca de 1,2 mm de pino abaixo da placa (cota 7,80 − 5,00 do desenho A1; o modelo 3D do repositório, de revisão antiga, mostra 1,8). Soldar por baixo; segurar o fone apoiado enquanto solda.
 
 ## C7 (SPEC R49SL §8.37, 8 dez 2026): arquivos da Bourns, RV401, acabamento
 

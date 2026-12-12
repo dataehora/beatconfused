@@ -17,6 +17,6 @@
 
 ## Régua e grade
 
-- Régua: **acabamento LeadFree HASL** (R51SL); 2 camadas, montagem na face de baixo (`regua/slim_regua_bom.csv` e `_cpl.csv`). Precisa de 4; a JLCPCB faz no mínimo 5.
-- Grade: **acabamento HASL sem chumbo**; só a placa FR-4 (sem montagem). Precisa de 4; mínimo 5.
+- Régua: **acabamento LeadFree HASL** (R51SL); 2 camadas, montagem na face de baixo (`regua/slim_regua_bom.csv` e `_cpl.csv`). Pedir **5 painéis de 1 × 2** (10 réguas) e montar 4 painéis (8 réguas; 4 em uso).
+- Grade: **acabamento HASL sem chumbo**; só a placa FR-4 (sem montagem). Pedir **10** (8 para as réguas montadas; 4 em uso).
 - **Espessura: 1,2 mm na régua e na grade** (já nos arquivos KiCad e no .gbrjob; os Gerbers em si não definem a espessura: conferir no portal que ficou 1,2 mm).

@@ -216,8 +216,9 @@ def build_base():
         if r == 0:
             base = base.cut(cyl(x, y, L.POST_BOTTOM, FLOOR_TOP + 0.1, L.POST_POCKET_D))
     # battery bay (R4SL, 36.0 x 60.0): low walls on its right and back sides, a notch for the wires in the back wall
-    base = base.union(box(BAY[2], BAY[1], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0))
-    back = box(BAY[0], BAY[3], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, 7.0)
+    wall_top = BOARD_BOT - 0.4                                               # C8 review: 7.0 stood 0.6 up beside the 1.6 mm board's foot with only 0.1 in plan
+    base = base.union(box(BAY[2], BAY[1], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, wall_top))
+    back = box(BAY[0], BAY[3], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, wall_top)
     back = back.cut(box(WIRE_SLOT[0], BAY[3] - 1, WIRE_SLOT[2], WIRE_SLOT[1], BAY[3] + 2.5, 8.0))
     base = base.union(back)
     # main-board supports: D6 posts from the floor to the board's bottom face (z 6.8), pilot D1.75 for a thread-forming M2

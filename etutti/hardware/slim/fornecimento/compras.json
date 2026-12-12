@@ -54,7 +54,7 @@
   {
    "n": 1,
    "fornecedor": "JLCPCB",
-   "peca": "Placa principal, 4 camadas 1,6 mm, JLC04161H-7628, ENIG: 5 fabricadas e 5 MONTADAS (Economic, face de baixo, com as peças)",
+   "peca": "Placa principal, 4 camadas 1,6 mm, JLC04161H-7628, ENIG: 5 fabricadas, 2 MONTADAS (Economic, face de baixo, com as peças)",
    "pn": "fab/principal_micromod/ (gerbers.zip + bom + cpl)",
    "usa": 1,
    "compra": 1,
@@ -63,7 +63,7 @@
    "total": 96.68,
    "status": "cotado pelo J",
    "link": "https://jlcpcb.com",
-   "nota": "PCB 25,30 (ENIG 17,30) + montagem 71,38 (peças 31,61, taxa Extended 27,81, setup 8,24, estêncil 1,55, soldagem e N2 2,17); 1 placa usada"
+   "nota": "PCB 25,30 (ENIG 17,30) + montagem 71,38 (peças 31,61, taxa Extended 27,81, setup 8,24, estêncil 1,55, soldagem e N2 2,17); 1 placa usada, 1 reserva; as quantidades da planilha cotada são 2 por peça"
   },
   {
    "n": 2,
@@ -264,7 +264,7 @@
   {
    "n": 12,
    "fornecedor": "JLC3DP",
-   "peca": "Casca (MJF PA12 preto, 75,9 cm3)",
+   "peca": "Casca (MJF PA12 preto, 76,6 cm3)",
    "pn": "case/out/tampo.step",
    "usa": 1,
    "compra": 1,
@@ -278,7 +278,7 @@
   {
    "n": 13,
    "fornecedor": "JLC3DP",
-   "peca": "Bandeja (MJF PA12, 53,5 cm3)",
+   "peca": "Bandeja (MJF PA12, 55,0 cm3)",
    "pn": "case/out/base.step",
    "usa": 1,
    "compra": 1,

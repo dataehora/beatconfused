@@ -51,7 +51,7 @@ Se o site não oferecer a montagem **Economic** com essas espessuras, ou cobrar 
 | Empilhamento | padrão da JLCPCB, que deve aparecer como **JLC04161H-7628** (a Economic não aceita empilhamento especial) |
 | Acabamento | **ENIG** |
 | Ordem das camadas | L1 sinal, L2 +3V3, L3 GND, L4 sinal e montagem |
-| Quantidade | 5 placas, **5 montadas** (é o que o J cotou em 8 dez: **US$ 96,68**, com peças, sem frete nem impostos) |
+| Quantidade | 5 placas, **2 montadas** (é o que o J cotou em 8 dez: **US$ 96,68**, com peças, sem frete nem impostos; o cabeçalho da planilha diz 5, mas as quantidades são 2 por peça: conferir na tela) |
 | Montagem | Economic, **só a face de baixo (Bottom)** |
 | Conteúdo | 88 peças por placa, 9 tipos Extended |
 
@@ -65,7 +65,7 @@ Se o site não oferecer a montagem **Economic** com essas espessuras, ou cobrar 
 - Marcar **Confirm Parts Placement** (a JLC manda a prévia para aprovar) e ver onde ela põe os furos de ferramental, sobretudo na régua, que é estreita.
 - Nenhuma peça listada como sem estoque ou com quantidade 0. Não trocar peça por sugestão do site sem conferir comigo.
 
-Se quiser montar só 2 das 5, é mudar a quantidade montada no portal (não cotado).
+Montar as 5 seria mais caro (não cotado) e não é preciso. Ao receber, conferir também se as 4 pernas da blindagem da USB-C (J201) estão soldadas: elas não atravessam a placa de 1,6 mm; se não, encher as fendas com solda pela face de cima.
 
 **Ao receber:** conferir o entalhe **E** do J101 antes de encaixar o módulo e a espessura de **1,6 mm** (paquímetro).
 

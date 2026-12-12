@@ -30,8 +30,8 @@ def add(n, forn, peca, pn, usa, compra, preco, moeda, status, link, nota=""):
 
 # JLCPCB (R52SL/R53SL). "cotado pelo J" = the J's own quotes in the portal, 8 Dec 2026 (Charge Details of each order); no freight, no taxes.
 cot = "cotado pelo J"
-add(1, "JLCPCB", "Placa principal, 4 camadas 1,6 mm, JLC04161H-7628, ENIG: 5 fabricadas e 5 MONTADAS (Economic, face de baixo, com as peças)", "fab/principal_micromod/ (gerbers.zip + bom + cpl)", 1, 1, 96.68, "USD", cot, JLC,
-    "PCB 25,30 (ENIG 17,30) + montagem 71,38 (peças 31,61, taxa Extended 27,81, setup 8,24, estêncil 1,55, soldagem e N2 2,17); 1 placa usada")
+add(1, "JLCPCB", "Placa principal, 4 camadas 1,6 mm, JLC04161H-7628, ENIG: 5 fabricadas, 2 MONTADAS (Economic, face de baixo, com as peças)", "fab/principal_micromod/ (gerbers.zip + bom + cpl)", 1, 1, 96.68, "USD", cot, JLC,
+    "PCB 25,30 (ENIG 17,30) + montagem 71,38 (peças 31,61, taxa Extended 27,81, setup 8,24, estêncil 1,55, soldagem e N2 2,17); 1 placa usada, 1 reserva; as quantidades da planilha cotada são 2 por peça")
 # 8 rulers in a 1 x 2 panel: not quoted. Built from the J's quote of 5 loose HASL rulers (US$ 50,26): parts 23,08 x 8/5 + setup 8,24 + stencil 1,55 + Extended 9,27 + soldering 1,30 + N2 0,91 + ~12 of panel boards
 add(2, "JLCPCB", "Réguas R8, 2 camadas, 1,2 mm, HASL sem chumbo: 5 painéis de 1 x 2 (10 réguas), 4 montados (8 réguas, 4 usadas)", "fab/regua/ (gerbers.zip + bom + cpl)", 4, 1, 70.0, "USD", est, JLC,
     "estimado a partir da cotação do J para 5 réguas avulsas HASL (US$ 50,26); o painel não foi cotado")
@@ -51,8 +51,8 @@ add(9, "SparkFun (ou revendedor no Reino Unido)", "Módulo MicroMod Teensy", "DE
 add(10, "Ormix", "Bateria LiPo 1S 1000 mAh com PCM e fios", "Cellevia LP803040", 1, 1, 9.00, "EUR", cat, "https://ormix.lv/en/product/35361", "estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído")
 add(11, "UKeebs", "Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro", "Gateron KS-33D (KS-33DD10B060NW-D276)", 32, 70, 0.85, "USD", est, "https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set", "pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): O J CONFERE antes de pedir: que é o KS-33D, o estoque e o frete (decisão 8.3 = a)")
 # printed parts
-add(12, "JLC3DP", "Casca (MJF PA12 preto, 75,9 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
-add(13, "JLC3DP", "Bandeja (MJF PA12, 53,5 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
+add(12, "JLC3DP", "Casca (MJF PA12 preto, 76,6 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
+add(13, "JLC3DP", "Bandeja (MJF PA12, 54,9 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
 add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espacador_regua.step (case/espacador.py)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
 add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
 add(15, "JLC3DP", "Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36", "estudos/botao/botao_ensaio_{100,104,108,112}.step", 4, 4, 0.60, "USD", est, "https://jlc3dp.com", "1 a 4 covinhas no topo identificam a largura")
@@ -118,7 +118,7 @@ md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC, sem o gu
        "## O que falta para fechar o protótipo", "",
        "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
        "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações; principal em 1,6 mm, ENIG, JLC04161H-7628; régua e grade em 1,2 mm, HASL sem chumbo (R52SL).",
-       "Compram-se 2 jogos das peças de casa e 1 só módulo (a cotação do J monta as 5 placas principais).", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
+       "Compram-se 2 jogos das peças de casa e 1 só módulo (a cotação do J monta 2 placas principais).", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
        "**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) "
        "ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.", ""]
 open(os.path.join(SL, "COMPRAS.md"), "w", encoding="utf-8").write("\n".join(md))
