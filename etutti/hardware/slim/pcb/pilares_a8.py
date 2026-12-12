@@ -2,7 +2,7 @@
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" etutti/hardware/slim/pcb/pilares_a8.py        # self-test: reproduces the A7 numbers (FIT_CHECK A7.4)
 
-The model is the one of the A7 study (case/estudo_a7.py, `grillage`) and of `etutti/hardware/mechanics.py`'s family: a grillage of beams on a 2 mm mesh over the REAL outline, 1.2 mm FR-4 with
+The model is the one of the A7 study (case/estudo_a7.py, `grillage`) and of `etutti/hardware/mechanics.py`'s family: a grillage of beams on a 2 mm mesh over the REAL outline, 1.6 mm FR-4 (1.2 before C8) with
 E = 18 000 N/mm2, no torsional stiffness (conservative: the screws also hold the rotation), the pillars are pinned points (vertical displacement fixed, rotation free), the FFC tabs hold nothing.
 10 N at the axis of ONE knob at a time.  The sag with one more pillar at d is exact (rank-one update of the compliance matrix): G'(j, j) = G(j, j) - G(j, d)^2 / G(d, d).
 The Design owns the final number (it recomputes with its own model); this file only RANKS the candidate spots the placement can offer.
@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 H = 2.0
-T_PCB = 1.2
+T_PCB = 1.6                                  # R52SL/C8: the main board is 1.6 mm FR-4 (was 1.2)
 E_PCB = 18000.0
 F = 10.0
 

@@ -22,3 +22,8 @@ etutti/firmware/slim/test/*.exe
 etutti/hardware/slim/fornecimento/datasheets/baixados/
 etutti/hardware/slim/modelos/jst/
 etutti/hardware/slim/modelos/vcc/
+
+# eTutti Slim C8: modelo montado no Blender (o GLB passa de 95 MB)
+etutti/hardware/slim/case/blender/build/
+etutti/hardware/slim/case/blender/*.glb
+etutti/hardware/slim/case/blender/*.blend1

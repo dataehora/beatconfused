@@ -20,6 +20,7 @@ import cadquery as cq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
+import solido  # noqa: E402
 import verificacao as V  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
@@ -67,7 +68,9 @@ def build(cb, line_deg=90.0, roof=ROOF, bite=RIB_BITE):
     return body.cut(ln), inlay
 
 
-def export(name, wp):
+def export(name, wp, printed=True):
+    if printed:                                                   # R54SL: a printed file is ONE closed solid, or the export stops
+        return solido.exporta(wp, os.path.join(OUT, name), name, tolerance=0.03)
     cq.exporters.export(wp, os.path.join(OUT, name + ".step"))
     cq.exporters.export(wp, os.path.join(OUT, name + ".stl"), tolerance=0.03, angularTolerance=0.1)
 
@@ -102,8 +105,8 @@ def main():
             if not body.val().isValid():
                 V.falha("knob %s %s invalido" % (nm, tag))
             export("knob_a9_%s_%s" % (nm, tag), body)
-    export("knob_a9_linha", out_ok[1][2])
-    export("knob_a9_linha_volume", out_ok[0][2])
+    export("knob_a9_linha", out_ok[1][2], printed=False)              # the white line is paint: not a printed part
+    export("knob_a9_linha_volume", out_ok[0][2], printed=False)
     json.dump(nums, open(os.path.join(OUT, "knob_a9.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(nums, indent=1, ensure_ascii=False))
     V.exige([os.path.join(OUT, n) for n in ("knob_a9_volume.step", "knob_a9_registros.step", "knob_a9_linha.step", "knob_a9_linha_volume.step", "knob_a9.json")], T0, "knob_a9")

@@ -1,17 +1,18 @@
 {
- "data": "8 dez 2026 (R51SL)",
- "linhas": 46,
+ "data": "12 dez 2026 (C8)",
+ "linhas": 42,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 536.13,
- "total_gbp": 412.4,
+ "total_usd": 534.59,
+ "total_gbp": 411.22,
  "usd_por_status": {
-  "catálogo": 134.93,
-  "estimado": 401.19,
+  "catálogo": 76.37,
+  "cotado pelo J": 96.68,
+  "estimado": 361.53,
   "cotação pendente": 0
  },
  "por_fornecedor": {
   "JLCPCB": {
-   "USD": 207.22
+   "USD": 205.68
   },
   "LCSC": {
    "USD": 19.89
@@ -53,100 +54,44 @@
   {
    "n": 1,
    "fornecedor": "JLCPCB",
-   "peca": "Placa principal, 4 camadas 1,2 mm, empilhamento padrão (JLC04121H-7628), HASL sem chumbo (placas)",
-   "pn": "fab/principal_micromod/*gerbers.zip",
+   "peca": "Placa principal, 4 camadas 1,6 mm, JLC04161H-7628, ENIG: 5 fabricadas, 2 MONTADAS (Economic, face de baixo, com as peças)",
+   "pn": "fab/principal_micromod/ (gerbers.zip + bom + cpl)",
    "usa": 1,
    "compra": 1,
-   "preco_un": 40.0,
+   "preco_un": 96.68,
    "moeda": "USD",
-   "total": 40.0,
-   "status": "estimado",
+   "total": 96.68,
+   "status": "cotado pelo J",
    "link": "https://jlcpcb.com",
-   "nota": "lote de 5 placas; 1 usada"
-  },
-  {
-   "n": 1,
-   "fornecedor": "JLCPCB",
-   "peca": "Montagem Economic de 2 placas principais, face de baixo: setup 8,24 + estêncil 1,55 + 9 tipos Extended x 3,09 + ~3 de soldagem",
-   "pn": "BOM + CPL",
-   "usa": 1,
-   "compra": 1,
-   "preco_un": 40.6,
-   "moeda": "USD",
-   "total": 40.6,
-   "status": "estimado",
-   "link": "https://jlcpcb.com",
-   "nota": "tarifas vistas em 18 nov 2026"
-  },
-  {
-   "n": 1,
-   "fornecedor": "JLCPCB",
-   "peca": "Peças SMD da placa principal (88 por placa)",
-   "pn": "slim_principal_micromod_bom.csv",
-   "usa": 1,
-   "compra": 2,
-   "preco_un": 15.38,
-   "moeda": "USD",
-   "total": 30.76,
-   "status": "catálogo",
-   "link": "https://jlcpcb.com",
-   "nota": "preço LCSC de 1 un.; J101 = 91302-42-067RCE (chave E: conferir na prévia e no recebimento); sem a sobra que a JLC cobra"
+   "nota": "PCB 25,30 (ENIG 17,30) + montagem 71,38 (peças 31,61, taxa Extended 27,81, setup 8,24, estêncil 1,55, soldagem e N2 2,17); 1 placa usada, 1 reserva; as quantidades da planilha cotada são 2 por peça"
   },
   {
    "n": 2,
    "fornecedor": "JLCPCB",
-   "peca": "Régua R8, 2 camadas, 1,2 mm, HASL sem chumbo (placas)",
-   "pn": "fab/regua/slim_regua_gerbers.zip",
+   "peca": "Réguas R8, 2 camadas, 1,2 mm, HASL sem chumbo: 5 painéis de 1 x 2 (10 réguas), 4 montados (8 réguas, 4 usadas)",
+   "pn": "fab/regua/ (gerbers.zip + bom + cpl)",
    "usa": 4,
    "compra": 1,
-   "preco_un": 8.0,
+   "preco_un": 70.0,
    "moeda": "USD",
-   "total": 8.0,
+   "total": 70.0,
    "status": "estimado",
    "link": "https://jlcpcb.com",
-   "nota": "lote de 5; 4 usadas; escolher 1,2 mm"
-  },
-  {
-   "n": 2,
-   "fornecedor": "JLCPCB",
-   "peca": "Montagem das 5 réguas (setup + estêncil + 3 tipos Extended)",
-   "pn": "BOM + CPL da régua",
-   "usa": 4,
-   "compra": 1,
-   "preco_un": 22.06,
-   "moeda": "USD",
-   "total": 22.06,
-   "status": "estimado",
-   "link": "https://jlcpcb.com",
-   "nota": ""
-  },
-  {
-   "n": 2,
-   "fornecedor": "JLCPCB",
-   "peca": "Peças da régua (8 x TMAG5253, 74HC595, FFC, capacitores)",
-   "pn": "slim_regua_bom.csv",
-   "usa": 4,
-   "compra": 5,
-   "preco_un": 5.56,
-   "moeda": "USD",
-   "total": 27.8,
-   "status": "catálogo",
-   "link": "https://jlcpcb.com",
-   "nota": ""
+   "nota": "estimado a partir da cotação do J para 5 réguas avulsas HASL (US$ 50,26); o painel não foi cotado"
   },
   {
    "n": 3,
    "fornecedor": "JLCPCB",
-   "peca": "Grade FR-4 1,2 mm, HASL sem chumbo (sem montagem)",
+   "peca": "Grades FR-4 1,2 mm, HASL sem chumbo, sem montagem: 10 avulsas (8 com as réguas, 4 usadas)",
    "pn": "fab/grade/slim_grade_gerbers.zip",
    "usa": 4,
    "compra": 1,
-   "preco_un": 8.0,
+   "preco_un": 9.0,
    "moeda": "USD",
-   "total": 8.0,
+   "total": 9.0,
    "status": "estimado",
    "link": "https://jlcpcb.com",
-   "nota": "lote de 5; 4 usadas; escolher 1,2 mm"
+   "nota": "não cotado; escolher 1,2 mm"
   },
   {
    "n": null,
@@ -319,7 +264,7 @@
   {
    "n": 12,
    "fornecedor": "JLC3DP",
-   "peca": "Casca (MJF PA12 preto, 75,9 cm3)",
+   "peca": "Casca (MJF PA12 preto, 76,6 cm3)",
    "pn": "case/out/tampo.step",
    "usa": 1,
    "compra": 1,
@@ -333,7 +278,7 @@
   {
    "n": 13,
    "fornecedor": "JLC3DP",
-   "peca": "Bandeja (MJF PA12, 53,5 cm3)",
+   "peca": "Bandeja (MJF PA12, 55,0 cm3)",
    "pn": "case/out/base.step",
    "usa": 1,
    "compra": 1,

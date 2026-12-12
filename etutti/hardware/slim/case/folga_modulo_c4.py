@@ -12,7 +12,7 @@ import verificacao as V  # noqa: E402
 
 STANDOFF_H, LIMIT = 2.5, 0.3
 T0 = V.inicio()
-floor = C.L.FLOOR_T - C.MOD_RECESS[4]
+floor = C.FLOOR_TOP - C.MOD_RECESS[4]
 pos = json.load(open(os.path.join(HERE, "..", "pcb", "principal", "posicao_principal.json"), encoding="utf-8"))["pecas"]["H101"]
 heads = {"SHCL-M2.5-3-A2 H max 1,85 (APLICADO, R46SL)": 1.85, "SHCL H min 1,71": 1.71, "pan DIN 7985 H max 2,12": 2.12, "pan DIN 7985 H min 1,88": 1.88, "SIK escareado (anterior, 0,6 abaixo do cartao)": 0.6}
 rows = {n: {"cartao_%.1f" % t: round(C.BOARD_BOT - STANDOFF_H - t - h - floor, 2) for t in (0.7, 0.8)} for n, h in heads.items()}

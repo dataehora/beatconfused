@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(general
-		(thickness 1.2)
+		(thickness 1.6)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -36,6 +36,67 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "prepreg")
+				(thickness 0.2104)
+				(material "7628")
+				(epsilon_r 4.4)
+				(loss_tangent 0.02)
+			)
+			(layer "In1.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 2"
+				(type "core")
+				(thickness 1.065)
+				(material "FR4")
+				(epsilon_r 4.6)
+				(loss_tangent 0.02)
+			)
+			(layer "In2.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 3"
+				(type "prepreg")
+				(thickness 0.2104)
+				(material "7628")
+				(epsilon_r 4.4)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(copper_finish "ENIG")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -24777,10 +24838,10 @@
 			)
 		)
 	)
-	(gr_text "eTutti SLIM PRINCIPAL v0.3 C5  2026-12"
+	(gr_text "eTutti SLIM PRINCIPAL v0.3 C8  2026-12"
 		(at 152.65 63.7 0)
 		(layer "F.SilkS")
-		(uuid "13e1d094-5aa4-434d-bb58-b40bc5d822a1")
+		(uuid "e7cea22a-c6a0-4dad-b8cc-71b0334e85c8")
 		(effects
 			(font
 				(size 1.2 1.02)
@@ -24788,10 +24849,10 @@
 			)
 		)
 	)
-	(gr_text "eTutti SLIM PRINCIPAL v0.3 C5  2026-12"
+	(gr_text "eTutti SLIM PRINCIPAL v0.3 C8  2026-12"
 		(at 149.65 97.2 0)
 		(layer "B.SilkS")
-		(uuid "e8945e72-7724-4ef6-9902-62312a2f0055")
+		(uuid "264cad5e-029a-4c92-af73-a36186c3e264")
 		(effects
 			(font
 				(size 1 0.85)

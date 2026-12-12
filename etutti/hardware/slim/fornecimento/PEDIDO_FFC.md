@@ -24,7 +24,7 @@ I am building a prototype and need a small quantity of a custom-length FFC. Coul
 | Thickness at the contact ends | 0.30 mm (±0.02) |
 | Plating | Tin (please also state the price for gold, if offered) |
 | Mating connector | Kinghelm KH-FPC0.5-H1.0SMT-8P-QCHF (ZIF, 1.0 mm high) |
-| Use | Static installation with a shallow S bend (radius about 3 mm), low voltage signals (3.3 V, a few mA) |
+| Use | Static installation: an S bend with a small loop, tightest bend radius about 1.5 mm (please confirm your cable allows it), low voltage signals (3.3 V, a few mA) |
 
 Quantities: please quote **6 pieces**, **20 pieces** and your minimum order quantity if it is higher. Please include unit price, any tooling or set-up charge, lead time and shipping to London, United Kingdom.
 
@@ -37,5 +37,6 @@ Thank you.
 - Medidas do cabo tiradas do desenho "Recommended FPC/FFC dimensions" da folha do conector (Kinghelm FP242AH).
 - **Tipo A (mesmo lado):** os dois conectores ficam na face de baixo e o cabo faz um S sem virar. A pinagem invertida já está resolvida na placa principal.
 - A folha do conector não diz em texto se o contato é duplo; com o Tipo A isso só importa para a face dos contatos. **Ao receber, olhar a mola do conector e confirmar que os contatos do cabo ficam do lado dela, antes de energizar.**
+- **C8 (12 dez 2026): 20 mm confirmado** com a placa de 1,6 mm. A sobra (5,4 a 7,5 mm) vira um laço para cima, com raio de ~1,6 a 1,9 mm (estimativa geométrica, `case/out/ffc_s.json`); igual à C7. Regras de fabricante/IPC dão 6 a 10 vezes a espessura total: **pedir ao fornecedor o raio mínimo por escrito**. Um comprimento único menor não melhora o raio.
 - O `case/ffc_s.py` supõe 3,4 mm dentro de cada conector; o corpo tem 2,9 a 3,5 mm, então a inserção real pode ser menor e a barriga do cabo maior: conferir na montagem do protótipo.
 - 4 usadas por instrumento.

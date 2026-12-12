@@ -106,11 +106,11 @@ def build(cfg):
         for r in range(4):
             x0r = L.ROW_X0[r] - L.U_KEY1
             xa, xb = x0r + L.M2_ENDS[0], x0r + L.M2_ENDS[1]
-            h = L.RULER_BOT[r] - L.FLOOR_T
+            h = L.RULER_BOT[r] - C.FLOOR_TOP
             for sgn in (-1, 1):
                 yc = L.ROW_Y[r] + sgn * (6.0 + L.RAIL_W / 2)
                 xr.append((xa, xb, yc - L.RAIL_W / 2, yc + L.RAIL_W / 2, h, "trilho"))
-        rx, ry = rim_rects(cfg.rim)
+        rx, ry = rim_rects(max(cfg.rim - T, 0.0))        # C8: cfg.rim is measured from the tray's bottom; only what stands above the floor top is a rib (until C7 the whole 4.0 was put on top)
         xr += [r_ + ("aro",) for r_ in rx]
         yr += [r_ + ("aro",) for r_ in ry]
         for c in cfg.cb:

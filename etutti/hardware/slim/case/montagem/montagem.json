@@ -3,28 +3,28 @@
  "glb": true,
  "cabos": {
   "1": {
-   "bulge_mm": 5.69,
+   "bulge_mm": 5.71,
    "comprimento_total_mm": 20.0,
    "vao_mm": 5.5,
-   "dz_mm": -3.0
+   "dz_mm": -2.6
   },
   "2": {
    "bulge_mm": 5.7,
    "comprimento_total_mm": 20.0,
    "vao_mm": 5.8,
-   "dz_mm": -1.0
+   "dz_mm": -0.6
   },
   "3": {
-   "bulge_mm": 5.78,
+   "bulge_mm": 5.77,
    "comprimento_total_mm": 20.0,
    "vao_mm": 5.5,
-   "dz_mm": 1.0
+   "dz_mm": 1.4
   },
   "4": {
-   "bulge_mm": 5.51,
+   "bulge_mm": 5.47,
    "comprimento_total_mm": 20.0,
    "vao_mm": 5.8,
-   "dz_mm": 4.0
+   "dz_mm": 4.4
   }
  }
 }

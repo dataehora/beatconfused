@@ -22,6 +22,7 @@ SLIM = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(SLIM, "case"))
 import case as C  # noqa: E402
 import layout_slim as L  # noqa: E402
+import solido  # noqa: E402
 
 HEAD_D, HEAD_H = 15.0, 3.8                              # R6SL: head D15 x 3.8 (R5SL had 7.5)
 WALL_H, EDGE_RX, EDGE_RZ = 1.6, 1.3, 1.15               # straight wall 1.6, quarter-ellipse edge 1.3 radial x 1.15 vertical, spherical dome up to the top
@@ -111,10 +112,9 @@ def cap(texture=False, sock_w=SOCK_W, marks=0):
 def main():
     plain, tex = cap(False), cap(True)
     for name, w in (("botao", plain), ("botao_textura", tex)):
-        cq.exporters.export(w, os.path.join(HERE, name + ".step"))
-        cq.exporters.export(w, os.path.join(HERE, name + ".stl"), tolerance=0.03, angularTolerance=0.1)
+        solido.exporta(w, os.path.join(HERE, name), name, tolerance=0.03)     # R54SL: closed solid or stop
     for n, w in enumerate(ENSAIO, 1):
-        cq.exporters.export(cap(False, w, n), os.path.join(HERE, "botao_ensaio_%d.step" % round(w * 100)))
+        solido.exporta(cap(False, w, n), os.path.join(HERE, "botao_ensaio_%d" % round(w * 100)), "botao_ensaio_%d" % round(w * 100), tolerance=0.03)
     vol = plain.val().Volume()
     out = {"revisao": "R23SL",
            "cabeca": {"d": HEAD_D, "altura": HEAD_H, "lateral_reta": WALL_H, "borda_elipse_radial": EDGE_RX, "borda_elipse_vertical": EDGE_RZ, "raio_da_esfera_do_domo": round(DRS, 2)}, "pescoco_d": SHANK_D, "pescoco_comprimento": SHANK_L, "haste_d": SHANK_D, "haste_comprimento": SHANK_L,

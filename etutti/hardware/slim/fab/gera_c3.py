@@ -29,14 +29,14 @@ OUT = os.path.join(HERE, NAME)
 SRC = os.path.join(SLIM, "pcb", "kicad_principal")
 KD = os.path.join(OUT, "kicad")
 PCB = os.path.join(KD, "slim_principal.kicad_pcb")
-P.VERSION = "v0.3 C5  2026-12"
+P.VERSION = "v0.3 C8  2026-12"
 mm = pcbnew.ToMM
 BOM = list(csv.DictReader(open(os.path.join(SLIM, "pcb", "bom_esquema.csv"), encoding="utf-8")))
 HOME = {r for row in BOM if row["montagem"].startswith("casa") for r in row["referencias"].split()}
 HOWTO = {
-    "H101": "face de BAIXO. Antes do módulo e das peças de cima. Ferro 350 °C com fluxo (o aço e o plano de GND puxam calor: contar alguns segundos); flange assentado plano, solda também pelo anel na face de cima. Passo a passo: fornecimento/EM_CASA.md.",
+    "H101": "face de BAIXO. Antes do módulo e das peças de cima. Ferro 350 °C com fluxo (o aço e o plano de GND puxam calor: contar alguns segundos); flange assentado plano, solda também pelo anel na face de cima (na placa de 1,6 mm o ressalto termina 0,2 mm abaixo dessa face: encher o furo com solda). Passo a passo: fornecimento/EM_CASA.md.",
     "J202": "face de CIMA (furo passante, 2 pinos). JST PH B2B-PH-K-S: corpo encostado na placa, rasgo/chave como no desenho da serigrafia; pino 1 = + (marca +, lado ESQUERDO visto de cima, com o USB para tras). No cabo: cortar o plugue SYR-02T da bateria UM FIO DE CADA VEZ e emendar (solda + termoencolhivel, emendas desencontradas) no rabicho PHR-2 AWG26 (Adafruit 261). COMPRIMENTOS (do modelo): deixar ~18 mm de fio na bateria; no rabicho, contando do plugue, ~48 mm no + e ~45 mm no - (ja com ~5 mm de emenda). ANTES de encaixar: medir com multimetro o contato do plugue que entra no pino marcado + na placa (esquerdo, visto de cima, com o USB para tras): ele tem de ser o + da bateria. NAO confiar na cor do fio (se vier invertido, trocar os terminais de lugar na carcaca).",
-    "J301": "face de CIMA (furo passante). Pinos 2 e 5 (luva) ja ligados na placa (R45SL): nenhuma ponte em casa. Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto.",
+    "J301": "face de CIMA (furo passante). Pinos 2 e 5 (luva) ja ligados na placa (R45SL): nenhuma ponte em casa. Encostar o corpo na placa, boca para a parede do case; soldar um pino, conferir o alinhamento, soldar o resto. Os pinos têm 2,8 mm (desenho XKB A1) e sobram cerca de 1,2 mm abaixo da placa de 1,6: soldar por baixo; o piso fica longe.",
     "SW401": "face de CIMA (furo passante). Os 10 terminais + 2 MP, corpo assentado nos quatro pés (a aba do lado do eixo não entra em furo nenhum). Eixo cortado em casa (ponta z 31,25 = 23,25 mm acima da placa).",
     "RV401": "face de CIMA (furo passante). Bourns PRS11R-415F-S103B1: 3 terminais, 2 da chave, 2 abas. Corpo encostado na placa. Eixo NAO se corta.",
     "D401": "face de CIMA (SMD 0805, 4 pads). Pino 1 pela marca da placa; testar vermelho e verde antes de fechar.",

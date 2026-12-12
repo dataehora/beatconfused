@@ -67,7 +67,9 @@ SENSOR_V = 4.3                                      # TMAG5253 centre, from the 
 SPACER_H = 1.3                                      # ruler top -> grade bottom (SPEC 3: 5.0 -> 6.3)
 
 # ---- base (Design's decisions)
-FLOOR_T = 1.6
+FLOOR_T = 1.6                                       # thickness of the tray's floor
+Z_BOT = -0.4                                        # R52SL/C8: the tray's bottom (was 0.0): the main board went from 1.2 to 1.6 mm downwards, and everything below it follows
+FLOOR_TOP = Z_BOT + FLOOR_T                         # 1.2: the floor's top face
 RAIL_W = 1.5                                        # continuous support rails under the long edges of every ruler (|v| = 6.0 .. 7.5)
 POST_POCKET_D, POST_BOTTOM = 5.8, 1.0               # pocket under every post of row 1 (the post reaches z 1.3): floor under the pocket >= 1.0
 FFC_H = 1.0                                         # KH-FPC0.5-H1.0SMT-8P (C3250113)
@@ -95,9 +97,9 @@ def contract():
                   "ffc": {"u_origem": FFC_U, "v": 0.0, "boca": "-u (esquerda)", "altura": FFC_H, "saida": "-x, cabo FFC horizontal"}},
         "grade": {"u0": GRADE_U0, "u1": GRADE_U1, "largura": GRADE_W, "espessura": GRADE_T, "furo": GRADE_HOLE, "dogbone": {"recuo": GRADE_DOGBONE[0], "raio": GRADE_DOGBONE[1]}, "m2_escareado": None, "m2_v": rs[0]["m2_v"], "m2_slot": rs[0]["m2_slot"],
                   "m2_u": rs[0]["m2_u"], "m2_d": M2_D, "separador_h": SPACER_H},
-        "base": {"piso": FLOOR_T, "trilhos_largura": RAIL_W, "trilhos_v": [6.0, 7.5], "bolso_poste": {"d": POST_POCKET_D, "fundo_z": POST_BOTTOM, "so_fileira": 1},
+        "base": {"piso": FLOOR_T, "fundo_z": Z_BOT, "piso_topo_z": FLOOR_TOP, "trilhos_largura": RAIL_W, "trilhos_v": [6.0, 7.5], "bolso_poste": {"d": POST_POCKET_D, "fundo_z": POST_BOTTOM, "so_fileira": 1},
                  "regua_baixo_z": [round(z, 3) for z in RULER_BOT], "regua_topo_z": [round(z, 3) for z in PCB_TOP],
-                 "livre_sob_a_regua": [round(z - FLOOR_T, 3) for z in RULER_BOT], "zona_livre_v": [-6.0, 6.0],
+                 "livre_sob_a_regua": [round(z - FLOOR_TOP, 3) for z in RULER_BOT], "zona_livre_v": [-6.0, 6.0],
                  "porca_m2": {"altura": 1.6, "d": 4.6}, "cabeca_m2_topo_z": [round(z + SPACER_H + GRADE_T + 1.6, 2) for z in PCB_TOP]},
         "fileiras": rs,
         "ordem_indice": "indice = 8*(fileira-1) + posicao (1 = esquerda); teclas_u cresce para os agudos",

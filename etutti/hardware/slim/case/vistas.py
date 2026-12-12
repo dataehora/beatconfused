@@ -46,6 +46,9 @@ def foto(meshes, nome, cam, size, scale=None):
     for m, col, op, nm in meshes:
         pl.add_mesh(m, color=col, opacity=op, smooth_shading=False, show_edges=False)
     pl.camera_position = cam
+    if not scale:
+        pl.reset_camera()                          # C8: fit the whole case in the isometric views (it was cut off at the bottom)
+        pl.camera.zoom(1.35)
     if scale:
         pl.camera.parallel_projection = True
         pl.camera.parallel_scale = scale
