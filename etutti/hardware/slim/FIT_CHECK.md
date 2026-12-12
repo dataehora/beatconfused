@@ -1,3 +1,37 @@
+## C8 (SPEC R55SL §8.38, 12 dez 2026): cantos fechados, placa principal de 1,6 mm, modelo no Blender
+
+**Faces abertas nos cantos (casca).** Causa: o filete passava pelas juntas do perfil facetado (a malha saía com buracos) e as paredes encostavam nos degraus do teto por uma linha. Correção: arestas de cima em arcos de Bézier (desvio máximo do envelope novo 0,34 mm num canto, +0,09 cm³) e os degraus entram 0,6 mm nas paredes. O GLB da C7 tinha 19 arestas ruins na casca (13 abertas, 6 não-manifold); agora 0 e 0. Regra de sólido fechado aplicada a toda peça impressa (0 abertas, 0 não-manifold, 1 corpo): bandeja 54,973 cm³, casca 76,554 cm³, espaçador 0,010, knobs 1,373 a 1,382, botão 0,783, textura 0,780, ensaios 0,780 a 0,783 (`case.py`, 16:04 a 16:05). A decimação do GLB deixou de ser aplicada à casca e à bandeja.
+
+**Geometria.** A face de cima da placa fica em z 8,0; a de baixo desce de 6,8 para 6,4; o fundo da bandeja de 0 para −0,4; o piso de 1,6 para 1,2 (continua com 1,6 de espessura). Paredes, pilares, trilhos, rebaixos e pés descem juntos. Altura com os pés: 25,15 → **25,55 mm** (pés em z −1,9, topo do tampo 23,65).
+
+| Folga | C7 | C8 |
+|---|---|---|
+| Parafuso do módulo ao piso do rebaixo (nominal / cartão 0,8) | 0,65 / 0,55 | 0,65 / 0,55 |
+| Teto do vão da bateria | 9,5 | 9,1 sob a placa (a bateria e o piso desceram juntos) |
+| Ponta do pino do J202 ao piso | 2,9 | 2,8 |
+| Knob do volume ao tampo (solto / apertado) | 1,1 / 0,6 | 1,1 / 0,6 |
+| Knob dos registros ao tampo | 0,50 | 0,50 |
+| LED à guia de luz | 0,43 | 0,43 |
+
+USB-C: a abertura desce com a placa (conector centrado como antes). Fone: os pinos do PJ-320A (1,6 a 1,8 ±0,2) terminam rentes à face de baixo: soldar até encher o furo. H101: o ressalto termina 0,2 mm abaixo da face de cima: encher o furo com solda. Parafusos da placa (M2×5) rosqueiam 3,4 mm no pilar (antes 3,8); o M2×14 T+P rosqueia 6,3 mm na torre (antes 6,7); os M2×8 não mudam.
+
+**Cabos FFC (20 mm).** Servem. Vãos 5,5 / 5,8 / 5,5 / 5,8 mm e desníveis −2,6 / −0,6 / +1,4 / +4,4 mm (fileiras 1 a 4). O cabo faz um S com um pequeno laço; o raio mais apertado do laço é 1,66 / 1,63 / 1,60 / 1,86 mm (C7: 1,69 / 1,63 / 1,59 / 1,82). Encurtar o cabo não melhora o raio. Não há raio mínimo publicado pelo fabricante: perguntar na cotação (`fornecimento/PEDIDO_FFC.md`). Corte: `case/renders/c8_corte_ffc.png` (`case/out/ffc_s.json`, 16:20).
+
+**Fit check:** 548 pares, 0 interferências, com M2 de máquina (`case/out/fit_check.json`, 16:10) e com o autoatarraxante (`fit_check_pt.json`, 16:13).
+
+**Rigidez** (`case/out/rigidez_c8.json`, 16:49). Correção de um erro antigo do modelo (`case/bandeja_a16.py`): o aro de 4,0 é medido desde o fundo da bandeja, mas entrava inteiro como nervura sobre o piso. Os números da C7 para a bandeja eram um pouco otimistas.
+
+| Aperto do volume (mm) | 600 gf | 900 gf |
+|---|---|---|
+| Placa no eixo | 0,012 | 0,018 |
+| Bandeja na mesa (pés moles) | 0,055 (0,059) | 0,083 (0,088) |
+| Soma no knob, mesa | 0,067 | 0,100 |
+| Bandeja no colo | 0,39 | 0,59 |
+
+Teclas a 3 N na mesa: 0,068 (1 tecla), 0,209 (acorde de 5), 0,271 (32); com pés moles 0,075 / 0,237 / 0,382. Dentro de 0,1 / 0,3 na mesa. No colo não atende, como antes (aceito, R49SL).
+
+**Modelo montado no Blender** (`case/blender/eTutti_Slim_montado.blend`, 41 MB, no Git; `.glb` 138 MB, na mesma pasta, fora do Git). 315 objetos em 8 coleções, 100 malhas distintas (séries como instâncias), mm, z para cima, cenas "Montado" e "Explodida". Contagens iguais às da vista explodida. Cotas lidas no `.blend` (`case/blender/conferencia.json`, 16:45): knob dos registros a 0,500 mm da casca, knob do volume a 1,100, parafuso do módulo a 0,650 do piso, 25,550 de altura com os pés (34,25 com botões e knobs). Refazer: `case/blender_export_c8.py`, depois `case/blender/monta.py` e `confere.py`.
+
 ## C7 (SPEC R49SL §8.37, 8 dez 2026): RV401 pelo fabricante, pé afastado
 
 - **RV401 (STEP e desenho da Bourns):** bucha M7 até z 21,8; eixo D6, ponta z 29,8; chato 4,5 entre faces, 5,0 de comprimento (z 24,8 a 29,8); curso 300° ± 10°. No fim anti-horário o chato aponta a 120° (visto de cima, 0° = fundo) e o traço do knob a 210° (7 h), sobre o primeiro risco da escala: **certo**. Tolerância da folha no ângulo do chato (+10°/−5°): o traço pode ficar entre 200° e 215°. Pegada igual ao desenho. O STEP da EasyEDA era o mesmo modelo (`estudos/rv401/conferencia_c7.json`, `c7_achatado.png`).
