@@ -1,6 +1,6 @@
 {
- "revisao": "R55SL/C8",
- "quadro": "instrumento: x direita, y TRAS, z de baixo da base; placa com a face de baixo em z 6,4 (1,6 mm desde C8), a de cima em z 8,0; pecas SMD SO na face de baixo",
+ "revisao": "R58SL/C9 K2",
+ "quadro": "instrumento: x direita, y TRAS, z para cima; placa com a face de baixo em z 6,4 (1,6 mm), a de cima em z 8,0; pecas SMD na face de baixo",
  "placa": {
   "z_baixo": 6.4,
   "espessura": 1.6,
@@ -50,22 +50,6 @@
     68.1
    ],
    [
-    -59.9,
-    68.1
-   ],
-   [
-    -59.9,
-    68.25
-   ],
-   [
-    -72.1,
-    68.25
-   ],
-   [
-    -72.1,
-    68.1
-   ],
-   [
     -97.8,
     68.1
    ],
@@ -75,14 +59,30 @@
    ],
    [
     -100.8,
-    46.6
+    64.8
    ],
    [
-    -100.2,
-    46.6
+    -101.6,
+    64.8
    ],
    [
-    -100.2,
+    -101.6,
+    54.2
+   ],
+   [
+    -100.8,
+    54.2
+   ],
+   [
+    -100.8,
+    33.8
+   ],
+   [
+    -92.5,
+    33.8
+   ],
+   [
+    -92.5,
     37.5
    ],
    [
@@ -126,8 +126,105 @@
   "raio_canto_interno": 4.0
  },
  "folga_sob_a_placa_mm": {
-  "geral": 5.2,
-  "nota_a18": "sem bolso sob o fone: o fone e soldado na face de CIMA (PJ-320A), a parede da caixa fecha o furo por baixo"
+  "geral": 5.2
+ },
+ "tampo": {
+  "z_interface": 23.65,
+  "plano_ate_x": -36.3,
+  "teto_por_dentro_z": 22.15,
+  "transicao": "face plana a 45 graus de x -36,3 ate x -29,3 (na frente), some em y 40,05"
+ },
+ "modulo": {
+  "j101": [
+   -73.85,
+   60.5
+  ],
+  "rot": 0,
+  "face": "baixo",
+  "standoff_h101": [
+   -69.85,
+   40.5
+  ],
+  "cartao": [
+   -84.85,
+   40.5,
+   -62.849999999999994,
+   62.5
+  ],
+  "patio_j101": [
+   -85.2,
+   57.11,
+   -62.51,
+   66.89
+  ],
+  "rebaixo_no_piso": [
+   -85.35,
+   37.8,
+   -62.599999999999994,
+   64.0,
+   0.5,
+   2.0
+  ]
+ },
+ "knobs": {
+  "revisao": "C9 K2: os dois em coluna em x -50,7, iguais, tampo plano; posicoes FIXAS (nao procurar)",
+  "registros": {
+   "peca": "SW401 Alps SRBV170501 (C470375), furo passante, face de cima",
+   "eixo": [
+    -50.7,
+    16.02
+   ],
+   "rot": 0,
+   "corpo": [
+    -58.800000000000004,
+    8.02,
+    -42.6,
+    26.52
+   ],
+   "pinos_y": [
+    6.87,
+    25.17
+   ],
+   "abas": [
+    [
+     -58.7,
+     17.12
+    ],
+    [
+     -42.7,
+     17.12
+    ]
+   ],
+   "bucha_topo_z": 22.5
+  },
+  "volume": {
+   "peca": "RV401 Bourns PRS11R-415F-S103B1, furo passante, face de cima, pinos para -x",
+   "eixo": [
+    -50.7,
+    48.06
+   ],
+   "rot": -90,
+   "corpo": [
+    -59.050000000000004,
+    42.21,
+    -43.2,
+    53.910000000000004
+   ],
+   "pinos_x": -58.2,
+   "suportes_x": -43.7,
+   "abas_y": [
+    43.41,
+    52.71
+   ],
+   "bucha_topo_z": 21.8
+  },
+  "knob": {
+   "d": 16.0,
+   "z": [
+    24.15,
+    32.15
+   ]
+  }
  },
  "pilares": {
   "d": 6.0,
@@ -137,20 +234,32 @@
     -7.0
    ],
    [
+    -55.0,
+    34.0
+   ],
+   [
+    -40.0,
+    62.5
+   ],
+   [
+    -91.5,
+    50.0
+   ],
+   [
+    -90.5,
+    63.5
+   ],
+   [
     -40.5,
     8.5
    ],
    [
-    -40.0,
-    63.5
+    -50.7,
+    39.0
    ],
    [
-    -98.0,
-    52.0
-   ],
-   [
-    -75.0,
-    64.0
+    -50.7,
+    57.0
    ],
    [
     -34.4,
@@ -162,7 +271,64 @@
    ],
    [
     -96.0,
-    38.0
+    36.0
+   ]
+  ],
+  "d_por_ponto": [
+   [
+    -55.5,
+    -7.0,
+    6.0
+   ],
+   [
+    -55.0,
+    34.0,
+    6.0
+   ],
+   [
+    -40.0,
+    62.5,
+    6.0
+   ],
+   [
+    -91.5,
+    50.0,
+    6.0
+   ],
+   [
+    -90.5,
+    63.5,
+    6.0
+   ],
+   [
+    -40.5,
+    8.5,
+    6.0
+   ],
+   [
+    -50.7,
+    39.0,
+    5.0
+   ],
+   [
+    -50.7,
+    57.0,
+    5.0
+   ],
+   [
+    -34.4,
+    0.0,
+    6.0
+   ],
+   [
+    -34.4,
+    32.04,
+    6.0
+   ],
+   [
+    -96.0,
+    36.0,
+    5.0
    ]
   ],
   "so_apoio": [
@@ -171,12 +337,12 @@
     8.5
    ],
    [
-    -40.0,
-    63.5
+    -50.7,
+    39.0
    ],
    [
-    -62.7,
-    46.06
+    -50.7,
+    57.0
    ],
    [
     -34.4,
@@ -188,35 +354,35 @@
    ],
    [
     -96.0,
-    38.0
+    36.0
    ]
   ],
   "tp": [
-   -98.0,
-   52.0
+   -90.5,
+   63.5
   ],
-  "nota_a14": "R25SL: so 5 pilares tem parafuso e furo na placa (H5 = T+P, H7, (-75;64), H8, (-55,5;-7)); os de apoio (H2, (-40;63,5), H6) nao tem furo",
+  "parafusados_por_cima": [
+   [
+    -55.5,
+    -7.0
+   ],
+   [
+    -55.0,
+    34.0
+   ],
+   [
+    -40.0,
+    62.5
+   ],
+   [
+    -91.5,
+    50.0
+   ]
+  ],
   "furo_placa_d": 2.2,
   "parafuso": "M2 por cima, autoatarraxante no pilar (piloto 1,75)",
-  "proibido_sob_pilar": "peca na face de baixo num disco de 6,4 mm",
-  "novos": {
-   "H6": [
-    -62.7,
-    46.06
-   ],
-   "H7": [
-    -88.9,
-    49.06
-   ],
-   "H8": [
-    -39.7,
-    55.06
-   ],
-   "motivo": "R17SL item 5: flecha da placa com 10 N no eixo de cada knob <= 0,1 mm (FIT_CHECK A8.4)",
-   "furo_placa_d": 2.2,
-   "cabeca_m2_d": 3.8,
-   "nota": "a Eletronica cobre os furos H6/H7 na placa; os pilares ja estao no modelo da base"
-  }
+  "proibido_sob_pilar": "peca na face de baixo num disco de D + 0,4",
+  "novos": {}
  },
  "bateria": {
   "x": [
@@ -244,98 +410,114 @@
    -66.8
   ],
   "altura_parede_z": 6.0,
-  "bateria": "VARTA 56457 201 016: 34,5 x 52,0 x 5,35 (STEP 5,36)",
-  "saida_dos_fios": {
-   "x": [
-    -87.0,
-    -79.0
-   ],
-   "y": 36.2,
-   "z_de": 3.0,
-   "destino": "C5: os fios saem por CIMA da parede da baia e da placa ate J202 (JST PH vertical na face de cima, (-71; 57,7))"
-  }
- },
- "knobs": {
-  "revisao": "R17SL/A8: par no pe da placa, tampo PLANO; o sensor Hall e o ima sairam (R15SL)",
-  "led": {
-   "eixo": [
-    -63.8,
-    56.06
-   ],
-   "furo_d": 3.0
-  },
-  "registros": {
-   "peca": "SW401 Alps SRBV170501 (C470375), de furo passante, face de cima",
-   "eixo": [
-    -50.7,
-    48.06
-   ],
-   "corpo_z_topo": 15.5,
-   "bucha": {
-    "d": 9.0,
-    "topo_z": 22.5
-   },
-   "furo_no_tampo_d": 10.4,
-   "eixo_cortado_ponta_z": 31.25,
-   "knob": {
-    "d": 16.0,
-    "z": [
-     24.15,
-     32.15
-    ]
-   }
-  },
-  "volume": {
-   "peca": "RV401 Bourns PRS11R-415F-S103B1, de furo passante, face de cima, pinos para +x",
-   "eixo": [
-    -76.9,
-    48.06
-   ],
-   "corpo_z_topo": 15.45,
-   "bucha": {
-    "d": 9.0,
-    "topo_z": 22.45
-   },
-   "furo_no_tampo_d": 10.4,
-   "eixo_cortado_ponta_z": 31.25,
-   "knob": {
-    "d": 16.0,
-    "z": [
-     24.15,
-     32.15
-    ]
-   },
-   "anel_led": {
-    "raio_interno": 10.4,
-    "raio_externo": 11.6,
-    "raio_central": 11.0,
-    "arco_graus": 300.0,
-    "ponte_no_lado": "-x (180 graus)",
-    "led": "D401 em (-63.80; 56.06), 0805 bicolor, face de cima, soldado em casa, sob o anel no lado +x; tubo de luz D2,8 do LED ate a face de baixo do tampo"
-   }
-  },
-  "tampo": "PLANO nos dois knobs (sem platô, sem poco, sem plataforma); a frente-esquerda e lisa; o tampo na face de cima: z 23.650 (registros), 23.650 (volume); face de baixo: 22.150 / 22.150",
-  "regra": "nada sobre a placa dentro de r 10,4 do eixo do volume alem do LED e do proprio pot; as abas de blindagem da USB-C saem na face de cima (pads SH x -70,32 / -61,68, y 61,08 / 65,26)"
+  "saida_dos_fios": "da ponta +y da bateria (topo z 9,1) por cima da parede direita ate o plugue PHR-2 no J202 (sem rasgo)"
  },
  "conectores": {
+  "parede": "esquerda (x -103.0 de fora, -101.0 de dentro); bocas em x -102.90, 0.1 atras da face de fora, voltadas para -x",
   "usb_c": {
-   "x": -66.0,
-   "parede": "tras",
-   "z_centro": 5.2,
-   "abertura": [
-    10.6,
-    5.6
+   "ref": "J201",
+   "peca": "HRO TYPE-C-31-M-12 (C165948), face de BAIXO",
+   "parede": "esquerda",
+   "y": 59.5,
+   "boca_x": -102.9,
+   "boca": "-x",
+   "origem_footprint": [
+    -99.25,
+    59.5
    ],
-   "boca_y": 68.3,
-   "boca_atras_da_face_de_dentro_mm": 0.3
+   "nota_origem": "boca = origem + 3,65 (fim do corpo F.Fab do footprint KiCad = STEP y 2,6 + 1,05)",
+   "corpo": {
+    "x": [
+     -102.9,
+     -95.6
+    ],
+    "y": [
+     55.03,
+     63.97
+    ],
+    "z": [
+     3.15,
+     6.4
+    ]
+   },
+   "moldura": {
+    "y": [
+     54.83,
+     64.17
+    ],
+    "z": [
+     2.95,
+     6.6
+    ],
+    "raio": 1.45
+   },
+   "aba_da_placa": {
+    "x_borda": -101.6,
+    "y": [
+     54.2,
+     64.8
+    ],
+    "atras_da_face_de_fora": 1.4
+   }
   },
   "p2": {
-   "y": 42.0,
+   "ref": "J301",
+   "peca": "XKB PJ-320A (C2884926), face de CIMA, soldado em casa",
    "parede": "esquerda",
-   "z_centro": 10.5,
-   "furo_d": 8.6,
-   "peca": "J301 XKB PJ-320A (C2884926), face de CIMA, soldado em casa, boca para -x",
-   "furo_fechado_por_baixo": true
+   "y": 42.0,
+   "z_eixo": 10.5,
+   "boca_x": -102.9,
+   "boca": "-x",
+   "origem_footprint": [
+    -100.9,
+    42.0
+   ],
+   "bico": {
+    "d": 5.0,
+    "comprimento": 2.0
+   },
+   "corpo": {
+    "x": [
+     -100.9,
+     -88.7
+    ],
+    "y": [
+     38.95,
+     45.05
+    ],
+    "z": [
+     8.0,
+     13.0
+    ]
+   },
+   "moldura": {
+    "d": 5.4
+   }
+  },
+  "bateria_j202": {
+   "ref": "J202",
+   "peca": "JST B2B-PH-K-S, face de CIMA, soldado em casa",
+   "patio": [
+    -66.0,
+    21.5,
+    -60.4,
+    28.4
+   ],
+   "plugue_topo_z": 16.0
+  },
+  "led_lateral": {
+   "estado": "RESERVA para a etapa 2c (R58SL): nada modelado, parede fechada",
+   "y_centro": 50.0,
+   "y": [
+    46.5,
+    53.5
+   ],
+   "x": [
+    -102.9,
+    -95.0
+   ],
+   "faces": "as duas livres: em cima (eixo z ~10,5, como o fone) ou embaixo (z ~4,8, como a USB-C, podendo ser uma moldura so)",
+   "placa_borda_x": -100.8
   }
  },
  "ffc": [
@@ -384,13 +566,12 @@
    "dz_ate_placa_mm": 4.4
   }
  ],
- "cabos_ffc": "4 cabos iguais, retos; a boca da placa olha +x, a da regua olha -x",
+ "cabos_ffc": "posicoes de hoje; a etapa 2b (FFC de 30 mm) as revisa: ver RESTRICOES_CASE.md, K2",
  "alturas": {
-  "regra": "(a) peca mais baixa, (b) face de cima soldada em casa, (c) subir o conjunto",
   "limite_peca_sob_a_placa_mm": 5.0
  },
  "avisos": [
-  "a bateria (z 0,6-9,1) fica FORA da placa: a parede da baia (x -60..-58,8) toca a placa em z 7,0 > 6,8, por isso a faixa comeca em x -66,3 (R34SL: a parede da baia agora esta em x -68,0..-66,8, 0,5 mm de folga)",
-  "R17SL/A8: o LED do anel (D401) esta na face de CIMA da placa; o anel de luz do tampo e um arco de 300 graus (ponte de 60 graus no lado -x) com tubo de luz D2,8 ate o LED"
+  "a placa NAO pode passar de x -100.8 na parede esquerda fora da aba da USB-C: a casca desce na vertical",
+  "os pinos passantes de SW401 / RV401 / J301 / J202 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"
  ]
 }

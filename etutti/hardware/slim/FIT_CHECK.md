@@ -1,3 +1,59 @@
+## Sessão C9 (R58SL) etapa 2 (§8.39 item 2): envelope K2
+
+Só o envelope: casca, bandeja, contorno e restrições da placa principal. A placa **não** foi posicionada (etapa 3), os FFC de 30 mm (2b) e o LED lateral (2c) não foram desenhados. Nada roteado, cotado ou comprado.
+
+**Case.** 252,0 × 89,1 (igual), x −103…149, y −18,5…70,6. Altura com os pés 25,55 (z −1,9 a 23,65), 34,25 com botões e knobs. Sólidos: bandeja 54,976 cm³ e casca 80,38 cm³, 0 arestas abertas, 0 não-manifold, 1 corpo (`case.py`, 12/12 22:53).
+
+**Tampo.** Plano em z 23,65 sobre toda a interface até x −36,3; dali desce uma face plana a 45° até o plano inclinado do teclado (encontra-o em x −29,3 na frente e some em y 40,05); crista R1,5. Motivo: face plana (sem loft nem superfície torta), imprime sem suporte, sem quina viva onde a mão apoia, e fica a ~10 mm do poço das teclas (x −19). O canto frente-esquerdo sobe de ~16,65 para 23,65. Os dois knobs ficam iguais (base 24,15, topo 32,15).
+
+**Molduras na parede esquerda** (as duas abertas para baixo na casca e fechadas por lingueta da bandeja; boca dos conectores 0,1 atrás da face de fora):
+
+| | USB-C J201 | fone J301 |
+|---|---|---|
+| centro | y 59,5; z 4,78 | y 42,0; z 10,5 |
+| abertura | 9,34 × 3,65, R1,45 (blindagem 8,94 × 3,2) | Ø5,4 (bico Ø5 × 2,0) |
+| folga na moldura | 0,2 | 0,2 |
+| folga da lingueta | 0,15 | 0,15, com sela |
+| placa | aba até x −101,6, sob o conector, atrás de um lábio de 1,2 | borda em x −100,8, J301 por cima |
+| plugue até a mesa | capa 10 × 5: 4,2 | colar Ø8: 8,4 |
+
+**Knobs, bateria, módulo.** RV401 (−50,7; 48,06), SW401 (−50,7; 16,02). Baia e bateria de 31 × 42,5 × 8,5 como na C8. Módulo sob a placa entre o fone e os knobs: J101 (−73,85; 60,5), cartão x −84,85…−62,85, y 40,5…62,5, rebaixo no piso 0,5. J202 na faixa ao lado da bateria (x −66…−60,4, y 21,5…28,4).
+
+**Pilares, torres, pés.**
+- Parafuso por cima (M2): (−55,5; −7), (−55; 34), (−40; 62,5), (−91,5; 50).
+- T+P (M2 × 14 por baixo): (−90,5; 63,5).
+- Só apoio: (−40,5; 8,5), (−50,7; 39) Ø5, (−50,7; 57) Ø5, (−34,4; 0), (−34,4; 32,04), (−96; 36) Ø5.
+- Torres T da casca: as 5 de antes, sem mudança.
+- Pés (17): os 5 T, o T+P, 8 sob o teclado, (−50,7; 39), (−50,7; 57) e (−94; 34,5). Saiu o de (−60; 64).
+
+**Envelope da placa** (`case/envelope_principal.json`, gravado 12/12 22:54:11): 21 vértices; faixa x −66,3…−36,3, y −9…68,1; pé até x −100,8 (y 37,5 para trás); orelha do fone até y 33,8; aba da USB-C até x −101,6; abas dos FFC das fileiras 1 e 3 como antes. As chaves antigas `usb_c.x`, `boca_y` e `knobs.led` saíram de propósito, para o posicionador antigo parar em vez de usar posições velhas.
+
+**Para a eletrônica (etapa 3).** `posiciona_principal.py` precisa: tirar o LED de anel (D401) e a busca de pose dos knobs (posições fixas); ler `conectores.usb_c` / `p2` na parede esquerda; ler o módulo do envelope (`MOD_X`/`MOD_Y` estão fixos no script); usar os pilares da lista, sem procurar novos. `posicao_principal.json` ainda é o antigo.
+
+**Achado no modelo da C8.** O STEP da USB-C tem a origem 1,05 mm à frente da origem do footprint (a boca é origem + 3,65, não + 2,6). Na C8 a boca real ficava ~0,76 mm dentro da abertura da parede, sem interferência. O envelope novo já usa 3,65.
+
+**Ficam para as próximas etapas:** `fit_check.py`, `montagem.py`, `cena_principal.py`, `explodida.py`, Blender e STEP/GLB ainda apontam para o desenho antigo (posições e `luz_led`); rigidez da placa e da bandeja com os pilares novos, depois do posicionamento.
+
+**Imagens:** `case/renders/k2e_planta.png` (planta com notas), `k2e_vistas.png` (frontal e lateral esquerda), `k2e_transicao.png` (cortes e isométrica), `k2e_molduras.png` (cortes das duas molduras).
+
+**Conferência do envelope** (`case/confere_k2.py` → `case/out/confere_k2.json`, 12/12 23:03; nenhum problema). Não é o fit check da etapa 5: as peças SMD pequenas e os cabos FFC ainda não existem na placa nova.
+
+| Verificado | Resultado |
+|---|---|
+| Casca × bandeja | 0 mm³ |
+| Placa, J201, J301, J202 e plugue, SW401, RV401, módulo, bateria, réguas/grades × casca e bandeja | 0 mm³ |
+| Descida vertical da casca sobre cada uma dessas peças | 0 mm³ |
+| Placa, J201, J301, J202 e módulo entrando na bandeja por cima | 0 mm³ |
+| Folga mínima à casca / bandeja | J201 0,13 / 0,10; J301 0,10 / 0,10; SW401 0,70 / 1,60; RV401 1,17 / 0,60; módulo 1,71 / 0,36 |
+| Pilar ao pad passante mais próximo | 0,39 (RV401, pilar (−50,7; 57)); J301 0,51 |
+| Módulo | 3,5 do corpo do fone, 10,4 do da USB-C, 2,3 do pilar mais próximo, nenhum pino passante sobre ele |
+
+### Perguntas para o design
+
+1. A transição proposta (face plana a 45° de x −36,3 a −29,3) está aprovada?
+2. FFC de 30 mm (2b): nas fileiras 2 e 4 os J60x só podem andar ~0,7 e ~2 mm para a esquerda antes dos pinos dos knobs. A folga do cabo terá de ser um laço sob a placa ou na vertical. Se não couber, o que pode ceder: a posição dos conectores na régua ou o comprimento do case?
+3. LED lateral (2c): na face de baixo (junto da USB-C, podendo dividir a moldura) ou na de cima (altura do fone)? Há reserva de y 46,5 a 53,5 para qualquer das duas.
+
 ## C8 (SPEC R55SL §8.38, 12 dez 2026): cantos fechados, placa principal de 1,6 mm, modelo no Blender
 
 **Faces abertas nos cantos (casca).** Causa: o filete passava pelas juntas do perfil facetado (a malha saía com buracos) e as paredes encostavam nos degraus do teto por uma linha. Correção: arestas de cima em arcos de Bézier (desvio máximo do envelope novo 0,34 mm num canto, +0,09 cm³) e os degraus entram 0,6 mm nas paredes. O GLB da C7 tinha 19 arestas ruins na casca (13 abertas, 6 não-manifold); agora 0 e 0. Regra de sólido fechado aplicada a toda peça impressa (0 abertas, 0 não-manifold, 1 corpo): bandeja 54,884 cm³, casca 76,554 cm³, espaçador 0,010, knobs 1,373 a 1,382, botão 0,783, textura 0,780, ensaios 0,780 a 0,783 (`case.py`, 16:04 a 16:05; bandeja de novo depois da revisão, 16:52). A decimação do GLB deixou de ser aplicada à casca e à bandeja.

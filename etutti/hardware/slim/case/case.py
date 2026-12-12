@@ -1,13 +1,13 @@
-"""eTutti Slim (R4SL): the case model (base + lid + LED ring) with the R3SL and R4SL decisions applied. CadQuery.
+"""eTutti Slim (R4SL .. C9/K2): the case model (tray + shell). CadQuery.
 
     "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/case.py
 
-Frame (SPEC 1): x right, y towards the BACK, z up from the bottom of the base (right-handed: no mirroring on export). Writes case/out/{base,tampo,anel_led}.{step,stl}
+Frame (SPEC 1): x right, y towards the BACK, z up from the bottom of the base (right-handed: no mirroring on export). Writes case/out/{base,tampo,pes}.{step,stl}
 and case/out/numeros.json (volumes, heights). Decisions applied (SPEC R3SL):
   * R4SL: the battery is the VARTA 56457 201 016 (LPP 523450, 34.5 x 52 x 5.35): bay 36.0 x 60.0, case +8.0 mm to the LEFT (x -98.0 .. 149, plan 247.0 x 89.1);
   * R4SL: platforms follow the lid (S2): top = lid + 1.0 (registers) / + 0 (volume), HORIZONTAL well floor, vertical bore, flat horizontal knob top;
-  * main board bottom face z 6.8 (set by the old bottom jack; A18 jack is on top) ; USB-C hole (back wall, x -66, z 5.2), jack hole (left wall, y 42, z 10.5);
-  * registers platform +1.0 mm (the keys do not change); volume platform on the surface; wells D19.0 (R5SL: skirt D18.4); bearing collar; translucent LED ring D23.2/D20.8 x 1.5;
+  * C9/K2 (SPEC R58SL): knobs in one column at x -50.7 on a FLAT interface top at z 23.65 (x <= -36.3, 45 deg face down to the keyboard side); USB-C and jack mouths flush in the LEFT
+    wall, each a 0.2 frame open downwards in the shell and closed by a tongue of the tray; no LED and no light pipe in the lid (step 2c puts the LED in the left wall);
   * ruler support: two continuous rails per row (1.5 mm wide at |v| = 6.0..7.5), same type on the four rows, no holes in the floor, a pocket under each post of row 1.
 Simplified on purpose: the walls are 2.0 mm, the lid skirt starts at the split z 8.0, the main board's own posts and the battery's pillars come with the main board (2b).
 """
@@ -33,19 +33,14 @@ CORNER_R, WALL, SKIN = 6.0, 2.0, 1.5
 SPLIT = L.SPLIT_Z
 BOARD_BOT, BOARD_T = 6.4, 1.6                                # R52SL/C8: main board 1.6 mm; its TOP face stays at z 8.0 (= SPLIT), so nothing above it moved
 Z_BOT, FLOOR_TOP = L.Z_BOT, L.FLOOR_TOP                      # R52SL/C8: the tray's bottom went down 0.4 mm (z -0.4), its floor top to z 1.2; the floor is still 1.6 thick
-REG = (float(os.environ.get("SLIM_REG_X", -50.7)), 48.06)                                          # R17SL/A8: SRBV170501 axis as placed by the electronics (pcb/principal/posicao_principal.json), at the board's foot
-VOL = (float(os.environ.get("SLIM_VOL_X", -76.9)), 48.06)                                          # R17SL/A8: RK09L1140A2U axis (turned 90 deg, pins towards +x); 26.08 mm from the registers axis
-LED_RING = (float(os.environ.get("SLIM_LED_X", -63.8)), float(os.environ.get("SLIM_LED_Y", 56.06)))                                     # R17SL/A8: D401 (0805 bicolor), 11.0 mm from the volume axis on its +x side
+REG = L.K2_REG                                               # C9 / K2: SRBV170501 axis, level with row 2
+VOL = L.K2_VOL                                               # C9 / K2: PRS11R axis, level with row 4 (same x)
 VOL_BUSH_TOP = 21.8                                          # C3: Bourns PRS11R-415F-S: body 6.8 over the board (z 8.0) + bushing M7 x 7 = z 21.8; shaft tip z 29.8, flat 5.0 from z 24.8
 BUSH_D, BUSH_TOP = 9.0, 22.5                                 # both parts: M9 x 0.75 bushing, 7 mm tall on the 7.5 mm body (board top z 8.0): z 15.5 .. 22.5 (Alps SRBV p.141: L_B 7; RK09L p.307: L_B 7 for L1 = 20)
 KNOB_H, KNOB_D, KNOB_Z = 8.0, 16.0, 24.15                       # R17SL item 4: own knob, D15 x 7.5; bottom 0.5 above the bushing; top z 30.5 (< 31.0, the highest button)
 SHAFT_TIP_Z = 31.25                                           # both shafts cut to this z (tip); the flat starts at z 23.5 on both (uncut L = 20: tip 35.5, flat 12)
-RING_R = 11.0                                                # LED ring: centre radius (D401 sits on it)
 SRBV_X, SRBV_Y = (-9.2, 9.2), (-9.4, 10.6)                   # SRBV footprint of the body incl. its feet/terminals, from the STEP (x +-9.11, y -9.35..+10.5), relative to the axis (Alps: 16.2 x 18.5 body)
-# C5 item 6a: light pipe VCC LFB050CTP (press fit from the front, crush ribs), shaft 12.7 + head D3.3 x 0.762; the head is sunk LP_SINK below the lid's top so that it ends 0.43 above D401 (0.76 tall)
-LP_SINK, LP_HEAD_H, LP_SHAFT, LP_CB_D, LP_BOSS_D, LP_PANEL = 1.0, 0.762, 12.7, 3.7, 6.0, 1.5
-LP_STEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos", "vcc", "LFB050CTP.step")   # maker's file, kept local (not in the public repo)
-VOL_HOLE_D, LED_HOLE_D = 8.6, 3.0                             # A11 / C3: the pot's M7 bushing + 0.8 (MJF +-0.3 and alignment); the simple LED's window / light pipe D3.0 (the ring is gone)
+VOL_HOLE_D = 8.6                                              # A11 / C3: the pot's M7 bushing + 0.8 (MJF +-0.3 and alignment). C9/R58SL: no LED and no light pipe in the lid
 REG_HOLE_D = 10.4                                            # M9 bushing + MJF +-0.3 + board-to-lid alignment (see FIT_CHECK A8)
 PLAT_TOP, PLAT_SKIN, POCKET_M = 16.8, 1.0, 0.8               # A6 proposal (exterior): flat top z 16.8, skin 1.0, 0.8 mm plan margin round the block
 KNOB_Z0 = PLAT_TOP + 0.5                                     # knob bottom (proposal)
@@ -55,27 +50,40 @@ KNOB_SKIRT_D = 18.4
 VOL_RECESS = (19.0, 0.6)                                      # R24SL item 5: D x depth of the recess round the volume knob in the lid's plane (knob clearance 1.10 at rest, 0.60 pushed; lid 0.9 thick there)
 KEY_HOLE_D = L.KEY_HOLE_D                                            # R5SL: D11 through, no counterbore (only the button's D10 shank passes)
 COLLAR_OD, COLLAR_H = 9.0, 3.0
-RING_OD, RING_ID, RING_H = 23.2, 20.8, 1.5
-BRIDGE_DEG = 60.0                                            # R17SL: the lid bridge in the LED ring's slot (on the side away from the LED)
 S2_RISE_VOL = 1.0                                            # R4SL item 3: S2 = lid + 1.0 on both knobs
 MAG_UNDER = 12.31                                            # underside of the lid under a knob: magnet top 11.0 + 0.5 skin + 0.8 axial play
-USB = (-66.0, 5.2, 10.6, 5.6)                                # x, z, width, height (back wall): R27SL item 3 / A16: 10.6 x 5.6 R1.0 centred on the connector, which went down 0.4 with the board (C8; z 2.4..8.0), for a cover of at most 10 x 5 mm
-USB_R = 1.0                                                  # corner radius of the opening (3.6 = full stadium; see case/estudo_conectores_a15.py for what each radius admits)
-USB_MOUTH_BEHIND = 0.3                                       # R26SL/A15: the USB-C's mouth sits this far behind the wall's INNER face (the shell still comes down vertically)
-USB_MOUTH_Y = BACK - WALL - USB_MOUTH_BEHIND                 # 68.3
-P2 = (42.0, 10.5, 8.6)                                       # y, z, diameter (left wall): A18: the PJ-320A is soldered on the board's TOP face (axis z 10.5); D8.6 hole through the shell wall, CLOSED below (z 6.2..14.8, wall under it)
-P2_MOUTH = 2.4                                               # outside face -> the jack's mouth
+# ---- C9 / K2 (SPEC R55SL item 1): USB-C and jack leave through the LEFT wall, mouths flush with the outer face; each opening is a frame 0.2 round the plug face, open downwards in the
+# shell and closed from below by a tongue of the tray (the shell still comes down vertically)
+USB_Z1 = BOARD_BOT                                           # the USB-C hangs under the board
+USB_Z0 = USB_Z1 - 0.05 - L.K2_USB_H                          # 3.15 .. 6.35
+JACK_AXIS_Z = BOARD_BOT + BOARD_T + 2.5                      # 10.5
+MOUTH_X = LEFT + L.K2_MOUTH_BEHIND                           # -102.9
+G = L.K2_FRAME_GAP
+USB_FRAME = {"y0": L.K2_USB_Y - L.K2_USB_W / 2 - G, "y1": L.K2_USB_Y + L.K2_USB_W / 2 + G, "z0": USB_Z0 - G, "z1": BOARD_BOT + G, "r": L.K2_USB_R + G}
+USB_TAB_END = LEFT + 1.4                                     # -101.6: the board's tab under the USB-C ends here (copper of the front shield slots 0.5 inside it)
+USB_TAB_HALF = 5.3                                           # tab half width (shield slots at +-4.32)
+USB_LIP = 1.2                                                # shell wall left in front of the board tab
+USB_POCKET_HALF, USB_POCKET_Z1 = USB_TAB_HALF + 0.2, BOARD_BOT + BOARD_T + 0.2   # inner relief of the shell for the tab
+JACK_D = L.K2_JACK_NOSE_D + 2 * G                            # 5.4
+TONGUE_GAP = 0.15                                            # tongue to slot, each side
 BAY = (-101.0, -14.5, -68.0, 36.2)                           # R4SL bay x0, y0, x1, y1; R36SL/B3c (R34SL item 1): the battery (31.0 wide) leans on the LEFT and the right wall came 3.0 mm to the left: wall x -68.0..-66.8
 BATT_Y0 = -13.0                                              # battery's front edge: the tray rim's R2.65 inner corner (centre -97; -12.5) would cut a 0.15 mm corner of the battery at y -13.75
 BATT_X0 = -99.5                                              # battery's left edge: 0.15 mm from the tray rim's inner face (-99.65; the rim is 1.2 thick, 0.15 inside the shell wall at -101), 1.5 mm from the wall (R34SL asked 0.75: the rim is in the way); right edge -68.5
 BATT = (31.0, 42.5, 8.5)                                    # VARTA 56457 201 016: width, length, thickness (datasheet 5.3, STEP 5.36)
 RECESS = (-99.65, -13.5, -68.25, 29.75, 0.6)                   # A12 (R21SL item 4): recess in the floor under the battery: x0, y0, x1, y1, depth; floor 1.6 -> 1.0 there, so the battery (8.5 thick) tops at z 9.5
-MOD_RECESS = (-66.3, 4.5, -43.55, 31.5, 0.5, 2.0)          # B4 (R41SL, option a2): recess under the MicroMod card: x0, y0, x1, y1, depth, corner R; floor 1.6 -> 1.1 (right edge 0.05 clear of the pillar at (-40.5; 8.5))
+MOD_RECESS = (L.K2_MOD[0] - 11.5, L.K2_MOD[1] - 22.7, L.K2_MOD[0] + 11.25, L.K2_MOD[1] + 3.5, 0.5, 2.0)          # B4 (R41SL, option a2): recess under the MicroMod card: x0, y0, x1, y1, depth, corner R; floor 1.6 -> 1.1 (right edge 0.05 clear of the pillar at (-40.5; 8.5))
 FEET_FLAT = []                                               # R46SL: the flat foot under the module recess is GONE (a 2 mm foot there would stand 0.5 mm lower than the others)
-TIE = (-71.0, 40.0, 5.0, 4.4)                                # A12: tie boss for the battery wires: x, y, D, top z; a 2.7 x 1.4 slot through it along y (2.5 x 1.2 cable tie)
-WIRE_SLOT = (-87.0, -79.0, 3.0)                             # x0, x1, z0: notch in the bay's back wall for the three wires
-POSTS = [(-55.5, -7.0), (-40.5, 8.5), (-40.0, 63.5), (-98.0, 52.0), (-75.0, 64.0)]   # main-board supports (D6 from the floor to z 6.8); R17SL/A8: H2 back at (-40.5; 8.5) (the SRBV left the front)
-NEW_POSTS = [(-62.7, 46.06), (-88.9, 49.06), (-39.7, 55.06)]                   # R17SL item 5 / A8, R24SL item 7: one more post beside each knob (H6 registers side, H7 volume side) + H8 (second one for the registers), screwed like the others; positions from pcb/posiciona_principal.py (A13)
+# C9 / K2: supports of the new board (D, screwed or only support). Screwed from above into the pillar (M2 thread-forming) = 4 (as before) + T+P through the board into a tower of the shell.
+# The volume's push goes into two support pillars 9 mm either side of RV401 (in front of and behind the pot's lugs), which leaves the whole row-4 band y 41.5..54.5 free for the FFC (step 2b).
+BOARD_SCREWS = [(-55.5, -7.0), (-55.0, 34.0), (-40.0, 62.5), (-91.5, 50.0)]
+TP = (-90.5, 63.5)                                           # T+P: M2 from below through the pillar and the board into a tower of the shell
+VOL_SUPPORTS = [(-50.7, 39.0), (-50.7, 57.0)]                # D5.0, support only
+JACK_SUPPORT = [(-96.0, 36.0)]                               # D5.0, support only (in front of the jack's pins; it merges with the bay's back wall)
+FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]                # R26SL/A15: under the tabs of J601 and J603
+SUPPORT_ONLY = [(-40.5, 8.5)] + VOL_SUPPORTS + FFC_SUPPORTS + JACK_SUPPORT
+POSTS = BOARD_SCREWS + [TP] + SUPPORT_ONLY
+NEW_POSTS = []                                               # (kept for the older scripts)
+POST_D = {p: 5.0 for p in VOL_SUPPORTS + JACK_SUPPORT}       # default 6.0
 
 # ---- the lid's top surface (R23SL): FLAT floor per row inside the keyboard area, one inclined plane outside it (SPEC R23SL item 1)
 ROWZ = [10.6, 12.6, 14.6, 17.6]                              # legacy (A11 ramp), only the old study scripts read these
@@ -101,17 +109,12 @@ GAP, RIM_T, RIM_H = 0.15, 1.2, 4.0                           # tray: 0.15 mm gap
 TRAY_CHAMFER = 0.4
 TOWER_D, PILOT, SCREW_D, BOSS_D, BOSS_H = 5.0, 1.75, 2.4, 6.0, 1.0   # shell towers D5 (pilot D1.75, for BOTH screws: M2 machine or the 2.2 Plas-Tech), tray hole D2.4 (C6: the 2.2 screw is 2.34 over the thread), tray boss D6 x 1.0 under every T (floor 1.6 + 1.0 = 2.6)
 T_SCREWS = [(-60.0, -13.0), (60.0, -13.0), (143.0, -13.0), (143.0, 65.0), (60.0, 64.0)]   # 5 x T (M2 from below into towers of the shell); the Chat's spots (-62;-14) (60;-14) (145;-14) (145;65) (60;64) moved 2.24 / 1.0 / 2.24 / 2.0 / 0.0 mm by torres_a14.py (clear of rulers, board, battery, rails, keys)
-TP = (-98.0, 52.0)                                           # T+P: M2 from below through post H5 and the board into a tower of the shell (the only point that holds tray, board and shell)
-FFC_SUPPORTS = [(-34.4, 0.0), (-34.4, 32.04)]               # R26SL/A15: two support-only pillars under the tabs of J601 and J603 (6.4 mm disc clear of the connectors' courtyards, x -30.94)
-JACK_SUPPORT = [(-96.0, 38.0)]                              # B3d (R37SL item 2): support-only pillar under the board beside the headphone jack (no screw, no hole)
-POSTS = POSTS + FFC_SUPPORTS + JACK_SUPPORT
-SUPPORT_ONLY = [(-40.5, 8.5), (-40.0, 63.5), (-62.7, 46.06)] + FFC_SUPPORTS + JACK_SUPPORT   # pillars that only SUPPORT the board (no hole in the board, no screw): H2, the one at the back of the strip, H6, the two under the FFC tabs
 TUNE_FOOT_D, TUNE_FOOT_H = 8.0, 2.0                          # R45SL: FIX&FASTEN FIX-RF8-2A (A 8, B 2.0, C 1.0; drawing FIX-RF-002.pdf): stick-on silicone dome
 FOOT_C, FOOT_DOME_D = 1.0, 7.5                               # disc height C; dome base diameter read off the drawing (about 0.94 A)
 SEAT_Z = L.Z_BOT + 0.5 + (4.2 - 3.8) / 2                   # head face of the case screws (z)
 SEAT_MOUTH_D = 4.2                                           # R46SL: 90 deg seat of the DIN 965 M2 (head D3.8) in the tray, starting at the FOOT RECESS floor: the head ends 0.2 under it
 FOOT_RECESS = (8.4, 0.5)                                     # A16: D8.4 x 0.5 recess in the tray's bottom under every foot (the foot stands 1.0 below z 0)
-FEET = [tuple(p) for p in T_SCREWS] + [(TP[0] + 1.5, TP[1])] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0), (-60.0, 64.0)] + [(-87.5, 48.5), (-62.7, 46.06)]   # R46SL: 5 T, T+P, 9 under the keyboard; R48SL: +2 under the pillars that carry the volume push = 17 feet R49SL/C7: the volume foot moved 1.5 mm off its pillar (-88.9, 49.06): its recess overlapped the one at (-96.5, 52)
+FEET = [tuple(p) for p in T_SCREWS] + [TP] + [(0.0, -13.0), (100.0, -13.0), (0.0, 24.0), (60.0, 24.0), (100.0, 24.0), (143.0, 24.0), (0.0, 64.0), (100.0, 64.0)] + VOL_SUPPORTS + [(-94.0, 34.5)]   # C9/K2: 5 T, T+P, 8 under the keyboard, 2 under the pillars that carry the volume push, 1 front-left beside the jack = 17 feet (same count as R48SL)
 FOOT_WALL_MIN = 1.0                                           # R49SL: smallest wall between two foot recesses (what MJF prints)
 FOOT_WALL = min(math.dist(a, b) for i, a in enumerate(FEET) for b in FEET[i + 1:]) - FOOT_RECESS[0]
 if FOOT_WALL < FOOT_WALL_MIN:
@@ -145,6 +148,49 @@ def S(y):
 
 def tread_of(y):
     return TREAD[sum(y > ry for ry in RISER_Y)]
+
+
+X0 = -36.3                                                   # C9/K2: the flat interface top (z = PLANE_Z1) runs from the left wall to here (the end of the board's strip)
+
+
+def S_left(y):
+    """the interface's top: flat at PLANE_Z1 with the same front and back roundings as S(y)"""
+    z = PLANE_Z1
+    if y < FRONT + 4:
+        t = (FRONT + 4 - y) / 4
+        z -= 1.2 * (1 - math.sqrt(max(0, 1 - t * t)))
+    if y > BACK - 6:
+        t = (y - (BACK - 6)) / 6
+        z -= 2.0 * (1 - math.sqrt(max(0, 1 - t * t)))
+    return z
+
+
+def top_z(x, y):
+    """height of the shell's outer top at (x, y): the interface plateau, its 45 deg face down to the keyboard side, and the keyboard side's own profile"""
+    return max(S(y), min(S_left(y), PLANE_Z1 - (x - X0)))
+
+
+def under45(z_low, drop, r=0.0):
+    """prism (extruded along y) of everything under z = PLANE_Z1 - drop and left of the 45 deg face z = PLANE_Z1 - drop - (x - X0); r rounds the crest between the two
+    (built into the profile: OCC cannot fillet that edge afterwards, the 45 deg face runs out to a point at y 40.05)"""
+    zt = PLANE_Z1 - drop
+    wp = cq.Workplane("XZ").workplane(offset=-(BACK + 3)).moveTo(LEFT - 3, z_low).lineTo(X0 + (zt - z_low), z_low)
+    if r:
+        t = r * math.tan(math.radians(22.5))                     # tangent length of a 45 deg bend
+        h = math.sin(math.radians(45))
+        cx, cz = X0 - t, zt - r
+        mid = (cx + r * math.sin(math.radians(22.5)), cz + r * math.cos(math.radians(22.5)))
+        wp = wp.lineTo(X0 + t * h, zt - t * h).threePointArc(mid, (X0 - t, zt))
+    else:
+        wp = wp.lineTo(X0, zt)
+    return wp.lineTo(LEFT - 3, zt).close().extrude(BACK - FRONT + 6)
+
+
+def inner_skin():
+    """the shell's cavity: 1.5 under the keyboard-side profile, and 1.5 under the interface plateau and its 45 deg face"""
+    a = profile_solid(lambda y: S(y) - SKIN, Z_BOT, inset=WALL)
+    b = profile_solid(lambda y: S_left(y) - SKIN, Z_BOT, inset=WALL).intersect(under45(Z_BOT - 1, SKIN * math.sqrt(2)))
+    return a.union(b).clean()
 
 
 def area_rect(grow, z0, z1):
@@ -218,12 +264,10 @@ def build_base():
     # battery bay (R4SL, 36.0 x 60.0): low walls on its right and back sides, a notch for the wires in the back wall
     wall_top = BOARD_BOT - 0.4                                               # C8 review: 7.0 stood 0.6 up beside the 1.6 mm board's foot with only 0.1 in plan
     base = base.union(box(BAY[2], BAY[1], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, wall_top))
-    back = box(BAY[0], BAY[3], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, wall_top)
-    back = back.cut(box(WIRE_SLOT[0], BAY[3] - 1, WIRE_SLOT[2], WIRE_SLOT[1], BAY[3] + 2.5, 8.0))
-    base = base.union(back)
+    base = base.union(box(BAY[0], BAY[3], FLOOR_TOP - 0.05, BAY[2] + 1.2, BAY[3] + 1.2, wall_top))     # C9/K2: no wire notch: the two wires leave the battery's top (z 9.1) straight to J202
     # main-board supports: D6 posts from the floor to the board's bottom face (z 6.8), pilot D1.75 for a thread-forming M2
-    for px, py in POSTS + NEW_POSTS:
-        base = base.union(cyl(px, py, FLOOR_TOP - 0.05, BOARD_BOT, 6.0))
+    for px, py in POSTS:
+        base = base.union(cyl(px, py, FLOOR_TOP - 0.05, BOARD_BOT, POST_D.get((px, py), 6.0)))
         if (px, py) == TP:
             base = base.cut(cyl(px, py, Z_BOT - 1.0, BOARD_BOT + 0.1, SCREW_D))             # T+P: the screw comes from below through the whole pillar
         elif (px, py) not in SUPPORT_ONLY:
@@ -231,20 +275,47 @@ def build_base():
     # A12: recess under the battery (floor 1.0 there) (C5: the wires now run over the board, the A12 tie boss is gone)
     x0r, y0r, x1r, y1r, dr = RECESS
     base = base.cut(box(x0r, y0r, FLOOR_TOP - dr, x1r, y1r, FLOOR_TOP + 0.1))
-    # pocket under the P2 (0.6 mm into the floor: the floor under it is 1.0)
-    # A18: no pocket under the jack (it is soldered on the board's top face, mouth at z 10.5, wall closed below)
-    # wall holes: USB-C (back wall) and P2 (left wall)
-    base = base.cut(usb_cutter())
-    base = base.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
     return base
 
 
-def usb_cutter():
-    return box(USB[0] - USB[2] / 2, BACK - WALL - 1, USB[1] - USB[3] / 2, USB[0] + USB[2] / 2, BACK + 1, USB[1] + USB[3] / 2).edges("|Y").fillet(USB_R)
+def xprism_round(y0, y1, z0, z1, r, x0, x1):
+    """rounded rectangle in (y, z), extruded along x"""
+    return (cq.Workplane("YZ").workplane(offset=x0).center((y0 + y1) / 2, (z0 + z1) / 2).rect(y1 - y0, z1 - z0).extrude(x1 - x0)).edges("|X").fillet(r)
+
+
+def usb_slot():
+    """the shell's opening for the USB-C: the frame (rounded top corners) and straight down to the bottom through the lip, plus the inner relief of the board's tab"""
+    f = USB_FRAME
+    x0, x1 = LEFT - 2.0, LEFT + USB_LIP
+    slot = box(x0, f["y0"], Z_BOT - 2.0, x1, f["y1"], (f["z0"] + f["z1"]) / 2).union(xprism_round(f["y0"], f["y1"], f["z0"], f["z1"], f["r"], x0, x1))
+    return slot.union(box(x1 - 0.01, L.K2_USB_Y - USB_POCKET_HALF, Z_BOT - 2.0, LEFT + WALL + 0.6, L.K2_USB_Y + USB_POCKET_HALF, USB_POCKET_Z1))
+
+
+def jack_slot():
+    """the shell's opening for the jack's nose: D5.4 and straight down to the bottom"""
+    x0, x1 = LEFT - 2.0, LEFT + WALL + 0.6
+    c = cq.Workplane("YZ").workplane(offset=x0).center(L.K2_JACK_Y, JACK_AXIS_Z).circle(JACK_D / 2).extrude(x1 - x0)
+    return c.union(box(x0, L.K2_JACK_Y - JACK_D / 2, Z_BOT - 2.0, x1, L.K2_JACK_Y + JACK_D / 2, JACK_AXIS_Z))
+
+
+def tongues():
+    """the tray's two tongues: they fill the shell's slots from below, flush with the outer face (they follow the shell's outer profile and its R1.5 bottom edge)"""
+    env = envelope()
+    f = USB_FRAME
+    g = TONGUE_GAP
+    zc = (f["z0"] + f["z1"]) / 2
+    inner = LEFT + WALL + GAP                                                        # the tray's outer face
+    u = box(LEFT - 1, f["y0"] + g, Z_BOT, LEFT + WALL, f["y1"] - g, zc).cut(xprism_round(f["y0"], f["y1"], f["z0"], f["z1"], f["r"], LEFT - 2, LEFT + 6))
+    u = u.union(box(LEFT + WALL - 0.05, f["y0"] + g, Z_BOT, inner, f["y1"] - g, FLOOR_TOP))
+    hw = JACK_D / 2 - g
+    j = box(LEFT - 1, L.K2_JACK_Y - hw, Z_BOT, LEFT + WALL, L.K2_JACK_Y + hw, JACK_AXIS_Z)
+    j = j.cut(cq.Workplane("YZ").workplane(offset=LEFT - 2).center(L.K2_JACK_Y, JACK_AXIS_Z).circle(JACK_D / 2).extrude(WALL + 8))
+    j = j.union(box(LEFT + WALL - 0.05, L.K2_JACK_Y - hw, Z_BOT, inner, L.K2_JACK_Y + hw, FLOOR_TOP))
+    return [u.intersect(env), j.intersect(env)]
 
 
 # ====================================================================== lid
-NOTCHES = [((USB[0] - USB[2] / 2 - 0.4, BACK - WALL - 4.0), (USB[0] + USB[2] / 2 + 0.4, BACK - WALL + 1.0))]   # rim notches: jack (y 37.4..46.4) and USB-C (the opening's width + 0.4 each side)
+RIM_NOTCH = ((LEFT, L.K2_USB_Y - L.K2_USB_W / 2 - 0.5, USB_Z0 - 0.2), (LEFT + WALL + GAP + RIM_T + 0.2, L.K2_USB_Y + L.K2_USB_W / 2 + 0.5, Z_BOT + RIM_H + 1.0))   # the rim's top under the USB-C
 
 
 def build_lid():
@@ -254,7 +325,7 @@ def build_lid():
     rim = full.cut(area_rect(0, -1, 80))
     rim_edges = [e for e in rim.edges().vals() if e.BoundingBox().zmin > 15.0 and AREA[0] - 0.2 < e.Center().x < AREA[2] + 0.2 and AREA[1] - 0.2 < e.Center().y < AREA[3] + 0.2]
     outer = rim.newObject(rim_edges).fillet(EDGE_R)
-    skin = profile_solid(lambda y: S(y) - SKIN, Z_BOT, inset=WALL)
+    skin = inner_skin()
     lid = outer.cut(skin).cut(plan(0, Z_BOT - 1, 1.0))                     # R25SL: the walls go down to the tray's bottom (C8: z -0.4)
     for r in range(4):                                                       # floor slab (1.5 under the floor) and the wall ring of this band
         lid = lid.union(area_rect(0, TREAD[r] - SKIN, TREAD[r]).intersect(band_box(r)))
@@ -268,32 +339,27 @@ def build_lid():
     for r, k, x, y in key_xy():
         lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, L.STEM_TOP[r] + L.POCKET_ABOVE, L.KEY_POCKET_D))      # pocket over the stem (9.4 x 6.5): lid underside 0.2 above it
         lid = lid.cut(cyl(x, y, L.HOUSING_TOP[r] - 1.0, TREAD[r] + 3, KEY_HOLE_D))                            # D7 hole for the button's D6 neck
-    # knobs: the plane is horizontal at y 48.06 (z 23.65); both parts have a M9 bushing (z ..22.5) that passes through a hole in the lid; the knob (bottom z 24.15) covers it
-    lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, S(REG[1]) + 5, REG_HOLE_D))
-    lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, S(VOL[1]) + 5, VOL_HOLE_D))
-    lid = lid.cut(cyl(VOL[0], VOL[1], S(VOL[1]) - VOL_RECESS[1], S(VOL[1]) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (PRS11R's push, 0.5 +0.4/-0.3 mm)
-    zf = S(LED_RING[1]) - LP_SINK - LP_HEAD_H                                                     # C5: seat of the light pipe's head; a boss under the skin gives the 1.5 mm panel (maker: 1.02..2.36)
-    lid = lid.union(cyl(LED_RING[0], LED_RING[1], zf - LP_PANEL, S(LED_RING[1]) - SKIN + 0.05, LP_BOSS_D))
-    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], zf, S(LED_RING[1]) + 5, LP_CB_D))
-    lid = lid.cut(cyl(LED_RING[0], LED_RING[1], SPLIT - 0.5, S(LED_RING[1]) + 5, LED_HOLE_D))     # D3.0 hole for the pipe's crush ribs (run a 3.0 drill through it after printing)
+    # knobs: C9/K2: the whole interface is flat at z 23.65; the bushings (z ..22.5) pass through holes in the lid; the knobs (bottom z 24.15) cover them
+    lid = lid.cut(cyl(REG[0], REG[1], SPLIT - 0.5, top_z(*REG) + 5, REG_HOLE_D))
+    lid = lid.cut(cyl(VOL[0], VOL[1], SPLIT - 0.5, top_z(*VOL) + 5, VOL_HOLE_D))
+    lid = lid.cut(cyl(VOL[0], VOL[1], top_z(*VOL) - VOL_RECESS[1], top_z(*VOL) + 5, VOL_RECESS[0]))      # R24SL item 5: recess D19 x 0.6 in the plane, centred on the volume (PRS11R's push, 0.5 +0.4/-0.3 mm)
     for (tx0, ty0, tx1, ty1, tw, ang) in marks():
-        zt = S((ty0 + ty1) / 2)
+        zt = top_z((tx0 + tx1) / 2, (ty0 + ty1) / 2)
         tk = box(-(((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, -tw / 2, zt - MARK_DEPTH, (((tx1 - tx0) ** 2 + (ty1 - ty0) ** 2) ** 0.5) / 2, tw / 2, zt + 1.0)
         tk = tk.rotate((0, 0, 0), (0, 0, 1), ang).translate(((tx0 + tx1) / 2, (ty0 + ty1) / 2, 0))
         lid = lid.cut(tk)
-    # R25SL: jack (left wall) and USB-C (back wall) go through the SHELL; towers of the 5 T and of the T+P
-    lid = lid.cut(cq.Workplane("YZ").workplane(offset=LEFT - 1).center(P2[0], P2[1]).circle(P2[2] / 2).extrude(WALL + 2))
-    lid = lid.cut(usb_cutter())
+    # C9/K2: jack and USB-C frames in the left wall, open downwards; towers of the 5 T and of the T+P
+    lid = lid.cut(jack_slot()).cut(usb_slot())
     for x, y in FEET:                                                        # A16: the recess D8.4 x 0.5 also cuts the shell's bottom edge where a foot at a corner (T 143;-13, 143;65) overhangs the tray
         lid = lid.cut(cyl(x, y, Z_BOT - 1.0, Z_BOT + FOOT_RECESS[1], FOOT_RECESS[0]))
     for x, y in T_SCREWS:
-        lid = lid.union(cyl(x, y, FLOOR_TOP + BOSS_H, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, FLOOR_TOP + BOSS_H - 0.1, FLOOR_TOP + BOSS_H + 8.0, PILOT))
+        lid = lid.union(cyl(x, y, FLOOR_TOP + BOSS_H, top_z(x, y) - 1.0, TOWER_D)).cut(cyl(x, y, FLOOR_TOP + BOSS_H - 0.1, FLOOR_TOP + BOSS_H + 8.0, PILOT))
     x, y = TP
-    lid = lid.union(cyl(x, y, BOARD_BOT + BOARD_T, S(y) - 1.0, TOWER_D)).cut(cyl(x, y, BOARD_BOT + BOARD_T - 0.1, BOARD_BOT + BOARD_T + 8.0, PILOT))
+    lid = lid.union(cyl(x, y, BOARD_BOT + BOARD_T, top_z(x, y) - 1.0, TOWER_D)).cut(cyl(x, y, BOARD_BOT + BOARD_T - 0.1, BOARD_BOT + BOARD_T + 8.0, PILOT))
     return lid, None
 
 
-def top_profile(z_min):
+def top_profile(z_min, flat=False):
     """The shell's top surface as EXACT curves (R54SL/C8): the old profile was a polyline of 60 facets and OCC filleted across the facet joints, which left faces that did not close at the two
     front corners (19 open edges in the mesh the J saw at JLC3DP). Now: a sheared quarter ellipse (the S(y) front bead, y -18.5..-14.5), the two planes of S(y) and the back arc, as Bezier
     curves; each arc stops just short of the vertical end tangent (ARC_G), which is what OCC fillets cleanly (tolerance 0.0001 mm)."""
@@ -302,10 +368,11 @@ def top_profile(z_min):
     from OCP.TColgp import TColgp_Array1OfPnt
     from OCP.gp import gp_Pnt
     X = LEFT - 1
-    m = (PLANE_Z1 - PLANE_Z0) / (PLANE_Y1 - PLANE_Y0)
+    z_front = PLANE_Z1 if flat else PLANE_Z0                  # flat = the K2 interface plateau
+    m = (PLANE_Z1 - z_front) / (PLANE_Y1 - PLANE_Y0)
 
     def plane(y):
-        return PLANE_Z0 + m * (min(y, PLANE_Y1) - PLANE_Y0)
+        return z_front + m * (min(y, PLANE_Y1) - PLANE_Y0)
 
     def bezier(pts):
         a = TColgp_Array1OfPnt(1, len(pts))
@@ -328,26 +395,34 @@ def top_profile(z_min):
     return cq.Workplane("XY").add(cq.Solid.extrudeLinear(face, cq.Vector(RIGHT - LEFT + 2, 0, 0))).intersect(plan(0, z_min - 1, 60))
 
 
+def end_fillet(env, xs):
+    return env.edges(cq.selectors.BoxSelector((xs - 0.6, FRONT + 3, 10.0), (xs + 0.6, BACK - 3, 40.0))).fillet(R_TOP)
+
+
+_ENV = []
+
+
 def envelope():
-    """the shell's outer solid: the top profile down to the tray's bottom, top edges at the two ends R1.5 and the bottom edge all round R1.5"""
-    env = top_profile(Z_BOT)
-    bb = env.val().BoundingBox()
-    for xs in (LEFT, RIGHT):
-        env = env.edges(cq.selectors.BoxSelector((xs - 0.6, FRONT + 3, 10.0), (xs + 0.6, BACK - 3, 40.0))).fillet(R_TOP)
-    env = env.edges(cq.selectors.BoxSelector((LEFT - 1, FRONT - 1, Z_BOT - 0.1), (RIGHT + 1, BACK + 1, Z_BOT + 0.1))).fillet(R_BOT)
-    return env
+    """the shell's outer solid: the keyboard-side profile (its right end R1.5) plus the flat interface plateau (C9/K2) with its left end R1.5, its crest R1.5 and its 45 deg face,
+    down to the tray's bottom; the bottom edge all round R1.5.  (The two ends are filleted before the union: OCC fails on the merged faces.)"""
+    if not _ENV:
+        kb = end_fillet(top_profile(Z_BOT), RIGHT).cut(box(LEFT - 5, FRONT - 5, Z_BOT - 5, X0 - 9, BACK + 5, 40))
+        flat = end_fillet(top_profile(Z_BOT, flat=True), LEFT).intersect(under45(Z_BOT - 1, 0.0, R_TOP))
+        env = kb.union(flat).clean()
+        env = env.edges(cq.selectors.BoxSelector((LEFT - 1, FRONT - 1, Z_BOT - 0.1), (RIGHT + 1, BACK + 1, Z_BOT + 0.1))).fillet(R_BOT)
+        _ENV.append(env)
+    return _ENV[0]
 
 
 # ====================================================================== tray
 def build_tray(screws=True, rim_on=True):
-    """R25SL items 2, 4: the old base without its outer walls, inside the shell (plan inset WALL + 0.15, bottom flush at z 0), a 1.2 x 4.0 rim against the shell's wall (notched where the jack and the USB-C
-    are), 0.4 chamfer on the bottom edge, a D6 x 1.0 boss and a countersunk D2.2 hole under every T, the T+P hole through H5."""
+    """R25SL items 2, 4: the old base without its outer walls, inside the shell (plan inset WALL + 0.15, bottom flush at z 0), a 1.2 x 4.0 rim against the shell's wall (its top notched under the
+    USB-C), 0.4 chamfer on the bottom edge, a D6 x 1.0 boss and a countersunk D2.2 hole under every T, the T+P hole through its pillar; C9/K2: the two tongues that close the left wall's frames."""
     base = build_base()
     inner = plan(WALL + GAP, Z_BOT - 1, 40)
     tray = base.intersect(inner)
     rim = plan(WALL + GAP, Z_BOT, RIM_H).cut(plan(WALL + GAP + RIM_T, Z_BOT - 1, RIM_H + 2))
-    for (a, b) in NOTCHES:
-        rim = rim.cut(box(a[0], a[1], Z_BOT - 1.0, b[0], b[1], Z_BOT + RIM_H + 1.0))
+    rim = rim.cut(box(*RIM_NOTCH[0], *RIM_NOTCH[1]))
     if screws:
         for x, y in T_SCREWS:                                                # the towers stand over the rim: its top is cut down to the boss (z 2.6) in a D5.6 disc round every T
             rim = rim.cut(cyl(x, y, FLOOR_TOP + BOSS_H, Z_BOT + RIM_H + 1.0, TOWER_D + 0.6))
@@ -358,7 +433,6 @@ def build_tray(screws=True, rim_on=True):
         tray = tray.edges(cq.selectors.BoxSelector((bb.xmin - 0.5, bb.ymin - 0.5, Z_BOT - 0.1), (bb.xmax + 0.5, bb.ymax + 0.5, Z_BOT + 0.1))).chamfer(TRAY_CHAMFER)
     except Exception as e:  # noqa: BLE001
         print("chanfro da bandeja falhou:", e)
-    # A18: no cut in the tray in front of the jack (the jack hole is closed below, z 6.2..14.8)
     x0m, y0m, x1m, y1m, dm, rm_ = MOD_RECESS                 # B4: recess in the floor under the module card
     tray = tray.cut(box(x0m, y0m, FLOOR_TOP - dm, x1m, y1m, FLOOR_TOP + 0.2).edges("|Z").fillet(rm_))
     for x, y in FEET:
@@ -371,7 +445,9 @@ def build_tray(screws=True, rim_on=True):
             tray = tray.cut(seat(x, y))
         x, y = TP
         tray = tray.cut(seat(x, y))
-    return tray
+    for t in tongues():                                      # after the chamfer: the tongues keep the shell's own bottom rounding
+        tray = tray.union(t)
+    return tray.clean()
 
 
 def seat(x, y):
@@ -421,16 +497,6 @@ def _tick(c, a, r0, r1):
     return (c[0] + r0 * sa, c[1] + r0 * ca, c[0] + r1 * sa, c[1] + r1 * ca, MARK_W, math.degrees(math.atan2(ca, sa)))
 
 
-def build_ring():
-    """C5: the maker's model of the light pipe (VCC LFB050CTP: axis along x, head 0..0.762, shaft -12.7..0), stood up in the lid's seat over D401"""
-    sh = cq.importers.importStep(LP_STEP).val()
-    sh = sh.rotate((0, 0, 0), (0, 1, 0), -90).translate((LED_RING[0], LED_RING[1], S(LED_RING[1]) - LP_SINK - LP_HEAD_H))
-    bb = sh.BoundingBox()
-    if abs(bb.zmax - (S(LED_RING[1]) - LP_SINK)) > 0.02 or abs(bb.zlen - (LP_SHAFT + LP_HEAD_H)) > 0.02:
-        raise SystemExit("guia de luz mal posicionado: z %.3f..%.3f" % (bb.zmin, bb.zmax))
-    return cq.Workplane("XY").add(sh)
-
-
 def export(name, wp, printed=True):
     if printed:                                              # R54SL: a printed file is ONE closed, valid solid, or the export stops
         return solido.exporta(wp, os.path.join(OUT, name), name)
@@ -445,28 +511,26 @@ def main():
         V.falha("RIGHT = %s: case sem largura" % RIGHT)
     base = build_tray()                                       # R25SL: out/base.* is now the TRAY and out/tampo.* the SHELL (file names kept for the scripts that read them)
     lid, slot = build_lid()
-    ring = build_ring()
     pes = feet()
-    if not (base.val().isValid() and lid.val().isValid() and ring.val().isValid()):
-        V.falha("sólido inválido: base %s, tampo %s, anel %s (nada foi gravado)" % (base.val().isValid(), lid.val().isValid(), ring.val().isValid()))
+    if not (base.val().isValid() and lid.val().isValid()):
+        V.falha("sólido inválido: base %s, tampo %s (nada foi gravado)" % (base.val().isValid(), lid.val().isValid()))
     n_lid = len(lid.val().Solids())
     if n_lid != 1:
         V.falha("o tampo tem %d sólidos (esperado 1)" % n_lid)
     V.forcar("case")
     solidos = {"base": export("base", base), "tampo": export("tampo", lid)}
-    export("luz_led", ring, printed=False)                  # bought part (light pipe)
     export("pes", pes, printed=False)                       # bought part (stick-on feet)
     nums = {"z_fundo_bandeja": Z_BOT, "piso_topo_z": FLOOR_TOP, "placa_z": [BOARD_BOT, BOARD_BOT + BOARD_T], "solidos_impressos": solidos, "planta": [RIGHT - LEFT, BACK - FRONT], "x": [LEFT, RIGHT], "y": [FRONT, BACK], "split_z": SPLIT,
-            "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "led_anel": list(LED_RING),
-            "tampo_topo_z_registros": round(S(REG[1]), 3), "tampo_topo_z_volume": round(S(VOL[1]), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (S(VOL[1]) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (S(VOL[1]) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
-            "face_de_baixo_do_tampo_registros": round(S(REG[1]) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(S(VOL[1]) - SKIN, 3),
+            "pisos_z": TREAD, "plano_z": [round(PLANE_Z0, 2), round(PLANE_Z1, 2)], "plano_y": [PLANE_Y0, round(PLANE_Y1, 3)], "espelhos_y": [round(v, 3) for v in RISER_Y], "area_teclado": list(AREA), "botao_base_repouso_z": L.BTN_BASE, "knob_z": [KNOB_Z, KNOB_Z + KNOB_H], "registros_eixo": list(REG), "volume_eixo": list(VOL), "interface_plana": {"z": round(PLANE_Z1, 2), "x_ate": X0, "face_45_ate_x": round(X0 + PLANE_Z1 - PLANE_Z0, 2)},
+            "tampo_topo_z_registros": round(top_z(*REG), 3), "tampo_topo_z_volume": round(top_z(*VOL), 3), "rebaixo_volume": list(VOL_RECESS), "folga_knob_rebaixo_repouso": round(KNOB_Z - (top_z(*VOL) - VOL_RECESS[1]), 3), "folga_knob_rebaixo_apertado": round(KNOB_Z - 0.5 - (top_z(*VOL) - VOL_RECESS[1]), 3), "tampo_espessura_no_rebaixo": round(SKIN - VOL_RECESS[1], 3), "furo_bucha_d": REG_HOLE_D, "bucha_topo_z": BUSH_TOP,
+            "face_de_baixo_do_tampo_registros": round(top_z(*REG) - SKIN, 3), "face_de_baixo_do_tampo_volume": round(top_z(*VOL) - SKIN, 3),
             "recesso_piso": list(RECESS), "bateria": {"modelo": "Cellevia LP803040", "baia": [BAY[2] - BAY[0], BAY[3] - BAY[1]], "crescimento_esquerda_mm": -90.0 - LEFT, "pilares_placa": POSTS, "pilares_novos": NEW_POSTS},
             "tampo_borda_frente": round(S(FRONT + 0.5), 3), "tampo_max": round(max(S(FRONT + i * 0.3) for i in range(int((BACK - FRONT) / 0.3))), 3),
-            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2), "luz_led": round(ring.val().Volume() / 1000, 3)},
+            "volume_cm3": {"base": round(base.val().Volume() / 1000, 2), "tampo": round(lid.val().Volume() / 1000, 2)},
             "tampo_solidos": n_lid, "pes": [list(p) for p in FEET], "parede_min_entre_rebaixos_dos_pes_mm": round(FOOT_WALL, 2), "base_valida": base.val().isValid(), "tampo_valido": lid.val().isValid()}
     json.dump(nums, open(os.path.join(OUT, "numeros.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(nums, indent=1))
-    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "luz_led.step", "numeros.json")], T0, "case")
+    V.exige([os.path.join(OUT, n) for n in ("base.step", "base.stl", "tampo.step", "tampo.stl", "numeros.json")], T0, "case")
 
 
 if __name__ == "__main__":

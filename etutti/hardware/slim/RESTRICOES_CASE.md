@@ -1,5 +1,25 @@
 # eTutti Slim · Registro de restrições do case (SPEC R12SL §3.1; **A8 / R17SL: R75–R80 novos, R66–R74 superados no que diz respeito à posição e ao platô: o par fica no pé da placa com tampo plano**; **sessão A6 / R15SL: knobs comerciais, itens R09–R16, R39, R40 superados, R66–R74 novos no fim da tabela**)
 
+## C9 etapa 2 (R58SL, 12 dez 2026): envelope K2 — **vale sobre tudo o que está abaixo** nos knobs, tampo, parede esquerda/traseira, pilares, pés e contorno da placa
+
+Knobs em coluna (x −50,7), USB‑C e fone na parede **esquerda**, tampo plano em z 23,65 na interface. Sai o furo de trás, o furo redondo da esquerda, o anel/tubo de luz do LED e o recorte em U. Planta **252,0 × 89,1** sem mudança; altura com os pés **25,55** sem mudança. Os itens R84, R85, R87, R90, R91, R105, R106/R107 (posição), R109, R110, R116 (posições) e as linhas de parede do "Resumo" ficam superados onde divergirem.
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R118 | Knobs em coluna | volume RV401 **(−50,7; 48,06)**, registros SW401 **(−50,7; 16,02)**; os dois base z 24,15, topo 32,15; corpos x −59,05…−43,2 (RV401) e −58,8…−42,6 (SW401) | posições fixas; o anel de LED e o tubo de luz saíram | aplicado |
+| R119 | Tampo da interface | plano **z 23,65** de x −103 até **x −36,3**, face plana a 45° até o plano inclinado do teclado (x −29,3 na frente, some em y 40,05), crista R1,5 | o canto frente‑esquerdo sobe de ~16,65 para 23,65; casca 80,4 cm³ (C8: 76,6) | aplicado (proposta, J confirma) |
+| R120 | Moldura USB‑C | parede esquerda, y **59,5**, z 2,95…6,6, **9,34 × 3,65**, R1,45 (folga 0,2 sobre a blindagem 8,94 × 3,2); boca 0,1 atrás da face de fora; lábio 1,2; aberta para baixo, fechada por lingueta da bandeja (folga 0,15) | a capa 10 × 5 encosta por fora; 4,2 até a mesa | aplicado |
+| R121 | Moldura do fone | parede esquerda, y **42,0**, z **10,5**, **Ø5,4** (bico Ø5 × 2,0), aberta para baixo, lingueta de 5,1 com sela | colar Ø8 do plugue por fora; 8,4 até a mesa | aplicado |
+| R122 | Aba da placa sob a USB‑C | x até **−101,6** (1,4 atrás da face), y 54,2…64,8, num alívio de 11,0 na face de dentro (até z 8,2) | a placa entra na bandeja por cima com o conector já soldado; a casca desce depois | aplicado; o posicionador tem de respeitar o contorno |
+| R123 | Borda esquerda da placa fora da aba | x **−100,8** (0,2 da parede) | nada da placa passa dali: a casca desce na vertical | contrato |
+| R124 | Pilares da placa (11) | parafuso por cima: (−55,5; −7), (−55; 34), (−40; 62,5), (−91,5; 50); T+P: **(−90,5; 63,5)**; só apoio: (−40,5; 8,5), (−50,7; 39) e (−50,7; 57) Ø5, (−34,4; 0), (−34,4; 32,04), (−96; 36) Ø5 | H5, H2, H6…H9 antigos saem | aplicado; **rigidez da placa nova não recalculada** (depois do posicionamento) |
+| R125 | Pés (17) | 5 sob os T, 1 no T+P, 8 sob o teclado, 2 sob o volume (−50,7; 39/57), 1 no fone (−94; 34,5); saiu (−60; 64) | mesma peça e rebaixo; parede mínima entre rebaixos 9,6 | aplicado |
+| R126 | Módulo MicroMod | J101 **(−73,85; 60,5)**, cartão x −84,85…−62,85, y 40,5…62,5, sob a placa, entre o fone e os knobs; rebaixo no piso x −85,35…−62,6, y 37,8…64,0, 0,5 | 3,5 do corpo do fone, 3,4 dos pinos do RV401 | aplicado |
+| R127 | Bateria e J202 | baia e bateria 31 × 42,5 × 8,5 como na C8; J202 na faixa ao lado, pátio x −66…−60,4, y 21,5…28,4 (soldado por cima) | os fios saem por cima da parede da baia, sem rasgo | aplicado |
+| R128 | Pinos passantes sob a placa | SW401, RV401, J202, J301 saem ~2 mm por baixo | nem peça SMD nem cabo FFC ali; faixa livre entre os pinos dos knobs: x −57…−44,5 | contrato para 2b/3 |
+| R129 | Reserva do LED lateral (2c) | parede esquerda y **46,5…53,5** (centro 50), x −103…−95, face de cima ou de baixo | nada modelado | reservado |
+| R130 | FFC de 30 mm (2b) | J601…J604 ficam hoje onde estavam (x_borda −26,75 / −36,3); para afastar da régua só há ~0,7 mm na fileira 2 (aba do SW401) e ~2 mm na fileira 4 (pátio do RV401) | o laço de 30 mm tem de se resolver sob a placa ou na vertical | **aberto (2b)** |
+
 ## Decisões da R49SL (8 dez 2026, sessão C7)
 
 - **Espessura:** principal **1,6 mm** desde a C8 (R52SL), com a face de cima fixa em z 8,0; régua e grade 1,2 mm.
@@ -102,6 +122,16 @@ R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (ant
 
 
 ## Resumo dos limitantes (R10SL item 3, só registro: nenhuma otimização)
+
+**C9 etapa 2 (K2, R58SL): estas linhas substituem as correspondentes da tabela histórica abaixo.**
+
+| Cota | Quem a define hoje | Folga atual | Ganho possível | Custo de mudar |
+|---|---|---|---|---|
+| Comprimento, esquerda (parede x −103,0) | baia de 36 + faixa; módulo entre o fone e os knobs (R126); USB‑C e fone na parede (R120, R121) | módulo a 3,5 do fone e 3,4 dos pinos do RV401 | ~3 mm no máximo | mover módulo e knobs; 252 é decisão do J |
+| Profundidade (−18,5…70,6) | trás: cartão do módulo até y 62,5, aba da USB‑C até 64,8, canto R6 a partir de y 64,6; frente: baia | placa a 0,5 da parede de trás | nenhum sem mover a USB‑C | — |
+| Altura (topo 23,65; pés −1,9) | interface plana no plano mais alto do teclado; knobs até 32,15; botões até 32,35 | knob 0,5 sobre o tampo | nenhum sem mudar o teclado | — |
+| Parede esquerda | USB‑C y 54,83…64,17; reserva do LED 46,5…53,5; fone y 39,3…44,7 | 1,3 entre LED e USB, 1,8 entre LED e fone | — | — |
+| Parede traseira | sem furo | — | — | — |
 
 Organizado por cota do case (**A13 retomada, R24SL: 252,0 × 89,1; botões até z 32,35 (fileira 4; knobs até 32,15); plano superior z 16,65 → 23,65; paredes de 2,0**). "Ganho" é quanto a cota diminuiria se o item limitante mudasse; "custo" é o que a mudança exigiria.
 

@@ -78,6 +78,23 @@ TAIL_U = {"U9": TAIL_G + 6.2, "C9": (TAIL_G + 6.2, -3.4), "C10": (TAIL_G + 8.6, 
 SPLIT_Z = 8.0                                       # base walls end here (the main board's top face)
 
 
+# ---- K2 interface (C9, SPEC R58SL 8.39): one source for case.py and envelope_principal.py (instrument frame, mm). The keyboard above does not depend on any of it.
+K2_X = -50.7                                        # the knob column
+K2_VOL = (K2_X, 48.06)                              # RV401 (Bourns PRS11R), level with row 4; footprint at rot -90 (pins towards -x)
+K2_REG = (K2_X, 16.02)                              # SW401 (Alps SRBV170501), level with row 2; footprint at rot 0 (lugs at y 17.12)
+K2_MOUTH_BEHIND = 0.1                               # connector mouths sit this far behind the OUTER face of the left wall
+K2_USB_Y, K2_JACK_Y = 59.5, 42.0                    # J201 HRO TYPE-C-31-M-12 (bottom face) and J301 XKB PJ-320A (top face), both mouths towards -x
+K2_LED_Y = 50.0                                     # reserve for step 2c (bicolor right-angle LED in the left wall, between the jack and the USB-C)
+K2_USB_W, K2_USB_H, K2_USB_R = 8.94, 3.2, 1.25      # the maker's STEP: shell width, height under the board, corner radius
+K2_USB_ORIGIN = 3.65                                # footprint origin -> mouth (KiCad F.Fab body end; = STEP y 2.6 + 1.05, the STEP's origin is at the front shield legs)
+K2_JACK_NOSE_D, K2_JACK_NOSE_L = 5.0, 2.0           # the maker's STEP: nose (bico) D5 standing 2.0 proud of the body face; axis 2.5 above the board
+K2_JACK_ORIGIN = 2.0                                # footprint origin (body face) <- mouth
+K2_JACK_BODY = (6.1, 12.2, 5.0)                     # width, length, height (on the board's top face)
+K2_FRAME_GAP = 0.2                                  # visible clearance of the two frames
+K2_MOD = (-73.85, 60.5)                             # J101 origin (rot 0, bottom face): card x -84.85..-62.85, y 40.5..62.5, standoff H101 at (-69.85, 40.5)
+K2_J202 = (-66.0, 21.5, -60.4, 28.4)                # courtyard reserve of the battery header (top face, turned 90 deg, beside the battery's PCM end)
+
+
 def ruler(r):
     x_left = ROW_X0[r] - U_KEY1
     return {"row": r + 1, "y": ROW_Y[r], "x_left": round(x_left, 3), "x_right": round(x_left + RULER_L, 3),
