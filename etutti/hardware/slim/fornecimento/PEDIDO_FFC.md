@@ -1,5 +1,7 @@
 # Pedido de cotação das FFC (texto para o J enviar)
 
+> **SUSPENSO (C9 etapa 2b, 12/12/2026). Não enviar.** O cabo sob medida de 20 mm foi substituído pelo cabo de catálogo de 30 mm, Molex Premo-Flex **15266-0073** (0,5 mm, 8 vias, Tipo A). Ver `FIT_CHECK.md`, "Sessão C9 etapa 2b". O texto abaixo fica só como histórico.
+
 Destinatários: Nicomatic (https://www.nicomatic.com, formulário de contato) e PCBInsider (https://pcbinsider.com/services/ffc-cable-assembly). **Nada foi enviado.** Enviar em inglês, como abaixo; assine com o seu nome e e-mail.
 
 ---

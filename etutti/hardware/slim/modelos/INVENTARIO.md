@@ -1,6 +1,6 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R49SL, sessão C7)
 
-Gerado por `modelos/inventario.py` em 2026-12-08 11:03. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-12 23:25. Não editar à mão.
 
 **54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 36, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, fornecido pelo J 10, próprio 5. Com especificação: 54.
 
@@ -12,7 +12,7 @@ Furos, e pontos de teste não são peças.
 
 ## Aproximações que aguardam decisão do J
 
-- **Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo))**: preço, mínimo e prazo não publicados: só com cotação (não pedida)
+- **Molex Premo-Flex 0,5 mm 8 vias 30 mm Tipo A (152660073 (15266-0073))**: STEP AP242 na página da Molex (J autoriza ou baixa); peça real para medir comprimento e reforço
 
 ## Todas as peças
 
@@ -58,7 +58,7 @@ Furos, e pontos de teste não são peças.
 | principal | RV401 | 1 | Potenciômetro de volume com clique (Bourns PRS11R-415F-S103B1) | fornecido pelo J | bourns_PRS11R/PRS11R-415F-Sxxxx.stp (STEP do fabricante, 8 dez 2026) | fornecimento/datasheets/prs11r_bourns.pdf (REV 08/25) ; https://www.bourns.com/docs/Product-Datasheets/prs11r.pdf ; Farnell 5002672 |
 | principal | bateria | 1 | Bateria LiPo 1S 1000 mAh com PCM (Cellevia LP803040 (= Akyga AKY0571)) | construído (exceção aprovada R42SL) | construidos/bateria_LP803040.step (do desenho cotado da folha: 42,5 x 31,0 x 8,5) | https://ormix.lv/en/product/35361 (folha em fornecimento/datasheets/baixados/bat_LP803040_ormix.pdf) |
 | régua | SW1-SW8 (x4) | 32 | Switch magnético baixo (com o ímã) (Gateron KS-33D) | baixado | fornecimento/gateron/KS-33D_FB_POM_Mini.stp | fornecimento/gateron/SPEC-KS-33D-001_KS-33DD10B060NW-D276.pdf |
-| montagem | cabo FFC | 4 | Cabo FFC 8 vias 0,5 mm x 20 mm (sob medida (sem PN de catálogo)) | aproximação | fita desenhada em case/montagem.py | https://www.nicomatic.com ; https://pcbinsider.com/services/ffc-cable-assembly ; falta: preço, mínimo e prazo não publicados: só com cotação (não pedida) |
+| montagem | cabo FFC | 4 | Molex Premo-Flex 0,5 mm 8 vias 30 mm Tipo A (152660073 (15266-0073)) | aproximação | curva do cabo calculada em case/ffc30_c9.py pelas cotas do desenho; STEP do fabricante NÃO baixado (falta o OK do J) | https://www.molex.com/en-us/products/part-detail/152660073 ; desenho SD-15266-001 rev F e especificação PS-15266-001 rev G ; https://uk.rs-online.com/web/p/ribbon-cable/1448168 ; falta: STEP AP242 na página da Molex (J autoriza ou baixa); peça real para medir comprimento e reforço |
 | montagem | M2 da régua | 8 | Parafuso M2 x 6 pan + porca M2 (Accu SPP-M2-6-A2 + HPN-M2-A2) | fornecido pelo J | accu/SPP-M2-6-A2.stp + accu/HPN-M2-A2.stp | https://www.accu.co.uk/pozi-pan-head-screws/9242-SPP-M2-6-A2 ; https://www.accu.co.uk/hexagon-nuts/7884-HPN-M2-A2 |
 | montagem | espaçador da régua | 8 | Espaçador D3,8 / D2,2 x 1,3 (desenho nosso) | próprio | impresso com o case (anel em case/cena_regua.py) | SPEC R44SL P4 |
 | montagem | autoatarraxante do case (reserva) | 5 | 2,2 x 8 escareado para plástico, Plas-Tech 30, PZ1, mesmo piloto 1,75 (Accu SPK30-2.2-8-CS-BZP) | fornecido pelo J | accu/987988-SPK30-2-2-8-CS-BZP.step | https://accu-components.com/us/30-degree-pozi-countersunk-self-tapping-screws/987988-SPK30-2-2-8-CS-BZP |

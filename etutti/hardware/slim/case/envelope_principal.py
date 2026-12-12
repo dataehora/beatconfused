@@ -21,7 +21,6 @@ import verificacao as V  # noqa: E402
 
 STRIP_X0, STRIP_X1 = float(os.environ.get("SLIM_STRIP_X0", -66.3)), float(os.environ.get("SLIM_STRIP_X1", -36.3))          # the strip under the knobs
 Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner face (68.6)
-TAB_X1, TAB_HALF = -26.75, 5.5             # tabs for rows 1 and 3 (FFC), unchanged until step 2b
 FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip, behind the battery bay
 JACK_EAR = (-92.5, 33.8)                   # (x end, y front): the foot comes 3.7 mm forward beside the left wall to sit on the jack's support post (-96; 36)
 CORNER_CUT = (3.0, 2.8)                    # chamfer at the back-left corner (the wall's inner corner radius is 4)
@@ -32,10 +31,9 @@ def usb_tab():
 
 
 def outline():
-    r1, r3 = L.ROW_Y[0], L.ROW_Y[2]
+    r4, h, xn = L.ROW_Y[3], L.FFC_LANE_HALF, L.FFC_EDGE_ROW4
     xt, ya, yb = usb_tab()
-    return [(STRIP_X0, Y_FRONT), (STRIP_X1, Y_FRONT), (STRIP_X1, r1 - TAB_HALF), (TAB_X1, r1 - TAB_HALF), (TAB_X1, r1 + TAB_HALF), (STRIP_X1, r1 + TAB_HALF),
-            (STRIP_X1, r3 - TAB_HALF), (TAB_X1, r3 - TAB_HALF), (TAB_X1, r3 + TAB_HALF), (STRIP_X1, r3 + TAB_HALF), (STRIP_X1, Y_BACK),
+    return [(STRIP_X0, Y_FRONT), (STRIP_X1, Y_FRONT), (STRIP_X1, r4 - h), (xn, r4 - h), (xn, r4 + h), (STRIP_X1, r4 + h), (STRIP_X1, Y_BACK),
             (FOOT_X0 + CORNER_CUT[0], Y_BACK), (FOOT_X0, Y_BACK - CORNER_CUT[1]),
             (FOOT_X0, yb), (xt, yb), (xt, ya), (FOOT_X0, ya),
             (FOOT_X0, JACK_EAR[1]), (JACK_EAR[0], JACK_EAR[1]), (JACK_EAR[0], FOOT_Y0), (STRIP_X0, FOOT_Y0)]
@@ -56,24 +54,28 @@ def connectors():
                "corpo": {"x": [round(jx, 3), round(jx + L.K2_JACK_BODY[1], 3)], "y": [L.K2_JACK_Y - L.K2_JACK_BODY[0] / 2, L.K2_JACK_Y + L.K2_JACK_BODY[0] / 2], "z": [C.BOARD_BOT + C.BOARD_T, C.BOARD_BOT + C.BOARD_T + L.K2_JACK_BODY[2]]},
                "moldura": {"d": C.JACK_D}},
         "bateria_j202": {"ref": "J202", "peca": "JST B2B-PH-K-S, face de CIMA, soldado em casa", "patio": list(L.K2_J202), "plugue_topo_z": C.BOARD_BOT + C.BOARD_T + 8.0},
-        "led_lateral": {"estado": "RESERVA para a etapa 2c (R58SL): nada modelado, parede fechada", "y_centro": L.K2_LED_Y, "y": [46.5, 53.5], "x": [round(C.MOUTH_X, 2), -95.0],
+        "led_lateral": {"estado": "RESERVA para a etapa 2c (R58SL): nada modelado, parede fechada", "y_centro": L.K2_LED_Y, "y": [L.K2_LED_Y - 3.5, L.K2_LED_Y + 3.5], "x": [round(C.MOUTH_X, 2), -95.0],
                         "faces": "as duas livres: em cima (eixo z ~10,5, como o fone) ou embaixo (z ~4,8, como a USB-C, podendo ser uma moldura so)", "placa_borda_x": FOOT_X0},
     }
 
 
 def main():
     T0 = V.inicio()
-    ffc = []
+    ffc, lanes = [], []
     for r in range(4):
-        x_edge = TAB_X1 if r in (0, 2) else STRIP_X1
+        mouth = L.FFC_MOUTH_X[r]
+        x_edge = L.FFC_EDGE_ROW4 if r == 3 else STRIP_X1
         x_ruler = L.ROW_X0[r] - L.U_KEY1
-        ffc.append({"fileira": r + 1, "ref": "J60%d" % (r + 1), "y": round(L.ROW_Y[r], 3), "x_borda_placa": x_edge, "boca": "+x", "x_regua_esquerda": round(x_ruler, 3),
-                    "folga_horizontal_mm": round(x_ruler - x_edge, 2), "z_regua_baixo": round(L.RULER_BOT[r], 2), "dz_ate_placa_mm": round(L.RULER_BOT[r] - C.BOARD_BOT, 2)})
+        x_j1 = x_ruler + 0.3
+        ffc.append({"fileira": r + 1, "ref": "J60%d" % (r + 1), "origem_footprint": [round(mouth - 1.9, 3), round(L.ROW_Y[r], 3)], "rot": -90, "face": "baixo", "boca": "+x", "boca_x": mouth,
+                    "boca_j1_regua_x": round(x_j1, 3), "vao_boca_a_boca_mm": round(x_j1 - mouth, 2), "x_borda_placa": x_edge, "x_regua_esquerda": round(x_ruler, 3),
+                    "z_regua_baixo": round(L.RULER_BOT[r], 2), "dz_ate_placa_mm": round(L.RULER_BOT[r] - C.BOARD_BOT, 2)})
+        lanes.append({"fileira": r + 1, "x": [mouth, x_edge], "y": [round(L.ROW_Y[r] - L.FFC_LANE_HALF, 3), round(L.ROW_Y[r] + L.FFC_LANE_HALF, 3)], "face": "baixo", "regra": "nenhuma peca nem pad passante; o cabo passa aqui"})
     mx, my = L.K2_MOD
     env = {"revisao": "R58SL/C9 K2", "quadro": "instrumento: x direita, y TRAS, z para cima; placa com a face de baixo em z 6,4 (1,6 mm), a de cima em z 8,0; pecas SMD na face de baixo",
            "placa": {"z_baixo": C.BOARD_BOT, "espessura": C.BOARD_T, "contorno": [(round(x, 3), round(y, 3)) for x, y in outline()],
                      "faixa": {"x": [STRIP_X0, STRIP_X1], "y": [Y_FRONT, Y_BACK]}, "pe": {"x": [FOOT_X0, STRIP_X0], "y": [FOOT_Y0, Y_BACK]},
-                     "abas_ffc": {"x_ate": TAB_X1, "meia_largura": TAB_HALF, "fileiras": [1, 3]}},
+                     "recorte_fileira_4": {"x_ate": L.FFC_EDGE_ROW4, "meia_largura": L.FFC_LANE_HALF}},
            "paredes_internas": {"esquerda_x": C.LEFT + C.WALL, "tras_y": C.BACK - C.WALL, "frente_y": C.FRONT + C.WALL, "raio_canto_interno": 4.0},
            "folga_sob_a_placa_mm": {"geral": round(C.BOARD_BOT - C.FLOOR_TOP, 2)},
            "tampo": {"z_interface": round(C.PLANE_Z1, 2), "plano_ate_x": C.X0, "teto_por_dentro_z": round(C.PLANE_Z1 - C.SKIN, 2), "transicao": "face plana a 45 graus de x -36,3 ate x -29,3 (na frente), some em y 40,05"},
@@ -92,7 +94,8 @@ def main():
            "baia_bateria": {"x": [C.BAY[0], C.BAY[2]], "y": [C.BAY[1], C.BAY[3]], "parede_direita_x": [C.BAY[2], C.BAY[2] + 1.2], "altura_parede_z": round(C.BOARD_BOT - 0.4, 2),
                             "saida_dos_fios": "da ponta +y da bateria (topo z 9,1) por cima da parede direita ate o plugue PHR-2 no J202 (sem rasgo)"},
            "conectores": connectors(),
-           "ffc": ffc, "cabos_ffc": "posicoes de hoje; a etapa 2b (FFC de 30 mm) as revisa: ver RESTRICOES_CASE.md, K2",
+           "ffc": ffc, "cabos_ffc": {"peca": "Molex Premo-Flex 15266-0073 (0,5 mm, 8 vias, 30 mm, Tipo A)", "comprimento_mm": 30, "reforco_por_ponta_mm": 8, "insercao_suposta_mm": 2.5, "corredores_sob_a_placa": lanes,
+                         "terminais_a_cortar": "RV401 e SW401: terminais sob a placa com no maximo 1,0 mm (fileira 4: o cabo passa sob os terminais do RV401)"},
            "alturas": {"limite_peca_sob_a_placa_mm": round(C.BOARD_BOT - C.FLOOR_TOP - 0.2, 2)},
            "avisos": ["a placa NAO pode passar de x %.1f na parede esquerda fora da aba da USB-C: a casca desce na vertical" % FOOT_X0,
                       "os pinos passantes de SW401 / RV401 / J301 / J202 saem por baixo (ate ~2 mm): nenhuma peca da face de baixo nem cabo FFC ali"]}

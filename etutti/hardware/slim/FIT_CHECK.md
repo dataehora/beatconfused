@@ -1,3 +1,66 @@
+## Sessão C9 (R58SL) etapa 2b (§8.39 item 2b): cabo FFC de catálogo de 30 mm
+
+Só o estudo e o envelope. A placa não foi posicionada, nada foi roteado, cotado ou comprado.
+
+**Cabo: Molex Premo-Flex 15266-0073** (desenho SD-15266-001 rev F, especificação PS-15266-001 rev G).
+- 0,5 mm, 8 vias, Tipo A (contatos do mesmo lado nas duas pontas), 30,00 ± 2,00 mm.
+- Contato exposto 4,0 ± 0,8; **reforço 8,0 ± 2,0 em cada ponta**; espessura 0,30 ± 0,05 nas pontas e 0,27 ± 0,05 no meio; largura 4,5.
+- Raio mínimo: o desenho não dá raio estático. Usei **10 × 0,27 = 2,7**. A especificação só tem ensaios (flexão repetida em R 10, enrolamento a frio em mandril Ø3).
+- 3D: a página da Molex oferece STEP. **Não baixei** (precisa do seu OK); a curva nas figuras é calculada pelas cotas do desenho, não é um modelo.
+- O 0151670237 não serve (1,0 mm, 203 mm).
+- 15266-0074 é o mesmo cabo em Tipo D. 15166-0073 é a versão "Ultra-Flexible" (0,12 no meio, raio 10 × t = 1,2), sem 3D na página e sem preço.
+- O conector (KH-FPC0.5-H1.0) pede 1,5 de contato e o cabo expõe 4,0: ficam cerca de 1,5 mm de contato estanhado fora da boca. Nada encosta ali, mas fica registrado.
+
+**Por que os J60x têm de andar.** Cada ponta sai reta 5,5 mm (reforço 8 menos 2,5 dentro do conector, inserção que **supus**). Duas pontas são 11 mm e o vão de hoje é 6,25 / 6,54: não fecha.
+
+**Opções.**
+
+| opção | o que muda | resultado |
+|---|---|---|
+| (a) mover J601…J604 para a esquerda, boca para +x | só a placa principal; vão boca a boca 22,7 nas quatro | **escolhida**; case 252 × 89,1 sem mudança |
+| (a') virar o conector ou a boca (laço em U) | cabe 5,2 mm entre placa e piso; o U pede 2 × 2,7 + 0,27 = 5,7 | não fecha com o 15266; só com o 15166, sem folga |
+| (b) aumentar o vão fazendo o case crescer | o vão precisa de +16,45 mm: case ~268 mm | acima de 252, parada; desnecessária |
+| (c) mexer no J1 da régua | 8 mm de reforço não cabem só com J1 (andar 16 mm para dentro tira o J1 de baixo da cauda) | parada; não estudada além disso |
+
+**Números por fileira (opção a, cabo nominal, terminais sob a placa a 1,0 mm).**
+
+| fileira | desnível | raio mínimo | folga ao piso | folga aos terminais | boca J60x (x) | borda da placa |
+|---|---|---|---|---|---|---|
+| 1 | −2,6 | 2,87 | 0,01 (encosta de leve) | — | −43,65 | −36,3 |
+| 2 | −0,6 | 2,67 | 0,85 | 1,49 (abas do SW401) | −52,9 | −36,3 |
+| 3 | +1,4 | 2,72 | 1,88 | — | −43,65 | −36,3 |
+| 4 | +4,4 | 3,33 | 3,69 | 0,0 (RV401: toca de leve) | −52,9 | −41,0 (recorte) |
+
+**Tolerâncias (risco).** Com o comprimento e o reforço nos extremos, o raio cai até 1,35–1,8 (cabo longo ou reforço 10) e **a fileira 4 não fecha com cabo de 28 mm**, nem com reforço 10 em 30 mm. Os números completos estão em `case/out/ffc30_c9.json`. Preciso medir um cabo real antes de fechar o posicionamento.
+
+**Pinagem.** Não muda. Os dois conectores continuam na face de baixo e de boca um para o outro, com cabo reto: a inversão da R54 (pino n da principal = pino 9 − n da régua) continua certa, e o esquema não muda. O conector tem contato dos dois lados, então Tipo A ou D só troca a face em que os contatos entram; usamos Tipo A.
+
+**Envelope aplicado** (`envelope_principal.json`).
+- J601…J604: origem do footprint em x **−45,55 / −54,8 / −45,55 / −54,8**, y da fileira, rot −90, face de baixo.
+- Saem as abas das fileiras 1 e 3 e os dois apoios sob elas; entra o recorte da fileira 4.
+- **Corredores sem peças** sob a placa, de cada boca até a borda, ± 3,0 mm.
+- Terminais do RV401 e da SW401 cortados a ≤ 1,0 mm.
+- Os pátios do J602 e do J604 ficam perto dos terminais dos knobs (0,3 mm do pad no J604): conferir no posicionador da etapa 3.
+
+**Rigidez a 5 N** (conta de viga, FR-4 1,6, largura 10; a final é na etapa 5): J602/J604 entre pilares (vão 18) 0,008 mm; J601/J603 em balanço de 9,4: 0,018 mm.
+
+**Linha para a lista de compras** (a lista é de outra etapa):
+> FFC 0,5 mm, 8 vias, 30 mm, Tipo A, estanhado: Molex Premo-Flex **152660073** (15266-0073). RS UK **144-8168**, £1,76 sem VAT (£2,11 com) por unidade, em estoque para envio a partir de 14 e 21/12/2026, visto em 12/12/2026, https://uk.rs-online.com/web/p/ribbon-cable/1448168. Quantidade: 8 (2 instrumentos × 4) + 4 de reserva = **12**.
+
+`fornecimento/PEDIDO_FFC.md` (cabo sob medida de 20 mm) marcado **SUSPENSO**. `COMPRAS.md` e `compras.csv` são gerados pela eletrônica e não foram tocados.
+
+**Conferência do envelope** (`confere_k2.py`, agora com J601…J604 e os 4 cabos contra casca e bandeja): nenhum problema (`confere_k2.json`, 12/12 23:33). Cabos contra a bandeja: folga mínima 0,005 (a fileira 1 encosta no piso); contra a casca: 9,4.
+
+Arquivos (gravados em 12/12): `base.step`/`tampo.step` 23:25 (bandeja 54,682 cm³, casca 80,38 cm³, fechados), `envelope_principal.json` 23:25:35, `ffc30_c9.json` 23:27:27, `INVENTARIO.md` 23:25:21. 2,67 na fileira 2 é 9,9 × t, um pouco abaixo do alvo 10 × t.
+
+**Perguntas para o design (2b).**
+1. Autoriza baixar o STEP da Molex 152660073 (https://www.molex.com/en-us/products/part-detail/152660073, formato STEP AP242)? Ou o J baixa.
+2. Dá para o J medir um cabo real (comprimento e reforço) antes do posicionamento? Com 28 mm a fileira 4 não fecha.
+3. Cortar os terminais do RV401 a ≤ 1,0 mm é aceitável?
+
+**Imagem:** `case/renders/k2e_ffc30.png` (um corte por fileira: hoje × opção a).
+
+
 ## Sessão C9 (R58SL) etapa 2 (§8.39 item 2): envelope K2
 
 Só o envelope: casca, bandeja, contorno e restrições da placa principal. A placa **não** foi posicionada (etapa 3), os FFC de 30 mm (2b) e o LED lateral (2c) não foram desenhados. Nada roteado, cotado ou comprado.

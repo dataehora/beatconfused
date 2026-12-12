@@ -16,6 +16,7 @@ import cadquery as cq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import case as C  # noqa: E402
+import ffc30_c9 as F  # noqa: E402
 import layout_slim as L  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
 import verificacao as V  # noqa: E402
@@ -82,6 +83,21 @@ def parts():
         rul.append(bx(x0, L.ROW_Y[r] - L.RULER_W / 2, L.RULER_BOT[r], x0 + L.RULER_L, L.ROW_Y[r] + L.RULER_W / 2, L.PCB_TOP[r]))
         rul.append(bx(x0 + L.GRADE_U0, L.ROW_Y[r] - L.GRADE_W / 2, L.GRADE_BOT[r], x0 + L.GRADE_U1, L.ROW_Y[r] + L.GRADE_W / 2, L.GRADE_BOT[r] + L.GRADE_T))
     P["reguas e grades"] = rul
+    P["J601-J604"] = [bx(m - 2.9, y - 3.0, C.BOARD_BOT - 1.0, m, y + 3.0, C.BOARD_BOT) for m, y in zip(L.FFC_MOUTH_X, L.ROW_Y)]
+    cabos = []
+    for r in range(4):
+        res, cur = F.case_row(r, L.FFC_MOUTH_X[r], F.EDGE_NEW[r], 1.0)
+        if not res.get("fecha"):
+            V.falha("cabo da fileira %d nao fecha: %s" % (r + 1, res.get("motivo")))
+        pts = [(float(x), float(z)) for x, z in zip(*cur)]
+        pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 1e-3]
+        h = F.T_BODY / 2
+        for (xa, za), (xb, zb) in zip(pts, pts[1:]):
+            ln = math.hypot(xb - xa, zb - za)
+            nx, nz = -(zb - za) / ln * h, (xb - xa) / ln * h
+            quad = [(xa + nx, za + nz), (xb + nx, zb + nz), (xb - nx, zb - nz), (xa - nx, za - nz)]
+            cabos.append(cq.Workplane("XZ").workplane(offset=-(L.ROW_Y[r] + 2.25)).polyline(quad).close().extrude(4.5).val())
+    P["cabos FFC"] = cabos
     return P
 
 
@@ -168,12 +184,12 @@ def main():
         res["interferencia_estatica_mm3"][name] = {"casca": round(a, 4), "bandeja": round(b, 4)}
         if a > TOL or b > TOL:
             bad.append("%s: casca %.3f bandeja %.3f" % (name, a, b))
-        cols_d = sweep(name, sl, False)
+        cols_d = [] if name == "cabos FFC" else sweep(name, sl, False)      # the cables hang from the connectors before the shell comes down
         d = sum(vol(shell, c) for c in cols_d)
         res["descida_da_casca_mm3"][name] = round(d, 4)
         if d > TOL:
             bad.append("descida da casca sobre %s: %.3f mm3" % (name, d))
-        if name not in ("bateria", "reguas e grades", "SW401", "RV401", "J202 plugue"):
+        if name not in ("bateria", "reguas e grades", "SW401", "RV401", "J202 plugue", "cabos FFC"):
             cols_u = sweep(name, sl, True)
             u = sum(vol(tray, c) for c in cols_u)
             res["placa_entrando_na_bandeja_mm3"][name] = round(u, 4)
@@ -186,7 +202,7 @@ def main():
     res["plugue_usb_capa_10x5_a_mesa_mm"] = round((C.USB_Z0 + C.USB_Z1) / 2 - 2.5 - feet_z, 2)
     res["colar_fone_d8_a_mesa_mm"] = round(C.JACK_AXIS_Z - 4.0 - feet_z, 2)
     res["plugues_y"] = {"usb_capa": [L.K2_USB_Y - 5, L.K2_USB_Y + 5], "fone_colar": [L.K2_JACK_Y - 4, L.K2_JACK_Y + 4], "parede_plana_ate_y": C.BACK - C.CORNER_R,
-                        "led_reserva": [46.5, 53.5]}
+                        "led_reserva": [L.K2_LED_Y - 3.5, L.K2_LED_Y + 3.5]}
     worst = []
     D = {(p[0], p[1]): p[2] for p in ENV["pilares"]["d_por_ponto"]}
     for (px, py), d in D.items():

@@ -88,12 +88,14 @@ def plan():
     ax.text(-94, L.K2_JACK_Y, "fone J301", color="white", ha="center", va="center", fontsize=7, zorder=5)
     u = ENV["conectores"]["usb_c"]["corpo"]
     rect(ax, u["x"][0], u["y"][0], u["x"][1], u["y"][1], "#b8b8b8", text="USB-C\nJ201", zorder=4)
-    rect(ax, -102.9, 46.5, -95.0, 53.5, (1.0, 0.8, 0.0, 0.55), text="LED (2c)", zorder=4, ls="--")
+    led = ENV["conectores"]["led_lateral"]
+    rect(ax, led["x"][0], led["y"][0], led["x"][1], led["y"][1], (1.0, 0.8, 0.0, 0.55), text="LED (2c)", zorder=4, ls="--")
     jp = ENV["conectores"]["bateria_j202"]["patio"]
     rect(ax, jp[0], jp[1], jp[2], jp[3], "#e9dfc0", text="J202", zorder=4)
     for f in ENV["ffc"]:
-        x1 = f["x_borda_placa"] - 0.2
-        rect(ax, x1 - 4.0, f["y"] - 3.3, x1, f["y"] + 3.3, "#e8d9a8", zorder=4, text=f["ref"], fs=5.5)
+        y = f["origem_footprint"][1]
+        rect(ax, f["boca_x"], y - 2.25, f["boca_j1_regua_x"], y + 2.25, (0.85, 0.1, 0.1, 0.25), ec="#aa1111", zorder=4)       # cable lane (seen from above)
+        rect(ax, f["boca_x"] - 2.9, y - 3.0, f["boca_x"], y + 3.0, "#e8d9a8", zorder=5, text=f["ref"], fs=5.5)
     for nm, k in (("RV401 volume", "volume"), ("SW401 registros", "registros")):
         kn = ENV["knobs"][k]
         c = kn["corpo"]
@@ -153,10 +155,11 @@ def views():
     ax.add_patch(Circle((-L.K2_JACK_Y, C.JACK_AXIS_Z), 1.75, fc="#777777", ec="none"))
     ax.add_patch(Circle((-L.K2_JACK_Y, C.JACK_AXIS_Z), 4.0, fc="none", ec="#1f77b4", lw=1.0, ls="--"))
     ax.add_patch(Rectangle((-(L.K2_USB_Y + 5), (C.USB_Z0 + C.USB_Z1) / 2 - 2.5), 10, 5, fc="none", ec="#1f77b4", lw=1.0, ls="--"))
-    ax.add_patch(Rectangle((-53.5, 6.0), 7.0, 6.0, fc="none", ec="#cc9900", lw=1.0, ls=":"))
-    ax.text(-50, 12.6, "reserva do LED (2c)", fontsize=7, ha="center", color="#8a6a00")
-    ax.text(-L.K2_JACK_Y, 17.0, "fone: moldura D5,4 (y 42; z 10,5)\ncolar D8 tracejado", fontsize=7, ha="center")
-    ax.text(-L.K2_USB_Y - 1, 17.0, "USB-C: moldura 9,34 x 3,65 (y 59,5)\ncapa 10 x 5 tracejada", fontsize=7, ha="center")
+    ly = L.K2_LED_Y
+    ax.add_patch(Rectangle((-(ly + 3.5), 6.0), 7.0, 6.0, fc="none", ec="#cc9900", lw=1.0, ls=":"))
+    ax.text(-ly, 12.6, "reserva do LED (2c)", fontsize=7, ha="center", color="#8a6a00")
+    ax.text(-L.K2_JACK_Y + 3, 17.0, "fone: moldura D5,4 (y %.1f; z 10,5)\ncolar D8 tracejado" % L.K2_JACK_Y, fontsize=7, ha="left")
+    ax.text(-L.K2_USB_Y - 1, 17.0, "USB-C: moldura 9,34 x 3,65 (y %.1f)\ncapa 10 x 5 tracejada" % L.K2_USB_Y, fontsize=7, ha="right")
     ax.axhline(-1.9, color="#555555", lw=1.0)
     ax.text(12, -1.6, "mesa z -1,9", fontsize=7)
     ax.plot([-59.8, -59.8], [-0.4, 2.8], color="none")
@@ -219,7 +222,7 @@ def frames():
     cut(ax, TRAY, (0, 1, 0), (0, L.K2_USB_Y, 0), 0, 2, "#9a7b3a")
     rect(ax, C.USB_TAB_END, C.BOARD_BOT, -96, C.BOARD_BOT + C.BOARD_T, "#2e7d4f", text="placa", fs=7)
     rect(ax, u["corpo"]["x"][0], u["corpo"]["z"][0], u["corpo"]["x"][1], u["corpo"]["z"][1], "#bbbbbb", text="J201", fs=7)
-    ax.set_title("USB-C: corte y 59,5 (fora <- x)", fontsize=9)
+    ax.set_title("USB-C: corte y %.1f (fora <- x)" % L.K2_USB_Y, fontsize=9)
     ax.set_xlim(-106, -96)
     ax.set_ylim(-2.5, 12)
     ax.text(-105.9, 10.8, "labio 1,2\nboca 0,1 atras da face\nplaca 0,2 atras do labio", fontsize=7)
@@ -228,14 +231,14 @@ def frames():
     cut(ax, TRAY, (1, 0, 0), (-102.4, 0, 0), 1, 2, "#9a7b3a")
     ax.add_patch(matplotlib.patches.FancyBboxPatch((L.K2_USB_Y - L.K2_USB_W / 2 + 1.25, C.USB_Z0 + 1.25), L.K2_USB_W - 2.5, 3.2 - 2.5, boxstyle="round,pad=1.25", fc="#bbbbbb", ec="#333333"))
     ax.set_title("USB-C: corte x -102,4 (moldura na casca + lingueta)", fontsize=9)
-    ax.set_xlim(70, 50)
+    ax.set_xlim(L.K2_USB_Y + 10, L.K2_USB_Y - 10)
     ax.set_ylim(-2.5, 12)
     ax = axs[0, 2]
     cut(ax, SHELL, (1, 0, 0), (-101.4, 0, 0), 1, 2, "#222222")
     cut(ax, TRAY, (1, 0, 0), (-101.4, 0, 0), 1, 2, "#9a7b3a")
     rect(ax, u["aba_da_placa"]["y"][0], C.BOARD_BOT, u["aba_da_placa"]["y"][1], C.BOARD_BOT + C.BOARD_T, "#2e7d4f", text="aba da placa", fs=7)
     ax.set_title("USB-C: corte x -101,4 (alivio interno da aba)", fontsize=9)
-    ax.set_xlim(70, 50)
+    ax.set_xlim(L.K2_USB_Y + 10, L.K2_USB_Y - 10)
     ax.set_ylim(-2.5, 12)
     ax = axs[1, 0]
     cut(ax, SHELL, (0, 1, 0), (0, L.K2_JACK_Y, 0), 0, 2, "#222222")
@@ -244,7 +247,7 @@ def frames():
     rect(ax, -100.8, C.BOARD_BOT, -90, C.BOARD_BOT + C.BOARD_T, "#2e7d4f", text="placa", fs=7)
     rect(ax, j["x"][0], j["z"][0], -90, j["z"][1], "#555555", text="J301", fs=7)
     rect(ax, C.MOUTH_X, C.JACK_AXIS_Z - 2.5, j["x"][0], C.JACK_AXIS_Z + 2.5, "#888888")
-    ax.set_title("fone: corte y 42 (bico D5 x 2,0 dentro da parede de 2,0)", fontsize=9)
+    ax.set_title("fone: corte y %.1f (bico D5 x 2,0 dentro da parede de 2,0)" % L.K2_JACK_Y, fontsize=9)
     ax.set_xlim(-106, -90)
     ax.set_ylim(-2.5, 20)
     ax = axs[1, 1]
@@ -252,7 +255,7 @@ def frames():
     cut(ax, TRAY, (1, 0, 0), (-102.0, 0, 0), 1, 2, "#9a7b3a")
     ax.add_patch(Circle((L.K2_JACK_Y, C.JACK_AXIS_Z), 2.5, fc="#888888", ec="#333333"))
     ax.set_title("fone: corte x -102 (furo D5,4 aberto para baixo + lingueta)", fontsize=9)
-    ax.set_xlim(52, 32)
+    ax.set_xlim(L.K2_JACK_Y + 10, L.K2_JACK_Y - 10)
     ax.set_ylim(-2.5, 20)
     ax = axs[1, 2]
     cut(ax, SHELL, (0, 0, 1), (0, 0, 4.0), 0, 1, "#222222")
