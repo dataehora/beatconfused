@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R54SL
+# eTutti Slim — SPEC R55SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,16 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R54SL (12 dez 2026)
+
+1. **Entregável final da C8: modelo do instrumento montado no Blender**, para o J fazer uma conferência humana adicional no Blender. Feito depois de todas as outras etapas da C8 (já com a placa de 1,6 mm e a casca corrigida). Requisitos:
+   - **Um arquivo** `case/blender/eTutti_Slim_montado.blend` (Blender 5.2, a instalação do Steam já usada no projeto). Se passar de 95 MB, fica fora do Git (pasta ignorada) e o bloco diz o caminho no computador do J; o Code entrega também `case/blender/eTutti_Slim_montado.glb` com o mesmo conteúdo.
+   - **Todas as peças**, cada uma um objeto separado, com o modelo real do fabricante (os mesmos do inventário e da vista explodida), na **posição exata do fit check**: casca, bandeja, 17 pés, placa principal com cada componente, módulo Teensy e parafuso, 4 réguas com sensores, chip e conector, 4 grades, 32 switches, 32 cabeças, 2 knobs, bateria com plugue e fios, 4 cabos FFC, guia de luz, todos os parafusos e porcas.
+   - **Nomes legíveis**: referência + peça (ex.: `J301 PJ-320A`, `Régua 2`, `SIK-M2-8 #3`, `Switch R1-05`); **coleções por subconjunto** (Case, Placa principal, Réguas, Teclado, Knobs, Bateria e fios, Cabos FFC, Fixações), para ligar e desligar; peças de série (switches, parafusos) como instâncias do mesmo dado de malha.
+   - **Unidades em mm** (a régua do Blender mede em mm), eixo z para cima, mesmo referencial do fit check; materiais simples por tipo de peça (as cores dos renders), sem texturas.
+   - **Câmeras salvas**: isométrica pela frente do lado dos knobs, por baixo, planta de cima e frontal; e uma **segunda cena "Explodida"** com as peças afastadas como na vista explodida.
+   - **Conferência antes de entregar**: abrir o arquivo no Blender sem tela e listar objetos e coleções; o número de peças bate com a vista explodida e a lista de compras; 3 cotas conferidas contra o fit check (ex.: folga do knob dos registros ao tampo, parafuso do módulo ao piso, altura total); render de cada câmera olhado.
 
 ## Mudanças desde a R53SL (12 dez 2026)
 
@@ -1645,5 +1655,6 @@ Branch `slim-c8` a partir do `main`. Tudo pelo `rodar_verificado.py`, um commit 
 4. **Rigidez** (teclas, aperto do volume 5,9 e 8,8 N; mesa, pés moles, colo) e **fit check**.
 5. **Pacote da principal** refeito (1,6 mm, ENIG, JLC04161H-7628), roteiro do portão, LEIA-ME e lista de compras (US$ 96, cotado pelo J). Réguas e grades sem mudança.
 6. **Revisão independente** (com segunda passada) e **imagens**: corte pelo módulo, pela bateria, pelos dois knobs, pela USB-C e por um cabo FFC, planta, vista frontal, montado com botões, vista explodida.
+6a. **Modelo montado no Blender** (R55SL, último entregável, depois de tudo acima): requisitos nas "Mudanças desde a R54SL".
 7. **Para no portão de fabricação do protótipo:** nada cotado em portal pelo Code, nada encomendado. Se tudo fechar: commit → PR → merge. Pare. Se algo exigir mover peça na placa, mudar o tampo ou um cabo FFC com outro comprimento: parar e trazer números e opções.
 8. **Resposta ao Chat pela regra permanente do topo desta SPEC.**
