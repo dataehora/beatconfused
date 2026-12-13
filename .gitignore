@@ -1,32 +1,5 @@
-etutti/hardware/kicad/etuttino_assembled.kicad_pcb
-etutti/hardware/kicad/etuttino_assembly.wrl
-etutti/hardware/kicad/etuttino_failed.kicad_pcb
-etutti/hardware/kicad/etuttino_cased.kicad_pcb
-etutti/hardware/kicad/etuttino_tray.kicad_pcb
-etutti/hardware/kicad/etuttino_case_top.wrl
-etutti/hardware/kicad/etuttino_case_bottom.wrl
-etutti/hardware/kicad/etuttino_cased.kicad_pro
-etutti/hardware/kicad/etuttino_tray.kicad_pro
-etutti/hardware/student_v03/case/blender/build/
-etutti/hardware/student_v03/case/blender/out/
-
-# Student V4: modelos 3D baixados da EasyEDA (R13V4), fora do git
-etutti/hardware/student_v04/fornecimento/modelos3d/
-
-# eTutti Slim: STEP baixados do EasyEDA e caches
-etutti/hardware/slim/modelos/baixados/
 __pycache__/
-etutti/hardware/slim/case/out/
-etutti/hardware/slim/pcb/regua/build/drc_*_raw.json
-etutti/firmware/slim/test/*.exe
-etutti/hardware/slim/fornecimento/datasheets/baixados/
-etutti/hardware/slim/modelos/jst/
-etutti/hardware/slim/modelos/vcc/
 
-# eTutti Slim C8: modelo montado no Blender (o GLB passa de 95 MB)
-etutti/hardware/slim/case/blender/build/
-etutti/hardware/slim/case/blender/*.glb
-etutti/hardware/slim/case/blender/*.blend1
-
-# J's own supplier quotes (not to be published)
-etutti/hardware/slim/fab/orçamentos J/
+# eTutti mora no repositorio privado dataehora/batschaueraudio (M1). Os clones antigos ainda
+# tem em etutti/ arquivos que nunca podem ser publicados (orcamentos, amostras licenciadas).
+etutti/
