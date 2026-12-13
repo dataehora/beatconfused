@@ -1,6 +1,6 @@
 # eTutti Slim · Lista de compras do protótipo (1 instrumento)
 
-Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nada cotado em portal.** `n` = número na vista explodida. `cotado pelo J` = valor das cotações que o J fez no portal da JLCPCB em 8 dez 2026 (sem frete nem impostos); `catálogo` = preço visto na página (ou na API de catálogo LCSC); `estimado` = não publicado ou não cotado; `cotação pendente` = só com pedido.
+Gerado por `fornecimento/compras.py` (13 dez 2026 (C9)). **Nada encomendado, nada cotado em portal.** `n` = número na vista explodida. `cotado pelo J` = valor das cotações que o J fez no portal da JLCPCB em 8 dez 2026 (sem frete nem impostos); `catálogo` = preço visto na página (ou na API de catálogo LCSC); `estimado` = não publicado ou não cotado; `cotação pendente` = só com pedido.
 
 ## JLCPCB
 
@@ -70,15 +70,15 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 12 | Casca (MJF PA12 preto, 76,6 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 22,00 | USD 22,00 | estimado |  |
-| 13 | Bandeja (MJF PA12, 54,9 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
+| 12 | Casca (MJF PA12 preto, 80,3 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 23,20 | USD 23,20 | estimado |  |
+| 13 | Bandeja (MJF PA12, 54,7 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 15,80 | USD 15,80 | estimado |  |
 | 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
 | 15 | Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36 | [estudos/botao/botao_ensaio_{100,104,108,112}.step](https://jlc3dp.com) | 4 | 4 | 0,60 | USD 2,40 | estimado | 1 a 4 covinhas no topo identificam a largura |
 | 16 | Knobs de volume e registros (SLA), 3 apertos de cada | [case/out/knob_a9_{volume,registros}_{m00,m08,m15}.step](https://jlc3dp.com) | 2 | 6 | 1,50 | USD 9,00 | estimado |  |
 |  | Frete (2 envios: o primeiro com as cabeças de ensaio, o segundo com as 36) | [-](https://jlc3dp.com) |  | 2 | 20,00 | USD 40,00 | estimado |  |
 
-**Total JLC3DP:** USD 113,00
+**Total JLC3DP:** USD 114,00
 
 ## Accu
 
@@ -104,14 +104,13 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 
 **Total TME:** USD 20,53
 
-## Fornecimento do J
+## RS UK
 
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
-| 24 | Cabo FFC 8 vias 0,5 mm x 20 mm sob medida | texto em fornecimento/PEDIDO_FFC.md | 4 | 6 | - | USD - | fornecimento do J, sem preço | especificação em PEDIDO_FFC.md; fora dos totais |
-| 25 | Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar) | VCC LFB050CTP | 1 | 2 | - | USD - | fornecimento do J, sem preço | o fabricante diz mínimo de 1000; o J consegue a peça; fora dos totais |
+| 24 | Cabo FFC 8 vias 0,5 mm x 30 mm, contatos do mesmo lado (Tipo A) | [Molex Premo-Flex 15266-0073 (RS 144-8168)](https://uk.rs-online.com/web/p/ribbon-cable/1448168) | 4 | 12 | 1,76 | GBP 21,12 | catálogo | preço sem VAT (GBP 2,11 com), visto em 12 dez 2026; 12 = 2 instrumentos x 4 + 4 de reserva; estoque para envio a partir de 14 e 21 dez; frete não incluído |
 
-**Total Fornecimento do J:** sem preço
+**Total RS UK:** GBP 21,12
 
 ## Ferragista / Amazon UK
 
@@ -121,23 +120,22 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 |  | Chave Pozi PZ0 (se não tiver) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Phillips PH0 (parafusos escareados do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
 |  | Chave Pozi PZ1 (autoatarraxante do case) | - | 1 | 1 | 4,00 | GBP 4,00 | estimado |  |
-|  | Broca 3,0 mm (repassar o furo do guia de luz) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Broca 2,4 mm (repassar os furos da bandeja) | - | 1 | 1 | 2,00 | GBP 2,00 | estimado |  |
 |  | Termoencolhível D2 e D3 (emendas do rabicho) | - | 1 | 1 | 3,00 | GBP 3,00 | estimado |  |
 |  | Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar) | - | 1 | 1 | 18,00 | GBP 18,00 | estimado |  |
 
-**Total Ferragista / Amazon UK:** GBP 40,00
+**Total Ferragista / Amazon UK:** GBP 38,00
 
 ## Total geral
 
-**US$ 534,08 (≈ £ 410,83)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: cotado pelo J US$ 96,68; catálogo US$ 75,64; estimado US$ 361,75; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 559,93 (≈ £ 430,72)**, sem impostos e sem o frete da RS. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: cotado pelo J US$ 96,68; catálogo US$ 103,10; estimado US$ 360,15; cotação pendente US$ 0,00.
 
 ## O que falta para fechar o protótipo
 
-1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).
+1. Cabos FFC: Molex 15266-0073 de catálogo (o pedido sob medida `fornecimento/PEDIDO_FFC.md` está suspenso).
 2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.
-3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.
+3. LED D401 (XL-B324SURSYGW): sem modelo 3D do fabricante; conferir quantidade mínima.
 4. Conferir na prévia da JLCPCB: chave E do J101, rotações; principal em 1,6 mm, ENIG, JLC04161H-7628; régua e grade em 1,2 mm, HASL sem chumbo (R52SL).
 Compram-se 2 jogos das peças de casa e 1 só módulo (a cotação do J monta 2 placas principais).
 5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.

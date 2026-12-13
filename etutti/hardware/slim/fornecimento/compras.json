@@ -1,13 +1,13 @@
 {
- "data": "12 dez 2026 (C8)",
- "linhas": 42,
+ "data": "13 dez 2026 (C9)",
+ "linhas": 40,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 534.08,
- "total_gbp": 410.83,
+ "total_usd": 559.93,
+ "total_gbp": 430.72,
  "usd_por_status": {
-  "catálogo": 75.64,
+  "catálogo": 103.1,
   "cotado pelo J": 96.68,
-  "estimado": 361.75,
+  "estimado": 360.15,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -33,7 +33,7 @@
    "USD": 59.5
   },
   "JLC3DP": {
-   "USD": 113.0
+   "USD": 114.0
   },
   "Accu": {
    "GBP": 10.66,
@@ -42,14 +42,14 @@
   "TME": {
    "USD": 20.53
   },
+  "RS UK": {
+   "GBP": 21.12
+  },
   "Ferragista / Amazon UK": {
-   "GBP": 40.0
+   "GBP": 38.0
   }
  },
- "sem_preco": [
-  "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida",
-  "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)"
- ],
+ "sem_preco": [],
  "itens": [
   {
    "n": 1,
@@ -264,13 +264,13 @@
   {
    "n": 12,
    "fornecedor": "JLC3DP",
-   "peca": "Casca (MJF PA12 preto, 76,6 cm3)",
+   "peca": "Casca (MJF PA12 preto, 80,3 cm3)",
    "pn": "case/out/tampo.step",
    "usa": 1,
    "compra": 1,
-   "preco_un": 22.0,
+   "preco_un": 23.2,
    "moeda": "USD",
-   "total": 22.0,
+   "total": 23.2,
    "status": "estimado",
    "link": "https://jlc3dp.com",
    "nota": ""
@@ -278,13 +278,13 @@
   {
    "n": 13,
    "fornecedor": "JLC3DP",
-   "peca": "Bandeja (MJF PA12, 54,9 cm3)",
+   "peca": "Bandeja (MJF PA12, 54,7 cm3)",
    "pn": "case/out/base.step",
    "usa": 1,
    "compra": 1,
-   "preco_un": 16.0,
+   "preco_un": 15.8,
    "moeda": "USD",
-   "total": 16.0,
+   "total": 15.8,
    "status": "estimado",
    "link": "https://jlc3dp.com",
    "nota": ""
@@ -501,31 +501,17 @@
   },
   {
    "n": 24,
-   "fornecedor": "Fornecimento do J",
-   "peca": "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida",
-   "pn": "texto em fornecimento/PEDIDO_FFC.md",
+   "fornecedor": "RS UK",
+   "peca": "Cabo FFC 8 vias 0,5 mm x 30 mm, contatos do mesmo lado (Tipo A)",
+   "pn": "Molex Premo-Flex 15266-0073 (RS 144-8168)",
    "usa": 4,
-   "compra": 6,
-   "preco_un": null,
-   "moeda": "USD",
-   "total": null,
-   "status": "fornecimento do J, sem preço",
-   "link": "",
-   "nota": "especificação em PEDIDO_FFC.md; fora dos totais"
-  },
-  {
-   "n": 25,
-   "fornecedor": "Fornecimento do J",
-   "peca": "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)",
-   "pn": "VCC LFB050CTP",
-   "usa": 1,
-   "compra": 2,
-   "preco_un": null,
-   "moeda": "USD",
-   "total": null,
-   "status": "fornecimento do J, sem preço",
-   "link": "",
-   "nota": "o fabricante diz mínimo de 1000; o J consegue a peça; fora dos totais"
+   "compra": 12,
+   "preco_un": 1.76,
+   "moeda": "GBP",
+   "total": 21.12,
+   "status": "catálogo",
+   "link": "https://uk.rs-online.com/web/p/ribbon-cable/1448168",
+   "nota": "preço sem VAT (GBP 2,11 com), visto em 12 dez 2026; 12 = 2 instrumentos x 4 + 4 de reserva; estoque para envio a partir de 14 e 21 dez; frete não incluído"
   },
   {
    "n": null,
@@ -579,20 +565,6 @@
    "preco_un": 4.0,
    "moeda": "GBP",
    "total": 4.0,
-   "status": "estimado",
-   "link": "",
-   "nota": ""
-  },
-  {
-   "n": null,
-   "fornecedor": "Ferragista / Amazon UK",
-   "peca": "Broca 3,0 mm (repassar o furo do guia de luz)",
-   "pn": "-",
-   "usa": 1,
-   "compra": 1,
-   "preco_un": 2.0,
-   "moeda": "GBP",
-   "total": 2.0,
    "status": "estimado",
    "link": "",
    "nota": ""

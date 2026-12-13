@@ -12,7 +12,7 @@ sys.path.insert(0, SL)
 import verificacao as V  # noqa: E402
 
 T0 = V.inicio()
-HOJE = "12 dez 2026 (C8)"
+HOJE = "13 dez 2026 (C9)"
 VISTO = "8 dez 2026"                                 # date the catalogue prices were read
 USD = {"USD": 1.0, "GBP": 1.30, "EUR": 1.08}          # assumed exchange rates, only for the grand total
 lib = {r["lcsc"]: r for r in json.load(open(os.path.join(HERE, "bom_conferido.json"), encoding="utf-8"))}
@@ -51,8 +51,8 @@ add(9, "SparkFun (ou revendedor no Reino Unido)", "Módulo MicroMod Teensy", "DE
 add(10, "Ormix", "Bateria LiPo 1S 1000 mAh com PCM e fios", "Cellevia LP803040", 1, 1, 9.00, "EUR", cat, "https://ormix.lv/en/product/35361", "estoque 4; vem com plugue SYR-02T: cortar e emendar no rabicho PH (n 27); frete não incluído")
 add(11, "UKeebs", "Switch magnético baixo (com ímã), Full POM Low Profile Magnetic Jade Pro", "Gateron KS-33D (KS-33DD10B060NW-D276)", 32, 70, 0.85, "USD", est, "https://ukeebs.com/products/gateron-full-pom-low-profile-magnetic-jade-pro-switch-set", "pacote de 70 por US$ 59,50 (90 por 75,99), visto só no resumo da busca (a página recusou com 429): O J CONFERE antes de pedir: que é o KS-33D, o estoque e o frete (decisão 8.3 = a)")
 # printed parts
-add(12, "JLC3DP", "Casca (MJF PA12 preto, 76,6 cm3)", "case/out/tampo.step", 1, 1, 22.0, "USD", est, "https://jlc3dp.com")
-add(13, "JLC3DP", "Bandeja (MJF PA12, 54,9 cm3)", "case/out/base.step", 1, 1, 16.0, "USD", est, "https://jlc3dp.com")
+add(12, "JLC3DP", "Casca (MJF PA12 preto, 80,3 cm3)", "case/out/tampo.step", 1, 1, 23.2, "USD", est, "https://jlc3dp.com")
+add(13, "JLC3DP", "Bandeja (MJF PA12, 54,7 cm3)", "case/out/base.step", 1, 1, 15.8, "USD", est, "https://jlc3dp.com")
 add(14, "JLC3DP", "Espaçadores da régua D3,8/D2,2 x 1,3 (MJF)", "case/out/espacador_regua.step (case/espacador.py)", 8, 10, 0.20, "USD", est, "https://jlc3dp.com", "2 de reserva")
 add(15, "JLC3DP", "Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F)", "estudos/botao/botao{,_textura}.step", 32, 36, 0.60, "USD", est, "https://jlc3dp.com", "usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva")
 add(15, "JLC3DP", "Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36", "estudos/botao/botao_ensaio_{100,104,108,112}.step", 4, 4, 0.60, "USD", est, "https://jlc3dp.com", "1 a 4 covinhas no topo identificam a largura")
@@ -70,13 +70,11 @@ add(None, "Accu", "Frete", "-", 0, 1, 3.50, "GBP", est, ACCU)
 add(23, "TME", "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", 17, 100, 0.0853, "USD", cat, "https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", "mínimo 100; estoque 13 100")
 add(None, "TME", "Frete", "-", 0, 1, 12.0, "USD", est, "https://www.tme.eu")
 # FFC, light pipe, tools and consumables
-add(24, "Fornecimento do J", "Cabo FFC 8 vias 0,5 mm x 20 mm sob medida", "texto em fornecimento/PEDIDO_FFC.md", 4, 6, None, "USD", "fornecimento do J, sem preço", "", "especificação em PEDIDO_FFC.md; fora dos totais")
-add(25, "Fornecimento do J", "Guia de luz 3 mm com encaixe de pressão pela frente, 12,7 mm (sem cortar)", "VCC LFB050CTP", 1, 2, None, "USD", "fornecimento do J, sem preço", "", "o fabricante diz mínimo de 1000; o J consegue a peça; fora dos totais")
+add(24, "RS UK", "Cabo FFC 8 vias 0,5 mm x 30 mm, contatos do mesmo lado (Tipo A)", "Molex Premo-Flex 15266-0073 (RS 144-8168)", 4, 12, 1.76, "GBP", cat, "https://uk.rs-online.com/web/p/ribbon-cable/1448168", "preço sem VAT (GBP 2,11 com), visto em 12 dez 2026; 12 = 2 instrumentos x 4 + 4 de reserva; estoque para envio a partir de 14 e 21 dez; frete não incluído")
 add(None, "Ferragista / Amazon UK", "Chave Torx T8", "-", 1, 1, 3.00, "GBP", est, "https://www.accu.co.uk", "necessária para o parafuso do módulo")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ0 (se não tiver)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Chave Phillips PH0 (parafusos escareados do case)", "-", 1, 1, 4.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Chave Pozi PZ1 (autoatarraxante do case)", "-", 1, 1, 4.00, "GBP", est, "")
-add(None, "Ferragista / Amazon UK", "Broca 3,0 mm (repassar o furo do guia de luz)", "-", 1, 1, 2.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Broca 2,4 mm (repassar os furos da bandeja)", "-", 1, 1, 2.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Termoencolhível D2 e D3 (emendas do rabicho)", "-", 1, 1, 3.00, "GBP", est, "")
 add(None, "Ferragista / Amazon UK", "Solda 0,5-0,8 mm, fluxo, adesivo para os fios, caneta de tinta branca (se faltar)", "-", 1, 1, 18.00, "GBP", est, "")
@@ -113,11 +111,11 @@ for forn in dict.fromkeys(x["fornecedor"] for x in L):
             md.append("| %s | %s | %s | %s | %d | %s | %s %s | %s | %s |" % (x["n"] or "", x["peca"], link, x["usa"] or "", x["compra"], br(x["preco_un"], 4 if (x["preco_un"] or 1) < 0.1 else 2),
                                                                       x["moeda"], br(x["total"]), x["status"], x["nota"]))
     md += ["", "**Total %s:** %s" % (forn, " + ".join("%s %s" % (m, br(v)) for m, v in tot.get(forn, {}).items()) or "sem preço"), ""]
-md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: %s." % (br(res["total_usd"]), br(res["total_gbp"]), res["cambio_assumido"]),
-       "Por status: cotado pelo J US$ %s; catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s (os cabos FFC e o guia de luz não têm valor)." % (br(por_status[cot]), br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
+md += ["## Total geral", "", "**US$ %s (≈ £ %s)**, sem impostos e sem o frete da RS. Câmbio assumido: %s." % (br(res["total_usd"]), br(res["total_gbp"]), res["cambio_assumido"]),
+       "Por status: cotado pelo J US$ %s; catálogo US$ %s; estimado US$ %s; cotação pendente US$ %s." % (br(por_status[cot]), br(por_status[cat]), br(por_status[est]), br(por_status[pend])), "",
        "## O que falta para fechar o protótipo", "",
-       "1. Cabos FFC: fornecimento do J (especificação em `fornecimento/PEDIDO_FFC.md`).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
-       "3. Guia de luz VCC LFB050CTP: conferir na DigiKey o preço e a venda avulsa.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações; principal em 1,6 mm, ENIG, JLC04161H-7628; régua e grade em 1,2 mm, HASL sem chumbo (R52SL).",
+       "1. Cabos FFC: Molex 15266-0073 de catálogo (o pedido sob medida `fornecimento/PEDIDO_FFC.md` está suspenso).", "2. KS-33D: abrir a página da UKeebs e confirmar modelo, preço, estoque e frete.",
+       "3. LED D401 (XL-B324SURSYGW): sem modelo 3D do fabricante; conferir quantidade mínima.", "4. Conferir na prévia da JLCPCB: chave E do J101, rotações; principal em 1,6 mm, ENIG, JLC04161H-7628; régua e grade em 1,2 mm, HASL sem chumbo (R52SL).",
        "Compram-se 2 jogos das peças de casa e 1 só módulo (a cotação do J monta 2 placas principais).", "5. Ferro de solda, multímetro e cabo USB-C de dados: supostos já disponíveis.", "",
        "**Bateria de reserva** (a Ormix mostrava 4 unidades): célula genérica 803040 1000 mAh com PCM e 2 fios, 40 x 30 x 8 mm (cabe no vão da LP803040); drones-spare-parts.com, € 6,99 (visto no resumo da busca) "
        "ou ampul.eu, € 6,43 (não envia para o Reino Unido). Sem folha de dados: conferir medidas, PCM e polaridade antes de usar.", ""]
