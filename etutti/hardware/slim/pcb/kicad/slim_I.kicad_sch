@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964")
 	(paper "A4")
-	(title_block (title "eTutti Slim · I · Interface") (date "2026-12-07") (rev "Slim R40SL A19") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
+	(title_block (title "eTutti Slim · I · Interface") (date "2026-12-13") (rev "Slim R58SL C9") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
 	(lib_symbols
 		(symbol "slim:AO3400A"
 		(pin_names
@@ -496,10 +496,9 @@
 		)
 		(embedded_fonts no)
 	)
-		(symbol "slim:LED_RG_0805"
+		(symbol "slim:LED_RG_CA_3mm"
 		(pin_names
 			(offset 0)
-			(hide yes)
 		)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -516,7 +515,7 @@
 				)
 			)
 		)
-		(property "Value" "LED_Dual_AAKK"
+		(property "Value" "LED_Dual_KAK"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -527,7 +526,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 0.762 0 0)
+			(at 1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -538,7 +537,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0.762 0 0)
+			(at 1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -548,7 +547,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual LED, cathodes on pins 3 and 4"
+		(property "Description" "Dual LED, common anode on pin 2"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -581,11 +580,11 @@
 				)
 			)
 		)
-		(symbol "LED_RG_0805_0_1"
+		(symbol "LED_RG_CA_3mm_0_1"
 			(polyline
 				(pts
-					(xy -5.08 2.54)
-					(xy 2.032 2.54)
+					(xy -4.572 0)
+					(xy -2.54 0)
 				)
 				(stroke
 					(width 0)
@@ -595,17 +594,15 @@
 					(type none)
 				)
 			)
-			(polyline
-				(pts
-					(xy -5.08 -2.54)
-					(xy 2.032 -2.54)
-				)
+			(circle
+				(center -2.54 0)
+				(radius 0.2794)
 				(stroke
 					(width 0)
 					(type default)
 				)
 				(fill
-					(type none)
+					(type outline)
 				)
 			)
 			(polyline
@@ -693,6 +690,21 @@
 			)
 			(polyline
 				(pts
+					(xy 2.032 2.54)
+					(xy -2.54 2.54)
+					(xy -2.54 -2.54)
+					(xy 2.032 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
 					(xy 3.302 4.064)
 					(xy 4.826 5.588)
 					(xy 4.064 5.588)
@@ -734,43 +746,7 @@
 				)
 			)
 		)
-		(symbol "LED_RG_0805_1_1"
-			(pin passive line
-				(at -7.62 2.54 0)
-				(length 3.048)
-				(name "A1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -7.62 -2.54 0)
-				(length 3.048)
-				(name "A2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
+		(symbol "LED_RG_CA_3mm_1_1"
 			(pin passive line
 				(at 7.62 2.54 180)
 				(length 3.81)
@@ -790,6 +766,24 @@
 				)
 			)
 			(pin passive line
+				(at -7.62 0 0)
+				(length 3.048)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
 				(at 7.62 -2.54 180)
 				(length 3.81)
 				(name "K2"
@@ -799,7 +793,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1811,37 +1805,34 @@
 	(global_label "REG_ADC" (shape passive) (at 250.19 83.82 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "307b5fbb-f1c8-5eee-8574-37568fdbd634") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 250.19 83.82 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
 	(wire (pts (xy 260.35 83.82) (xy 262.89 83.82)) (stroke (width 0) (type default)) (uuid "765d9e9a-f02b-5aec-bb05-7a1cd35a54d1"))
 	(global_label "GND" (shape passive) (at 262.89 83.82 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "74d4faf6-8e0c-5b6c-9bfb-6502e591b52b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 262.89 83.82 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
-	(symbol (lib_id "slim:LED_RG_0805") (at 33.02 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "32ed0864-4928-58b2-8493-dd94251c8fbe")
+	(symbol (lib_id "slim:LED_RG_CA_3mm") (at 33.02 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "32ed0864-4928-58b2-8493-dd94251c8fbe")
 		(property "Reference" "D401" (at 25.4 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "XL-2012SURUGC" (at 25.4 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "slim:LED_0805_RG_4pad" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "XL-B324SURSYGW" (at 25.4 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "slim:LED_3mm_RA_XL-B324" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "C9 / R58SL: LED de estado na PAREDE ESQUERDA, sem guia de luz: 3 mm vermelho / verde-amarelado XINGLIGHT, ANODO COMUM (pino 3; 1 = catodo verde, 2 = catodo vermelho), terminais dobrados 90 graus 2 mm atras da aba, eixo 2,5 mm acima da placa; acende com o pino em nivel BAIXO; soldado em casa" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "I3" (at 40.64 95.25 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "LCSC" "C965845" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Montagem" "casa (face de cima)" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "2" (uuid "312ca87a-a9a3-598a-a0b9-a38323a6434f"))
-		(pin "4" (uuid "624deb40-5467-5c84-b4f7-ffa27ddea807"))
+		(property "LCSC" "C2895561" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Montagem" "casa (face de cima, furo passante)" (at 33.02 101.6 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "8db95b00-8d50-5d85-b7b8-3cba793ba233"))
 		(pin "3" (uuid "c1a2ec96-205c-5d0a-a306-cf57d5c28a33"))
+		(pin "2" (uuid "312ca87a-a9a3-598a-a0b9-a38323a6434f"))
 		(instances (project "slim" (path "/1334544a-ab0d-5385-a5b2-3013af2a9cd8/e4bb3b4d-2ef0-5ff2-9cbe-3ba8ead89964" (reference "D401") (unit 1))))
 	)
-	(wire (pts (xy 25.4 99.06) (xy 22.86 99.06)) (stroke (width 0) (type default)) (uuid "98a52e2c-f13a-59fe-9546-b533671d6c70"))
-	(global_label "+3V3" (shape passive) (at 22.86 99.06 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "95799ac9-53e4-5c06-944c-98995ede217b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 22.86 99.06 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
-	(wire (pts (xy 25.4 104.14) (xy 22.86 104.14)) (stroke (width 0) (type default)) (uuid "7404faa9-6bde-51f3-9ef7-5cb64e27fba2"))
-	(global_label "+3V3" (shape passive) (at 22.86 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "abc43459-80a1-556b-9e90-4fcf8630289b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 22.86 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
 	(wire (pts (xy 40.64 99.06) (xy 43.18 99.06)) (stroke (width 0) (type default)) (uuid "fd64cb63-e68c-51de-a554-f8f858cd5f11"))
-	(global_label "LED_R_K" (shape passive) (at 43.18 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "21b376ea-08cd-5595-a5cc-9bf8f3d31fda") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 99.06 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
-	(wire (pts (xy 40.64 104.14) (xy 43.18 104.14)) (stroke (width 0) (type default)) (uuid "7a0bd621-e0e9-5b46-b925-7f80cfd0e9ba"))
-	(global_label "LED_G_K" (shape passive) (at 43.18 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e14498a5-88dd-50dd-a5cf-90586a6c2deb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(global_label "LED_G_K" (shape passive) (at 43.18 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "21b376ea-08cd-5595-a5cc-9bf8f3d31fda") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 99.06 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
+	(wire (pts (xy 25.4 101.6) (xy 22.86 101.6)) (stroke (width 0) (type default)) (uuid "7a0bd621-e0e9-5b46-b925-7f80cfd0e9ba"))
+	(global_label "+3V3" (shape passive) (at 22.86 101.6 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e14498a5-88dd-50dd-a5cf-90586a6c2deb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 22.86 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire (pts (xy 40.64 104.14) (xy 43.18 104.14)) (stroke (width 0) (type default)) (uuid "98a52e2c-f13a-59fe-9546-b533671d6c70"))
+	(global_label "LED_R_K" (shape passive) (at 43.18 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "95799ac9-53e4-5c06-944c-98995ede217b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
 	(symbol (lib_id "slim:R") (at 76.2 99.06 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0876b07d-96fe-5152-8e6f-25be4a7507d7")
 		(property "Reference" "R409" (at 72.39 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "330" (at 72.39 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "820" (at 72.39 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "C9: LED lateral visto de frente; Vf vermelho 1,8 a 2,4 V: cerca de 1,0 a 1,7 mA" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "I3" (at 80.01 95.25 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "LCSC" "C25104" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C25135" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Montagem" "JLC" (at 76.2 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "4d09dada-e3c5-530d-bc7d-9126e607ddfa"))
 		(pin "2" (uuid "9286238b-da1a-53e3-87ef-0bccdc56a070"))
@@ -1853,12 +1844,12 @@
 	(global_label "LED_R_K" (shape passive) (at 82.55 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d5dea43d-a748-53d8-a7f0-5e8ee4407a29") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 82.55 99.06 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))))
 	(symbol (lib_id "slim:R") (at 111.76 99.06 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0112f729-fcf3-5bbb-a3bd-e032a00e4eb0")
 		(property "Reference" "R410" (at 107.95 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "33" (at 107.95 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "270" (at 107.95 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "C9: Vf verde-amarelado 2,0 a 2,6 V: cerca de 2,2 a 4,4 mA (maximo da folha 20 mA)" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Codigo" "I3" (at 115.57 95.25 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "LCSC" "C25105" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C25099" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Montagem" "JLC" (at 111.76 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "1067c576-f864-55c1-b644-78da0074ac6b"))
 		(pin "2" (uuid "c8c0f1ca-a110-5ad2-8be9-8c371adf7012"))

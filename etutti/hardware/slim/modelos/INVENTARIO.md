@@ -1,6 +1,6 @@
 # eTutti Slim · Inventário de modelos 3D e especificações (SPEC R49SL, sessão C7)
 
-Gerado por `modelos/inventario.py` em 2026-12-12 23:58. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-13 02:16. Não editar à mão.
 
 **54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 35, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, faltando 1, fornecido pelo J 10, próprio 5. Com especificação: 54.
 
@@ -9,7 +9,7 @@ Furos, e pontos de teste não são peças.
 
 ## Faltando (o J busca)
 
-- **LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante (XINGLIGHT XL-B324SURSYGW (C2895561))**: OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substitui o D401 0805 C965845 quando a eletrônica atualizar a BOM
+- **LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante (XINGLIGHT XL-B324SURSYGW (C2895561))**: OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substituiu o D401 0805 C965845 na BOM (C9 etapa 3)
 
 ## Aproximações que aguardam decisão do J
 
@@ -24,7 +24,6 @@ Furos, e pontos de teste não são peças.
 | principal | C260 | 1 | Samsung Electro-Mechanics CL05B103KB5NNNC (C15195) | baixado | biblioteca 3D do KiCad 10 (C_0402_1005Metric) | https://jlcpcb.com/partdetail/15869-CL05B103KB5NNNC/C15195 ; cópia local C15195.pdf |
 | principal | C301 C303 C306 | 3 | Samsung Electro-Mechanics CL05A225MQ5NSNC (C12530) | baixado | biblioteca 3D do KiCad 10 (C_0402_1005Metric) | https://jlcpcb.com/partdetail/13164-CL05A225MQ5NSNC/C12530 ; cópia local C12530.pdf |
 | principal | C305 C308 | 2 | Samsung Electro-Mechanics CL05A105KA5NQNC (C52923) | baixado | biblioteca 3D do KiCad 10 (C_0402_1005Metric) | https://jlcpcb.com/partdetail/53938-CL05A105KA5NQNC/C52923 ; cópia local C52923.pdf |
-| principal | D401 | 1 | XINGLIGHT XL-2012SURUGC (C965845) | baixado | modelos/baixados/led_0805_RGCA_D401_C965845.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XINGLIGHT-XL2012SURUGC/C965845 ; cópia local C965845.pdf |
 | principal | FB301 | 1 | Sunlord GZ1608D601TF (C1002) | baixado | modelos/baixados/fb_600R_FB301_C1002.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/Sunlord-GZ1608D601TF/C1002 ; cópia local C1002.pdf |
 | principal | H101 | 1 | Wurth Elektronik 9774025151R (C7496631) | fornecido pelo J | modelos/wurth_9774025151R/3D/9774025151R.stp: (biblioteca SamacSys, 7 dez 2026) | https://jlcpcb.com/partdetail/WurthElektronik-9774025151R/C7496631 ; cópia local C7496631.pdf |
 | principal | J101 | 1 | UMAX 91302-42-067RCE (C48985906) | baixado | modelos/baixados/m2_91302-42-067_C48985906.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/UMAX-91302_42067RCE/C48985906 ; cópia local C48985906.pdf |
@@ -41,11 +40,12 @@ Furos, e pontos de teste não são peças.
 | principal | R204, R273 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF1501TCE (C25867) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26610-0402WGF1501TCE/C25867 ; cópia local C25867.pdf |
 | principal | R205 R259, R276, R262 | 4 | UNI-ROYAL(Uniroyal Elec) 0402WGF1002TCE (C25744) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26487-0402WGF1002TCE/C25744 ; cópia local C25744.pdf |
 | principal | R208 R209, R251 R252, R253 R287 | 6 | UNI-ROYAL(Uniroyal Elec) 0402WGF1004TCE (C26083) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26826-0402WGF1004TCE/C26083 ; cópia local C26083.pdf |
-| principal | R270, R409 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF3300TCE (C25104) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25847-0402WGF3300TCE/C25104 ; cópia local C25104.pdf |
+| principal | R270 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF3300TCE (C25104) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25847-0402WGF3300TCE/C25104 ; cópia local C25104.pdf |
 | principal | R271 R272 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF1001TCE (C11702) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/12256-0402WGF1001TCE/C11702 ; cópia local C11702.pdf |
 | principal | R275 R277 | 2 | UNI-ROYAL(Uniroyal Elec) 0402WGF4701TCE (C25900) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/26643-0402WGF4701TCE/C25900 ; cópia local C25900.pdf |
 | principal | R286 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF4700TCE (C25117) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25117 ; cópia local C25117.pdf |
-| principal | R410 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF330JTCE (C25105) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/25848-0402WGF330JTCE/C25105 ; cópia local C25105.pdf |
+| principal | R409 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF8200TCE (C25135) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25135 ; cópia local C25135.pdf |
+| principal | R410 | 1 | UNI-ROYAL(Uniroyal Elec) 0402WGF2700TCE (C25099) | baixado | biblioteca 3D do KiCad 10 (R_0402_1005Metric) | https://jlcpcb.com/partdetail/C25099 ; cópia local C25099.pdf |
 | principal | SW401 | 1 | ALPSALPINE SRBV170501 (C470375) | fornecido pelo J | modelos/alps_SRBV170501/3D/SRBV170501.stp: (biblioteca SamacSys, 7 dez 2026); a aba do lado do eixo fica solta (não chega ao tampo). Footprint corrigido na C3 (terminais 6..10) | https://jlcpcb.com/partdetail/ALPSALPINE-SRBV170501/C470375 ; cópia local C470375.pdf |
 | principal | SW403 | 1 | XKB Connection TS-1187A-B-A-B (C318884) | baixado | modelos/baixados/botao_TS-1187A_C318884.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/XKBConnection-TS_1187A_B_AB/C318884 ; cópia local C318884.pdf |
 | principal | U201 | 1 | STMicroelectronics USBLC6-2SC6 (C7519) | baixado | modelos/baixados/usblc6_U201_C7519.step (EasyEDA (pelo código LCSC)) | https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519 ; cópia local C7519.pdf |
@@ -68,7 +68,7 @@ Furos, e pontos de teste não são peças.
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |
 | montagem | pés | 17 | Pé autocolante de silicone D8 x 2,0 (FIX&FASTEN FIX-RF8-2A) | construído (exceção aprovada R46SL) | construidos/pe_FIX-RF8-2A.step | https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ |
 | montagem | plugue + rabicho da bateria | 1 | Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm) (JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)) | fornecido pelo J | jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py | https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261 |
-| principal | D401 (novo, lateral) | 1 | LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante (XINGLIGHT XL-B324SURSYGW (C2895561)) | faltando | sem modelo: STEP do EasyEDA NÃO baixado (falta o OK do J); na conferência só um volume pelas cotas da folha | https://www.lcsc.com/product-detail/C2895561.html ; falta: OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substitui o D401 0805 C965845 quando a eletrônica atualizar a BOM |
+| principal | D401 (novo, lateral) | 1 | LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante (XINGLIGHT XL-B324SURSYGW (C2895561)) | faltando | sem modelo: STEP do EasyEDA NÃO baixado (falta o OK do J); no posicionamento só o volume pelas cotas da folha (footprint slim:LED_3mm_RA_XL-B324) | https://www.lcsc.com/product-detail/C2895561.html ; falta: OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substituiu o D401 0805 C965845 na BOM (C9 etapa 3) |
 | próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |
 | próprio | botões | 32 | Cabeça de botão (desenho nosso) | próprio | estudos/botao/botao.py | SPEC |
 | próprio | knobs | 2 | Knobs de volume e registros (desenho nosso) | próprio | case/knob_a9.py | SPEC |

@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "e46aa03b-2f84-51d9-a670-3ac76229fb4a")
 	(paper "A3")
-	(title_block (title "eTutti Slim · F · Fone") (date "2026-12-07") (rev "Slim R40SL A19") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
+	(title_block (title "eTutti Slim · F · Fone") (date "2026-12-13") (rev "Slim R58SL C9") (company "beatconfused.com") (comment 1 "etutti/hardware/slim/pcb/schematic.py escreve este arquivo; nao editar a mao"))
 	(lib_symbols
 		(symbol "slim:C"
 		(pin_numbers

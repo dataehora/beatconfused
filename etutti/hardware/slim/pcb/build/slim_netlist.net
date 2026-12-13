@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\julia\\OneDrive\\Documentos\\GitHub\\beatconfused\\etutti\\hardware\\slim\\pcb\\kicad\\slim.kicad_sch")
-		(date "2026-12-07T23:46:43")
+		(date "2026-12-13T00:04:23")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -11,8 +11,8 @@
 			(title_block
 				(title "eTutti Slim · esquema")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim.kicad_sch")
 				(comment
 					(number "1")
@@ -59,8 +59,8 @@
 			(title_block
 				(title "eTutti Slim · P · Processador")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim_P.kicad_sch")
 				(comment
 					(number "1")
@@ -107,8 +107,8 @@
 			(title_block
 				(title "eTutti Slim · E · Energia")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim_E.kicad_sch")
 				(comment
 					(number "1")
@@ -155,8 +155,8 @@
 			(title_block
 				(title "eTutti Slim · F · Fone")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim_F.kicad_sch")
 				(comment
 					(number "1")
@@ -203,8 +203,8 @@
 			(title_block
 				(title "eTutti Slim · I · Interface")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim_I.kicad_sch")
 				(comment
 					(number "1")
@@ -251,8 +251,8 @@
 			(title_block
 				(title "eTutti Slim · R · Reguas")
 				(company "beatconfused.com")
-				(rev "Slim R40SL A19")
-				(date "2026-12-07")
+				(rev "Slim R58SL C9")
+				(date "2026-12-13")
 				(source "slim_R.kicad_sch")
 				(comment
 					(number "1")
@@ -5304,28 +5304,28 @@
 		)
 		(comp
 			(ref "D401")
-			(value "XL-2012SURUGC")
-			(footprint "slim:LED_0805_RG_4pad")
-			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
-			(description "R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume")
+			(value "XL-B324SURSYGW")
+			(footprint "slim:LED_3mm_RA_XL-B324")
+			(datasheet "https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561")
+			(description "C9 / R58SL: LED de estado na PAREDE ESQUERDA, sem guia de luz: 3 mm vermelho / verde-amarelado XINGLIGHT, ANODO COMUM (pino 3; 1 = catodo verde, 2 = catodo vermelho), terminais dobrados 90 graus 2 mm atras da aba, eixo 2,5 mm acima da placa; acende com o pino em nivel BAIXO; soldado em casa")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C965845")
+					(name "LCSC") "C2895561")
 				(field
-					(name "Montagem") "casa (face de cima)")
+					(name "Montagem") "casa (face de cima, furo passante)")
 				(field
-					(name "Footprint") "slim:LED_0805_RG_4pad")
+					(name "Footprint") "slim:LED_3mm_RA_XL-B324")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
+					(name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561")
 				(field
-					(name "Description") "R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume")
+					(name "Description") "C9 / R58SL: LED de estado na PAREDE ESQUERDA, sem guia de luz: 3 mm vermelho / verde-amarelado XINGLIGHT, ANODO COMUM (pino 3; 1 = catodo verde, 2 = catodo vermelho), terminais dobrados 90 graus 2 mm atras da aba, eixo 2,5 mm acima da placa; acende com o pino em nivel BAIXO; soldado em casa")
 			)
 			(libsource
 				(lib "slim")
-				(part "LED_RG_0805")
-				(description "Dual LED, cathodes on pins 3 and 4")
+				(part "LED_RG_CA_3mm")
+				(description "Dual LED, common anode on pin 2")
 			)
 			(property
 				(name "Codigo")
@@ -5333,11 +5333,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C965845")
+				(value "C2895561")
 			)
 			(property
 				(name "Montagem")
-				(value "casa (face de cima)")
+				(value "casa (face de cima, furo passante)")
 			)
 			(property
 				(name "Sheetname")
@@ -5365,16 +5365,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
+							(num "3")
 						)
 						(pin
 							(num "1")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 					)
 				)
@@ -6249,13 +6246,14 @@
 		)
 		(comp
 			(ref "R409")
-			(value "330")
+			(value "820")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "C9: LED lateral visto de frente; Vf vermelho 1,8 a 2,4 V: cerca de 1,0 a 1,7 mA")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C25104")
+					(name "LCSC") "C25135")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -6264,8 +6262,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "C9: LED lateral visto de frente; Vf vermelho 1,8 a 2,4 V: cerca de 1,0 a 1,7 mA")
 			)
 			(libsource
 				(lib "slim")
@@ -6278,7 +6275,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25104")
+				(value "C25135")
 			)
 			(property
 				(name "Montagem")
@@ -6321,14 +6318,14 @@
 		)
 		(comp
 			(ref "R410")
-			(value "33")
+			(value "270")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(description "A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
+			(description "C9: Vf verde-amarelado 2,0 a 2,6 V: cerca de 2,2 a 4,4 mA (maximo da folha 20 mA)")
 			(fields
 				(field
 					(name "Codigo") "I3")
 				(field
-					(name "LCSC") "C25105")
+					(name "LCSC") "C25099")
 				(field
 					(name "Montagem") "JLC")
 				(field
@@ -6337,7 +6334,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
+					(name "Description") "C9: Vf verde-amarelado 2,0 a 2,6 V: cerca de 2,2 a 4,4 mA (maximo da folha 20 mA)")
 			)
 			(libsource
 				(lib "slim")
@@ -6350,7 +6347,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25105")
+				(value "C25099")
 			)
 			(property
 				(name "Montagem")
@@ -7937,8 +7934,8 @@
 		)
 		(libpart
 			(lib "slim")
-			(part "LED_RG_0805")
-			(description "Dual LED, cathodes on pins 3 and 4")
+			(part "LED_RG_CA_3mm")
+			(description "Dual LED, common anode on pin 2")
 			(footprints
 				(fp "LED*")
 				(fp "LED_SMD:*")
@@ -7948,7 +7945,7 @@
 				(field
 					(name "Reference") "D")
 				(field
-					(name "Value") "LED_Dual_AAKK")
+					(name "Value") "LED_Dual_KAK")
 				(field
 					(name "Footprint")
 				)
@@ -7956,7 +7953,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Dual LED, cathodes on pins 3 and 4")
+					(name "Description") "Dual LED, common anode on pin 2")
 			)
 			(pins
 				(pin
@@ -7966,17 +7963,12 @@
 				)
 				(pin
 					(num "2")
-					(name "A1")
-					(type "passive")
-				)
-				(pin
-					(num "3")
 					(name "K2")
 					(type "passive")
 				)
 				(pin
-					(num "4")
-					(name "A2")
+					(num "3")
+					(name "A")
 					(type "passive")
 				)
 			)
@@ -9074,14 +9066,8 @@
 			)
 			(node
 				(ref "D401")
-				(pin "2")
-				(pinfunction "A1_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D401")
-				(pin "4")
-				(pinfunction "A2_4")
+				(pin "3")
+				(pinfunction "A_3")
 				(pintype "passive")
 			)
 			(node
@@ -10179,8 +10165,8 @@
 			(class "Default")
 			(node
 				(ref "D401")
-				(pin "3")
-				(pinfunction "K2_3")
+				(pin "1")
+				(pinfunction "K1_1")
 				(pintype "passive")
 			)
 			(node
@@ -10211,8 +10197,8 @@
 			(class "Default")
 			(node
 				(ref "D401")
-				(pin "1")
-				(pinfunction "K1_1")
+				(pin "2")
+				(pinfunction "K2_2")
 				(pintype "passive")
 			)
 			(node

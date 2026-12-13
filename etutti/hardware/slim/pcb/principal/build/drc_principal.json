@@ -1,7 +1,9 @@
 {
- "erros": 0,
+ "erros": 2,
  "avisos": 0,
- "nao_ligados": 0,
+ "nao_ligados": 267,
  "paridade": 0,
- "tipos": {}
+ "tipos": {
+  "copper_edge_clearance": 2
+ }
 }

@@ -41,7 +41,7 @@ add(None, "JLCPCB", "Frete das placas", "-", 0, 1, 30.0, "USD", est, JLC, "sem i
 add(4, "LCSC", "Espaçador SMD M2,5 do módulo (H101)", "Würth 9774025151R (C7496631)", 1, 2, 0.63, "USD", cat, LC % "C7496631", "preço visto na biblioteca JLCPCB; 2º = 2º jogo")
 add(5, "LCSC", "Chave de registros, 7 posições (SW401)", "Alps SRBV170501 (C470375)", 1, 2, lib["C470375"]["preco_usd"], "USD", cat, LC % "C470375", "estoque 310; 2º jogo para a 2ª placa")
 add(6, "LCSC", "Conector de fone 3,5 mm (J301)", "XKB PJ-320A (C2884926)", 1, 5, lib["C2884926"]["preco_usd"], "USD", cat, LC % "C2884926", "mínimo 5 (cobre o 2º jogo)")
-add(7, "LCSC", "LED bicolor 0805 (D401)", "XINGLIGHT XL-2012SURUGC (C965845)", 1, 20, lib["C965845"]["preco_usd"], "USD", cat, LC % "C965845", "mínimo estimado 20 (cobre o 2º jogo)")
+add(7, "LCSC", "LED 3 mm vermelho / verde-amarelado, ânodo comum, furo passante (D401, parede esquerda)", "XINGLIGHT XL-B324SURSYGW (C2895561)", 1, 5, 0.044, "USD", est, LC % "C2895561", "preço visto no catálogo; quantidade mínima não conferida; 5 cobre o 2º jogo")
 add(26, "LCSC", "Conector da bateria na placa (J202), furo passante, face de cima", "JST B2B-PH-K-S (C131337)", 1, 5, 0.032, "USD", cat, LC % "C131337", "mínimo estimado 5; cobre o 2º jogo")
 add(27, "The Pi Hut (ou DigiKey)", "Rabicho de bateria com plugue PH 2 vias, 100 mm, AWG26", "Adafruit 261", 1, 2, 0.90, "GBP", cat, "https://thepihut.com/collections/adafruit-cables/products/jst-ph-2-pin-jumper-cable-100mm-long", "conector compatível (não é JST original); conferir a polaridade com multímetro; 2º = 2º jogo; frete não incluído")
 add(None, "LCSC", "Frete", "-", 0, 1, 10.0, "USD", est, "https://www.lcsc.com", "pode ir no mesmo envio da JLCPCB")

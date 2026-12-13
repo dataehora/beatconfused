@@ -291,5 +291,21 @@
   "pdf": "fornecimento/datasheets/baixados/C131337.pdf",
   "bytes": 229376,
   "data": "2026-12-07"
+ },
+ "C25099": {
+  "fabricante": "UNI-ROYAL(Uniroyal Elec)",
+  "pn": "0402WGF2700TCE",
+  "pagina": "https://jlcpcb.com/partdetail/C25099",
+  "pdf": "fornecimento/datasheets/baixados/C25099.pdf",
+  "bytes": 467557,
+  "data": "2026-12-13 (cópia local da folha da série 0402WGF, a mesma do C25104)"
+ },
+ "C25135": {
+  "fabricante": "UNI-ROYAL(Uniroyal Elec)",
+  "pn": "0402WGF8200TCE",
+  "pagina": "https://jlcpcb.com/partdetail/C25135",
+  "pdf": "fornecimento/datasheets/baixados/C25135.pdf",
+  "bytes": 467557,
+  "data": "2026-12-13 (cópia local da folha da série 0402WGF, a mesma do C25104)"
  }
 }

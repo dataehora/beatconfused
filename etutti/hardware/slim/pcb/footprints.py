@@ -17,10 +17,8 @@ library always matches the schematic. Writes pcb/kicad/slim.pretty/:
       PCB view). Pads: 1, 2 sleeve; 3 ring; 4 tip; 5 tip switch (normally
       closed against 4, opens when a plug is in). Mouth towards -y.
   Jack_3.5mm_PJ-320A_THT          F2 (A18/R36SL), XKB PJ-320A (LCSC C2884926), through-hole, TOP face, soldered at home; 4 tip, 3 ring1, 2 ring2, 5 sleeve.
-  LED_0805_RG_4pad                I3, XINGLIGHT XL-2012SURUGC (C965845),
-      recommended pad layout 2.6 x 1.6: pads 0.85 x 0.55. Pads: 1 red
-      cathode, 2 red anode, 3 green cathode, 4 green anode (common anode:
-      2 and 4 on +3V3; C2: text corrected, code and board were already right).
+  LED_3mm_RA_XL-B324              I3 (C9), XINGLIGHT XL-B324SURSYGW (C2895561), side LED in the left wall: 3 holes D0.9 at 2.54 mm,
+      pads 1.6 x 1.8; 1 = green cathode, 2 = red cathode, 3 = common anode (+3V3).
   Gateron_Magnetic_MX_1u          copy of etutti/hardware/etuttino.pretty.
 """
 import json
@@ -151,18 +149,19 @@ def jack320():
     return name
 
 
-LED_PADS = {"1": (-0.775, -0.4), "2": (0.775, -0.4), "3": (-0.775, 0.4), "4": (0.775, 0.4)}      # R8SL: XL-2012SURUGC pads from the XINGLIGHT sheet (0.55 square, 1.0 apart in x, 0.25 in y)
 
 
-def led():
-    name = "LED_0805_RG_4pad"
-    L = head(name, "LED 2.0 x 1.25 mm red / green, 4 pads, XINGLIGHT XL-2012SURUGC (LCSC C965845), hand-soldered; "
-                   "1 red K, 2 red A, 3 green K, 4 green A", "LED 0805 bicolor", ref_y=-1.6, val_y=1.6)
-    L += [rect(-1.0, -0.625, 1.0, 0.625, "F.Fab", 0.1), line(-1.0, -0.2, -1.0, 0.2, "F.Fab", 0.3),
-          rect(-1.6, -1.05, 1.6, 1.05, "F.CrtYd", 0.05),
-          line(-1.55, -0.95, -1.55, 0.95, "F.SilkS", 0.12)]
-    for num, (x, y) in LED_PADS.items():
-        L.append('\t(pad "%s" smd rect (at %s %s) (size 0.55 0.55) (layers "F.Cu" "F.Paste" "F.Mask"))' % (num, f(x), f(y)))
+def led_ra():
+    """C9 / R58SL: XINGLIGHT XL-B324SURSYGW (C2895561), 3 mm, 3 leads at 2.54 mm, common anode, lying on the TOP face with the leads bent 90 degrees 2 mm behind the flange
+    (case/envelope_principal.json, conectores.led_lateral).  Origin = pin 3 (anode); the body points to -x (the left wall); pin 1 (green) towards +y of the footprint (front of the instrument),
+    pin 2 (red) towards -y.  No 3D model (not downloaded): the outline below is the data sheet's (dome D3.0, flange D3.8, 5.2 long, +-0.5)."""
+    name = "LED_3mm_RA_XL-B324"
+    L = head(name, "LED 3 mm right angle (formed leads), XINGLIGHT XL-B324SURSYGW (LCSC C2895561), common anode, hand-soldered; 1 green K, 2 red K, 3 anode",
+             "LED 3mm bicolor common anode right angle", attr="through_hole", ref_y=-4.6, val_y=4.6)
+    L += [rect(-7.2, -1.5, -3.0, 1.5, "F.Fab", 0.1), rect(-3.0, -1.9, -2.0, 1.9, "F.Fab", 0.1), line(-2.0, 0, 0, 0, "F.Fab", 0.5),
+          line(-2.0, 2.54, 0, 2.54, "F.Fab", 0.5), line(-2.0, -2.54, 0, -2.54, "F.Fab", 0.5), rect(-7.45, -3.7, 1.05, 3.7, "F.CrtYd", 0.05)]
+    for num, y in (("1", 2.54), ("3", 0.0), ("2", -2.54)):
+        L.append('\t(pad "%s" thru_hole oval (at 0 %s) (size 1.6 1.8) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (num, f(y)))
     write(name, L)
     return name
 
@@ -356,10 +355,11 @@ def micromod():
 
 
 def write_all():
-    names = [jack(), jack320(), led(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()] + micromod()
-    old = os.path.join(PRETTY, "BGA-196_12x12mm_P0.8mm_RT1062.kicad_mod")      # the chip-down BGA (archived, in git)
-    if os.path.exists(old):
-        os.remove(old)
+    names = [jack(), jack320(), led_ra(), tmag5253(), hc595(), ffc(), ks33d(), srbv(), rk09l(), rk117(), bat_pads()] + micromod()
+    for dead in ("BGA-196_12x12mm_P0.8mm_RT1062", "LED_0805_RG_4pad"):          # archived in git (chip-down BGA; C9: the 0805 ring LED)
+        old = os.path.join(PRETTY, dead + ".kicad_mod")
+        if os.path.exists(old):
+            os.remove(old)
     import pasta_c2                                             # C2: the three thermal-pad footprints with the paste cut round the vias
     names += pasta_c2.write_all()
     return names, 67

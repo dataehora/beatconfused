@@ -44,7 +44,7 @@ MEC = [
     ("montagem", "pés", 17, "Pé autocolante de silicone D8 x 2,0", "FIX&FASTEN FIX-RF8-2A", "construído (exceção aprovada R46SL)", "construidos/pe_FIX-RF8-2A.step", "https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/", ""),
     ("montagem", "plugue + rabicho da bateria", 1, "Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm)", "JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)", "fornecido pelo J", "jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py",
      "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261", ""),
-    ("principal", "D401 (novo, lateral)", 1, "LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante", "XINGLIGHT XL-B324SURSYGW (C2895561)", "faltando", "sem modelo: STEP do EasyEDA NÃO baixado (falta o OK do J); na conferência só um volume pelas cotas da folha", "https://www.lcsc.com/product-detail/C2895561.html", "OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substitui o D401 0805 C965845 quando a eletrônica atualizar a BOM"),
+    ("principal", "D401 (novo, lateral)", 1, "LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante", "XINGLIGHT XL-B324SURSYGW (C2895561)", "faltando", "sem modelo: STEP do EasyEDA NÃO baixado (falta o OK do J); no posicionamento só o volume pelas cotas da folha (footprint slim:LED_3mm_RA_XL-B324)", "https://www.lcsc.com/product-detail/C2895561.html", "OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substituiu o D401 0805 C965845 na BOM (C9 etapa 3)"),
     ("próprio", "case", 2, "Casca e bandeja", "desenho nosso", "próprio", "case/case.py -> case/out/{tampo,base}.step", "SPEC + RESTRICOES_CASE.md", ""),
     ("próprio", "botões", 32, "Cabeça de botão", "desenho nosso", "próprio", "estudos/botao/botao.py", "SPEC", ""),
     ("próprio", "knobs", 2, "Knobs de volume e registros", "desenho nosso", "próprio", "case/knob_a9.py", "SPEC", ""),
@@ -88,6 +88,8 @@ def main():
     out.append("|---|---|---|---|---|---|---|")
     total = 0
     for c, q in sorted(lcsc_rows().items(), key=lambda kv: (kv[1]["boards"][0], kv[1]["refs"][0])):
+        if c == "C2895561":      # D401 (THT LED): listed in MEC below, with what is missing
+            continue
         st, mod, note = model_of(c, q)
         if st is None:
             bad.append(c)

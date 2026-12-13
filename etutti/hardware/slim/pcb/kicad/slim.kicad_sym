@@ -1783,10 +1783,9 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LED_RG_0805"
+	(symbol "LED_RG_CA_3mm"
 		(pin_names
 			(offset 0)
-			(hide yes)
 		)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1803,7 +1802,7 @@
 				)
 			)
 		)
-		(property "Value" "LED_Dual_AAKK"
+		(property "Value" "LED_Dual_KAK"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1814,7 +1813,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 0.762 0 0)
+			(at 1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -1825,7 +1824,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0.762 0 0)
+			(at 1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -1835,7 +1834,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual LED, cathodes on pins 3 and 4"
+		(property "Description" "Dual LED, common anode on pin 2"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1868,11 +1867,11 @@
 				)
 			)
 		)
-		(symbol "LED_RG_0805_0_1"
+		(symbol "LED_RG_CA_3mm_0_1"
 			(polyline
 				(pts
-					(xy -5.08 2.54)
-					(xy 2.032 2.54)
+					(xy -4.572 0)
+					(xy -2.54 0)
 				)
 				(stroke
 					(width 0)
@@ -1882,17 +1881,15 @@
 					(type none)
 				)
 			)
-			(polyline
-				(pts
-					(xy -5.08 -2.54)
-					(xy 2.032 -2.54)
-				)
+			(circle
+				(center -2.54 0)
+				(radius 0.2794)
 				(stroke
 					(width 0)
 					(type default)
 				)
 				(fill
-					(type none)
+					(type outline)
 				)
 			)
 			(polyline
@@ -1980,6 +1977,21 @@
 			)
 			(polyline
 				(pts
+					(xy 2.032 2.54)
+					(xy -2.54 2.54)
+					(xy -2.54 -2.54)
+					(xy 2.032 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
 					(xy 3.302 4.064)
 					(xy 4.826 5.588)
 					(xy 4.064 5.588)
@@ -2021,43 +2033,7 @@
 				)
 			)
 		)
-		(symbol "LED_RG_0805_1_1"
-			(pin passive line
-				(at -7.62 2.54 0)
-				(length 3.048)
-				(name "A1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -7.62 -2.54 0)
-				(length 3.048)
-				(name "A2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
+		(symbol "LED_RG_CA_3mm_1_1"
 			(pin passive line
 				(at 7.62 2.54 180)
 				(length 3.81)
@@ -2077,6 +2053,24 @@
 				)
 			)
 			(pin passive line
+				(at -7.62 0 0)
+				(length 3.048)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
 				(at 7.62 -2.54 180)
 				(length 3.81)
 				(name "K2"
@@ -2086,7 +2080,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)

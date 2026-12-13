@@ -20,11 +20,11 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 | 4 | Espaçador SMD M2,5 do módulo (H101) | [Würth 9774025151R (C7496631)](https://www.lcsc.com/product-detail/C7496631.html) | 1 | 2 | 0,63 | USD 1,26 | catálogo | preço visto na biblioteca JLCPCB; 2º = 2º jogo |
 | 5 | Chave de registros, 7 posições (SW401) | [Alps SRBV170501 (C470375)](https://www.lcsc.com/product-detail/C470375.html) | 1 | 2 | 3,51 | USD 7,01 | catálogo | estoque 310; 2º jogo para a 2ª placa |
 | 6 | Conector de fone 3,5 mm (J301) | [XKB PJ-320A (C2884926)](https://www.lcsc.com/product-detail/C2884926.html) | 1 | 5 | 0,15 | USD 0,73 | catálogo | mínimo 5 (cobre o 2º jogo) |
-| 7 | LED bicolor 0805 (D401) | [XINGLIGHT XL-2012SURUGC (C965845)](https://www.lcsc.com/product-detail/C965845.html) | 1 | 20 | 0,0367 | USD 0,73 | catálogo | mínimo estimado 20 (cobre o 2º jogo) |
+| 7 | LED 3 mm vermelho / verde-amarelado, ânodo comum, furo passante (D401, parede esquerda) | [XINGLIGHT XL-B324SURSYGW (C2895561)](https://www.lcsc.com/product-detail/C2895561.html) | 1 | 5 | 0,0440 | USD 0,22 | estimado | preço visto no catálogo; quantidade mínima não conferida; 5 cobre o 2º jogo |
 | 26 | Conector da bateria na placa (J202), furo passante, face de cima | [JST B2B-PH-K-S (C131337)](https://www.lcsc.com/product-detail/C131337.html) | 1 | 5 | 0,0320 | USD 0,16 | catálogo | mínimo estimado 5; cobre o 2º jogo |
 |  | Frete | [-](https://www.lcsc.com) |  | 1 | 10,00 | USD 10,00 | estimado | pode ir no mesmo envio da JLCPCB |
 
-**Total LCSC:** USD 19,89
+**Total LCSC:** USD 19,38
 
 ## The Pi Hut (ou DigiKey)
 
@@ -71,7 +71,7 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 | n | Peça | PN / arquivo | Usa | Compra | Un. | Total | Status | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 12 | Casca (MJF PA12 preto, 76,6 cm3) | [case/out/tampo.step](https://jlc3dp.com) | 1 | 1 | 22,00 | USD 22,00 | estimado |  |
-| 13 | Bandeja (MJF PA12, 55,0 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
+| 13 | Bandeja (MJF PA12, 54,9 cm3) | [case/out/base.step](https://jlc3dp.com) | 1 | 1 | 16,00 | USD 16,00 | estimado |  |
 | 14 | Espaçadores da régua D3,8/D2,2 x 1,3 (MJF) | [case/out/espacador_regua.step (case/espacador.py)](https://jlc3dp.com) | 8 | 10 | 0,20 | USD 2,00 | estimado | 2 de reserva |
 | 15 | Cabeças de botão (SLA resina resistente): 16 pretas e 13 brancas de botao.step + 7 brancas de botao_textura.step (C e F) | [estudos/botao/botao{,_textura}.step](https://jlc3dp.com) | 32 | 36 | 0,60 | USD 21,60 | estimado | usa 14 pretas, 12 brancas, 6 texturizadas; 4 de reserva |
 | 15 | Cabeças de ENSAIO (SLA, 4 larguras de fenda: 1,00 / 1,04 / 1,08 / 1,12): pedir e provar ANTES das 36 | [estudos/botao/botao_ensaio_{100,104,108,112}.step](https://jlc3dp.com) | 4 | 4 | 0,60 | USD 2,40 | estimado | 1 a 4 covinhas no topo identificam a largura |
@@ -130,8 +130,8 @@ Gerado por `fornecimento/compras.py` (12 dez 2026 (C8)). **Nada encomendado, nad
 
 ## Total geral
 
-**US$ 534,59 (≈ £ 411,22)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
-Por status: cotado pelo J US$ 96,68; catálogo US$ 76,37; estimado US$ 361,53; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
+**US$ 534,08 (≈ £ 410,83)**, sem os cabos FFC, sem o guia de luz (fornecimento do J) e sem impostos. Câmbio assumido: 1 GBP = 1,30 USD; 1 EUR = 1,08 USD.
+Por status: cotado pelo J US$ 96,68; catálogo US$ 75,64; estimado US$ 361,75; cotação pendente US$ 0,00 (os cabos FFC e o guia de luz não têm valor).
 
 ## O que falta para fechar o protótipo
 

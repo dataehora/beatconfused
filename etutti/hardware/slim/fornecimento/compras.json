@@ -2,12 +2,12 @@
  "data": "12 dez 2026 (C8)",
  "linhas": 42,
  "cambio_assumido": "1 GBP = 1,30 USD; 1 EUR = 1,08 USD",
- "total_usd": 534.59,
- "total_gbp": 411.22,
+ "total_usd": 534.08,
+ "total_gbp": 410.83,
  "usd_por_status": {
-  "catálogo": 76.37,
+  "catálogo": 75.64,
   "cotado pelo J": 96.68,
-  "estimado": 361.53,
+  "estimado": 361.75,
   "cotação pendente": 0
  },
  "por_fornecedor": {
@@ -15,7 +15,7 @@
    "USD": 205.68
   },
   "LCSC": {
-   "USD": 19.89
+   "USD": 19.38
   },
   "The Pi Hut (ou DigiKey)": {
    "GBP": 1.8
@@ -152,16 +152,16 @@
   {
    "n": 7,
    "fornecedor": "LCSC",
-   "peca": "LED bicolor 0805 (D401)",
-   "pn": "XINGLIGHT XL-2012SURUGC (C965845)",
+   "peca": "LED 3 mm vermelho / verde-amarelado, ânodo comum, furo passante (D401, parede esquerda)",
+   "pn": "XINGLIGHT XL-B324SURSYGW (C2895561)",
    "usa": 1,
-   "compra": 20,
-   "preco_un": 0.0367,
+   "compra": 5,
+   "preco_un": 0.044,
    "moeda": "USD",
-   "total": 0.73,
-   "status": "catálogo",
-   "link": "https://www.lcsc.com/product-detail/C965845.html",
-   "nota": "mínimo estimado 20 (cobre o 2º jogo)"
+   "total": 0.22,
+   "status": "estimado",
+   "link": "https://www.lcsc.com/product-detail/C2895561.html",
+   "nota": "preço visto no catálogo; quantidade mínima não conferida; 5 cobre o 2º jogo"
   },
   {
    "n": 26,
@@ -278,7 +278,7 @@
   {
    "n": 13,
    "fornecedor": "JLC3DP",
-   "peca": "Bandeja (MJF PA12, 55,0 cm3)",
+   "peca": "Bandeja (MJF PA12, 54,9 cm3)",
    "pn": "case/out/base.step",
    "usa": 1,
    "compra": 1,

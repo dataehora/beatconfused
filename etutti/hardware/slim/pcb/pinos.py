@@ -19,7 +19,7 @@ FUNC = {
     "I2S_TX": ("I2S", "SAI1 TX_DATA0 -> SGTL5000 DIN"), "KILL": ("out", "desarma o latch de energia (Q207): segurar o knob 3 s e desligamento automatico"), "SET": ("out", "arma o latch de energia (Q206): partida por USB e clique em soft off"),
     "OUT_R1": ("ADC", "saida analogica da fileira 1 (a mais baixa)"), "OUT_R2": ("ADC", "fileira 2"),
     "OUT_R3": ("ADC", "fileira 3"), "OUT_R4": ("ADC", "fileira 4 (a mais alta)"),
-    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "VOL_ADC": ("ADC", "cursor do potenciometro de volume Alps RK117 (10 k linear, com chave de empurrar; topo no +3V3; 10 k + 100 nF); so volume, batente a batente"),
+    "VBAT_S": ("ADC", "VBAT/2 (1M/1M)"), "VOL_ADC": ("ADC", "cursor do potenciometro de volume Bourns PRS11R-415F (10 k linear, com chave de empurrar; topo no +3V3; 10 k + 100 nF); so volume, batente a batente"),
     "PUSH_N": ("in pull-up", "chave de empurrar do knob de volume: BAIXO = apertada (Q212 puxa para GND); clique liga (hardware), segurar 3 s desliga (firmware), ver 'Liga/desliga'"),
     "REG_ADC": ("ADC", "chave de 7 posicoes SRBV por escada de resistores (pull-up 4,7 k no 3V3; 100 nF); sem contato = 3,3 V; tabela abaixo"),
     "I2C_SDA": ("I2C", "Wire SDA (SGTL5000 0x0A)"), "I2C_SCL": ("I2C", "Wire SCL"), "I2S_LRCLK": ("I2S", "LRCLK"),
@@ -73,9 +73,9 @@ def main():
           "| 4 | 3.3V_EN | - | sem ligacao (o pino 28 nao e usado) |", "| 6 | RESET# (ONOFF) | - | sem ligacao |", "| 72 | RTC_3V | - | sem pilha do relogio |", "",
           "## Registros: escada de resistores no pino 22 (R15SL)", "",
           "Pull-up R277 4,7 k no +3V3; contatos 2..8 da SRBV170501 (R17SL; a 170701 tem a mesma pegada) nos degraus (GND - 330 - 1 k - 1 k - 1,5 k - 2,2 k - 4,7 k - 10 k); comuns 1 e 10 no pino 22; 100 nF no pino.", "",
-          "| Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |", "|---:|---:|---:|---:|---|---:|"] + LADDER_ROWS + ["", "Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. A ordem fisica L...H (posicao 1 no batente anti-horario ou no horario) e a que a peca real tiver: se for invertida, inverte-se a tabela.", "",
+          "| Posicao | Contato | R do degrau ao GND | V ideal | Faixa de decisao (ponto medio) | Margem a cada lado |", "|---:|---:|---:|---:|---|---:|"] + LADDER_ROWS + ["", "Sem contato entre posicoes (nao ha curto): V = 3,3 V, leitura > 3,0 V = invalida (nao muda o registro). Histerese: a troca de posicao so depois de passar 0,10 V do limite (a margem minima e 0,18 V). O firmware guarda a ultima posicao valida. Pelo desenho da Alps (p.141, visto pelo eixo) a posicao 1 (terminal 2 = L) esta no batente anti-horario e o giro ate H e horario: a tabela esta nessa ordem; conferir na peca real.", "",
           "## Liga/desliga pelo clique do knob de volume (R18SL / A9)", "",
-          "O volume e um Alps RK117 com chave de empurrar momentanea (0,5 mm). **Um clique liga** (hardware: a borda da chave arma o latch pelo Q205; o firmware nao participa) e **segurar 3 s desliga** (firmware). "
+          "O volume e um Bourns PRS11R-415F com chave de empurrar momentanea (0,5 mm). **Um clique liga** (hardware: a borda da chave arma o latch pelo Q205; o firmware nao participa) e **segurar 3 s desliga** (firmware). "
           "O potenciometro e so volume, de batente a batente (300 graus): nao ha mais zona de OFF, amostrador, TPL5111, MCP6542 nem memoria MEM.", "",
           "**O que a programacao faz (pino 25 = PUSH_N):**", "",
           "- `PUSH_N` (pino 25, `INPUT_PULLUP`): o Q212 puxa o pino para GND quando a chave esta apertada (a chave nunca leva o pino acima de 3,3 V). Nivel BAIXO = apertada. Debounce de 20 ms (`power_logic.h`, `PushLogic`).",
@@ -87,7 +87,8 @@ def main():
           "## Notas", "",
           "- O modulo liga o 3,3 V dele proprio (chave comandada pelo PMIC_ON_REQ); o 3,3 V da carrier sobe com o OUT do BQ24075 e e cortado pela bateria (SYSOFF), como antes.",
           "- 3.3V_EN (pad 4) chega ao pino 28 do modulo: sem ligacao. RESET# (ONOFF), RTC_3V: sem ligacao.",
-          "- O pino 13 acende o LED azul do modulo (ele nao e visto com a caixa fechada); o firmware nao o usa.", ""]
+          "- O pino 13 acende o LED azul do modulo (ele nao e visto com a caixa fechada); o firmware nao o usa.",
+          "- D401 (C9): LED de 3 mm na parede esquerda, anodo comum no +3V3, ativo em BAIXO; pino 9 = vermelho (R409 820 ohm), pino 5 = verde-amarelado (R410 270 ohm). A SPEC ainda escreve 13/5: o certo para o MicroMod e 9/5 (esquema e slim.ino).", ""]
     open(os.path.join(HERE, "PINOS.md"), "w", encoding="utf-8").write("\n".join(L))
     print("PINOS.md: %d pinos" % len(rows))
 

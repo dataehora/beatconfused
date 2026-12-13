@@ -1,3 +1,104 @@
+# Sessão C9 (R58SL) — etapa 3: posicionamento K2 da placa principal
+
+Atende a SPEC R58SL §8.39 item 3. **Nada roteado, cotado, comprado ou pedido.** Só a placa principal mudou (régua e grade intactas). As medidas abaixo vêm do arquivo gravado em 13 dez 2026 02:13:50 (`pcb/kicad_principal/slim_principal.kicad_pcb` e `pcb/principal/posicao_principal.json`), com o envelope oficial.
+
+## 0. Resultado em uma linha, e a parada
+
+94 peças posicionadas, sem trilhas. **O envelope oficial tem 2 conflitos que só o Design resolve**: a borda da frente do pé da placa (y 37,5) passa exatamente sobre o pad 1 do espaçador H101 e sobre o pad 5 do fone J301 (folga 0,00; mínimo 0,25). O posicionador grava a placa e sai com código 5.
+
+**Pedido ao Design:** em `case/envelope_principal.py`, `FOOT_Y0` de 37,5 para **37,0** no trecho x -92,5 a -66,3 (os dois vértices do contorno). Testado só em cópia do envelope (variável `SLIM_ENVELOPE`): mesma placa, **DRC 0 erros / 0 avisos, paridade 0**, 0 conflitos. O `case/` não foi editado. Falta o Design conferir a parede da baia sob essa borda. A alternativa é mover J101 0,5 mm para trás e encurtar a orelha, mais mexida.
+
+## 1. Posições (mm, referencial do instrumento; x à direita, y para trás)
+
+| Peça | x | y | Face | Giro |
+|---|---:|---:|---|---:|
+| J201 USB-C | -99,25 | 49,5 | baixo | 90 |
+| J301 fone PJ-320A | -100,9 | 40,5 | cima (casa) | 90 |
+| D401 LED (furo do pino 3) | -95,7 | 59,5 | cima (casa) | 0 |
+| J101 M.2 (módulo) | -73,85 | 60,5 | baixo | 0 |
+| H101 espaçador M2,5 | -69,85 | 40,5 | baixo | 0 |
+| J202 bateria | -63,75 | 23,95 | cima (casa) | 90 |
+| RV401 volume | -50,7 | 48,06 | cima (casa) | -90 |
+| SW401 registros | -50,7 | 16,02 | cima (casa) | 0 |
+| U201 ESD USB | -90,0 | 55,5 | baixo | 0 |
+| U202 carregador | -61,0 | 40,0 | baixo | 90 |
+| U204 conversor / L201 | -68,5 / -64,5 | 50,5 / 50,5 | baixo | 180 / 90 |
+| U301 codec / U302 LDO | -83,5 / -77,5 | 42,5 / 43,0 | baixo | 90 / 90 |
+| SW403 Program | -48,5 | 63,5 | baixo | 0 |
+| J601, J603 (fileiras 1 e 3) | -45,55 | 0,0 / 32,04 | baixo | -90 |
+| J602, J604 (fileiras 2 e 4) | -54,9 / -54,8 | 16,02 / 48,06 | baixo | -90 |
+
+- Parede esquerda, de trás para a frente: LED (59,5), USB-C (49,5), fone (40,5), como o J decidiu.
+- O grupo de energia ficou assim: U201 junto da USB-C; J202 na faixa junto da bateria; carregador na faixa (-61; 40), a 16 mm do J202 e **39 mm da USB-C** (o pé está tomado por módulo, codec, fone, pilar H4 e par USB). O VBUS é trilha de potência; o comprimento não atrapalha. O conversor U204 e o indutor L201 ficam sob o cartão do módulo, a 15 mm do codec.
+- J202: serigrafia "+" no pino 1 (VBAT) e "-" no pino 2; `confere_j202.py` passa (0 erros). Com giro 90 os pinos ficam em x -63,75 (o `confere_k2` do Design supôs o centro do pátio, -63,2).
+- Pilares: H1 a H5 com furo; (-40,5; 8,5), (-50,7; 39), (-50,7; 57) e (-96; 34,6) só apoio. Todos os 9 usados, nenhum movido.
+- Corredores dos FFC de 30 mm: nenhuma peça SMD dentro. Três pads passantes das peças de cima ficam dentro (notas, não conflitos): RV401 S1 e S2 no corredor 4 e a alça MP da SW401 no corredor 2. Vale a premissa do C9 etapa 2: **terminais cortados a até 0,7 mm sob a placa (falta o OK do J)**.
+
+## 2. LED lateral D401 (troca do 0805 e do guia de luz)
+
+- XINGLIGHT XL-B324SURSYGW, [C2895561](https://www.lcsc.com/product-detail/C2895561.html), [folha](https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561) (só lida). 3 mm, ânodo comum no pino 3 (meio), pino 1 = catodo verde-amarelado, pino 2 = catodo vermelho, passo 2,54; Vf 1,8 a 2,4 V (vermelho) e 2,0 a 2,6 V (verde) a 20 mA; máximo 20 mA por cor.
+- Footprint novo `slim:LED_3mm_RA_XL-B324` (dobrado 90 graus, 3 furos D0,9 em linha em x -95,7: y 56,96 / 59,5 / 62,04). Saíram `LED_0805_RG_4pad`, o C965845 (BOM e `compras.py`). O guia de luz ainda aparece como linha sem preço no `COMPRAS.md` e sai no pacote pós-portão.
+- R409 = **820 ohm** (C25135): vermelho 1,0 a 1,7 mA. R410 = **270 ohm** (C25099): verde 2,2 a 4,4 mA. Os dois são Extended (cerca de US$ 3 cada por pedido); 1 k (C11702) e 330 (C25104) são Basic e já estão na BOM, com brilho um pouco menor.
+- Pinos: **valem 9 (vermelho) e 5 (verde)** (esquema: pads M.2 69 e 18; `slim.ino`: `PIN_LED_R 9`, `PIN_LED_G 5`), ativo em BAIXO. O "13/5" da SPEC é o mapa de antes do MicroMod.
+- **Sem modelo 3D real:** no posicionamento usei só o volume pelas cotas da folha (altura 4,4; declarado). `INVENTARIO.md` diz "faltando". STEP não baixado.
+
+## 3. Conferências
+
+| Conferência | Resultado |
+|---|---|
+| ERC (`schematic.py`) | 0 erros, 0 avisos; netlist = declarada; 94 peças, 67 redes |
+| DRC, envelope oficial | **2 erros** (`copper_edge_clearance`, H101 e J301), 0 avisos, paridade 0, **267 não ligadas** (esperado sem trilhas) |
+| DRC, envelope de estudo y 37,0 | 0 erros, 0 avisos, paridade 0, 267 não ligadas |
+| `confere_j202.py` | 0 erros |
+| `check_placa.py` | 23 pinos, 0 errados; sketch x placa 0 erros (não precisou mudar) |
+
+## 4. Desacoplamento (R40SL: borda do pad a borda do pad, limite 2,0 mm, via de GND própria reservada)
+
+Todos os itens com limite passam. Pior caso: **C209 a U204.1, 2,00 mm** (no limite), depois C101 a J101.2 (1,89) e C307 a U301.5 (1,74).
+
+| Capacitor / peça | CI.pino | mm |
+|---|---|---:|
+| L201 | U204.2 / U204.4 | 0,96 / 0,96 |
+| C207 | U204.11 (retorno) / U204.5 | 0,97 / 1,55 |
+| C208 | U204.11 (retorno) / U204.1 | 0,98 / 1,55 |
+| C209 | U204.1 | 2,00 |
+| C210, C211 | U204.8, U204.10 | 0,74, 0,74 |
+| C201, C202, C203 | U202.13, .11, .3 | 0,84, 0,84, 0,84 |
+| C212 | U201.5 | 0,78 |
+| C101, C102, C103 | J101.2, .2, .74 | 1,89, 1,14, 0,66 |
+| C301, C302 | U301.3 | 1,28, 0,81 |
+| C303, C304 | U301.12 | 1,28, 0,81 |
+| C306, C307 | U301.20, U301.5 | 0,86, 1,74 |
+| C305, C308 | U302.3, U302.2 | 0,78, 0,78 |
+| C601 | J603.7 | 0,75 |
+| C204, C253, C254 | J101.20, .22, .49 | 0,66, 0,77, 0,54 |
+
+Resistores em série junto do módulo (sem limite): R105 0,65; R605 e R606 0,72; **R607 3,94** (SCAN_LATCH; vai assim, a borda não dá lugar mais perto).
+
+## 5. Par USB (estimativa, nada roteado)
+
+- Caminho: J201 (x -95,2; y 49,5) a U201 (8 mm), passagem por U201 (2 mm), U201 a J101 pads 3 e 5 (x -65,35; y 65,8), cerca de 32 mm. **Total cerca de 42 mm** (Manhattan do `check_placa`: 46 mm). Sem problema para 480 Mbit/s.
+- Corredor: face de baixo (B.Cu), largura livre de 1,2 mm basta para o par. Sai de J201 para a direita, sobe em x -93,6, entra em U201 (D+ embaixo, D- em cima, sem cruzar), de U201 vai à esquerda do J101, sobe em x -85 e corre entre as duas fileiras de pads do M.2 (y 63) até subir nos pads 3 e 5.
+- Obstáculos: pilar H4 (-89; 50) D6 (livre até y 53,4), furos do D401 (y a partir de 56,1 em x -96,5 a -94,9), pino plástico do J101 em (-83,85; 60,5) D1,6 (o trecho em x -85 passa a cerca de 0,35 mm do furo: conferir no roteamento) e C103 (-83,56; 55,55).
+- Um único cruzamento é obrigatório na própria J201 (A6/A7/B6/B7 intercalados): um salto curto com via num dos sinais. Os pads 3 (D+) e 5 (D-) saem na ordem certa.
+- Impedância 90 ohm: largura e afastamento a calcular no roteamento para a pilha JLC04161H-7628, com plano de GND contínuo na camada interna vizinha.
+
+## 6. Arquivos
+
+- Plantas (antes = placa C8, commit d1a9ad2; depois = esta): `pcb/principal/img_c9/planta_regioes_antes.png` e `planta_regioes_depois.png`. A de depois vem de `pcb/principal/planta_regioes_c9.py` (lê o envelope; o script do Chat tem as posições da C8 escritas e não foi editado).
+- `pcb/posiciona_principal.py` reescrito para o envelope K2; `schematic.py`, `footprints.py`, `PINOS.md` (nota do LED), `INVENTARIO.md`, `COMPRAS.md`.
+- **Fica para o pacote depois do portão P:** BOM/CPL de fábrica (`fab/`), `cpl_jlc_slim.py`, `custo_*`, `planta_principal.py`, `case/cena_principal.py` e `fit_check.py` (são do Design e ainda desenham a C8).
+
+## Perguntas para o design
+
+1. **Design:** aceita `FOOT_Y0` = 37,0 no pé (x -92,5 a -66,3)? Sem isso o DRC fica com 2 erros.
+2. **J:** OK para cortar os terminais de RV401 e SW401 a até 0,7 mm sob a placa (corredores dos FFC)?
+3. **J:** LED lateral com 820 / 270 (Extended) ou 1 k / 330 (Basic, mais fraco)?
+4. **J:** baixo o STEP do LED (C2895561, EasyEDA) e o da Molex 15266-0073, ou o J fornece?
+5. **Chat:** corrigir na SPEC os pinos do LED de 13/5 para 9/5.
+
+---
+
 # Sessão C9 (R58SL) — etapa 1: bateria e J202
 
 Atende a SPEC R58SL, "Mudanças desde a R55SL" item 3 e §8.39 etapa 1. Nada comprado, cotado ou contatado; nenhuma peça movida, nenhuma trilha tocada. Consultas de loja em 12 dez 2026.

@@ -80,3 +80,4 @@ O volume e um Bourns PRS11R-415F com chave de empurrar momentanea (0,5 mm). **Um
 - O modulo liga o 3,3 V dele proprio (chave comandada pelo PMIC_ON_REQ); o 3,3 V da carrier sobe com o OUT do BQ24075 e e cortado pela bateria (SYSOFF), como antes.
 - 3.3V_EN (pad 4) chega ao pino 28 do modulo: sem ligacao. RESET# (ONOFF), RTC_3V: sem ligacao.
 - O pino 13 acende o LED azul do modulo (ele nao e visto com a caixa fechada); o firmware nao o usa.
+- D401 (C9): LED de 3 mm na parede esquerda, anodo comum no +3V3, ativo em BAIXO; pino 9 = vermelho (R409 820 ohm), pino 5 = verde-amarelado (R410 270 ohm). A SPEC ainda escreve 13/5: o certo para o MicroMod e 9/5 (esquema e slim.ino).

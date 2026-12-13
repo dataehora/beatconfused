@@ -31,8 +31,8 @@ KDIR = os.path.join(HERE, "kicad")
 BUILD = os.path.join(HERE, "build")
 PROJECT = "slim"
 LIB = "slim"
-DATE = "2026-12-07"
-REV = "Slim R40SL A19"
+DATE = "2026-12-13"
+REV = "Slim R58SL C9"
 
 NS = uuid.UUID("a4c1e7d2-5b93-4f08-8d6a-31b7c9e0f5d4")
 
@@ -200,9 +200,9 @@ def jack_symbol():
                       "3.5 mm 4-pole (TRRS) jack XKB PJ-320A, no tip switch: 4 tip (L), 3 ring1 (R), 2 ring2 (virtual ground), 5 sleeve (not connected)")
 
 
-def led_pins(s):
-    """LED_Dual_AAKK renumbered to the XL-2012SURUGC pads (R8SL): K1 = 1 (red cathode), A1 = 2, K2 = 3 (green cathode), A2 = 4."""
-    new = {"K1": "1", "A1": "2", "K2": "3", "A2": "4"}
+def led_pins3(s):
+    """LED_Dual_KAK (common anode) renumbered to the XL-B324SURSYGW leads (data sheet p.7): 1 = green (yellow-green) cathode, 3 = common anode, 2 = red cathode."""
+    new = {"K1": "1", "A": "3", "K2": "2"}
 
     def walk(n):
         for x in n:
@@ -289,8 +289,10 @@ PASSIVES = {
     ("R", "100", "0402"): ("C25076", "basica", 0.001, "final"),
     ("R", "33", "0402"): ("C25105", "basica", 0.001, "final"),                 # A11: the 47 ohm C25118 is EXTENDED on the JLCPCB (conferir_bom_slim.py, 1 dez 2026)
     ("R", "220", "0402"): ("C25091", "basica", 0.001, "final"),                # A11: the 270 ohm C25190 is a 0603 EXTENDED part; 220 ohm 0402 is Basic
+    ("R", "270", "0402"): ("C25099", "estendida", 0.001, "final"),           # C9: LED lateral verde (C25099 conferido na biblioteca da JLCPCB, 13 dez 2026)
     ("R", "330", "0402"): ("C25104", "basica", 0.001, "conferir"),
     ("R", "470", "0402"): ("C25117", "basica", 0.001, "conferir"),
+    ("R", "820", "0402"): ("C25135", "estendida", 0.001, "final"),           # C9: LED lateral vermelho (idem)
     ("R", "1k", "0402"): ("C11702", "basica", 0.001, "final"),
     ("R", "1.5k", "0402"): ("C25867", "basica", 0.001, "conferir"),
     ("R", "1.8k", "0402"): ("C25811", "basica", 0.001, "conferir"),
@@ -602,13 +604,13 @@ R("R274", "2.2k", "REG_L5", "REG_L4", "I1", note="degrau 5: 1,855 V")
 R("R275", "4.7k", "REG_L6", "REG_L5", "I1", note="degrau 6: 2,295 V")
 R("R276", "10k", "REG_L7", "REG_L6", "I1", note="degrau 7: 2,690 V")
 C("C254", "100nF", "REG_ADC", "GND", "I1", note="filtro do ADC dos registros, junto do pino 22 (fonte de ate 4,7 k)")
-part("D401", sym("LED_RG_0805", "Device", "LED_Dual_AAKK", fix=led_pins), "XL-2012SURUGC",
-     {"1": "LED_R_K", "2": "+3V3", "3": "LED_G_K", "4": "+3V3"}, "I3", fp="slim:LED_0805_RG_4pad", lcsc="C965845",
-     cls="estendida", price=0.05, status="final", mount="casa (face de cima)",
-     note="R8SL: 0805 bicolor vermelho / verde puro (520 nm) XINGLIGHT, ANODO COMUM por ligacao (pinos 2 e 4 no +3V3; 1 = catodo vermelho, 3 = catodo verde; acende com o pino em nivel BAIXO); face de CIMA, soldado em casa; acende o anel do knob de volume",
-     datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2402181506_XINGLIGHT-XL-2012SURUGC_C965845.pdf")
-R("R409", "330", "LED_R", "LED_R_K", "I3")
-R("R410", "33", "LED_G", "LED_G_K", "I3", note="A11: 47 -> 33 ohm (Basic na JLCPCB; a de 47 e Extended): o LED verde (Vf ~3 V a 3,3 V) passa de ~6 para ~9 mA, abaixo do maximo")
+part("D401", sym("LED_RG_CA_3mm", "Device", "LED_Dual_KAK", fix=led_pins3), "XL-B324SURSYGW",
+     {"1": "LED_G_K", "2": "LED_R_K", "3": "+3V3"}, "I3", fp="slim:LED_3mm_RA_XL-B324", lcsc="C2895561",
+     cls="fora da JLCPCB", price=0.044, status="conferir", mount="casa (face de cima, furo passante)",
+     note="C9 / R58SL: LED de estado na PAREDE ESQUERDA, sem guia de luz: 3 mm vermelho / verde-amarelado XINGLIGHT, ANODO COMUM (pino 3; 1 = catodo verde, 2 = catodo vermelho), terminais dobrados 90 graus 2 mm atras da aba, eixo 2,5 mm acima da placa; acende com o pino em nivel BAIXO; soldado em casa",
+     datasheet="https://datasheet.lcsc.com/datasheet/pdf/945641806af1dc9c69e9009dfd3ba40b.pdf?productCode=C2895561")
+R("R409", "820", "LED_R", "LED_R_K", "I3", note="C9: LED lateral visto de frente; Vf vermelho 1,8 a 2,4 V: cerca de 1,0 a 1,7 mA")
+R("R410", "270", "LED_G", "LED_G_K", "I3", note="C9: Vf verde-amarelado 2,0 a 2,6 V: cerca de 2,2 a 4,4 mA (maximo da folha 20 mA)")
 # --- I5 (R18SL / A9): the PUSH switch of the volume knob.  VBAT -> R286 470 ohm (limits the gate-charging peak; steady current ~4 uA, no wetting) -> switch (S1/S2) -> PUSH_G.  PUSH_G is held at GND by R287; pressed it rises to ~VBAT:
 # (a) its EDGE through C260 sets the power latch (Q205, sheet E4); (b) its LEVEL turns Q212 on, which pulls PUSH_N (RT1062 pin 25, internal pull-up to 3V3) LOW so the firmware sees the press and
 # the 3 s hold -> KILL.  Open = 0 uA through the switch; the MCU pin never sees more than 3V3.
