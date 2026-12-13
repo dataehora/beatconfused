@@ -15,7 +15,7 @@ J601…J604 ficam sob a placa, 7,4 a 16,7 mm para dentro da borda e ~5 mm acima 
 
 ### 2. Margem do FFC: inserção no conector
 
-O modelo supõe a ponta **2,5 mm** dentro do conector; o KH‑FPC pede **1,5 ± 0,3** de contato exposto. Reproduzido com o mesmo solver (`case/ffc_insercao_c9.py` → `out/ffc_insercao_c9.json`, 13/12 04:11:40). Raio mínimo (mm; mínimo adotado 2,7 = 10 × t):
+O modelo supõe a ponta **2,5 mm** dentro do conector; os 2,5 mm são uma **suposição não verificada**: a folha do KH‑FPC não cota a profundidade de inserção (o 1,5 ± 0,3 que ela traz é o comprimento de contato recomendado no cabo, não a inserção), e as linhas de 1,2 a 1,5 abaixo podem ser pessimistas. Reproduzido com o mesmo solver (`case/ffc_insercao_c9.py` → `out/ffc_insercao_c9.json`, 13/12 04:11:40). Raio mínimo (mm; mínimo adotado 2,7 = 10 × t):
 
 | Inserção | F1 | F2 | F3 | F4 |
 |---|---|---|---|---|

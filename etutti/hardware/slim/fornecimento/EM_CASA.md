@@ -32,6 +32,14 @@ Ele fica deitado, **apontando para a parede esquerda** (vendo a placa de cima, c
 3. Ponha nos furos sem soldar. A frente do LED tem de ficar **rente à parede esquerda** (x -102,9, 0,1 mm atrás da face de fora). Confira com o case ou a régua, solde o terminal do meio, confira altura e alinhamento e só então solde os outros dois.
 4. Corte as sobras por baixo (até cerca de 1,2 mm abaixo da placa). Teste verde e vermelho antes de fechar.
 
+## J202: conector da bateria e polaridade (conferir antes de encaixar)
+
+No layout K2 a USB fica na **parede esquerda**. O **+** (pino 1, VBAT) é o pino **da frente**, do lado de quem toca, em (-63,75; 23,95); o pino 2 (GND) fica atrás, em (-63,75; 25,95). A serigrafia +/- da placa está certa.
+
+1. Solde o JST PH (B2B-PH-K-S) na face de cima, corpo encostado na placa, chave como na serigrafia.
+2. Emende o rabicho PHR-2 na bateria **um fio de cada vez** (solda + termoencolhível, emendas desencontradas). Os comprimentos de fio do `em_casa.csv` antigo são do layout anterior: não use; meça no case.
+3. **Antes de encaixar**, meça com o multímetro o contato do plugue que entra no pino marcado + (o da frente): tem de ser o + da bateria. Não confie na cor do fio; se vier invertido, troque os terminais de lugar na carcaça.
+
 ## RV401: cortar os terminais da chave (DEPENDE DO OK DO J)
 
 Passo marcado: **não faça sem o J confirmar.**
