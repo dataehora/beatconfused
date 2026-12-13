@@ -1,5 +1,6 @@
-"""C4 step 7: exploded view with every part as it arrives home (the boards with the SMD parts JLC fits are ONE piece each), numbered as in COMPRAS.md / compras.csv.
-    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c8_explodida.png, case/out/explodida.json"""
+"""C9 step 6 (K2): exploded view with every part as it arrives home (the boards with the SMD parts JLC fits are ONE piece each), numbered as in COMPRAS.md / compras.csv.
+The scene is cena_k2.py's.  Line 25 (the light pipe) left the project with K2.
+    "C:/Users/julia/.venvs/cadquery/Scripts/python.exe" -X utf8 etutti/hardware/slim/case/explodida.py -> case/renders/c9_explodida.png, case/out/explodida.json"""
 import json
 import os
 import sys
@@ -12,68 +13,25 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 SL = os.path.dirname(HERE)
 sys.path[:0] = [HERE, SL]
-import montagem as M  # noqa: E402
+import cena_k2 as S  # noqa: E402
 import verificacao as V  # noqa: E402
-import fios_a12 as F  # noqa: E402
 
 # number: (legend, quantity in the instrument, vertical offset in mm)
 ITEMS = {1: ("Placa principal com os SMD (JLC)", 1, 0), 2: ("Régua R8 com os SMD (JLC)", 4, 46), 3: ("Grade FR-4", 4, 66), 4: ("Espaçador SMD do módulo (H101)", 1, -14),
-         5: ("Chave de registros (SW401)", 1, 24), 6: ("Fone 3,5 mm (J301)", 1, 20), 7: ("LED bicolor (D401)", 1, 14), 8: ("Potenciômetro de volume (RV401)", 1, 24),
+         5: ("Chave de registros (SW401)", 1, 24), 6: ("Fone 3,5 mm (J301)", 1, 20), 7: ("LED lateral 3 mm (D401, calculado)", 1, 14), 8: ("Potenciômetro de volume (RV401)", 1, 24),
          9: ("Módulo MicroMod Teensy", 1, -28), 10: ("Bateria", 1, -22), 11: ("Switch KS-33D", 32, 96), 12: ("Casca", 1, 132), 13: ("Bandeja", 1, -62),
          14: ("Espaçador impresso da régua", 8, 56), 15: ("Cabeça de botão", 32, 178), 16: ("Knob", 2, 182), 17: ("Parafuso M2,5 Torx T8 (módulo)", 1, -44),
          18: ("Parafuso M2 x 8 escareado", 5, -84), 19: ("Parafuso M2 x 14 escareado", 1, -84), 20: ("Parafuso M2 x 5 (placa)", 4, 36), 21: ("Parafuso M2 x 6 (réguas)", 8, 82),
-         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 17, -104), 24: ("Cabo FFC 8 vias x 20 mm", 4, 28), 25: ("Guia de luz VCC LFB050CTP", 1, 96),
-         26: ("Conector da bateria J202 (JST PH)", 1, 30), 27: ("Rabicho com plugue PHR-2 e emendas", 1, 52)}
-HOME = {"J301": 6, "SW401": 5, "eixo": 5, "RV401": 8, "D401": 7, "J202": 26}
-XY = {9: (45, -45), 17: (45, -45), 4: (45, -45), 10: (-45, 0), 27: (-62, 0), 26: (-10, 20)}          # sideways offsets so that the module is not hidden behind the battery
+         22: ("Porca M2", 8, -40), 23: ("Pé de silicone D8 x 2", 17, -104), 24: ("Cabo FFC 8 vias x 30 mm (Molex, calculado)", 4, 28),
+         26: ("Conector da bateria J202 (JST PH)", 1, 30), 27: ("Rabicho com plugue PHR-2 (fios desenhados)", 1, 52)}
+XY = {9: (45, -45), 17: (-5, -85), 4: (45, -45), 10: (-45, 0), 27: (-62, 0), 26: (-10, 20), 7: (-25, 10), 6: (-25, -5)}   # sideways offsets so that nothing small hides behind the battery
 # where the balloon's leader should point when a group is spread out: pick the member nearest to this x
-PICK_X = {2: 120, 3: 100, 11: 140, 14: 20, 15: 60, 20: -40, 21: 150, 22: 20, 23: 60, 24: -30, 18: 60}
+PICK_X = {2: 120, 3: 100, 11: 140, 14: 20, 15: 60, 20: -50, 21: 150, 22: 20, 23: 60, 24: -35, 18: 60}
 
 
-def parts(names=False):
-    """(item number, mesh, colour) of every mesh; names=True adds the mesh's name (used by the Blender model, C8)."""
-    G, _ = M.build_groups()
-    out = []
-    wires = {p[0] for p in F.PATHS}
-    for m, col, op, nm in G[1]:
-        out.append((13 if nm == "base" else 22, m, col, nm))
-    for m, col, op, nm in G[2]:
-        if nm in HOME:
-            n = HOME[nm]
-        elif nm == "bateria":
-            n = 10
-        elif nm in wires or nm == "plugue_bateria" or nm.startswith("termo"):
-            n = 27
-        elif nm == "modulo":
-            n = 9
-        elif nm == "modulo_espacador":
-            n = 4
-        elif nm == "modulo_parafuso":
-            n = 17
-        elif nm == "parafuso_placa":
-            n = 20
-        else:
-            n = 1
-        out.append((n, m, col, nm))
-    for r in range(4):
-        for m, col, op, nm in G[3 + r]:
-            if nm.startswith("grade"):
-                n = 3
-            elif nm.startswith("cabo"):
-                n = 24
-            elif nm == "ferragem":
-                n = 14 if (m.bounds[5] - m.bounds[4]) < 2.0 else 21
-            else:
-                n = 2
-            out.append((n, m, col, nm))
-    out += [(11, m, col, nm) for m, col, op, nm in G[7]]
-    screws = [t for t in G[8] if t[3] == "parafuso_T"]
-    out += [(18, m, col, nm) for m, col, op, nm in screws[:-1]] + [(19, screws[-1][0], screws[-1][1], screws[-1][3])]
-    out += [(12, m, col, nm) for m, col, op, nm in G[8] if nm == "tampo"]
-    out += [(23, m, col, nm) for m, col, op, nm in G[8] if nm == "pes"]
-    for m, col, op, nm in G[9]:
-        out.append((15 if nm.startswith("botao") else (25 if nm == "luz_led" else 16), m, col, nm))
-    return out if names else [t[:3] for t in out]
+def parts():
+    """(item number, mesh, colour) of every mesh"""
+    return [(it["item"], m, col) for it in S.build() for m, col in it["partes"]]
 
 
 def main():
@@ -116,8 +74,9 @@ def main():
         else:
             c = max(ms, key=lambda m: m.n_points).center if len(ms) > 1 else cand[0]
         anchors[n] = disp(c)
+    notes_px = [(disp(p), n) for p, n in S.labels(offset=(0, 0, ITEMS[15][2] * 1.25))]
     pl.close()
-    LEG = 760
+    LEG = 840
     out = Image.new("RGB", (W + LEG, H), "white")
     out.paste(Image.fromarray(img), (0, 0))
     d = ImageDraw.Draw(out)
@@ -142,17 +101,22 @@ def main():
             d.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=(200, 60, 0))
             d.ellipse([bx - 28, by - 28, bx + 28, by + 28], fill="white", outline=(0, 0, 0), width=3)
             d.text((bx, by), str(n), fill="black", font=fb, anchor="mm")
-    d.text((W + 20, 40), "eTutti Slim · vista explodida (C8)", fill="black", font=ft)
+    d.text((W + 20, 40), "eTutti Slim · vista explodida (C9, K2)", fill="black", font=ft)
     d.text((W + 20, 100), "número = linha de COMPRAS.md", fill=(80, 80, 80), font=f)
     for i, n in enumerate(sorted(ITEMS)):
         d.text((W + 20, 170 + i * 66), "%2d  %s  (×%d)" % (n, ITEMS[n][0], ITEMS[n][1]), fill="black", font=f)
-    d.text((W + 20, 170 + 28 * 66), "Fora do desenho: chaves, termoencolhível, solda,", fill=(80, 80, 80), font=f)
-    d.text((W + 20, 250 + 28 * 66), "28 = autoatarraxante de reserva (no lugar do 18).", fill=(80, 80, 80), font=f)
-    d.text((W + 20, 210 + 28 * 66), "fluxo, adesivo, tinta.", fill=(80, 80, 80), font=f)
-    png = os.path.join(M.REN, "c8_explodida.png")
+    d.text((W + 20, 170 + 27 * 66), "Fora do desenho: chaves, termoencolhível, solda,", fill=(80, 80, 80), font=f)
+    d.text((W + 20, 210 + 27 * 66), "fluxo, adesivo, tinta.", fill=(80, 80, 80), font=f)
+    d.text((W + 20, 250 + 27 * 66), "25 (guia de luz) saiu no K2; 28 = autoatarraxante", fill=(80, 80, 80), font=f)
+    d.text((W + 20, 290 + 27 * 66), "de reserva (no lugar do 18).", fill=(80, 80, 80), font=f)
+    fn = ImageFont.truetype("arialbd.ttf", 17)
+    for (px, py), note in notes_px:                                            # note names on the lifted button heads
+        black = "#" in note
+        d.text((px, py), note, fill="white" if black else "black", font=fn, anchor="mm")
+    png = os.path.join(os.path.join(HERE, "renders"), "c9_explodida.png")
     V.forcar("explodida")
     out.save(png)
-    js = os.path.join(M.OUT, "explodida.json")
+    js = os.path.join(os.path.join(HERE, "out"), "explodida.json")
     json.dump({"itens": len(ITEMS), "pecas_no_instrumento": sum(q for _, q, _ in ITEMS.values()), "legenda": {n: ITEMS[n][:2] for n in ITEMS}}, open(js, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("itens:", len(ITEMS), "pecas:", sum(q for _, q, _ in ITEMS.values()))
     V.exige([png, js], T0, "explodida")

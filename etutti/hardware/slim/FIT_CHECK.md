@@ -1,3 +1,42 @@
+## Sessão C9 (R58SL) etapa 6: placa ENIG, imagens e modelo montado no Blender (K2)
+
+SPEC atendida: R58SL §8.39 item 6 (e os requisitos do Blender da R55SL). Nada roteado, cotado, comprado ou baixado. Nenhuma peça nem geometria do case mudou nesta etapa.
+
+### O que foi feito
+
+- **Placa principal real nas imagens:** `kicad-cli pcb export glb --include-pads --include-silkscreen --include-soldermask --no-components` → `case/montagem/placa_principal_enig.glb` (pads ENIG, máscara, serigrafia, FR-4; sem trilhas nem zonas). Componentes à parte, pelos STEPs do fit check.
+- **Uma cena só** (`case/cena_k2.py`): 312 objetos, cada um na posição do fit check, com nome "referência + peça"; o script falha se faltar ou sobrar peça de alguma linha da lista.
+- **Imagens** (`case/renders/`): `c9_casca_transparente`, `c9_bandeja_translucida`, `c9_montado_botoes`, `c9_explodida`, `c9_montagem_folha` (+ `c9_montagem_p*`), 8 desenhos cotados `c9_desenho_*`, 5 vistas `c9_blender_*`. Todas com os nomes das notas onde o teclado aparece de cima.
+- **Blender** (`case/blender/eTutti_Slim_montado.blend`, 45,6 MB, no Git; `.glb` com o mesmo conteúdo, 150,3 MB, fora do Git, na mesma pasta): 312 objetos em 8 coleções (Case 19, Placa principal 95, Réguas 88, Teclado 64, Knobs 2, Bateria e fios 4, Cabos FFC 4, Fixações 36), 32 switches e parafusos como instâncias, mm, z para cima; câmeras isométrica (lado dos knobs), por baixo, planta, frontal e explodida; cena "Explodida". Gerado e conferido com o Blender **5.3.1** (a instalação do Steam se atualizou; a SPEC cita 5.2).
+
+### Cotas conferidas no .blend (`case/blender/confere.py` → `conferencia.json`)
+
+| Cota | mm | esperado (fit check / desenho) |
+|---|---|---|
+| knob de registros à casca | 0,50 | 0,5 |
+| knob de volume à casca | 1,10 | (anel de rebaixo em volta do furo) |
+| parafuso do módulo ao piso | 0,65 | 0,65 |
+| altura total, casca com pés | 25,55 | 25,55 |
+| altura total com botões e knobs | 34,25 | 34,25 |
+
+### Cotas principais dos desenhos (mm, da mesa, y contado da face da frente)
+
+252,0 x 89,1; interface plana 66,7; knobs a 52,3 da esquerda, y 34,52 e 66,56; topo do knob 34,05; eixo do fone e do LED 12,4 (y 59,0 e 78,0); eixo da USB-C 6,67 (y 68,0); capa da USB-C a 4,17 da mesa; colar do fone a 8,4; plugue do J202 ao tampo 5,53; bateria ao tampo 12,43.
+
+### Limites e pendências
+
+- **Sem modelo de fabricante** (desenhados pelas cotas): LED D401 C2895561 (inventário: "faltando") e os 4 cabos FFC Molex 152660073 ("aproximação"). Os dois STEP esperam o OK do J. Os dois fios da bateria são tubos desenhados.
+- O RV401 continua com os terminais da chave **cortados a 0,7** no modelo (sem o corte atravessam o FFC da fileira 4): precisa do OK do J (R132).
+- `COMPRAS.md` / `compras.csv` (não são do design) ainda listam o FFC de 20 mm e a linha do guia de luz; o modelo usa 30 mm e não tem guia.
+- `case/blender_export_c8.py` saiu (substituído por `blender_export_c9.py`, que lê `cena_k2.py`).
+- Para refazer: `montagem.py`, `folha_c9.py`, `explodida.py`, `imagens_c9.py`, `desenhos_c9.py`, `conceito/scripts/montado_botoes.py`, `blender_export_c9.py`, `blender/monta.py`, `blender/confere.py` (todos por `rodar_verificado.py`).
+
+### Perguntas para o design
+
+1. O LED C2895561 e o cabo Molex 152660073: o J autoriza baixar os STEP?
+2. Os terminais da chave do RV401 podem ser cortados a 0,7 na montagem (entra no passo 2a)?
+3. O `.glb` de 150 MB fica só no computador; precisa de uma versão reduzida no Git?
+
 ## Sessão C9 (R58SL) etapa 5: casca e bandeja finais, fit check, rigidez, impressão
 
 SPEC atendida: R58SL §8.39 item 5. Nada roteado, cotado, baixado ou comprado. Nenhuma peça da placa mudou de lugar.

@@ -3,7 +3,6 @@
   "Case": [
    "Bandeja",
    "Casca",
-   "Guia de luz VCC LFB050CTP",
    "Pe de silicone #1",
    "Pe de silicone #10",
    "Pe de silicone #11",
@@ -48,7 +47,7 @@
    "C307 100nF",
    "C308 1uF",
    "C601 10uF",
-   "D401 LED bicolor",
+   "D401 LED bicolor XL-B324 (calculado)",
    "FB301 600R@100MHz 200mA GZ1608D601TF",
    "J101 Soquete M.2 (MicroMod)",
    "J201 USB-C TYPE-C-31-M-12",
@@ -60,7 +59,7 @@
    "J604 FFC 8P 0.5 mm H1.0 (KH-FPC0.5-H1.0SMT-8P-QCHF)",
    "L201 2.2uH",
    "Modulo MicroMod Teensy DEV-16402",
-   "Placa principal (PCB 1,6 mm)",
+   "Placa principal (PCB 1,6 mm ENIG)",
    "Q201 AO3400A",
    "Q203 AO3400A",
    "Q204 AO3400A",
@@ -101,8 +100,8 @@
    "R287 1M",
    "R301 2.2k",
    "R302 2.2k",
-   "R409 330",
-   "R410 33",
+   "R409 820",
+   "R410 270",
    "R601 100k",
    "R602 100k",
    "R603 100k",
@@ -281,17 +280,15 @@
   ],
   "Bateria e fios": [
    "Bateria LP803040",
-   "Fio 1 da bateria (+)",
-   "Fio 2 da bateria (-)",
-   "Plugue JST PHR-2",
-   "Termo-retratil #1",
-   "Termo-retratil #2"
+   "Fio 1 da bateria (+) (desenhado)",
+   "Fio 2 da bateria (-) (desenhado)",
+   "Plugue JST PHR-2"
   ],
   "Cabos FFC": [
-   "Cabo FFC 20 mm fileira 1",
-   "Cabo FFC 20 mm fileira 2",
-   "Cabo FFC 20 mm fileira 3",
-   "Cabo FFC 20 mm fileira 4"
+   "Cabo FFC 30 mm fileira 1",
+   "Cabo FFC 30 mm fileira 2",
+   "Cabo FFC 30 mm fileira 3",
+   "Cabo FFC 30 mm fileira 4"
   ],
   "Fixacoes": [
    "Espacador R1 #1",
@@ -371,7 +368,7 @@
   ],
   [
    7,
-   "LED bicolor (D401)",
+   "LED lateral 3 mm (D401, calculado)",
    1,
    1
   ],
@@ -473,15 +470,9 @@
   ],
   [
    24,
-   "Cabo FFC 8 vias x 20 mm",
+   "Cabo FFC 8 vias x 30 mm (Molex, calculado)",
    4,
    4
-  ],
-  [
-   25,
-   "Guia de luz VCC LFB050CTP",
-   1,
-   1
   ],
   [
    26,
@@ -491,18 +482,19 @@
   ],
   [
    27,
-   "Rabicho com plugue PHR-2 e emendas",
+   "Rabicho com plugue PHR-2 (fios desenhados)",
    1,
-   5
+   3
   ]
  ],
  "cotas": {
   "knob_registros_ate_casca": 0.5,
   "knob_volume_ate_casca": 1.1,
+  "cartao_modulo_folga_ao_piso": 1.022,
   "parafuso_modulo_ate_piso": 0.65,
   "parafuso_modulo_z": 1.35,
   "altura_total_casca_com_pes": 25.55,
   "altura_total_com_botoes_e_knobs": 34.25
  },
- "objetos": 315
+ "objetos": 312
 }

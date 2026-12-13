@@ -1,6 +1,6 @@
-"""C8 / R55SL: open the delivered .blend headless, list its objects and collections, check counts and three dimensions against the fit check, render every camera.
+"""C9 / R55SL (K2): open the delivered .blend headless, list its objects and collections, check counts and three dimensions against the fit check, render every camera.
     blender -b --factory-startup --python-exit-code 1 --python etutti/hardware/slim/case/blender/confere.py
-Writes case/renders/c8_blender_*.png and case/blender/conferencia.json."""
+Writes case/renders/c9_blender_*.png and case/blender/conferencia.json."""
 import json
 import os
 
@@ -59,6 +59,7 @@ def gap_below(name, target, band=0.05):
 dims = {}
 dims["knob_registros_ate_casca"], _ = gap_below("Knob registros", "Casca")
 dims["knob_volume_ate_casca"], _ = gap_below("Knob volume", "Casca")
+dims["cartao_modulo_folga_ao_piso"], _ = gap_below("Modulo MicroMod Teensy DEV-16402", "Bandeja", band=0.6)
 dims["parafuso_modulo_ate_piso"], dims["parafuso_modulo_z"] = gap_below("SHCL-M2.5-3 (parafuso do modulo)", "Bandeja")
 zmin = min(p.z for o in allobj for p in world(o))
 ztop = max(p.z for p in world(bpy.data.objects["Casca"]))
@@ -77,8 +78,32 @@ try:
     gpu = True
 except Exception:  # noqa: BLE001
     gpu = False
-for scene_name, cam, out in (("Montado", "Camera frente-esquerda (knobs)", "c8_blender_iso"), ("Montado", "Camera por baixo", "c8_blender_baixo"), ("Montado", "Camera planta", "c8_blender_planta"),
-                             ("Montado", "Camera frontal", "c8_blender_frontal"), ("Explodida", "Camera explodida", "c8_blender_explodida")):
+def note_names(scene, offset):
+    made = []
+    for lab in P["notas"]:
+        black = "#" in lab["n"]
+        cu = bpy.data.curves.new("nota", "FONT")
+        cu.body, cu.size, cu.align_x, cu.align_y = lab["n"], 5.0, "CENTER", "CENTER"
+        m = bpy.data.materials.new("nota")
+        m.use_nodes = True
+        nodes = m.node_tree.nodes
+        em = nodes.new("ShaderNodeEmission")
+        v = 1.0 if black else 0.0
+        em.inputs["Color"].default_value = (v, v, v, 1.0)
+        out = next(n for n in nodes if n.type == "OUTPUT_MATERIAL")
+        m.node_tree.links.new(em.outputs[0], out.inputs["Surface"])
+        cu.materials.append(m)
+        o = bpy.data.objects.new("nota " + lab["n"], cu)
+        o.location = Vector(lab["p"]) + Vector(offset) + Vector((0, 0, 0.5))
+        o.visible_shadow = False
+        scene.collection.objects.link(o)
+        made.append(o)
+    return made
+
+
+head_offset = next(p["desl"] for p in P["objetos"] if p["nome"].startswith("Cabeca"))
+for scene_name, cam, out in (("Montado", "Camera frente-esquerda (knobs)", "c9_blender_iso"), ("Montado", "Camera por baixo", "c9_blender_baixo"), ("Montado", "Camera planta", "c9_blender_planta"),
+                             ("Montado", "Camera frontal", "c9_blender_frontal"), ("Explodida", "Camera explodida", "c9_blender_explodida")):
     s = bpy.data.scenes[scene_name]
     s.camera = s.objects[cam]
     if gpu:
@@ -90,5 +115,8 @@ for scene_name, cam, out in (("Montado", "Camera frente-esquerda (knobs)", "c8_b
     else:
         s.render.resolution_y = 2200 if scene_name == "Explodida" else 1300
     s.render.filepath = os.path.join(REN, out + ".png")
+    names = [] if cam in ("Camera por baixo", "Camera frontal") else note_names(s, head_offset if scene_name == "Explodida" else (0, 0, 0))
     bpy.context.window.scene = s
     bpy.ops.render.render(write_still=True, scene=s.name)
+    for o in names:
+        bpy.data.objects.remove(o)

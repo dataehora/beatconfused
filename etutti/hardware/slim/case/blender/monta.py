@@ -1,4 +1,4 @@
-"""C8 / R55SL: build case/blender/eTutti_Slim_montado.blend and .glb from case/blender/build/ (written by case/blender_export_c8.py).
+"""C9 / R55SL (K2): build case/blender/eTutti_Slim_montado.blend and .glb from case/blender/build/ (written by case/blender_export_c9.py).
     blender -b --factory-startup --python-exit-code 1 --python etutti/hardware/slim/case/blender/monta.py
 Units: millimetres, z up, the fit check's frame.  Series parts that differ only by a translation share one mesh (instances).  The GLB is in metres (glTF's unit)."""
 import json
@@ -35,7 +35,7 @@ def mat(col, kind):
         m.use_nodes = True
         n = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         n.inputs["Base Color"].default_value = (*lin, 1.0)
-        n.inputs["Roughness"].default_value, n.inputs["Metallic"].default_value = LOOK[kind]
+        n.inputs["Roughness"].default_value, n.inputs["Metallic"].default_value = (0.3, 1.0) if col == "#d2a843" else LOOK[kind]      # gold = the board's ENIG pads
         m.diffuse_color = (*lin, 1.0)
         MATS[k] = m
     return MATS[k]

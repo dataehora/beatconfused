@@ -1,6 +1,6 @@
-# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R49SL, sessão C7)
+# eTutti Slim · Inventário de modelos 3D e especificações (SPEC R58SL §8.39, sessão C9, K2)
 
-Gerado por `modelos/inventario.py` em 2026-12-13 02:24. Não editar à mão.
+Gerado por `modelos/inventario.py` em 2026-12-13 03:38. Não editar à mão.
 
 **54 itens** (tipos de peça). Modelo 3D: aproximação 1, baixado 35, construído (exceção aprovada R42SL) 1, construído (exceção aprovada R46SL) 1, faltando 1, fornecido pelo J 10, próprio 5. Com especificação: 54.
 
@@ -67,9 +67,9 @@ Furos, e pontos de teste não são peças.
 | montagem | M2 da placa | 4 | Parafuso M2 x 5 pan (por cima, no pilar) (Accu SPP-M2-5-A2) | fornecido pelo J | accu/SPP-M2-5-A2.stp | SPEC R44SL P3 |
 | montagem | M2,5 do módulo | 1 | Parafuso M2,5 x 3 cabeça baixa Torx T8 (ISO 14580) (Accu SHCL-M2.5-3-A2) | fornecido pelo J | accu/SHCL-M2.5-3-A2.stp | https://www.accu.co.uk/torx-low-cap-head-screws/14444-SHCL-M2-5-3-A2 (D4,5 x 1,85) |
 | montagem | pés | 17 | Pé autocolante de silicone D8 x 2,0 (FIX&FASTEN FIX-RF8-2A) | construído (exceção aprovada R46SL) | construidos/pe_FIX-RF8-2A.step | https://www.tme.eu/Document/c82f03d93c39db302c09f5b6ee31e717/FIX-RF-002.pdf ; https://www.tme.eu/en/details/fix-rf8-2a/feet/fix-fasten/ |
-| montagem | plugue + rabicho da bateria | 1 | Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm) (JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)) | fornecido pelo J | jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos em case/fios_a12.py | https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261 |
+| montagem | plugue + rabicho da bateria | 1 | Carcaça PHR-2 no rabicho pronto de 2 vias AWG26 (100 mm) (JST PHR-2 (LCSC C157955) / rabicho Adafruit 261 (conector compatível)) | fornecido pelo J | jst/PHR-2--3DModel-STEP-56544.STEP (baixado pelo J; local, fora do Git); fios = tubos desenhados em case/cena_k2.py (não são modelo de fabricante) | https://www.jst-mfg.com/product/pdf/eng/ePH.pdf ; https://www.adafruit.com/product/261 |
 | principal | D401 (novo, lateral) | 1 | LED 3 mm vermelho/verde-amarelado, ânodo comum, furo passante (XINGLIGHT XL-B324SURSYGW (C2895561)) | faltando | sem modelo: STEP do EasyEDA NÃO baixado (13/12: falta o OK do J dado no chat); no posicionamento só o volume pelas cotas da folha (footprint slim:LED_3mm_RA_XL-B324) | https://www.lcsc.com/product-detail/C2895561.html ; falta: OK do J para baixar o STEP pelo código C2895561 (ou o J fornece). Substituiu o D401 0805 C965845 na BOM (C9 etapa 3) |
-| próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step | SPEC + RESTRICOES_CASE.md |
+| próprio | case | 2 | Casca e bandeja (desenho nosso) | próprio | case/case.py -> case/out/{tampo,base}.step (inclui as molduras da USB-C e do fone e o furo do LED) | SPEC + RESTRICOES_CASE.md |
 | próprio | botões | 32 | Cabeça de botão (desenho nosso) | próprio | estudos/botao/botao.py | SPEC |
 | próprio | knobs | 2 | Knobs de volume e registros (desenho nosso) | próprio | case/knob_a9.py | SPEC |
-| próprio | placas | 9 | Placa principal, 4 réguas, 4 grades (desenho nosso) | próprio | pcb/kicad_principal, pcb/kicad_regua | SPEC |
+| próprio | placas | 9 | Placa principal, 4 réguas, 4 grades (desenho nosso) | próprio | pcb/kicad_principal, pcb/kicad_regua; modelo 3D da principal = case/montagem/placa_principal_enig.glb (kicad-cli pcb export glb: FR-4, pads ENIG, máscara e serigrafia reais, sem trilhas; componentes à parte) | SPEC |
