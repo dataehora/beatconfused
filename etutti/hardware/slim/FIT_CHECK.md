@@ -1,3 +1,40 @@
+## Sessão C9 etapa 4 (conferências da §8.39) e ajuste do pé da placa
+
+Feito sobre a placa **posicionada** (`pcb/principal/posicao_principal.json`, 13/12 02:19:19). Nada roteado, baixado ou comprado.
+
+### Ajuste pedido pela eletrônica: borda da frente do pé 37,5 → 37,0
+
+- Parede de trás da baia: y 36,2…37,4, topo z 6,0. A placa (z 6,4) fica **0,4 acima em z** e **0,4 por cima em planta** (a orelha do fone já passava por cima dela). Pino 5 do J301 a 0,45 da parede em y; corpo do H101 a 0,55.
+- Posicionador rodado por inteiro: **0 conflitos**, 3 notas (terminais do RV401 S1/S2 e abas do SW401 dentro dos corredores dos FFC, as já conhecidas); DRC **0 erros, 0 avisos, paridade 0**, 267 não ligados (sem trilhas); `confere_j202` sem erro; `check_placa` 0 erros.
+
+### Modelos 3D que faltam (Molex 152660073 e LED C2895561)
+
+**Não baixados.** O download de arquivo precisa do OK do próprio J no chat; o pedido repassado por agente não vale. Continuam "faltando"/calculado no INVENTARIO.
+
+### Conferências (`case/confere_c9_e4.py` → `case/out/confere_c9_e4.json`, 13/12 02:28:30)
+
+Interferências: **nenhuma**. Folgas em mm.
+
+| Item | Número | Fonte |
+|---|---|---|
+| Bico do PJ‑320A | Ø **5,0**, saliência **2,0**; furo Ø5,4 → **0,2** radial; frente 0,1 atrás da face | STEP do EasyEDA C2884926 |
+| Boca USB‑C | 0,1 atrás da face; corpo 8,94 na moldura 9,34 × 3,65 → **0,2** | STEP C165948 |
+| Capa USB‑C 10 × 5 e colar Ø8 × 14 | encostam na face de fora (0,1 antes da boca); 0 mm³ na casca e na bandeja; **1,15** entre os dois; à mesa com os pés **4,15** (USB) e **8,4** (fone) | caixas de catálogo nas posições do case |
+| LED na parede | frente x −102,9, face x −103,0 (**0,1** para dentro); **0,2** ao furo e à lingueta; capa USB a **4,46** do facho; furos no posicionado em x −95,7, y 56,96 / 59,5 / 62,04 (iguais ao contrato) | cotas da folha (sem 3D) |
+| Módulo × fone | 5,5 ao corpo, 5,2 aos pinos do J301 | STEPs; cartão pelas cotas |
+| Pinos passantes (30, sob a placa) | z mínimo 4,4 (piso 1,2); à bandeja **0,45** (J301 pino 5 × parede da baia); ao módulo 4,2; aos cabos FFC **0,39** (RV401 S1/S2, cortados a 0,7) e 0,68 (aba do SW401); à bateria 4,4 | furos do posicionado; saliência 2,0 suposta |
+| Peças de baixo × cabos FFC | a mais próxima **1,21** (R271) | posicionado × cabo calculado |
+| J202 | (−63,75; 23,95); plugue ao tampo **5,5**, à bandeja 2,4, à bateria 3,0; fios não modelados | STEP C131337 + volume do plugue |
+| Alturas, em cima | teto por dentro z 22,15; nada toca. Menores folgas 3D: **J301 0,1** e **J201 0,13** (molduras), D401 0,2 (furo), SW401 0,7 (furo do tampo), RV401 1,17, J202 5,5 (plugue) | STEPs + pátios × altura_mm (eletrônica) |
+| Alturas, embaixo | menores folgas à bandeja: **J101 0,35** (rebaixo do módulo), **Q201/Q208 0,53**, H101 0,55; molduras J201 0,096, J301 0,1 | idem |
+
+Ressalvas: as peças SMD são caixas (pátio × altura, sem STEP, folga real maior ou igual); o LED e o cabo FFC não têm 3D do fabricante; a flecha da placa nova não foi recalculada (etapa 5).
+
+### Perguntas para o design (e para o J)
+
+1. J: autoriza, no chat, baixar o STEP AP242 da Molex 152660073 (página do produto) e o STEP do EasyEDA do LED C2895561? Ou fornece os dois.
+2. Continuam abertas as da etapa 2c (corte dos terminais do RV401, verde‑amarelado, pinos 9/5, tolerância do cabo).
+
 ## Sessão C9 (R58SL) etapa 2c: três folgas do FFC e LED na lateral
 
 SPEC atendida: "Mudanças desde a R57SL" + §8.39 2c. Nada roteado, cotado, baixado ou comprado.
