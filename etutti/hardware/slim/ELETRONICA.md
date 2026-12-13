@@ -2,11 +2,11 @@
 
 Atende a SPEC R58SL §8.39 item 3. **Nada roteado, cotado, comprado ou pedido.** Só a placa principal mudou (régua e grade intactas). As medidas abaixo vêm do arquivo gravado em 13 dez 2026 02:13:50 (`pcb/kicad_principal/slim_principal.kicad_pcb` e `pcb/principal/posicao_principal.json`), com o envelope oficial.
 
-## 0. Resultado em uma linha, e a parada
+## 0. Resultado em uma linha
 
-94 peças posicionadas, sem trilhas. **O envelope oficial tem 2 conflitos que só o Design resolve**: a borda da frente do pé da placa (y 37,5) passa exatamente sobre o pad 1 do espaçador H101 e sobre o pad 5 do fone J301 (folga 0,00; mínimo 0,25). O posicionador grava a placa e sai com código 5.
+94 peças posicionadas, sem trilhas, **0 conflitos, DRC 0 erros / 0 avisos, paridade 0** com o envelope oficial.
 
-**Pedido ao Design:** em `case/envelope_principal.py`, `FOOT_Y0` de 37,5 para **37,0** no trecho x -92,5 a -66,3 (os dois vértices do contorno). Testado só em cópia do envelope (variável `SLIM_ENVELOPE`): mesma placa, **DRC 0 erros / 0 avisos, paridade 0**, 0 conflitos. O `case/` não foi editado. Falta o Design conferir a parede da baia sob essa borda. A alternativa é mover J101 0,5 mm para trás e encurtar a orelha, mais mexida.
+Histórico: a primeira gravação (13 dez 02:13) tinha 2 conflitos (borda da frente do pé, y 37,5, sobre o pad 1 do H101 e o pad 5 do J301). Resolvido no commit 4300e31 (`FOOT_Y0` 37,0 no envelope e placa regravada). As correções da revisão independente estão na seção 7.
 
 ## 1. Posições (mm, referencial do instrumento; x à direita, y para trás)
 
@@ -32,7 +32,7 @@ Atende a SPEC R58SL §8.39 item 3. **Nada roteado, cotado, comprado ou pedido.**
 - O grupo de energia ficou assim: U201 junto da USB-C; J202 na faixa junto da bateria; carregador na faixa (-61; 40), a 16 mm do J202 e **39 mm da USB-C** (o pé está tomado por módulo, codec, fone, pilar H4 e par USB). O VBUS é trilha de potência; o comprimento não atrapalha. O conversor U204 e o indutor L201 ficam sob o cartão do módulo, a 15 mm do codec.
 - J202: serigrafia "+" no pino 1 (VBAT) e "-" no pino 2; `confere_j202.py` passa (0 erros). Com giro 90 os pinos ficam em x -63,75 (o `confere_k2` do Design supôs o centro do pátio, -63,2).
 - Pilares: H1 a H5 com furo; (-40,5; 8,5), (-50,7; 39), (-50,7; 57) e (-96; 34,6) só apoio. Todos os 9 usados, nenhum movido.
-- Corredores dos FFC de 30 mm: nenhuma peça SMD dentro. Três pads passantes das peças de cima ficam dentro (notas, não conflitos): RV401 S1 e S2 no corredor 4 e a alça MP da SW401 no corredor 2. Vale a premissa do C9 etapa 2: **terminais cortados a até 0,7 mm sob a placa (falta o OK do J)**.
+- Corredores dos FFC de 30 mm: nenhuma peça SMD dentro. Três pads passantes das peças de cima ficam dentro (notas, não conflitos): RV401 S1 e S2 no corredor 4 e a alça MP da SW401 no corredor 2. O corte dos terminais da chave do RV401 a até 0,7 mm sob a placa **depende do OK do J** e é margem de tolerância (sem cortar, o fit check 3D dá 0 interferência e 0,07 mm de penetração máxima); o SW401 não precisa de corte.
 
 ## 2. LED lateral D401 (troca do 0805 e do guia de luz)
 
@@ -47,8 +47,7 @@ Atende a SPEC R58SL §8.39 item 3. **Nada roteado, cotado, comprado ou pedido.**
 | Conferência | Resultado |
 |---|---|
 | ERC (`schematic.py`) | 0 erros, 0 avisos; netlist = declarada; 94 peças, 67 redes |
-| DRC, envelope oficial | **2 erros** (`copper_edge_clearance`, H101 e J301), 0 avisos, paridade 0, **267 não ligadas** (esperado sem trilhas) |
-| DRC, envelope de estudo y 37,0 | 0 erros, 0 avisos, paridade 0, 267 não ligadas |
+| DRC, envelope oficial (FOOT_Y0 37,0, commit 4300e31) | 0 erros, 0 avisos, paridade 0, 267 não ligadas (esperado sem trilhas) |
 | `confere_j202.py` | 0 erros |
 | `check_placa.py` | 23 pinos, 0 errados; sketch x placa 0 erros (não precisou mudar) |
 
@@ -89,10 +88,30 @@ Resistores em série junto do módulo (sem limite): R105 0,65; R605 e R606 0,72;
 - `pcb/posiciona_principal.py` reescrito para o envelope K2; `schematic.py`, `footprints.py`, `PINOS.md` (nota do LED), `INVENTARIO.md`, `COMPRAS.md`.
 - **Fica para o pacote depois do portão P:** BOM/CPL de fábrica (`fab/`), `cpl_jlc_slim.py`, `custo_*`, `planta_principal.py`, `case/cena_principal.py` e `fit_check.py` (são do Design e ainda desenham a C8).
 
+## 7. Correções da revisão independente do portão P
+
+- **D401:** o footprint ganhou serigrafia na face de cima (aba e corpo, seta apontando para a parede esquerda, ponto e "G" no pino 1), sem sobrepor pads. A placa posicionada já a mostra.
+- **Solda à mão** (borda de pad a borda de pad, furo passante de cima a SMD de baixo):
+
+| Par | Antes | Depois |
+|---|---:|---:|
+| SW401 MP x R602 | 0,80 | **1,56** (menor folga do R602 a qualquer furo) |
+| RV401 S2 x R287 | 0,89 | **1,64** (menor folga do R287 a qualquer furo) |
+| SW401 MP x J602 pinos | 0,65 a 0,68 | igual (FFC não muda; aviso no `EM_CASA.md`) |
+| RV401 MP x J604 MP | 0,71 | igual (aviso) |
+| RV401 1/2/3 x pads do J604 | 0,90 | igual (aviso) |
+| RV401 S1 x Q212.1 | 0,92 | igual (aviso) |
+
+  Só R602 e R287 mudaram de lugar (passo novo no fim do `posiciona_principal.py`, `HAND_GAP` = 1,5): R602 de (-58,00; 14,50) para (-58,75; 20,50), R287 de (-44,00; 43,50) para (-44,25; 42,75). O desacoplamento é o da tabela da seção 4.
+- **`fornecimento/EM_CASA.md`:** entram o D401 (dobra, direção, pernas, z 10,5, frente rente à parede), o H101 na lista das peças de casa, o corte dos terminais da chave do RV401 como passo que depende do OK do J e os avisos de solda. Os textos do D401 e do RV401 no `fab/gera_c3.py` foram atualizados; o `fab/` (pacote da C8) não foi regerado.
+- **Risco registrado:** C208 e C209 ficam a **0,25 mm** de peças do módulo MicroMod (apontado pela revisão; não remedido aqui) e o C209 está no limite de desacoplamento, **2,00 mm** de U204.1: afastá-lo para ganhar folga pode estourar o limite.
+- **Fit check:** não rodado de novo depois de mover R602 e R287 (0402 de 0,45 mm, fora dos corredores dos FFC); é do Design.
+- **Verificações desta correção (13 dez 2026):** placa gravada 03:56:08 (0 conflitos); DRC 03:56:16 (0 erros, 0 avisos, paridade 0, 267 não ligadas); `confere_j202.py` 03:56:17 (0 erros); ERC 0 erros / 0 avisos e netlist = declarada; `check_placa.py` 23 pinos, 0 errados.
+
 ## Perguntas para o design
 
-1. **Design:** aceita `FOOT_Y0` = 37,0 no pé (x -92,5 a -66,3)? Sem isso o DRC fica com 2 erros.
-2. **J:** OK para cortar os terminais de RV401 e SW401 a até 0,7 mm sob a placa (corredores dos FFC)?
+1. (Respondida: `FOOT_Y0` = 37,0 aplicado no commit 4300e31.)
+2. **J:** OK para cortar os terminais da chave do RV401 a até 0,7 mm sob a placa (margem de tolerância do cabo da fileira 4)?
 3. **J:** LED lateral com 820 / 270 (Extended) ou 1 k / 330 (Basic, mais fraco)?
 4. **J:** baixo o STEP do LED (C2895561, EasyEDA) e o da Molex 15266-0073, ou o J fornece?
 5. **Chat:** corrigir na SPEC os pinos do LED de 13/5 para 9/5.

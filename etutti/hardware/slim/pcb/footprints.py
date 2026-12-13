@@ -154,12 +154,18 @@ def jack320():
 def led_ra():
     """C9 / R58SL: XINGLIGHT XL-B324SURSYGW (C2895561), 3 mm, 3 leads at 2.54 mm, common anode, lying on the TOP face with the leads bent 90 degrees 2 mm behind the flange
     (case/envelope_principal.json, conectores.led_lateral).  Origin = pin 3 (anode); the body points to -x (the left wall); pin 1 (green) towards +y of the footprint (front of the instrument),
-    pin 2 (red) towards -y.  No 3D model (not downloaded): the outline below is the data sheet's (dome D3.0, flange D3.8, 5.2 long, +-0.5)."""
+    pin 2 (red) towards -y.  Top silkscreen (C9 review): flange + body outline towards the left wall (cut at x -4.6: the board edge is 5.1 from pin 3), an arrow for the
+    direction the LED points, and a dot + "G" at pin 1.  No 3D model (not downloaded): the outline below is the data sheet's (dome D3.0, flange D3.8, 5.2 long, +-0.5)."""
     name = "LED_3mm_RA_XL-B324"
     L = head(name, "LED 3 mm right angle (formed leads), XINGLIGHT XL-B324SURSYGW (LCSC C2895561), common anode, hand-soldered; 1 green K, 2 red K, 3 anode",
              "LED 3mm bicolor common anode right angle", attr="through_hole", ref_y=-4.6, val_y=4.6)
     L += [rect(-7.2, -1.5, -3.0, 1.5, "F.Fab", 0.1), rect(-3.0, -1.9, -2.0, 1.9, "F.Fab", 0.1), line(-2.0, 0, 0, 0, "F.Fab", 0.5),
           line(-2.0, 2.54, 0, 2.54, "F.Fab", 0.5), line(-2.0, -2.54, 0, -2.54, "F.Fab", 0.5), rect(-7.45, -3.7, 1.05, 3.7, "F.CrtYd", 0.05)]
+    L += [rect(-3.0, -1.9, -2.0, 1.9, "F.SilkS", 0.15),                                                    # flange
+          line(-3.0, -1.5, -4.6, -1.5, "F.SilkS", 0.15), line(-3.0, 1.5, -4.6, 1.5, "F.SilkS", 0.15),             # body, going on over the board edge
+          line(-3.2, 0, -4.6, 0, "F.SilkS", 0.15), line(-4.6, 0, -4.0, -0.5, "F.SilkS", 0.15), line(-4.6, 0, -4.0, 0.5, "F.SilkS", 0.15),   # arrow: points to -x
+          '\t(fp_circle (center -1.55 2.75) (end -1.25 2.75) (stroke (width 0.15) (type solid)) (fill yes) (layer "F.SilkS"))',        # pin 1 dot
+          '\t(fp_text user "G" (at 1.7 2.54 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))']
     for num, y in (("1", 2.54), ("3", 0.0), ("2", -2.54)):
         L.append('\t(pad "%s" thru_hole oval (at 0 %s) (size 1.6 1.8) (drill 0.9) (layers "*.Cu" "*.Mask"))' % (num, f(y)))
     write(name, L)

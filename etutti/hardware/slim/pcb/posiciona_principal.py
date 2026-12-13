@@ -50,6 +50,7 @@ DECAP = [("L201", "U204", ("2",), LIM), ("C207", "U204", ("5",), LIM), ("C208", 
          ("C601", "J603", ("7",), LIM), ("C204", "J101", ("20",), LIM), ("C253", "J101", ("22",), LIM), ("C254", "J101", ("49",), LIM),
          ("R105", "J101", ("58",), None), ("R605", "J101", ("47",), None), ("R606", "J101", ("32",), None), ("R607", "J101", ("10",), None)]
 EDGE_MARGIN = 0.3
+HAND_GAP = 1.5                                # C9 review: SMD pad to a hand-soldered through pad, for the parts that can move
 GAP = 0.1                                     # half of the 0.2 mm courtyard gap
 
 
@@ -736,6 +737,36 @@ def main():
         report[ref] = {"custo": round(best[0], 1)}
         if _t.time() - _t0 > 5:
             print('  slow part %s: %.0f s, spot (%.1f, %.1f), %.1f mm from its anchor' % (ref, _t.time() - _t0, best[1], best[2], math.hypot(best[1] - ax, best[2] - ay)), flush=True)
+
+    # ---- C9 review: hand soldering.  These SMD parts were 0.80 / 0.89 mm from a through pad of a top part soldered at home; only they move (after everything else is placed),
+    # to the cheapest free spot with every pad >= HAND_GAP (pad edge to pad edge) from every through pad of the top parts
+    tht = [pbox(pd) for t_ in topfix for pd in fps[t_].Pads() if pd.GetDrillSize().x > 0]
+
+    def hand_gap(fp):
+        return min(gap_of(pbox(q), t_) for q in fp.Pads() for t_ in tht)
+    for ref in ("R602", "R287"):
+        fp = fps[ref]
+        x0_, y0_ = I(T(fp.GetX()), T(fp.GetY()))
+        rot0, gap0 = fp.GetOrientationDegrees(), hand_gap(fp)
+        if gap0 >= HAND_GAP:
+            continue
+        old_ = placed.pop(ref)
+        anchor_ref = ANCHOR.get(comps[ref]["fields"].get("Codigo", ""), "J101")
+        best = None
+        for i in range(-24, 25):
+            for j in range(-24, 25):
+                for rot in (0, 90, 180, 270):
+                    set_pose(fp, x0_ + 0.25 * i, y0_ + 0.25 * j, rot)
+                    if not free(grow(rect_i(fp), GAP)) or hand_gap(fp) < HAND_GAP:
+                        continue
+                    cc = cost_here(fp, ref, anchor_ref) + 0.3 * math.hypot(0.25 * i, 0.25 * j)
+                    if best is None or cc < best[0]:
+                        best = (cc, x0_ + 0.25 * i, y0_ + 0.25 * j, rot)
+        if best is None:
+            placed[ref] = old_
+            V.falha("%s: no spot >= %.1f mm from the through pads within 6 mm (NOTHING was written)" % (ref, HAND_GAP), 2)
+        commit(ref, best[1], best[2], best[3])
+        print("solda a mao: %s de (%.2f, %.2f) rot %d, %.2f mm -> (%.2f, %.2f) rot %d, %.2f mm" % (ref, x0_, y0_, rot0, gap0, best[1], best[2], best[3], hand_gap(fp)), flush=True)
 
     # ---- R40SL: the distances, measured on the final poses
     print("desacoplamento (borda do pad a borda do pad, mm):")
