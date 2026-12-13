@@ -12,7 +12,7 @@ Knobs em coluna (x −50,7), USB‑C e fone na parede **esquerda**, tampo plano 
 | R121 | Moldura do fone | parede esquerda, y **40,5** (perto do músico; 1,5 mm para a frente), z **10,5**, **Ø5,4**, aberta para baixo, lingueta de 5,1 com sela | corpo do jack a 0,05 da parede da baia; parede entre molduras 1,63 | aplicado |
 | R122 | Aba da placa sob a USB‑C | x até **−101,6**, y **44,2…54,8**, num alívio de 11,0 na face de dentro (até z 8,2) | entre o alívio e o furo do fone sobra 0,80 de parede | aplicado; o posicionador tem de respeitar o contorno |
 | R123 | Borda esquerda da placa fora da aba | x **−100,8** (0,2 da parede) | nada da placa passa dali: a casca desce na vertical | contrato |
-| R124 | Pilares da placa (9) | parafuso por cima: (−55,5; −7), (−55; 34), (−40; 62,5), **(−89; 50)** (andou 2,5 para a direita para soltar a face de baixo atrás da USB‑C); T+P: (−90,5; 63,5); só apoio: (−40,5; 8,5), (−50,7; 39) e (−50,7; 57) Ø5, **(−96; 34,6)** Ø5 | os dois sob as abas dos FFC saíram na 2b | aplicado; **rigidez da placa nova não recalculada** |
+| R124 | Pilares da placa (9) | parafuso por cima: (−55,5; −7), (−55; 34), (−40; 62,5), **(−89; 50)** (andou 2,5 para a direita para soltar a face de baixo atrás da USB‑C); T+P: (−90,5; 63,5); só apoio: (−40,5; 8,5), (−50,7; 39) e (−50,7; 57) Ø5, **(−96; 34,6)** Ø5 | os dois sob as abas dos FFC saíram na 2b | aplicado; rigidez recalculada na etapa 5 (R141) |
 | R125 | Pés (17) | 5 sob os T, 1 no T+P, 8 sob o teclado, 2 sob o volume (−50,7; 39/57), 1 no fone (−94; 34,5); saiu (−60; 64) | mesma peça e rebaixo; parede mínima entre rebaixos 9,6 | aplicado |
 | R126 | Módulo MicroMod | J101 **(−73,85; 60,5)**, cartão x −84,85…−62,85, y 40,5…62,5, sob a placa, entre o fone e os knobs; rebaixo no piso x −85,35…−62,6, y 37,8…64,0, 0,5 | 3,5 do corpo do fone, 3,4 dos pinos do RV401 | aplicado |
 | R127 | Bateria e J202 | baia e bateria 31 × 42,5 × 8,5 como na C8; J202 na faixa ao lado, pátio x −66…−60,4, y 21,5…28,4 (soldado por cima) | os fios saem por cima da parede da baia, sem rasgo | aplicado |
@@ -21,16 +21,24 @@ Knobs em coluna (x −50,7), USB‑C e fone na parede **esquerda**, tampo plano 
 | R135 | Footprint do D401 (contrato para a etapa 3) | três furos Ø0,9 (pad 1,6 × 1,8) em linha em y, x **−95,7**: pino 1 (verde, LED_G_K) y 56,96; pino 3 (ânodo, +3V3) y 59,5; pino 2 (vermelho, LED_R_K) y 62,04; origem no pino 3 | pinos do MCU 9 (vermelho) e 5 (verde), aceso em BAIXO | sai o footprint 0805 `slim:LED_0805_RG_4pad`; face de baixo sem peça nem cabo sob os três pinos | contrato |
 | R130 | FFC de 30 mm (2b + 2c) | Molex **15266-0073**; J601…J604 bocas em x **−43,65 / −53,0 / −43,65 / −52,9** (+x); vão boca a boca **22,7 / 22,8 / 22,7 / 22,7**; origem do footprint boca − 1,9, rot −90, face de baixo | as abas das fileiras 1 e 3 e os apoios (−34,4; 0) e (−34,4; 32,04) saem; recorte na fileira 4 até x −41 | **aplicado no envelope (2c)**; o J602 andou 0,1 |
 | R131 | Corredor do cabo sob a placa | de cada boca até a borda da placa, fileira ± 3,0 mm | **nenhuma peça nem pad passante** na face de baixo (o topo do cabo fica 0,37 abaixo da placa na boca) | contrato para a etapa 3 |
-| R132 | Terminais sob a placa (fileira 4) | os da chave do RV401 em x −44,55…−42,85 cruzam o caminho do cabo (são elétricos: liga/desliga) | cortar a **≤ 0,7 mm** = folga 0,3; a 1,0 a folga é **0,0**; **sem cortar (≈ 2 mm) não há forma válida**: o cabo apoia nas pontas soldadas | montagem; **precisa do OK do J** |
+| R132 | Terminais sob a placa (fileira 4) | os da chave do RV401 (S1/S2) a 2,5 do eixo do cabo, contra 2,25 de meia largura da fita; descem até z 4,42 (≈ 2 mm sob a placa) e o cabo passa ali | sem cortar: fit check 3D com **0 interferência** e **0,07 mm** de penetração máxima (limite 0,08; volume comum no OCC 0,027 mm³); cortados a **≤ 0,7** a folga mínima é 0,46. A conta 2D (`ffc30_c9`, só x‑z) não vê a folga lateral | o corte é **margem de tolerância lateral** (posição do cabo no conector, largura da fita, terminais); **precisa do OK do J** |
 | R133 | Conectores a 5 N | placa 1,6 FR-4, pilares a 9–10 mm de J601…J604 | flecha estimada ≤ 0,02 mm (balanço 9,4) | conta aproximada; final na etapa 5 |
+
+## C9, revisão do portão P (13 dez 2026): margem do FFC e montagem
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R143 | **Risco: inserção do FFC nos conectores** | o modelo (R130) supõe **2,5 mm** da ponta dentro do conector; o KH‑FPC0.5‑H1.0 pede **1,5 ± 0,3** de contato exposto. Raio mínimo por fileira 1/2/3/4: 2,5 → 2,85 / 2,73 / 2,72 / 3,33; 2,0 → 2,28 / 2,23 / 2,22 / 2,59; 1,8 → 2,16 / 2,09 / 2,08 / 2,39; 1,5 → 1,97 / 2,01 / 1,91 / 2,17; 1,2 → 1,83 / 1,53 / 1,77 / 1,99 (`case/ffc_insercao_c9.py`) | abaixo de 2,7 (10 × t) com inserção real ≤ 2,0 em **todas** as fileiras | **medir conector e cabo reais antes de congelar J601…J604** (antes de rotear) |
+| R144 | Opções se a inserção for menor | deslocar as bocas à esquerda para ≥ 2,7, mm por fileira 1/2/3/4: ins. 2,0 → 0,8 / 1,0 / 1,0 / 0,2; 1,8 → 1,2 / 1,4 / 1,4 / 0,6; 1,5 → 1,8 / 2,0 / 2,0 / 1,2; 1,2 → 2,4 / 2,6 / 2,6 / 1,8 | **J602 não cabe** (alça do SW401 a 0,65: a 1,0 os pads encostam); J604 cabe só até ~0,6 (RV401.1 a 0,30); J601 pede mover R601; J603 pede mover C601 e Q208. Cabo de 32 mm piora o raio | mover conectores **não resolve sozinho** abaixo de 2,0 de inserção |
+| R145 | Ordem de montagem dos FFC | J601…J604 ficam sob a placa, 7,4 a 16,7 mm para dentro da borda e ~5 mm acima do piso | os 4 cabos entram e travam nos J60x **antes** de a placa ser parafusada; depois, cada um no J1 com a régua em pé (90°) | aplicado em `case/montagem.py` e na folha; conferido em 3D (geométrico) |
 
 ## C9 etapa 5 (R58SL, 13 dez 2026): conferências no modelo final
 
 | ID | Fator | Medida | Efeito | Estado |
 |---|---|---|---|---|
-| R136 | Fit check do K2 | 344 itens, 58 996 pares, casca descendo e placa/réguas entrando: **0 interferências** (`case/fit_check.py`) | vale com o RV401 cortado a ≤ 0,7 (R132): sem o corte os terminais atravessam o cabo da fileira 4 | conferido; corte pede OK do J |
-| R137 | Rigidez do K2 | tecla 3 N 0,068, acorde 0,209 (mesa); volume 8,8 N placa 0,011 / bandeja 0,033; tomadas 20 N ≤ 0,137; FFC 5 N ≤ 0,052 | substitui a estimativa de R133 (≤ 0,02) pelos números de R137; nenhum pilar novo | todos passam (`case/rigidez_c9.py`) |
-| R138 | Parafusos da placa sob puxão | até 34 N de tração (fone puxado para cima) | limite de 50 N para M2 em PA12 é **suposto** | testar no protótipo |
+| R140 | Fit check do K2 | 344 itens, 58 996 pares, casca descendo e placa/réguas entrando: **0 interferências** (`case/fit_check.py`) | vale com e sem o corte do R132: sem cortar, as pontas roçam a borda do cabo da fileira 4 (0,07 mm de penetração máxima, abaixo do limite de 0,08 do teste) | conferido; o corte é margem lateral, pede OK do J |
+| R141 | Rigidez do K2 | tecla 3 N 0,068, acorde 0,209 (mesa); volume 8,8 N placa 0,011 / bandeja 0,033; tomadas 20 N ≤ 0,137; FFC 5 N ≤ 0,052 | substitui a estimativa de R133 (≤ 0,02) pelos números de R141; nenhum pilar novo | todos passam (`case/rigidez_c9.py`) |
+| R142 | Parafusos da placa sob puxão | até 34 N de tração (fone puxado para cima) | limite de 50 N para M2 em PA12 é **suposto** | testar no protótipo |
 | R139 | Folgas mínimas à casca / bandeja | J301 0,10, J201 0,097 a 0,13 (molduras), D401 0,2, switches 0,15 / 0,3 | com MJF ±0,3 as molduras podem encostar nos conectores | risco: conferir na peça |
 
 ## Decisões da R49SL (8 dez 2026, sessão C7)
@@ -84,7 +92,7 @@ R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (ant
 | R107 | Furo da parede esquerda | Ø8,6, centro y 42,0, **z 10,5** (6,2…14,8), **fechado por baixo** (parede de 6,2 mm sob o furo) | o "U" aberto (A16) acabou; sem recorte do piso e do aro, sem bolso de 0,6 sob o jack, sem entalhe do aro | fechado |
 | R108 | Altura da placa (z 6,8) | era ditada pelo P2 XUNPU embaixo; agora a peça de baixo mais alta é outra | resolvido na C8: a face de baixo desceu para z 6,4 (placa de 1,6) | fechado |
 | R109 | Pilar H9 (placa) | (−88,9; 51,06) → **(−88,9; 49,06)** (segue o novo posicionamento) | `case.NEW_POSTS`, `envelope_principal.json` | fechado |
-| R110 | **Risco: colar do plugue × borda da placa** | colar Ø8 do plugue (z 6,5…14,5) termina na boca do fone (x −100,45); a borda da placa está em x −100,8 (z 6,8…8,0) → 0,35 mm de sobreposição na borda | recorte de 0,6 × 9,2 mm no contorno da placa (x −100,8…−100,2, y 37,4…46,6) resolve; **pergunta ao J** | aberto |
+| R110 | ~~Risco: colar do plugue × borda da placa~~ | **superado pelo K2 (R121/R123)**: fone na parede esquerda, boca 0,1 atrás da face de fora, o colar Ø8 fica fora da casca; a placa termina em x −100,8, 2,2 para dentro da face | fit check (R140): 0 interferência, J301 a 0,10 da casca | nenhum recorte | **fechado** |
 | R111 | Tomada a 20 N (vertical, conservador) | flecha 1,84 / 1,88 mm (A16: 2,96 / 3,11), limite 0,5 | melhorou, **não fecha**; falta pilar de apoio perto do fone | aberto (pergunta) |
 
 ## A16 (R27SL/R28SL, 5 dez 2026): pés, travessas, fone O1, USB-C 10,6 × 5,6
@@ -140,10 +148,10 @@ R111: com o pilar de so apoio em (-96; 38), fone a 20 N para baixo 0,023 mm (ant
 
 | Cota | Quem a define hoje | Folga atual | Ganho possível | Custo de mudar |
 |---|---|---|---|---|
-| Comprimento, esquerda (parede x −103,0) | baia de 36 + faixa; módulo entre o fone e os knobs (R126); USB‑C e fone na parede (R120, R121) | módulo a 3,5 do fone e 3,4 dos pinos do RV401 | ~3 mm no máximo | mover módulo e knobs; 252 é decisão do J |
-| Profundidade (−18,5…70,6) | trás: cartão do módulo até y 62,5, aba da USB‑C até 64,8, canto R6 a partir de y 64,6; frente: baia | placa a 0,5 da parede de trás | nenhum sem mover a USB‑C | — |
+| Comprimento, esquerda (parede x −103,0) | baia de 36 + faixa; módulo entre o fone e os knobs (R126); USB‑C e fone na parede (R120, R121) | módulo a 3,5 do corpo do fone e 3,4 dos pinos do RV401 | ~3 mm no máximo | mover módulo e knobs; 252 é decisão do J |
+| Profundidade (−18,5…70,6) | trás: borda da placa em y 68,1 (cartão do módulo até 62,5; canto R6 a partir de y 64,6); frente: baia | placa a 0,5 da parede de trás por dentro (68,6) | a USB‑C já saiu de trás; encolher pede mover módulo e knobs | — |
 | Altura (topo 23,65; pés −1,9) | interface plana no plano mais alto do teclado; knobs até 32,15; botões até 32,35 | knob 0,5 sobre o tampo | nenhum sem mudar o teclado | — |
-| Parede esquerda | USB‑C y 54,83…64,17; reserva do LED 46,5…53,5; fone y 39,3…44,7 | 1,3 entre LED e USB, 1,8 entre LED e fone | — | — |
+| Parede esquerda (de trás para a frente) | LED y 59,5 (furo Ø3,4: 57,8…61,2); USB‑C y 49,5 (moldura 44,83…54,17); fone y 40,5 (Ø5,4: 37,8…43,2) | 3,63 entre o LED e a USB; 1,63 entre a USB e o fone; 0,8 entre o alívio da USB e o furo do fone | — | — |
 | Parede traseira | sem furo | — | — | — |
 
 Organizado por cota do case (**A13 retomada, R24SL: 252,0 × 89,1; botões até z 32,35 (fileira 4; knobs até 32,15); plano superior z 16,65 → 23,65; paredes de 2,0**). "Ganho" é quanto a cota diminuiria se o item limitante mudasse; "custo" é o que a mudança exigiria.

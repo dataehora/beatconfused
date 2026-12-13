@@ -96,7 +96,7 @@ def main():
     # from below: right of the picture = the instrument's LEFT; note names at the key places, on the rulers' underside
     notes = [((k["x"], k["y"], -5.0), k["note"]) for ri in S.ENV["fileiras"] for k in ri["keys"]]
     zb = -10.0
-    tags_bot = [((-73.9, 51.5, zb), "módulo MicroMod"), ((-84.0, 8.0, zb), "bateria (por baixo\nda bandeja)"), ((-106.0, 49.5, zb), "USB-C"), ((-107.0, 40.5, zb), "fone"),
+    tags_bot = [((-73.9, 51.5, zb), "módulo MicroMod"), ((-84.0, 8.0, zb), "bateria LP803040\n(dentro do case)"), ((-108.0, 59.5, zb), "LED"), ((-106.0, 49.5, zb), "USB-C"), ((-107.0, 40.5, zb), "fone"),
                 ((60.0, -25.0, zb), "17 pés de silicone (discos escuros)  |  6 parafusos M2 escareados  |  8 porcas M2 das réguas")]
     out.append(shot("c9_bandeja_translucida", [(21, 26, -500), (21, 26, 0), (0, 1, 0)], 61.0, (2300, 1050), "K2 por baixo: bandeja translúcida (a esquerda do instrumento fica à DIREITA)", items, bottom, notes, tags_bot))
     V.exige(out, T0, "imagens_c9")

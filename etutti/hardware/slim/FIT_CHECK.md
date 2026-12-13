@@ -1,3 +1,62 @@
+## Sessão C9 (R58SL): correções da revisão independente do portão P (design)
+
+Nada roteado, cotado, baixado ou comprado. Nenhuma geometria do case mudou.
+
+### 1. Montagem dos cabos FFC (era inexecutável)
+
+J601…J604 ficam sob a placa, 7,4 a 16,7 mm para dentro da borda e ~5 mm acima do piso: depois de parafusar a placa não se alcançam. Ordem nova (`case/montagem.py`, folha `c9_montagem_folha.png`): 2a soldar em casa (H101, D401 dobrado, J301, J202, RV401, SW401) → 2b módulo → **2c os 4 cabos nos J60x, travados** → 2d bateria, placa com os cabos, 4 M2 × 5, J202 → **3a régua em pé, cabo no J1** → 3b régua nas guias, grade, M2. Réguas 2 a 4 iguais. Conferido no 3D (`case/montagem/montagem.json`, 13/12 04:12:52):
+
+| Conferência | Resultado |
+|---|---|
+| Placa descendo com os 4 cabos retos para o lado do teclado | 0 mm³ contra a bandeja nas 4 fileiras; pilar mais perto da faixa do cabo a 2,27 mm; os 4 parafusos entram por cima, os cabos ficam por baixo |
+| Régua em pé (90°) com o cabo no J1 | os 14 mm livres fazem um quarto de círculo de raio 8,9; J1 virado para o lado do teclado, 19,1 mm de vão livre sob ele; 9,2 mm acima do que já está montado |
+
+É geométrico: a forma do cabo não foi simulada, a descida da régua de 90° até deitada não foi conferida pose a pose (o cabo tem folga de sobra: 14 mm livres para 11,7 de vão final) e o acesso à trava do KH‑FPC precisa da peça.
+
+### 2. Margem do FFC: inserção no conector
+
+O modelo supõe a ponta **2,5 mm** dentro do conector; o KH‑FPC pede **1,5 ± 0,3** de contato exposto. Reproduzido com o mesmo solver (`case/ffc_insercao_c9.py` → `out/ffc_insercao_c9.json`, 13/12 04:11:40). Raio mínimo (mm; mínimo adotado 2,7 = 10 × t):
+
+| Inserção | F1 | F2 | F3 | F4 |
+|---|---|---|---|---|
+| 2,5 (modelo) | 2,85 | 2,73 | 2,72 | 3,33 |
+| 2,0 | 2,28 | 2,23 | 2,22 | 2,59 |
+| 1,8 | 2,16 | 2,09 | 2,08 | 2,39 |
+| 1,5 | 1,97 | 2,01 | 1,91 | 2,17 |
+| 1,2 | 1,83 | 1,53 | 1,77 | 1,99 |
+
+**É preciso medir o conector e o cabo reais antes de congelar J601…J604** (R143). Se a inserção real for menor, mover as bocas à esquerda para voltar a 2,7:
+
+| Inserção | J601 | J602 | J603 | J604 |
+|---|---|---|---|---|
+| 2,0 | 0,8 | 1,0 | 1,0 | 0,2 |
+| 1,8 | 1,2 | 1,4 | 1,4 | 0,6 |
+| 1,5 | 1,8 | 2,0 | 2,0 | 1,2 |
+| 1,2 | 2,4 | 2,6 | 2,6 | 1,8 |
+| cabe? | movendo o R601 | **não**: alça do SW401 a 0,65 | movendo C601 e Q208 | até ~0,6 (pino 1 do RV401 a 0,30) |
+
+(Conferido só por pads e pátios do posicionamento salvo, sem DRC.) Logo, **mover conectores não resolve sozinho** com inserção ≤ 2,0: a fileira 2 não tem para onde ir. Um cabo de 32 mm piora o raio. Saídas possíveis: aceitar ~2 mm de raio numa dobra estática (cerca de 7 × t; o desenho da Molex não dá raio estático mínimo), que é a mais barata, ou mudar o J1 das réguas (régua já roteada) ou o conector. Nada aplicado.
+
+### 3. Terminais da chave do RV401
+
+Sem cortar, o fit check 3D dá **0 interferência e 0,07 mm de penetração máxima** (limite 0,08): S1/S2 ficam a 2,5 mm do eixo do cabo, meia largura 2,25. A conta 2D do cabo não vê isso. O corte a ≤ 0,7 é **margem de tolerância lateral** (folga 0,46), continua pedindo o OK do J. R132, R140 e as seções abaixo foram corrigidos.
+
+### 4 e 5. Documentos e imagem
+
+`RESTRICOES_CASE.md`: ordem da parede esquerda (LED y 59,5; USB‑C 49,5; fone 40,5) e cotas do resumo corrigidas; IDs duplicados renumerados (R136/R137/R138 da etapa 5 → **R140/R141/R142**); R110 fechado; novos R143 a R145. `c9_bandeja_translucida.png`: "dentro do case" e rótulo do LED.
+
+### 6. Verificações (13 dez 2026)
+
+- `confere_k2` 04:10:08: nenhum problema.
+- `fit_check` 04:20:52: 344 itens, 58 996 pares, **0 interferências**, 0 na descida da casca, 0 na bandeja, 51 explicadas (R602 e R287 nas posições novas).
+- O `.blend`/`.glb` de `case/blender/` **não foi regerado**: mostra R602 e R287 nas posições anteriores (< 1 mm). `case/montagem/*.glb` foram regerados.
+
+### Perguntas para o design (e para o J)
+
+1. **J:** como medir a inserção antes do portão, se nada é comprado até o protótipo fechar? Sem a medida, J601…J604 são roteados com raio garantido só se a inserção for 2,5.
+2. **J:** aceita ~2 mm de raio estático caso a inserção real seja 1,5?
+3. **J:** OK para o corte dos terminais da chave do RV401?
+
 ## Sessão C9 (R58SL) etapa 6: placa ENIG, imagens e modelo montado no Blender (K2)
 
 SPEC atendida: R58SL §8.39 item 6 (e os requisitos do Blender da R55SL). Nada roteado, cotado, comprado ou baixado. Nenhuma peça nem geometria do case mudou nesta etapa.
@@ -26,8 +85,8 @@ SPEC atendida: R58SL §8.39 item 6 (e os requisitos do Blender da R55SL). Nada r
 ### Limites e pendências
 
 - **Sem modelo de fabricante** (desenhados pelas cotas): LED D401 C2895561 (inventário: "faltando") e os 4 cabos FFC Molex 152660073 ("aproximação"). Os dois STEP esperam o OK do J. Os dois fios da bateria são tubos desenhados.
-- O RV401 continua com os terminais da chave **cortados a 0,7** no modelo (sem o corte atravessam o FFC da fileira 4): precisa do OK do J (R132).
-- `COMPRAS.md` / `compras.csv` (não são do design) ainda listam o FFC de 20 mm e a linha do guia de luz; o modelo usa 30 mm e não tem guia.
+- O RV401 continua com os terminais da chave **cortados a 0,7** no modelo: é margem de tolerância lateral do cabo da fileira 4 (sem cortar: 0 interferência, 0,07 mm de penetração máxima) e precisa do OK do J (R132).
+- `COMPRAS.md` / `compras.csv` já listam o FFC de catálogo de 30 mm e não têm mais o guia de luz (commit dc68b6b).
 - `case/blender_export_c8.py` saiu (substituído por `blender_export_c9.py`, que lê `cena_k2.py`).
 - Para refazer: `montagem.py`, `folha_c9.py`, `explodida.py`, `imagens_c9.py`, `desenhos_c9.py`, `conceito/scripts/montado_botoes.py`, `blender_export_c9.py`, `blender/monta.py`, `blender/confere.py` (todos por `rodar_verificado.py`).
 
@@ -66,7 +125,7 @@ Menores folgas (mm): casca J301 0,10, J201 0,13, switches 0,15; bandeja J201 0,0
 
 A prova de que o teste falha: com o J201 subido 0,6 (gancho `SLIM_FIT_DESLOCA`) ele acusa 1 interferência com a casca (0,39 mm) e sai com erro.
 
-**RV401 sem cortar os terminais da chave:** eles descem até z 4,42 (≈ 2 mm sob a placa) e **atravessam o cabo FFC da fileira 4** (volume comum no OCC 0,027 mm³; por pontos dá só 0,07 mm de profundidade, abaixo do limite, porque a fita tem 0,27). Cortados a 0,7, a folga mínima é 0,46. O "0 interferências" vale **com o corte**, que continua esperando o OK do J (R132).
+**RV401 sem cortar os terminais da chave:** eles descem até z 4,42 (≈ 2 mm sob a placa) e **roçam a borda do cabo FFC da fileira 4** (S1/S2 a 2,5 mm do eixo, meia largura da fita 2,25): volume comum no OCC 0,027 mm³ e **0,07 mm** de penetração máxima por pontos, abaixo do limite de 0,08. O fit check dá 0 interferências com ou sem o corte. Cortados a 0,7, a folga mínima é 0,46. O corte é **margem de tolerância lateral** e continua esperando o OK do J (R132).
 
 Limites do modelo: D401 e os cabos FFC não têm STEP (cotas da folha e do desenho); os dois fios da bateria não estão modelados no K2; alguns STEPs (RV401, SW401, SW403, cartão do módulo) têm corpos abertos, que só entram como pontos.
 
@@ -100,7 +159,7 @@ Conferências de fórmula em toda execução: placa, viga biapoiada 40 mm com 10
 | 1 | 2,85 | 0,48 | sem terminais | 22,7 |
 | 2 | 2,73 | 0,91 | 0,53 (aba do SW401) | 22,8 |
 | 3 | 2,72 | 1,88 | sem terminais | 22,7 |
-| 4 | 3,33 | 3,69 | **0,30 com o corte; atravessa sem o corte** | 22,7 |
+| 4 | 3,33 | 3,69 | **0,30** com o corte; sem o corte roça a borda (0,07 mm) | 22,7 |
 
 Entrada reta e horizontal nos dois conectores (5,5 mm retos por boca, pelo reforço de 8). Peça de baixo mais próxima de um cabo: 1,21 (R271). No fit check os 4 cabos não tocam nada. Tolerâncias do desenho continuam um risco (R134): com 28 mm ou reforço 10 a fileira 4 não fecha.
 
@@ -126,7 +185,7 @@ Entrada reta e horizontal nos dois conectores (5,5 mm retos por boca, pelo refor
 
 ### Perguntas para o design (e para o J)
 
-1. **J, cortar os terminais da chave do RV401 a ≤ 0,7 mm sob a placa?** Sem o corte o cabo da fileira 4 apoia nas pontas soldadas. Sem alternativa dentro do K2 com o FFC de 30 mm. Recomendação: cortar.
+1. **J, cortar os terminais da chave do RV401 a ≤ 0,7 mm sob a placa?** É margem lateral: sem cortar, o fit check 3D dá 0 interferência e 0,07 mm de penetração máxima. Recomendação: cortar.
 2. **J, autoriza baixar o STEP da Molex 152660073 e o do LED C2895561?** Os dois seguem calculados.
 3. Continuam abertas as da etapa 2c (verde-amarelado como "verde", pinos 9/5 na SPEC, tolerância do cabo).
 
@@ -179,7 +238,7 @@ SPEC atendida: "Mudanças desde a R57SL" + §8.39 2c. Nada roteado, cotado, baix
 | Fileira 1, folga ao piso | 0,01 | **0,48** | rebaixo no piso x −37,5…−26,5, y ±2,75, fundo 0,5 (sobra 1,1 de piso) | atendida (nominal) |
 | Fileira 4, folga aos terminais da chave do RV401 | 0,0 | **0,30** | só com os terminais cortados a ≤ 0,7 mm sob a placa | **depende do OK do J** |
 
-Sem cortar o RV401 (terminais ≈ 2 mm) **não há forma válida**: o cabo apoia nas pontas soldadas e dobra sobre elas. A 1,0 mm a folga é 0,0 (toca). Mover o J604 não muda isso. Opções sem corte: outra posição do potenciômetro ou outro cabo, as duas reabrem a K2 ou o FFC de catálogo. O SW401 não precisa de corte (folga 0,53 com 2 mm; 1,53 a 1,0).
+**Correção (revisão do portão P):** a conta 2D (`ffc30_c9`, plano x‑z) trata os terminais como se atravessassem o cabo em toda a largura e não acha forma válida sem cortar. No 3D eles ficam a 2,5 mm do eixo (meia largura da fita 2,25) e o fit check dá 0 interferência, 0,07 mm de penetração máxima: o corte é margem de tolerância lateral, não condição para o cabo fechar. O SW401 não precisa de corte (folga 0,53 com 2 mm; 1,53 a 1,0).
 
 **Fora do nominal continua não atendido** (Molex: comprimento 30 ± 2, reforço 8 ± 2): com L = 28 a fileira 4 não fecha (faltam 0,3 a 0,9 mm); com reforço 10 a fileira 4 não tem forma válida e o raio das outras cai a 1,6–1,8; com L = 32 o raio cai até 1,50 e a folga ao piso a 0,01. Só a medida de um cabo real resolve (R134). O STEP da Molex não foi baixado (precisa do OK do J): o cabo do modelo é **calculado**.
 

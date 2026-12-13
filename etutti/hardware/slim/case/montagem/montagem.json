@@ -23,5 +23,75 @@
    "vao_boca_a_boca_mm": 22.7,
    "dz_ate_placa_mm": 4.4
   }
+ },
+ "conferencias": {
+  "placa_desce_com_cabos": [
+   {
+    "fileira": 1,
+    "cabo_reto_de_x": -43.65,
+    "ate_x": -16.15,
+    "coluna_x_bandeja_mm3": 0,
+    "pilar_mais_perto_da_faixa_do_cabo_mm": 3.25
+   },
+   {
+    "fileira": 2,
+    "cabo_reto_de_x": -53.0,
+    "ate_x": -25.5,
+    "coluna_x_bandeja_mm3": 0,
+    "pilar_mais_perto_da_faixa_do_cabo_mm": 2.27
+   },
+   {
+    "fileira": 3,
+    "cabo_reto_de_x": -43.65,
+    "ate_x": -16.15,
+    "coluna_x_bandeja_mm3": 0,
+    "pilar_mais_perto_da_faixa_do_cabo_mm": 5.98
+   },
+   {
+    "fileira": 4,
+    "cabo_reto_de_x": -52.9,
+    "ate_x": -25.4,
+    "coluna_x_bandeja_mm3": 0,
+    "pilar_mais_perto_da_faixa_do_cabo_mm": 4.19
+   }
+  ],
+  "regua_em_pe": [
+   {
+    "fileira": 1,
+    "boca_J1_x": -29.24,
+    "boca_J1_z": 20.31,
+    "raio_do_quarto_de_circulo": 8.91,
+    "altura_livre_sob_J1_mm": 19.1,
+    "menor_folga_vertical_ao_que_ja_esta_montado_mm": 9.21,
+    "sobreposicoes": []
+   },
+   {
+    "fileira": 2,
+    "boca_J1_x": -38.59,
+    "boca_J1_z": 20.31,
+    "raio_do_quarto_de_circulo": 8.91,
+    "altura_livre_sob_J1_mm": 19.1,
+    "menor_folga_vertical_ao_que_ja_esta_montado_mm": 9.21,
+    "sobreposicoes": []
+   },
+   {
+    "fileira": 3,
+    "boca_J1_x": -29.24,
+    "boca_J1_z": 20.31,
+    "raio_do_quarto_de_circulo": 8.91,
+    "altura_livre_sob_J1_mm": 19.1,
+    "menor_folga_vertical_ao_que_ja_esta_montado_mm": 9.21,
+    "sobreposicoes": []
+   },
+   {
+    "fileira": 4,
+    "boca_J1_x": -38.49,
+    "boca_J1_z": 20.31,
+    "raio_do_quarto_de_circulo": 8.91,
+    "altura_livre_sob_J1_mm": 19.1,
+    "menor_folga_vertical_ao_que_ja_esta_montado_mm": 9.21,
+    "sobreposicoes": []
+   }
+  ]
  }
 }
