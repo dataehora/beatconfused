@@ -21,7 +21,7 @@ import verificacao as V  # noqa: E402
 
 STRIP_X0, STRIP_X1 = float(os.environ.get("SLIM_STRIP_X0", -66.3)), float(os.environ.get("SLIM_STRIP_X1", -36.3))          # the strip under the knobs
 Y_FRONT, Y_BACK = -9.0, 68.1               # back: 0.5 mm from the wall's inner face (68.6)
-FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.5    # foot: from the left wall (0.2 gap) to the strip, behind the battery bay
+FOOT_X0, FOOT_Y0 = C.LEFT + 2.0 + 0.2, 37.0    # foot: from the left wall (0.2 gap) to the strip; 37.0 (electronics, C9: H101 / J301 pads): 0.4 over the bay's back wall in plan, 0.4 above it in z
 JACK_EAR = (-92.5, 32.5)                   # (x end, y front): the foot comes 3.7 mm forward beside the left wall to sit on the jack's support post (-96; 36)
 CORNER_CUT = (3.0, 2.8)                    # chamfer at the back-left corner (the wall's inner corner radius is 4)
 
