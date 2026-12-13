@@ -158,8 +158,8 @@ def accu(pn):
 
 
 def nut_at(x, y, z0):
-    """Accu HPN-M2-A2, a corner on +x like the pocket in the tray."""
-    return accu("HPN-M2-A2").rotate((0, 0, 0), (0, 0, 1), 90).translate((x, y, z0))
+    """Accu HPN-M2-A2: its STEP already has two corners on +-y, like the hex pocket of the tray (C9 fit check: the old 90 deg turn put the corners across the flats, 0.27 mm into the walls)."""
+    return accu("HPN-M2-A2").translate((x, y, z0))
 
 
 def hardware(r):

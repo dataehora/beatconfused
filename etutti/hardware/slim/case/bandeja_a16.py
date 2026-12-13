@@ -65,7 +65,7 @@ def rim_rects(h):
         return [], []
     xr, yr = [], []
     (jx0, jy0), (jx1, jy1) = ((0.0, 0.0), (0.0, 0.0))        # A18: no rim notch at the jack any more (it is on the board's top face, the hole in the shell is closed below)
-    (ux0, uy0), (ux1, uy1) = C.NOTCHES[-1]
+    (_, uy0, _), (_, uy1, _) = C.RIM_NOTCH          # C9/K2: the USB-C notch is on the LEFT rim
 
     def cut_x(a, b, cuts):
         segs = [(a, b)]
@@ -84,10 +84,10 @@ def rim_rects(h):
     td = C.TOWER_D / 2 + 0.3
     for (s0, s1) in cut_x(X0, X1, [(t[0] - td, t[0] + td) for t in C.T_SCREWS if t[1] < 0]):
         xr.append((s0, s1, Y0, Y0 + RIM_T, h))                                   # front
-    for (s0, s1) in cut_x(X0, X1, [(ux0, ux1)] + [(t[0] - td, t[0] + td) for t in C.T_SCREWS if t[1] > 30]):
+    for (s0, s1) in cut_x(X0, X1, [(t[0] - td, t[0] + td) for t in C.T_SCREWS if t[1] > 30]):
         xr.append((s0, s1, Y1 - RIM_T, Y1, h))                                   # back (USB notch)
-    for (s0, s1) in cut_x(Y0, Y1, [(jy0, jy1)]):
-        yr.append((X0, X0 + RIM_T, s0, s1, h))                                   # left (jack notch)
+    for (s0, s1) in cut_x(Y0, Y1, [(jy0, jy1), (uy0, uy1)]):
+        yr.append((X0, X0 + RIM_T, s0, s1, h))                                   # left (USB-C notch)
     for (s0, s1) in cut_x(Y0, Y1, [(t[1] - td, t[1] + td) for t in C.T_SCREWS if t[0] > 100]):
         yr.append((X1 - RIM_T, X1, s0, s1, h))                                   # right
     return xr, yr

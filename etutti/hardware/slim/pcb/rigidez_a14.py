@@ -25,7 +25,7 @@ POS = json.load(open(os.path.join(HERE, "principal", "posicao_principal.json"), 
 ENV = json.load(open(os.path.join(SLIM, "case", "envelope_principal.json"), encoding="utf-8"))
 LIM_DEFL, LIM_PULL = 0.1, 50.0
 SUPPORT_ONLY = [tuple(p) for p in ENV["pilares"]["so_apoio"]]
-ALL = [tuple(p) for p in POS["pilares"]["usados"]] + [tuple(p) for p in (POS["pilares"]["novos_reservados"]["registros"], POS["pilares"]["novos_reservados"]["volume"], POS["pilares"]["novos_reservados"]["registros_extra"])]
+ALL = [tuple(p) for p in POS["pilares"]["usados"]] + [tuple(p) for p in POS["pilares"]["novos_reservados"].values()]      # K2: no reserved posts left
 NAMES = {}
 
 

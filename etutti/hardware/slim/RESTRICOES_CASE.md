@@ -24,6 +24,15 @@ Knobs em coluna (x −50,7), USB‑C e fone na parede **esquerda**, tampo plano 
 | R132 | Terminais sob a placa (fileira 4) | os da chave do RV401 em x −44,55…−42,85 cruzam o caminho do cabo (são elétricos: liga/desliga) | cortar a **≤ 0,7 mm** = folga 0,3; a 1,0 a folga é **0,0**; **sem cortar (≈ 2 mm) não há forma válida**: o cabo apoia nas pontas soldadas | montagem; **precisa do OK do J** |
 | R133 | Conectores a 5 N | placa 1,6 FR-4, pilares a 9–10 mm de J601…J604 | flecha estimada ≤ 0,02 mm (balanço 9,4) | conta aproximada; final na etapa 5 |
 
+## C9 etapa 5 (R58SL, 13 dez 2026): conferências no modelo final
+
+| ID | Fator | Medida | Efeito | Estado |
+|---|---|---|---|---|
+| R136 | Fit check do K2 | 344 itens, 58 996 pares, casca descendo e placa/réguas entrando: **0 interferências** (`case/fit_check.py`) | vale com o RV401 cortado a ≤ 0,7 (R132): sem o corte os terminais atravessam o cabo da fileira 4 | conferido; corte pede OK do J |
+| R137 | Rigidez do K2 | tecla 3 N 0,068, acorde 0,209 (mesa); volume 8,8 N placa 0,011 / bandeja 0,033; tomadas 20 N ≤ 0,137; FFC 5 N ≤ 0,052 | substitui a estimativa de R133 (≤ 0,02) pelos números de R137; nenhum pilar novo | todos passam (`case/rigidez_c9.py`) |
+| R138 | Parafusos da placa sob puxão | até 34 N de tração (fone puxado para cima) | limite de 50 N para M2 em PA12 é **suposto** | testar no protótipo |
+| R139 | Folgas mínimas à casca / bandeja | J301 0,10, J201 0,097 a 0,13 (molduras), D401 0,2, switches 0,15 / 0,3 | com MJF ±0,3 as molduras podem encostar nos conectores | risco: conferir na peça |
+
 ## Decisões da R49SL (8 dez 2026, sessão C7)
 
 - **Espessura:** principal **1,6 mm** desde a C8 (R52SL), com a face de cima fixa em z 8,0; régua e grade 1,2 mm.

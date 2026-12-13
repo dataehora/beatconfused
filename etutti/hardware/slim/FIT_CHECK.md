@@ -1,3 +1,96 @@
+## Sessão C9 (R58SL) etapa 5: casca e bandeja finais, fit check, rigidez, impressão
+
+SPEC atendida: R58SL §8.39 item 5. Nada roteado, cotado, baixado ou comprado. Nenhuma peça da placa mudou de lugar.
+
+### Sólidos (todos fechados)
+
+Nenhum ajuste de geometria na casca nem na bandeja. `case.py` re-exportou as duas (13/12 02:30:43 a 02:30:46).
+
+| Peça | arestas abertas | não-manifold | corpos | volume cm³ |
+|---|---|---|---|---|
+| Casca `tampo.step` / `.stl` | 0 | 0 | 1 | 80,339 / 80,297 |
+| Bandeja `base.step` / `.stl` | 0 | 0 | 1 | 54,725 |
+| Cabeça `botao` / `botao_textura` | 0 | 0 | 1 | 0,784 / 0,781 |
+| 4 cabeças de ensaio (STEP) | 0 | 0 | 1 | 0,781 a 0,785 |
+| Knob volume / registros (+ 3 apertos de cada) | 0 | 0 | 1 | 1,374 / 1,381 |
+| Espaçador da régua | 0 | 0 | 1 | 0,010 |
+
+### Fit check (`case/fit_check.py`, reescrito para o K2 → `case/out/fit_check.json`, 13/12 03:17:45)
+
+344 itens, **58 996 pares**, 860 com caixas sobrepostas testados por pontos (superfície a cada 0,35 mm, limite 0,08 mm, os dois sentidos; "dentro" = teste de raio **e** distância com sinal). Casca descendo na vertical sobre 253 itens (passos de 0,5 mm) e 244 itens entrando na bandeja com as linguetas (parafusos da placa fora: são roscados).
+
+**0 interferências. 0 na descida da casca. 0 na entrada na bandeja.**
+
+Explicadas (51): 32 soquetes de botão na haste (o STEP da Gateron é de revisão antiga, sem a cruz do desenho); 10 roscas M2 no piloto 1,75 (0,094); 8 roscas M2 na porca das réguas (≤ 0,12); 1 rosca M2,5 no espaçador H101. Excluídas por construção: peça × a placa onde é soldada; cabo FFC × os seus dois conectores; botão no fim do curso × switch parado; knob apertado × o próprio eixo.
+
+Menores folgas (mm): casca J301 0,10, J201 0,13, switches 0,15; bandeja J201 0,097, J301 0,10, D401 0,2, switches 0,3. A torre T+P da casca encosta na placa (aperto pretendido).
+
+A prova de que o teste falha: com o J201 subido 0,6 (gancho `SLIM_FIT_DESLOCA`) ele acusa 1 interferência com a casca (0,39 mm) e sai com erro.
+
+**RV401 sem cortar os terminais da chave:** eles descem até z 4,42 (≈ 2 mm sob a placa) e **atravessam o cabo FFC da fileira 4** (volume comum no OCC 0,027 mm³; por pontos dá só 0,07 mm de profundidade, abaixo do limite, porque a fita tem 0,27). Cortados a 0,7, a folga mínima é 0,46. O "0 interferências" vale **com o corte**, que continua esperando o OK do J (R132).
+
+Limites do modelo: D401 e os cabos FFC não têm STEP (cotas da folha e do desenho); os dois fios da bateria não estão modelados no K2; alguns STEPs (RV401, SW401, SW403, cartão do módulo) têm corpos abertos, que só entram como pontos.
+
+Defeito achado e corrigido no modelo (não no case): a porca M2 era desenhada girada 30° (`cena_regua.nut_at`), entrando 0,27 mm na parede do sextavado.
+
+### Rigidez (`case/rigidez_c9.py` → `case/out/rigidez_c9.json`, 13/12 02:52:49)
+
+Conferências de fórmula em toda execução: placa, viga biapoiada 40 mm com 10 N: modelo 0,5425 = FL³/48EI 0,5425 (soma das reações 10,0); bandeja, faixa 120 mm: 46,530 = 46,530; um pé: 0,0200 = F/k; soma das reações = carga em cada caso; o ponto carregado anda no sentido da força (senão o script para).
+
+| Caso | flecha mm | limite | tração máx. num parafuso N | passa |
+|---|---|---|---|---|
+| Tecla 3 N, mesa (17 pés), pior | 0,068 (0,075 com pés moles) | 0,1 | | sim |
+| Acorde de 5, mesa, pior | 0,209 (0,237) | 0,3 | | sim |
+| Volume 5,9 N: placa / bandeja | 0,007 / 0,022 (0,042) | 0,1 | 0,2 | sim |
+| Volume 8,8 N: placa / bandeja | 0,011 / 0,033 (0,063) | 0,1 | 0,2 | sim |
+| USB-C 20 N baixo / cima | 0,089 / 0,105 | 0,5 | 23,9 | sim |
+| Fone 20 N baixo / cima | 0,024 / **0,137** | 0,5 | 34,0 | sim |
+| FFC J601..J604, 5 N | 0,052 / 0,029 / 0,020 / 0,009 | 0,5 | 1,3 | sim |
+| Registros 10 N (extra) | 0,045 | 0,1 | 0,8 | sim |
+
+- O fone puxado para cima, que dava 1,49 mm no layout anterior, agora dá 0,137: a orelha da placa tem o apoio à frente e o pilar parafusado atrás.
+- Tração nos parafusos de até 34 N contra o limite **suposto** de 50 N para M2 autoatarraxante em PA12 (testar no protótipo).
+- Puxões modelados na vertical (um puxão no cabo é horizontal). As molduras de 0,2 da casca não foram contadas.
+- **No colo** (sem critério; aceito desde a R49SL): tecla 0,276, acorde 1,09, 32 teclas 3,29; aperto do volume 0,58 / 0,87 na bandeja.
+- A grelha da placa não tem torção (conservadora); a bandeja é calculada sem a casca (conservadora).
+
+### Os 4 cabos FFC de 30 mm no modelo final (`ffc30_c9.json`, 13/12 02:32:41)
+
+| Fileira | raio de dobra (≥ 2,7) | folga ao piso | folga a terminais | vão boca a boca |
+|---|---|---|---|---|
+| 1 | 2,85 | 0,48 | sem terminais | 22,7 |
+| 2 | 2,73 | 0,91 | 0,53 (aba do SW401) | 22,8 |
+| 3 | 2,72 | 1,88 | sem terminais | 22,7 |
+| 4 | 3,33 | 3,69 | **0,30 com o corte; atravessa sem o corte** | 22,7 |
+
+Entrada reta e horizontal nos dois conectores (5,5 mm retos por boca, pelo reforço de 8). Peça de baixo mais próxima de um cabo: 1,21 (R271). No fit check os 4 cabos não tocam nada. Tolerâncias do desenho continuam um risco (R134): com 28 mm ou reforço 10 a fileira 4 não fecha.
+
+### Peso, volume e custo de impressão
+
+| Peça (por instrumento) | cm³ | g | US$ (estimativa) |
+|---|---|---|---|
+| Casca, MJF PA12 | 80,3 | 81 | 23,2 |
+| Bandeja, MJF PA12 | 54,7 | 55 | 15,8 |
+| 32 cabeças, SLA | 25,1 | 29 | 19,2 (36 com reserva: 21,6) |
+| 2 knobs, SLA | 2,8 | 3 | 3,0 (6 com os 3 apertos: 9,0) |
+| 8 espaçadores, MJF | 0,1 | 0 | 1,6 (10: 2,0) |
+| **Total** | **163** | **168** | **62,8** (pedido com reservas 71,6; com 2 fretes de 20: **111,6 ≈ £86**) |
+
+**Premissa do preço:** não é cotação. São as estimativas de `fornecimento/compras.py` (casca US$ 22 para 76,6 cm³ e bandeja 16 para 54,9, ou US$ 0,289/cm³, aplicada aos volumes de hoje; 0,60 por cabeça, 1,50 por knob, 0,20 por espaçador, frete 20). Densidades: PA12 1,01, resina 1,15. £1 = US$ 1,30 (suposto). A lista de compras ainda mostra 76,6 cm³ para a casca.
+
+### Arquivos, imagens e o que fica para a etapa 6
+
+- Novos ou mudados: `case/fit_check.py` (reescrito), `case/rigidez_c9.py`, `case/imagens_c9e5.py`; `case/bandeja_a16.py` (o recorte do aro segue a USB-C para a parede esquerda), `pcb/rigidez_a14.py` (sem os postes reservados antigos), `case/cena_regua.py` (porca).
+- Imagens: `case/renders/c9e5_casca_transparente.png` (K2 de cima, casca e botões transparentes), `c9e5_corte_fileira4.png` (knob, potenciômetro e cabo da fileira 4), `c9e5_corte_fileira1.png` (cabo no rebaixo do piso), `c9e5_parede_esquerda.png` (as três aberturas).
+- Ainda na cena da C8 (etapa 6): `montagem.py`, `cena_principal.py` (ainda desenha o guia de luz e o J202 sem girar), `explodida.py`, `corte_ffc_c8.py`.
+- Conferido de novo: `confere_k2.json` (sem problemas) e `confere_c9_e4.json` (0 interferências).
+
+### Perguntas para o design (e para o J)
+
+1. **J, cortar os terminais da chave do RV401 a ≤ 0,7 mm sob a placa?** Sem o corte o cabo da fileira 4 apoia nas pontas soldadas. Sem alternativa dentro do K2 com o FFC de 30 mm. Recomendação: cortar.
+2. **J, autoriza baixar o STEP da Molex 152660073 e o do LED C2895561?** Os dois seguem calculados.
+3. Continuam abertas as da etapa 2c (verde-amarelado como "verde", pinos 9/5 na SPEC, tolerância do cabo).
+
 ## Sessão C9 etapa 4 (conferências da §8.39) e ajuste do pé da placa
 
 Feito sobre a placa **posicionada** (`pcb/principal/posicao_principal.json`, 13/12 02:19:19). Nada roteado, baixado ou comprado.
