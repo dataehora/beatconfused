@@ -1,4 +1,4 @@
-# eTutti Slim — SPEC R58SL
+# eTutti Slim — SPEC R59SL
 
 ## Regra permanente: todo o roteamento é do Code (R32SL, vale para toda sessão daqui em diante)
 
@@ -29,6 +29,60 @@ O J cola no Chat **só um bloco**. Por isso:
 2. O conteúdo do bloco é **o modelo de mensagem de volta que o prompt da sessão deu, preenchido linha por linha, na mesma ordem**, sem tirar nem acrescentar campos. Campo sem valor: `não feito` ou `não se aplica`, com o motivo em poucas palavras.
 3. **Tudo o que o Chat precisa está dentro do bloco**: números, arquivos verificados com data e hora, perguntas ao J **com contexto** (problema, números, opções, recomendação) e a lista de **todas** as imagens geradas (caminho e uma linha de legenda). Texto fora do bloco é só para o J ler; o Chat não o recebe.
 4. Nenhuma pergunta fica fora do bloco (por exemplo "qual você quer decidir primeiro?").
+
+## Mudanças desde a R58SL (13 dez 2026) — respostas do J à C9; repositório privado
+
+**O portão P da C9 NÃO está aprovado.** O J aprovou o plano inclinado da interface e pediu as mudanças abaixo. A sessão C10 (§8.41) aplica essas mudanças e volta ao portão P, ainda sem rotear. Antes dela, a sessão M1 (§8.40) muda o projeto de repositório.
+
+1. **Repositório privado (decisão do J).** Todo o projeto eTutti (a pasta `etutti/` inteira) sai do repositório público `dataehora/beatconfused` e vai para o novo repositório **privado `dataehora/batschaueraudio`**. O conteúdo do eTutti deixa de ser publicado no site (as páginas `/etutti/` saem do ar). O histórico antigo do beatconfused fica como está (decisão do J: nada destrutivo).
+   - **Tudo fica no Git, sem exceção e qualquer que seja o tamanho:**
+     - orçamentos (`fab/orçamentos J/`);
+     - modelos 3D baixados (EasyEDA, SamacSys, fabricantes);
+     - folhas de dados;
+     - `case/out/`;
+     - o modelo montado do Blender (`.blend` e `.glb`);
+     - as amostras licenciadas do acordeão (`reed_samples.cpp/.h`), que ficam só no repositório privado e nunca são publicadas.
+   - **Arquivos grandes vão por Git LFS** (`.glb`, `.blend`, `.step`, `.stp`, `.stl`, `.wrl`, `.zip`, `.pdf` e o que passar de ~50 MB). O Code confere a cota de LFS da conta e informa o uso.
+   - Só os caches regeneráveis ficam fora: `__pycache__`, `.blend1`, executáveis de teste e JSON brutos temporários do DRC.
+   - **Revoga** todas as regras anteriores do tipo "fora do Git" ou "só no PC do J": `.gitignore` do Slim e da Student V4, R44/C8 sobre o `.glb`, PR #336 sobre os orçamentos, e a regra das amostras no `CLAUDE.md`. Vale para o que já foi feito e para o futuro.
+2. **Bateria: Kitronik 4652** (folha do fabricante do J, em `fornecimento/datasheets/`):
+   - célula 603450, 3,7 V, 1050 mAh mínimo, com PCM;
+   - medidas **máximas** 34,5 × 52,0 × 6,2 mm;
+   - fios UL1007 24 AWG de 100 ± 2 mm, pontas descascadas 3 ± 1 mm, **plugue JST-PH de 2 vias**;
+   - carga máxima 1050 mA (a nossa é 0,405 A, ≈ 0,39 C), descarga máxima 2100 mA, corte do PCM em 2,40 V, sobrecorrente de 1,2 a 1,6 A, ≈ 23 g.
+   - **Modelo 3D construído pelo Code** a partir da folha (autorizado pelo J), marcado "construído" no `INVENTARIO.md`: corpo com cantos arredondados, faixa amarela do PCM no topo, os dois fios e o plugue PH (o modelo 3D do plugue PH de 2 vias é da JST).
+   - **Encaixe:**
+     - Se a bateria cabe na baia como está, nada muda: só informar as folgas.
+     - Se não cabe, aplicar o crescimento de profundidade que o J aprovou (até ~91 mm), no mínimo necessário, e informar.
+     - Os 100 mm de fio precisam de um caminho e de um lugar para a sobra (dobrada, sem esmagar e sem passar sobre peças quentes ou cortantes), desenhados e cotados.
+   - **Polaridade:** a folha mostra P+ vermelho e P− preto, mas não diz a ordem dos pinos no plugue. Fica como risco obrigatório da montagem: conferir com o multímetro antes da primeira ligação, como já diz o `EM_CASA.md`. O J202 segue a convenção Adafruit (pino 1 = +), já conferida na C9.
+   - Saem a Cellevia LP803040, o rabicho PH e a emenda.
+3. **LED alinhado com a USB-C.**
+   - O LED bicolor 3 mm de furo passante (XINGLIGHT C2895561, pinos 9 vermelho / 5 verde, aceso em nível baixo) fica **no eixo da USB-C** (mesma altura do centro da boca) e ao lado dela.
+   - Ele é **soldado à mão pela face de baixo da placa**. O J dobra as pernas na forma necessária para a frente do LED chegar ao furo da casca.
+   - O Code confere e entrega:
+     - acesso do ferro de solda pela face de baixo;
+     - distância às peças de baixo;
+     - **desenho cotado da dobra das pernas** (comprimentos e raios, com a placa e a parede);
+     - **furo do LED na casca corrigido**, redondo e com a folga certa;
+     - frente do LED até 0,3 mm para dentro da face de fora;
+     - o plugue USB-C de catálogo não tapa o LED.
+   - **Resistores 1k / 330 (Basic)** e verde-amarelado aceito como "verde" (resposta do J). O brilho é conferido no protótipo.
+4. **Montagem inclinada (proposta do J).** O LED, a USB-C e o fone estão todos na parede esquerda. Por isso a base (bandeja com placa, réguas e bateria) entra **inclinada na casca, pelo lado dos plugues primeiro**: os conectores e o LED entram nos furos da parede, e depois a base **gira** até a posição final, com os eixos dos knobs passando pelos furos do tampo.
+   - O Code verifica o movimento inteiro com números: o eixo de rotação, o ângulo inicial e uma varredura passo a passo com 0 interferências, inclusive eixos × furos dos knobs, régua × casca e cabos.
+   - **Se funcionar:** as aberturas dos plugues passam a ser **furos fechados** (redondo para o fone e para o LED, oblongo para a USB-C, com a folga certa) e **saem as molduras abertas para baixo e as linguetas da bandeja**, que só existiam para a descida vertical. Atualizar a montagem passo a passo.
+   - **Se não funcionar:** parar e trazer números e opções (fica a solução atual).
+5. **Knob dos registros com o mesmo rebaixo do volume:** D19 × 0,6 no plano do tampo, centrado no SW401, como o `VOL_RECESS`.
+6. **Baixo relevo na face plana da interface:** em estudo no Chat (`conceito/k2/relevo_interface_opcoes.png`). **Não entra na C10.** Quando o J escolher, vira uma mudança só da casca.
+7. **Folgas finas** (FFC da fileira 1 a 0,48 do piso, C208/C209 a 0,25 do módulo, J201 a 0,097 da bandeja): o J aceita e **mede no protótipo**. Registrar como riscos.
+8. **FFC de 30 mm:** o J aceita o raio de ~2 mm numa dobra estática (risco registrado). O Code desenha também o pior caso (inserção de 1,5 mm) e garante 0 interferências nesse caso. **Terminais da chave do RV401 cortados a ≤ 0,7 mm sob a placa** (decisão do J; vai para o `EM_CASA.md`).
+9. **Par USB:**
+   - É roteado numa **etapa própria, no início do roteamento**.
+   - **Referência mínima** é a melhor solução já feita no projeto (Student V3, `student_v03/USB.md`): só na B.Cu, ponta a ponta, **sem via**, comprimentos iguais medidos pad a pad, impedância calculada (~92 Ω) e ilha de GND de referência.
+   - Na C10, o posicionamento tem de **permitir** uma solução pelo menos tão boa quanto essa. O Code mostra o corredor e o comprimento possível e move J201/U201 se for preciso. A estimativa da C9 (~42 mm com uma via) não serve como alvo.
+10. **Cotações encerradas.** A fase de cotação para valores de referência acabou. Nenhuma sessão cota, busca preço ou atualiza custos por conta própria: novas cotações só com pedido do J, ou feitas por ele.
+11. **Regra para os agentes:** nenhum agente atribui ao J um pedido ou uma autorização que ele não deu (na C9, um agente marcou no navegador que o J tinha pedido a Farnell). Na dúvida, o agente pergunta no bloco final.
+12. O Blender instalado agora é o 5.3.1 (atualização do Steam). As SPECs e scripts que citam 5.2 valem para 5.3.1.
 
 ## Mudanças desde a R57SL (12 dez 2026) — LED na lateral, ao lado da USB-C, sem guia de luz
 
@@ -1766,3 +1820,55 @@ Branch `slim-c9` a partir do `main`, com a SPEC R58SL. Tudo passa pelo `rodar_ve
 9. **Para no portão de posicionamento P: nada é roteado, cotado em portal ou encomendado.** Se tudo fechar: commit → PR → merge. Pare.
    - **Paradas obrigatórias**, com números e opções: algo não cabe; seria preciso mudar o tampo além do item 2 da R55SL, mexer no J1 da régua (opção (c) da R57SL) ou crescer o case além de 252 × 89,1 (dizer quantos mm, inclusive pela opção (b) do FFC); a bateria padrão pede uma decisão do J.
 10. **Resposta ao Chat pela regra permanente do topo desta SPEC** (um único bloco, `PARA COLAR NO CHAT`, campos na ordem do modelo do prompt).
+
+### 8.40 Sessão M1 — migração do eTutti para o repositório privado `dataehora/batschaueraudio` [integradora]
+
+Pré-requisito: o J criou o repositório **privado e vazio** `dataehora/batschaueraudio` e deu acesso a ele ao app do Claude no GitHub. Sessão no PC do J (é lá que estão os arquivos que nunca foram versionados).
+
+1. **Inventário antes:** liste tudo o que existe em `etutti/` no disco e não está no Git: orçamentos, `case/out/`, `case/blender/build/`, `.glb`/`.blend`, `modelos/baixados/`, `modelos/jst/`, `modelos/vcc/`, `fornecimento/datasheets/baixados/`, `student_v04/fornecimento/modelos3d/`, `reed_samples.*` dos três sketches. Anote o tamanho de cada grupo.
+2. **Repositório novo com o histórico do eTutti:**
+   - Leve só o histórico de `etutti/` (`git filter-repo --path etutti/`, ou outro método equivalente, explicado), mais os agentes de `.claude/agents/` que tratam do eTutti.
+   - Leve as **branches abertas**, inclusive `slim-c9`, e reabra o PR da C9 no repositório novo.
+   - A pasta continua sendo `etutti/` na raiz, para nenhum caminho de script mudar.
+   - Escreva um `CLAUDE.md` próprio com as seções do eTutti tiradas do `CLAUDE.md` do beatconfused.
+3. **Git LFS:**
+   - `.gitattributes` para `.glb`, `.blend`, `.step`, `.stp`, `.stl`, `.wrl`, `.zip`, `.pdf` e qualquer arquivo > 50 MB.
+   - Confira a cota de LFS da conta antes de enviar e informe o uso (MB) e o limite.
+4. **Tudo no Git (R59SL item 1):**
+   - Tire dos `.gitignore` as regras de "fora do Git" e versione os arquivos do inventário, inclusive orçamentos e amostras.
+   - Ficam fora só os caches regeneráveis.
+   - Confira que nenhum segredo vai junto (tokens, senhas, chaves, `.env`): se aparecer algum, **pare** e pergunte.
+5. **Conferência:**
+   - Clone limpo do repositório novo numa pasta temporária, com `git lfs pull`.
+   - Compare a lista de arquivos e os tamanhos com o inventário (0 faltando).
+   - Rode `rodar_verificado.py` em três scripts rápidos do Slim (DRC da placa principal, `check_placa.py`, um script do case) a partir desse clone.
+   - Compile o firmware do Slim **com** as amostras.
+6. **beatconfused:**
+   - Apague a pasta `etutti/` e os `.claude/agents/` só do eTutti.
+   - Tire do `CLAUDE.md` as seções do eTutti e ponha uma linha dizendo que o projeto mora em `dataehora/batschaueraudio` (privado).
+   - Confira que o site não tem mais links para `/etutti/` (busca por `etutti` em HTML, sitemap, robots e `_headers`).
+   - Commit → PR → merge no beatconfused.
+7. **Documentos que citam caminhos ou o repositório antigo:** liste-os no bloco (o Chat atualiza os dele).
+8. Commit → PR → merge no repositório novo. **Pare.** Resposta ao Chat pela regra permanente (um único bloco `PARA COLAR NO CHAT`).
+
+### 8.41 Sessão C10 — ajustes da R59SL até o portão P [Design + Eletrônica + revisão independente]
+
+No repositório **`dataehora/batschaueraudio`**, a partir da branch `slim-c9` (que ainda não teve merge), numa branch nova `slim-c10`. Tudo pelo `rodar_verificado.py`, uma etapa por vez, um commit por etapa. **Nada é roteado, cotado ou encomendado.**
+
+1. **Bateria Kitronik (item 2):** modelo 3D construído; encaixe na baia (folgas, ou o crescimento mínimo até ~91 mm); caminho e guarda dos 100 mm de fio.
+2. **LED (item 3):** posição no eixo da USB-C, acesso para soldar por baixo, desenho da dobra das pernas, furo corrigido, resistores 1k/330 (Basic) no esquema e na BOM.
+3. **Par USB (item 9):** o posicionamento tem de permitir uma rota ≥ referência V3. Mostre o corredor, o comprimento possível, a camada e as vias.
+4. **Montagem inclinada (item 4):** varredura do movimento. Se fechar, furos fechados e sem linguetas; se não, pare com números.
+5. **Rebaixo do knob dos registros (item 5).**
+6. **Posicionamento** refeito no que mudou (saída inteira do posicionador lida), DRC 0/0 sem trilhas, ERC, paridade, `check_placa.py`, desacoplamento.
+7. **Case:** sólidos fechados, fit check de todos os pares (com a varredura da montagem inclinada), rigidez pelos critérios de sempre, FFC no pior caso de inserção, folgas finas registradas como riscos.
+8. **Imagens** pelas regras permanentes:
+   - montado com botões;
+   - casca transparente e bandeja translúcida;
+   - desenhos cotados (planta, frente, lateral esquerda, cortes pela bateria, LED, USB-C e fone, e pelos knobs);
+   - **sequência da montagem inclinada** (5 a 8 quadros);
+   - dobra das pernas do LED;
+   - planta de regiões antes e depois;
+   - Blender com a placa ENIG.
+9. Inventário 3D, `RESTRICOES_CASE.md`, `EM_CASA.md` (corte do RV401, dobra do LED, polaridade da bateria).
+10. Revisão independente com segunda passada. **Relatório para os investidores sem custos novos** (só o layout e as imagens; os valores continuam os da cotação). Pare no portão P. Resposta pela regra permanente.
